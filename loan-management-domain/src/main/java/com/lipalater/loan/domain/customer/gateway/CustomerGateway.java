@@ -1,7 +1,7 @@
-package com.lipalater.loan.domain.customer.repository;
+package com.lipalater.loan.domain.customer.gateway;
 
 import com.lipalater.loan.domain.customer.model.Customer;
 
-public interface CustomerRepository {
+public interface CustomerGateway {
     Customer getById(Integer customerId);
 }

@@ -1,4 +1,4 @@
-package com.lipalater.loan.domain.organisation.service;
+package com.lipalater.loan.domain.organisation.handler;
 
 import com.lipalater.loan.domain.organisation.model.Office;
 

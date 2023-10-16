@@ -2,7 +2,7 @@ package com.lipalater.loan.infrastracture.customer;
 
 import com.lipalater.loan.infrastracture.customer.mapper.CustomerMapper;
 import com.lipalater.loan.infrastracture.customer.entity.CustomerEntity;
-import com.lipalater.loan.domain.customer.repository.CustomerRepository;
+import com.lipalater.loan.domain.customer.gateway.CustomerGateway;
 import com.lipalater.loan.domain.customer.model.Customer;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.infrastracture.customer.repository.SpringDataCustomerRepository;
@@ -12,7 +12,7 @@ import org.springframework.stereotype.Repository;
 
 @RequiredArgsConstructor
 @Repository
-public class CustomerRepositoryImpl implements CustomerRepository {
+public class CustomerGatewayImpl implements CustomerGateway {
 
     private final SpringDataCustomerRepository customerRepository;
 
