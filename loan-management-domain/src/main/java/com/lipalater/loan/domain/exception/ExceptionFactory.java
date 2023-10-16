@@ -8,6 +8,14 @@ package com.lipalater.loan.domain.exception;
  */
 public class ExceptionFactory {
 
+    private ExceptionFactory() {
+        throw new IllegalStateException("Utility class");
+    }
+
+    public static BizException dataNotExistException() {
+        return new BizException("DATA_NOT_EXIST");
+    }
+
     public static BizException bizException(String errorMessage) {
         return new BizException(errorMessage);
     }

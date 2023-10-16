@@ -1,5 +1,7 @@
 package com.lipalater.loan.domain.exception;
 
+import java.io.Serial;
+
 /**
  * BizException is known Exception, no need retry
  *
@@ -7,7 +9,8 @@ package com.lipalater.loan.domain.exception;
  */
 public class BizException extends BaseException {
 
-    private static final long serialVersionUID = 1L;
+    @Serial
+    private static final long serialVersionUID = 7844981711416456774L;
 
     private static final String DEFAULT_ERR_CODE = "BIZ_ERROR";
 

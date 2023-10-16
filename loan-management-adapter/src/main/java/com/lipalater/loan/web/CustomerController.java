@@ -29,7 +29,7 @@ public class CustomerController {
     }
 
     @PostMapping(value = "/customer")
-    public Long addCustomer(@RequestBody CustomerAddCmd customerAddCmd){
+    public Response addCustomer(@RequestBody CustomerAddCmd customerAddCmd){
         return customerService.addCustomer(customerAddCmd);
     }
 }

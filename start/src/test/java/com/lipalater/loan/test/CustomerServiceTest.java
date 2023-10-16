@@ -58,6 +58,6 @@ public class CustomerServiceTest {
         Response response = customerService.addCustomer(customerAddCmd);
 
         //3.assert error
-        Assert.assertEquals(ErrorCode.B_CUSTOMER_companyNameConflict.getErrCode(), response.getErrCode());
+        Assert.assertEquals(ErrorCode.B_CUSTOMER_COMPANY_NAME_CONFLICT.getErrCode(), response.getErrCode());
     }
 }

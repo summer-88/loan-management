@@ -1,5 +1,7 @@
 package com.lipalater.loan.domain.exception;
 
+import java.io.Serial;
+
 /**
  * System Exception is unexpected Exception, retry might work again
  *
@@ -7,7 +9,8 @@ package com.lipalater.loan.domain.exception;
  */
 public class SysException extends BaseException {
 
-    private static final long serialVersionUID = 1L;
+    @Serial
+    private static final long serialVersionUID = 896043226416963554L;
 
     private static final String DEFAULT_ERR_CODE = "SYS_ERROR";
 
