@@ -5,6 +5,7 @@ import com.lipalater.loan.domain.customer.enums.CustomerStatus;
 import com.lipalater.loan.domain.customer.enums.CustomerType;
 import com.lipalater.loan.domain.customer.enums.Gender;
 import com.lipalater.loan.domain.customer.enums.OriginChannel;
+import com.lipalater.loan.domain.shared.Entity;
 import lombok.Data;
 
 import java.io.Serial;
@@ -13,7 +14,7 @@ import java.time.LocalDate;
 
 //Domain Entity can choose to extend the domain model which is used for DTO
 @Data
-public class Customer implements Serializable {
+public class Customer implements Entity<Customer,CustomerId>,Serializable {
 
     @Serial
     private static final long serialVersionUID = 840250984556918009L;
@@ -21,7 +22,7 @@ public class Customer implements Serializable {
     /**
      * id
      */
-    private Integer id;
+    private CustomerId id;
     /**
      * accountNo
      */
@@ -95,4 +96,14 @@ public class Customer implements Serializable {
      */
     private OriginChannel originChannel;
 
+
+    @Override
+    public boolean sameIdentityAs(Customer other) {
+        return false;
+    }
+
+    @Override
+    public CustomerId id() {
+        return id;
+    }
 }

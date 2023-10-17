@@ -1,26 +1,29 @@
-package com.lipalater.loan.app.shared;
+package com.lipalater.loan.domain.shared;
 
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
+import java.io.Serial;
 import java.util.UUID;
 
-public abstract class RandomUUID implements ValueObject<RandomUUID> {
+public abstract class Identity implements ValueObject<Identity> {
+    @Serial
+    private static final long serialVersionUID = -5954816339230999965L;
     @NotNull
     @Size(min = 16, max = 50)
     public final String id;
 
-    public RandomUUID() {
+    protected Identity() {
         this.id = String.format(getPrefix(), UUID.randomUUID().toString());
     }
 
-    public RandomUUID(String id) {
+    protected Identity(String id) {
         this.id = id;
     }
 
     @Override
-    public boolean sameValueAs(RandomUUID other) {
+    public boolean sameValueAs(Identity other) {
         return other != null && this.id.equals(other.id);
     }
 

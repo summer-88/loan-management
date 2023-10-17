@@ -1,5 +1,7 @@
 package com.lipalater.loan.dto.shared;
 
+import java.io.Serial;
+
 /**
  * Command request from Client.
  *
@@ -7,7 +9,6 @@ package com.lipalater.loan.dto.shared;
  *
  */
 public abstract class Command extends DTO {
-
-    private static final long serialVersionUID = 1L;
-
+    @Serial
+    private static final long serialVersionUID = 5066160917047313490L;
 }

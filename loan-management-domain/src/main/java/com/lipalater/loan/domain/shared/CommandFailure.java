@@ -1,4 +1,4 @@
-package com.lipalater.loan.app.shared;
+package com.lipalater.loan.domain.shared;
 
 import lombok.AllArgsConstructor;
 

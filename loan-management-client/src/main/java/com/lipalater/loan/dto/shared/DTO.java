@@ -1,5 +1,6 @@
 package com.lipalater.loan.dto.shared;
 
+import java.io.Serial;
 import java.io.Serializable;
 
 /**
@@ -11,7 +12,6 @@ import java.io.Serializable;
  *
  */
 public abstract class DTO implements Serializable {
-
-    private static final long serialVersionUID = 1L;
-
+    @Serial
+    private static final long serialVersionUID = 4480859987917236469L;
 }
