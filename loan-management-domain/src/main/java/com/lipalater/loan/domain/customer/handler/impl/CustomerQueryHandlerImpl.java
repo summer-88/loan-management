@@ -14,7 +14,7 @@ public class CustomerQueryHandlerImpl implements CustomerQueryHandler {
 
     @Override
     public Customer getById(Integer id) {
-        return customerRepository.getById(id);
+        return customerRepository.find(id);
     }
 
 }

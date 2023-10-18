@@ -30,8 +30,8 @@ public class CustomerController {
         return customerService.detail(id);
     }
 
-    @GetMapping(value = "/customer/{id}")
-    public MultiResponse<CustomerDTO> listCustomerByName(@PathVariable("id") String name){
+    @GetMapping
+    public MultiResponse<CustomerDTO> listCustomerByName(String name){
         CustomerListByNameQry customerListByNameQry = new CustomerListByNameQry();
         customerListByNameQry.setName(name);
         return customerService.listByName(customerListByNameQry);

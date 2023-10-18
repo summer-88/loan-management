@@ -9,6 +9,8 @@ import org.mapstruct.MappingConstants;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface CustomerMapper{
 
+  CustomerEntity toEntity(Customer customer);
+
   Customer toDomain(CustomerEntity customerEntity);
 
   CustomerDTO toDTO(Customer customer);

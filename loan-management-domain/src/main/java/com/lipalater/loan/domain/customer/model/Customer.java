@@ -14,7 +14,7 @@ import java.time.LocalDate;
 
 //Domain Entity can choose to extend the domain model which is used for DTO
 @Data
-public class Customer implements Entity<Customer,CustomerId>,Serializable {
+public class Customer implements Entity<Customer,Integer>,Serializable {
 
     @Serial
     private static final long serialVersionUID = 840250984556918009L;
@@ -99,11 +99,11 @@ public class Customer implements Entity<Customer,CustomerId>,Serializable {
 
     @Override
     public boolean sameIdentityAs(Customer other) {
-        return false;
+        return other != null && id.equals(other.id);
     }
 
     @Override
-    public CustomerId id() {
-        return null;
+    public Integer id() {
+        return id;
     }
 }
