@@ -24,13 +24,13 @@ public class Response extends DTO {
 
     private String errMessage;
 
-    public static Response success() {
+    public static Response buildSuccess() {
         Response response = new Response();
         response.setSuccess(true);
         return response;
     }
 
-    public static Response failure(String errCode, String errMessage) {
+    public static Response buildFailure(String errCode, String errMessage) {
         Response response = new Response();
         response.setSuccess(false);
         response.setErrCode(errCode);

@@ -1,5 +1,6 @@
 package com.lipalater.loan.infrastracture.customer.mapper;
 
+import com.lipalater.loan.dto.data.CustomerDTO;
 import com.lipalater.loan.infrastracture.customer.entity.CustomerEntity;
 import com.lipalater.loan.domain.customer.model.Customer;
 import org.mapstruct.Mapper;
@@ -9,5 +10,8 @@ import org.mapstruct.MappingConstants;
 public interface CustomerMapper{
 
   Customer toDomain(CustomerEntity customerEntity);
+
+  CustomerDTO toDTO(Customer customer);
+
 
 }

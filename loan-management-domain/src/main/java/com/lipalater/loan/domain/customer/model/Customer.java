@@ -22,7 +22,7 @@ public class Customer implements Entity<Customer,CustomerId>,Serializable {
     /**
      * id
      */
-    private CustomerId id;
+    private Integer id;
     /**
      * accountNo
      */
@@ -104,6 +104,6 @@ public class Customer implements Entity<Customer,CustomerId>,Serializable {
 
     @Override
     public CustomerId id() {
-        return id;
+        return null;
     }
 }

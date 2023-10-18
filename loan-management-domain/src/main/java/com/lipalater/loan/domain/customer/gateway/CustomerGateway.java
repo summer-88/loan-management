@@ -4,4 +4,5 @@ import com.lipalater.loan.domain.customer.model.Customer;
 
 public interface CustomerGateway {
     Customer getById(Integer customerId);
+
 }

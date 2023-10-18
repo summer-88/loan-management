@@ -36,7 +36,6 @@ public class CustomerServiceTest {
         //1.prepare
         CustomerAddCmd customerAddCmd = new CustomerAddCmd();
         CustomerDTO customerDTO = new CustomerDTO();
-        customerDTO.setCompanyName("NormalName");
         customerAddCmd.setCustomerDTO(customerDTO);
 
         //2.execute
@@ -51,7 +50,6 @@ public class CustomerServiceTest {
         //1.prepare
         CustomerAddCmd customerAddCmd = new CustomerAddCmd();
         CustomerDTO customerDTO = new CustomerDTO();
-        customerDTO.setCompanyName("ConflictCompanyName");
         customerAddCmd.setCustomerDTO(customerDTO);
 
         //2.execute

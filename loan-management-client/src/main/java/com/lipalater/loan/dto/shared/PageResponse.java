@@ -1,77 +1,58 @@
 package com.lipalater.loan.dto.shared;
 
-import java.util.ArrayList;
-import java.util.Collection;
+import lombok.Getter;
+
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.Collections;
 import java.util.List;
 
 /**
- * Response with batch page record to return,
- * usually use in page query
+ * Response with page data to return
  * <p/>
- * Created by xiaochu.lbj on 2020/06/30.
+ * Created by Tony on 2023/10/18.
  */
-public class PageResponse<T> extends Response {
+public class PageResponse<T extends Serializable> extends Response {
+    @Serial
+    private static final long serialVersionUID = -397945781654974420L;
 
-    private static final long serialVersionUID = 1L;
-
+    @Getter
     private int totalCount = 0;
 
     private int pageSize = 1;
 
     private int pageIndex = 1;
 
-    private Collection<T> data;
-
-    public int getTotalCount() {
-        return totalCount;
-    }
+    private List<T> data;
 
     public void setTotalCount(int totalCount) {
         this.totalCount = totalCount;
     }
 
     public int getPageSize() {
-        if (pageSize < 1) {
-            return 1;
-        }
-        return pageSize;
+        return Math.max(pageSize, 1);
     }
 
     public void setPageSize(int pageSize) {
-        if (pageSize < 1) {
-            this.pageSize = 1;
-        } else {
-            this.pageSize = pageSize;
-        }
+        this.pageSize = Math.max(pageSize, 1);
     }
 
     public int getPageIndex() {
-        if (pageIndex < 1) {
-            return 1;
-        }
-        return pageIndex;
+        return Math.max(pageIndex, 1);
     }
 
     public void setPageIndex(int pageIndex) {
-        if (pageIndex < 1) {
-            this.pageIndex = 1;
-        } else {
-            this.pageIndex = pageIndex;
-        }
+        this.pageIndex = Math.max(pageIndex, 1);
     }
 
     public List<T> getData() {
         if (null == data) {
             return Collections.emptyList();
         }
-        if (data instanceof List) {
-            return (List<T>) data;
-        }
-        return new ArrayList<>(data);
+        return data;
     }
 
-    public void setData(Collection<T> data) {
+    public void setData(List<T> data) {
         this.data = data;
     }
 
@@ -88,21 +69,15 @@ public class PageResponse<T> extends Response {
         return !isEmpty();
     }
 
-    public static PageResponse buildSuccess() {
-        PageResponse response = new PageResponse();
-        response.setSuccess(true);
-        return response;
-    }
-
-    public static PageResponse buildFailure(String errCode, String errMessage) {
-        PageResponse response = new PageResponse();
+    public static <T extends Serializable> PageResponse<T>  failure(String errCode, String errMessage) {
+        PageResponse<T> response = new PageResponse<>();
         response.setSuccess(false);
         response.setErrCode(errCode);
         response.setErrMessage(errMessage);
         return response;
     }
 
-    public static <T> PageResponse<T> of(int pageSize, int pageIndex) {
+    public static <T extends Serializable> PageResponse<T> of(int pageSize, int pageIndex) {
         PageResponse<T> response = new PageResponse<>();
         response.setSuccess(true);
         response.setData(Collections.emptyList());
@@ -112,7 +87,7 @@ public class PageResponse<T> extends Response {
         return response;
     }
 
-    public static <T> PageResponse<T> of(Collection<T> data, int totalCount, int pageSize, int pageIndex) {
+    public static <T extends Serializable> PageResponse<T> of(List<T> data, int totalCount, int pageSize, int pageIndex) {
         PageResponse<T> response = new PageResponse<>();
         response.setSuccess(true);
         response.setData(data);

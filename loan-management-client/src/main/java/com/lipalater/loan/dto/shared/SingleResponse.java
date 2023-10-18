@@ -21,7 +21,7 @@ public class SingleResponse<T extends Serializable> extends Response {
 
     private T data;
 
-    public static <T extends Serializable> SingleResponse<T> failure1(String errCode, String errMessage) {
+    public static <T extends Serializable> SingleResponse<T> failure(String errCode, String errMessage) {
         SingleResponse<T> response = new SingleResponse<>();
         response.setSuccess(false);
         response.setErrCode(errCode);
@@ -29,7 +29,7 @@ public class SingleResponse<T extends Serializable> extends Response {
         return response;
     }
 
-    public static <T extends Serializable> SingleResponse<T> ok(T data) {
+    public static <T extends Serializable> SingleResponse<T> of(T data) {
         SingleResponse<T> response = new SingleResponse<>();
         response.setSuccess(true);
         response.setData(data);
