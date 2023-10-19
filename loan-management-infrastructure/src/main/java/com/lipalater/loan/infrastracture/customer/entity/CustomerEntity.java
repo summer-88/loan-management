@@ -1,25 +1,25 @@
 package com.lipalater.loan.infrastracture.customer.entity;
 
-import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
 import com.lipalater.loan.domain.customer.enums.*;
+import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
-import java.io.Serial;
 import java.time.LocalDate;
 
 @Getter
 @Setter
 @ToString
+@DynamicInsert
+@DynamicUpdate
 @Entity
 @Table(name = "customer")
 public class CustomerEntity extends BaseEntity {
-
-    @Serial
-    private static final long serialVersionUID = 6717411357989757661L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

@@ -5,17 +5,12 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
-import java.io.Serial;
-import java.io.Serializable;
 import java.time.Instant;
 
 @Getter
 @Setter
 @ToString
-public abstract class BaseEntity implements Serializable {
-
-    @Serial
-    private static final long serialVersionUID = -4219224076416052582L;
+public abstract class BaseEntity {
 
     @Column(name = "created_at", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
     private Instant createdAt;

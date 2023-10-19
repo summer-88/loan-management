@@ -1,20 +1,24 @@
 package com.lipalater.loan.infrastracture.organisation.entity;
 
+import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
-import java.time.Instant;
 import java.time.LocalDate;
 
 @Getter
 @Setter
 @ToString
+@DynamicInsert
+@DynamicUpdate
 @Entity
-@Table(name = "office")
-public class OfficeEntity {
+@Table(name = "org_office")
+public class OfficeEntity extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
@@ -33,11 +37,5 @@ public class OfficeEntity {
 
     @Column(name = "parent_id")
     private Integer parentId;
-
-    @Column(name = "created_at")
-    private Instant createdAt;
-
-    @Column(name = "updated_at")
-    private Instant updatedAt;
 
 }
