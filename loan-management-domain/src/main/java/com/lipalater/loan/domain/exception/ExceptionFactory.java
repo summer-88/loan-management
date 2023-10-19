@@ -12,10 +12,9 @@ public class ExceptionFactory {
         throw new IllegalStateException("Utility class");
     }
 
-    public static BizException dataNotExistException() {
-        return new BizException("DATA_NOT_EXIST");
+    public static NotFoundException notFound(String domain, Object id) {
+        return new NotFoundException(String.format("%s with id %s not found", domain, id));
     }
-
     public static BizException bizException(String errorMessage) {
         return new BizException(errorMessage);
     }
@@ -39,5 +38,6 @@ public class ExceptionFactory {
     public static SysException sysException(String errorCode, String errorMessage, Throwable e) {
         return new SysException(errorCode, errorMessage, e);
     }
+
 
 }
