@@ -30,6 +30,7 @@ public class CustomerController {
         return customerService.detail(id);
     }
 
+
     @GetMapping
     public MultiResponse<CustomerDTO> listCustomerByName(String name){
         CustomerListByNameQry customerListByNameQry = new CustomerListByNameQry();

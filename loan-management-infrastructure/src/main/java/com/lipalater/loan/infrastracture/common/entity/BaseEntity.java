@@ -12,6 +12,8 @@ import java.time.Instant;
 @ToString
 public abstract class BaseEntity {
 
+
+
     @Column(name = "created_at", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
     private Instant createdAt;
 

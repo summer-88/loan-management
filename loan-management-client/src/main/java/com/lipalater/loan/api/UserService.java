@@ -1,0 +1,10 @@
+package com.lipalater.loan.api;
+
+import com.lipalater.loan.dto.data.UserDTO;
+import com.lipalater.loan.dto.shared.SingleResponse;
+
+public interface UserService {
+
+    SingleResponse<UserDTO> findUserByEmail(String email);
+
+}

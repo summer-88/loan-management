@@ -1,25 +1,26 @@
 package com.lipalater.loan.config;
 
-import org.springframework.context.annotation.Bean;
-import org.springframework.http.HttpMethod;
-import org.springframework.security.config.annotation.method.configuration.EnableGlobalMethodSecurity;
-import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.builders.WebSecurity;
-import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
-import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.web.filter.CorsFilter;
 import com.lipalater.loan.security.JwtAccessDeniedHandler;
 import com.lipalater.loan.security.JwtAuthenticationEntryPoint;
 import com.lipalater.loan.security.jwt.JWTConfigurer;
 import com.lipalater.loan.security.jwt.TokenProvider;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.web.filter.CorsFilter;
 
+@Configuration
 @EnableWebSecurity
-@EnableGlobalMethodSecurity(prePostEnabled = true, securedEnabled = true)
-public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
+@EnableMethodSecurity
+public class WebSecurityConfig {
 
    private final TokenProvider tokenProvider;
    private final CorsFilter corsFilter;
@@ -47,63 +48,34 @@ public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
 
    // Configure paths and requests that should be ignored by Spring Security ================================
 
-   @Override
-   public void configure(WebSecurity web) {
-      web.ignoring()
-         .antMatchers(HttpMethod.OPTIONS, "/**")
+   @Bean
+   public SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
+      http
+              // 禁用basic明文验证
+              .httpBasic(Customizer.withDefaults())
+              // 前后端分离架构不需要csrf保护
+              .csrf(Customizer.withDefaults())
+              // 禁用默认登录页
+              .formLogin(Customizer.withDefaults())
+              // 禁用默认登出页
+              .logout(Customizer.withDefaults())
+              // 设置异常的EntryPoint，如果不设置，默认使用Http403ForbiddenEntryPoint
+              .exceptionHandling(Customizer.withDefaults())
+              // 前后端分离是无状态的，不需要session了，直接禁用。
+              .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+              .authorizeHttpRequests(authorizeHttpRequests -> authorizeHttpRequests
+                      // 允许所有OPTIONS请求
+                      .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                      // 允许直接访问授权登录接口
+                      .requestMatchers(HttpMethod.POST, "/web/authenticate").permitAll()
+                      // 允许 SpringMVC 的默认错误地址匿名访问
+                      .requestMatchers("/error").permitAll()
+                      // 其他所有接口必须有Authority信息，Authority在登录成功后的UserDetailsImpl对象中默认设置“ROLE_USER”
+                      //.requestMatchers("/**").hasAnyAuthority("ROLE_USER")
+                      // 允许任意请求被已登录用户访问，不检查Authority
+                      .anyRequest().authenticated());
 
-         // allow anonymous resource requests
-         .antMatchers(
-            "/",
-            "/*.html",
-            "/favicon.ico",
-            "/**/*.html",
-            "/**/*.css",
-            "/**/*.js",
-            "/h2-console/**"
-         );
-   }
-
-   // Configure security settings ===========================================================================
-
-   @Override
-   protected void configure(HttpSecurity httpSecurity) throws Exception {
-      httpSecurity
-         // we don't need CSRF because our token is invulnerable
-         .csrf().disable()
-
-         .addFilterBefore(corsFilter, UsernamePasswordAuthenticationFilter.class)
-
-         .exceptionHandling()
-         .authenticationEntryPoint(authenticationErrorHandler)
-         .accessDeniedHandler(jwtAccessDeniedHandler)
-
-         // enable h2-console
-         .and()
-         .headers()
-         .frameOptions()
-         .sameOrigin()
-
-         // create no session
-         .and()
-         .sessionManagement()
-         .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-
-         .and()
-         .authorizeRequests()
-         .antMatchers("/api/authenticate").permitAll()
-         // .antMatchers("/api/register").permitAll()
-         // .antMatchers("/api/activate").permitAll()
-         // .antMatchers("/api/account/reset-password/init").permitAll()
-         // .antMatchers("/api/account/reset-password/finish").permitAll()
-
-         .antMatchers("/api/person").hasAuthority("ROLE_USER")
-         .antMatchers("/api/hiddenmessage").hasAuthority("ROLE_ADMIN")
-
-         .anyRequest().authenticated()
-
-         .and()
-         .apply(securityConfigurerAdapter());
+      return http.build();
    }
 
    private JWTConfigurer securityConfigurerAdapter() {

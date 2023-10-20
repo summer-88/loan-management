@@ -21,6 +21,7 @@ public class CustomerRepositoryImpl implements CustomerRepository {
     @Override
     public Customer save(Customer customer) {
         CustomerEntity entity = customerMapper.toEntity(customer);
+
         entity = customerJpaRepository.save(entity);
         return customerMapper.toDomain(entity);
     }

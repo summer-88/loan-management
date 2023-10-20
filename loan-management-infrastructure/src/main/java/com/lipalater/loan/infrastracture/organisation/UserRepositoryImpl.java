@@ -1,5 +1,6 @@
 package com.lipalater.loan.infrastracture.organisation;
 
+import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
 import com.lipalater.loan.infrastracture.organisation.entity.UserEntity;
@@ -25,11 +26,17 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public User find(Integer id) {
-        return userJpaRepository.findById(id).map(userMapper::toDomain).orElse(null);
+        return userJpaRepository.findById(id).map(userMapper::toDomain)
+                .orElseThrow(() -> ExceptionFactory.notFound("User", id));
     }
 
     @Override
     public void delete(Integer id) {
         userJpaRepository.deleteById(id);
+    }
+
+    @Override
+    public User findByEmail(String email) {
+        return userJpaRepository.findByEmail(email).map(userMapper::toDomain).orElse(null);
     }
 }

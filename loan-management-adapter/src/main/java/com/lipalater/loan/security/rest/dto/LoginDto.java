@@ -1,7 +1,8 @@
 package com.lipalater.loan.security.rest.dto;
 
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
+
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 
 /**
  * DTO for storing a user's credentials.
