@@ -17,6 +17,7 @@
         <org.mapstruct.version>1.5.5.Final</org.mapstruct.version>
         <jjwt.version>0.12.3</jjwt.version>
         <springdoc.version>1.7.0</springdoc.version>
+        <hutool.version>5.8.22</hutool.version>
     </properties>
 
     <modules>
@@ -110,6 +111,12 @@
                 <version>${springdoc.version}</version>
             </dependency>
 
+            <!-- https://mvnrepository.com/artifact/cn.hutool/hutool-all -->
+            <dependency>
+                <groupId>cn.hutool</groupId>
+                <artifactId>hutool-all</artifactId>
+                <version>${hutool.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 

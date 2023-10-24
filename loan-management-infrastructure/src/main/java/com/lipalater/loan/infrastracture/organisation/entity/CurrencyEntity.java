@@ -2,6 +2,7 @@ package com.lipalater.loan.infrastracture.organisation.entity;
 
 import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
@@ -24,12 +25,12 @@ public class CurrencyEntity extends BaseEntity {
     private Integer id;
 
     @Size(max = 16)
-    @NotNull
+    @NotBlank
     @Column(name = "code", nullable = false, length = 16)
     private String code;
 
     @Size(max = 32)
-    @NotNull
+    @NotBlank
     @Column(name = "name", nullable = false, length = 32)
     private String name;
 
@@ -42,12 +43,12 @@ public class CurrencyEntity extends BaseEntity {
     private String displaySymbol;
 
     @Size(max = 64)
-    @NotNull
+    @NotBlank
     @Column(name = "name_code", nullable = false, length = 64)
     private String nameCode;
 
     @Size(max = 128)
-    @NotNull
+    @NotBlank
     @Column(name = "display_label", nullable = false, length = 128)
     private String displayLabel;
 
