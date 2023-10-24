@@ -1,5 +1,6 @@
 package com.lipalater.loan.infrastracture.organisation;
 
+import cn.hutool.core.util.StrUtil;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.organisation.model.Charge;
 import com.lipalater.loan.domain.organisation.repository.ChargeRepository;
@@ -25,7 +26,13 @@ public class ChargeRepositoryImpl implements ChargeRepository {
 
     @Override
     public PageResponse<Charge> findByName(String name, PageQuery pageQuery) {
-        Page<ChargeEntity> page = chargeJpaRepository.findByName(name, pageUtil.getPageRequest(pageQuery));
+        Page<ChargeEntity> page;
+
+        if (StrUtil.isBlank(name)) {
+            page = chargeJpaRepository.findAll(pageUtil.getPageRequest(pageQuery));
+        } else {
+            page = chargeJpaRepository.findByName(name, pageUtil.getPageRequest(pageQuery));
+        }
 
         return pageUtil.getPageResponse(page, chargeMapper.toDomainList(page.getContent()));
     }
