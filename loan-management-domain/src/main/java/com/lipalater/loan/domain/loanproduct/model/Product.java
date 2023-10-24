@@ -1,0 +1,195 @@
+package com.lipalater.loan.domain.loanproduct.model;
+
+import com.lipalater.loan.domain.loanproduct.enums.*;
+import com.lipalater.loan.domain.shared.Entity;
+import lombok.Data;
+
+import java.io.Serial;
+import java.io.Serializable;
+import java.math.BigDecimal;
+
+@Data
+public class Product implements Entity<Product,Integer>, Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1L;
+
+    private Integer id;
+
+    private String name;
+
+    private String shortName;
+
+    private String description;
+
+    private Integer productGroupId;
+
+    private Integer fundId;
+
+    private String currencyCode;
+
+    private Integer digitsAfterDecimal;
+
+    private Integer inMultiplesOf;
+
+    private Integer installmentAmountiInMultiplesOf;
+
+    private BigDecimal principal;
+
+    private BigDecimal minPrincipal;
+
+    private BigDecimal maxPrincipal;
+
+    private Integer numberOfRepayments;
+
+    private Integer minNumberOfRepayments;
+
+    private Integer maxNumberOfRepayments;
+
+    private Integer repaymentEvery;
+
+    private RepaymentFrequencyType repaymentFrequencyType;
+
+    private Boolean isLinkedToFloatingInterestRates;
+
+    private BigDecimal interestRatePerPeriod;
+
+    private BigDecimal minInterestRatePerPeriod;
+
+    private BigDecimal maxInterestRatePerPeriod;
+
+    private RepaymentFrequencyType interestRateFrequencyType;
+
+    private Integer floatingRatesId;
+
+    private BigDecimal interestRateDifferential;
+
+    private BigDecimal minDifferentialLendingRate;
+
+    private BigDecimal maxDifferentialLendingRate;
+
+    private BigDecimal defaultDifferentialLendingRate;
+
+    private Boolean isFloatingInterestRateCalculationAllowed;
+
+    private Integer repayPrincipalEvery;
+
+    private Integer repayInterestEvery;
+
+    private Integer firstRepaymentOffsetPeriod;
+
+    private Boolean allowVariableInstallments;
+
+    private Integer minimumGap;
+
+    private Integer maximumGap;
+
+    private Integer graceOnPrincipalPayment;
+
+    private Integer graceOnInterestPayment;
+
+    private Integer graceOnInterestCharged;
+
+    private Boolean graceOnPrincipalAndInterestPayment;
+
+    private Boolean graceOnArrearsAgeing;
+
+    private Boolean canUseForTopup;
+
+    private InterestType interestType;
+
+    private Boolean isInterestRecalculationEnabled;
+
+    private Boolean allowPartialPeriodInterestCalculation;
+
+    private Boolean recalculateInterestOnArrears;
+
+    private InterestRecalculationCompoundingMethod interestRecalculationCompoundingMethod;
+
+    private RescheduleStrategyMethod rescheduleStrategyMethod;
+
+    private RecalculationRestFrequencyType recalculationRestFrequencyType;
+
+    private PreClosureInterestCalculationStrategy preClosureInterestCalculationStrategy;
+
+    private Boolean inDuplum;
+
+    private AmortizationType amortizationType;
+
+    private InterestCalculationPeriodType interestCalculationPeriodType;
+
+    private DaysInYearType daysInYearType;
+
+    private DaysInMonthType daysInMonthType;
+
+    private TransactionProcessingStrategyId transactionProcessingStrategyId;
+
+    private Boolean includeInBorrowerCycle;
+
+    private BigDecimal mandatoryGuarantee;
+
+    private BigDecimal minimumGuaranteeFromOwnFunds;
+
+    private BigDecimal minimumGuaranteeFromGuarantor;
+
+    private Boolean splitInterestAmongGuarantors;
+
+    private Boolean canAutoAllocateOverpayments;
+
+    private Boolean autoDisburse;
+
+    private Integer paymentTypeId;
+
+    private String checkNumber;
+
+    private String receiptNumber;
+
+    private Integer restrictSavingsProductId;
+
+    private Boolean requiresLinkedSavingsAccount;
+
+    private Boolean requiresMandatorySavings;
+
+    private String mandatorySavingsMethod;
+
+    private BigDecimal mandatorySavingsPercentage;
+
+    private AccountingRule accountingRule;
+
+    private Integer fundSourceAccountId;
+
+    private Integer loanPortfolioAccountId;
+
+    private Integer transfersInSuspenseAccountId;
+
+    private Integer interestOnLoanAccountId;
+
+    private Integer incomeFromFeeAccountId;
+
+    private Integer incomeFromPenaltyAccountid;
+
+    private Integer incomeFromRecoveryAccountid;
+
+    private Integer writeOffAccountId;
+
+    private Integer overpaymentLiabilityAccountId;
+
+    private Integer receivableInterestAccountId;
+
+    private Integer receivableFeeAccountId;
+
+    private Integer receivablePenaltyAccountId;
+
+    private Integer interestWriteOffAccountId;
+
+    private Integer feeWriteOffAccountId;
+
+    private Integer penaltyWriteOffAccountId;
+
+    private Integer suspendedInterestIncomeAccountId;
+
+    @Override
+    public Integer id() {
+        return id;
+    }
+}

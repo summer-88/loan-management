@@ -18,5 +18,5 @@ public interface ChargeMapper {
     @IterableMapping(qualifiedByName = "toDomain")
     List<Charge> toDomainList(List<ChargeEntity> entities);
 
-    ChargeEntity toEntity(Charge office);
+    ChargeEntity toEntity(Charge charge);
 }

@@ -1,6 +1,5 @@
 package com.lipalater.loan.infrastracture.organisation;
 
-import com.lipalater.loan.domain.exception.SysException;
 import com.lipalater.loan.domain.organisation.model.Currency;
 import com.lipalater.loan.domain.organisation.repository.CurrencyRepository;
 import com.lipalater.loan.infrastracture.organisation.mapper.CurrencyMapper;
@@ -25,16 +24,16 @@ public class CurrencyRepositoryImpl implements CurrencyRepository {
 
     @Override
     public Currency save(Currency currency) {
-        throw new SysException("not supported");
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public Currency find(Integer id) {
-        throw new SysException("not supported");
+        throw new UnsupportedOperationException();
     }
 
     @Override
     public Integer delete(Integer id) {
-        throw new SysException("not supported");
+        throw new UnsupportedOperationException();
     }
 }
