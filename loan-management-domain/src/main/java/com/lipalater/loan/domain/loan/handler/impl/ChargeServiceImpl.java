@@ -1,0 +1,36 @@
+package com.lipalater.loan.domain.loan.handler.impl;
+
+import com.lipalater.loan.domain.loan.handler.ChargeService;
+import com.lipalater.loan.domain.loan.model.Charge;
+import com.lipalater.loan.domain.loan.repository.ChargeRepository;
+import com.lipalater.loan.dto.shared.PageQuery;
+import com.lipalater.loan.dto.shared.PageResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@RequiredArgsConstructor
+@Service
+public class ChargeServiceImpl implements ChargeService {
+
+    private final ChargeRepository chargeRepository;
+
+    @Override
+    public PageResponse<Charge> findByName(String name, PageQuery pageQuery) {
+        return chargeRepository.findByName(name, pageQuery);
+    }
+
+    @Override
+    public Integer save(Charge charge) {
+        return chargeRepository.save(charge).getId();
+    }
+
+    @Override
+    public Charge findById(Integer id) {
+        return chargeRepository.find(id);
+    }
+
+    @Override
+    public Integer delete(Integer id) {
+        return chargeRepository.delete(id);
+    }
+}
