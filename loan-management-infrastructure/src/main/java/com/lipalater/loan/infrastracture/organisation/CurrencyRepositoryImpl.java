@@ -34,7 +34,7 @@ public class CurrencyRepositoryImpl implements CurrencyRepository {
     }
 
     @Override
-    public void delete(Integer id) {
+    public Integer delete(Integer id) {
         throw new SysException("not supported");
     }
 }

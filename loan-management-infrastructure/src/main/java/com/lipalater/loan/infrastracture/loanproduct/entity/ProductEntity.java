@@ -21,7 +21,7 @@ import java.math.BigDecimal;
 @DynamicUpdate
 @Entity
 @Table(name = "loan_product")
-public class LoanProduct extends BaseEntity {
+public class ProductEntity extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)

@@ -31,8 +31,10 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
-    public void delete(Integer id) {
+    public Integer delete(Integer id) {
         userJpaRepository.deleteById(id);
+
+        return id;
     }
 
     @Override

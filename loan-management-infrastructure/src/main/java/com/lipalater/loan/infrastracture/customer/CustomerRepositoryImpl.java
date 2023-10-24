@@ -33,7 +33,9 @@ public class CustomerRepositoryImpl implements CustomerRepository {
     }
 
     @Override
-    public void delete(Integer id) {
+    public Integer delete(Integer id) {
         customerJpaRepository.deleteById(id);
+
+        return id;
     }
 }

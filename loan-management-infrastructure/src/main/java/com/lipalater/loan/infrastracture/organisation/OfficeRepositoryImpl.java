@@ -31,7 +31,9 @@ public class OfficeRepositoryImpl implements OfficeRepository {
     }
 
     @Override
-    public void delete(Integer id) {
+    public Integer delete(Integer id) {
         officeJpaRepository.deleteById(id);
+
+        return id;
     }
 }

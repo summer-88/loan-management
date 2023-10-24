@@ -51,7 +51,9 @@ public class ChargeRepositoryImpl implements ChargeRepository {
     }
 
     @Override
-    public void delete(Integer id) {
+    public Integer delete(Integer id) {
         chargeJpaRepository.deleteById(id);
+
+        return id;
     }
 }
