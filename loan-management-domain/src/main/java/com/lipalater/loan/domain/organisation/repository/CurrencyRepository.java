@@ -6,6 +6,5 @@ import com.lipalater.loan.domain.shared.BaseRepository;
 import java.util.List;
 
 public interface CurrencyRepository extends BaseRepository<Currency,Integer> {
-
     List<Currency> findAll();
 }

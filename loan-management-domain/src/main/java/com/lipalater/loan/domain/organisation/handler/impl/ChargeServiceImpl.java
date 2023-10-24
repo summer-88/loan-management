@@ -5,7 +5,6 @@ import com.lipalater.loan.domain.organisation.model.Charge;
 import com.lipalater.loan.domain.organisation.repository.ChargeRepository;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
-import com.lipalater.loan.dto.shared.SingleResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -21,17 +20,17 @@ public class ChargeServiceImpl implements ChargeService {
     }
 
     @Override
-    public SingleResponse<Integer> save(Charge charge) {
-        return SingleResponse.of(chargeRepository.save(charge).getId());
+    public Integer save(Charge charge) {
+        return chargeRepository.save(charge).getId();
     }
 
     @Override
-    public SingleResponse<Charge> findById(Integer id) {
-        return SingleResponse.of(chargeRepository.find(id));
+    public Charge findById(Integer id) {
+        return chargeRepository.find(id);
     }
 
     @Override
-    public SingleResponse<Integer> delete(Integer id) {
-        return SingleResponse.of(chargeRepository.delete(id));
+    public Integer delete(Integer id) {
+        return chargeRepository.delete(id);
     }
 }

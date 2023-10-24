@@ -6,8 +6,5 @@ import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
 
 public interface ChargeRepository extends BaseRepository<Charge,Integer> {
-
     PageResponse<Charge> findByName(String name, PageQuery pageQuery);
-
-
 }
