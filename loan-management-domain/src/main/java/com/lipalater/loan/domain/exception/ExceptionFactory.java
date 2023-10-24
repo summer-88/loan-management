@@ -39,5 +39,7 @@ public class ExceptionFactory {
         return new SysException(errorCode, errorMessage, e);
     }
 
-
+    public static void throwSysException(String errorMessage) {
+        throw new SysException(errorMessage);
+    }
 }
