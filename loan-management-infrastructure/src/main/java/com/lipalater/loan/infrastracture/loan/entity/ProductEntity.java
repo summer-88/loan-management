@@ -89,7 +89,7 @@ public class ProductEntity extends BaseEntity {
     @Size(max = 16)
     @NotNull
     @Column(name = "repayment_frequency_type", nullable = false, length = 16)
-    private RepaymentFrequencyType repaymentFrequencyType;
+    private FrequencyType frequencyType;
 
     @Column(name = "is_linked_to_floating_interest_rates")
     private Boolean isLinkedToFloatingInterestRates;
@@ -105,7 +105,7 @@ public class ProductEntity extends BaseEntity {
 
     @Size(max = 16)
     @Column(name = "interest_rate_frequency_type", length = 16)
-    private RepaymentFrequencyType interestRateFrequencyType;
+    private FrequencyType interestRateFrequencyType;
 
     @Column(name = "floating_rates_id")
     private Integer floatingRatesId;

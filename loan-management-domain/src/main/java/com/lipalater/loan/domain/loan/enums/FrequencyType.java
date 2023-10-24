@@ -1,6 +1,6 @@
 package com.lipalater.loan.domain.loan.enums;
 
-public enum RepaymentFrequencyType {
+public enum FrequencyType {
     DAYS,
     WEEKS,
     MONTHS,

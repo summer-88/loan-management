@@ -12,7 +12,7 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 
 @Data
-public class Charge implements Entity<Charge,Integer>, Serializable {
+public class ProductCharge implements Entity<ProductCharge,Integer>, Serializable {
 
     @Serial
     private static final long serialVersionUID = 7708423126448211711L;

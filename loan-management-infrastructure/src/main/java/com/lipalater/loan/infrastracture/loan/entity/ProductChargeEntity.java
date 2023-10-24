@@ -23,8 +23,8 @@ import java.math.BigDecimal;
 @DynamicInsert
 @DynamicUpdate
 @Entity
-@Table(name = "loan_charge")
-public class ChargeEntity extends BaseEntity {
+@Table(name = "loan_product_charge")
+public class ProductChargeEntity extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)

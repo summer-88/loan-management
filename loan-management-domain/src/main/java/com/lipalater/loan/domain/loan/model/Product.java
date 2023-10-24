@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 public class Product implements Entity<Product,Integer>, Serializable {
 
     @Serial
-    private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 4783819234935444886L;
 
     private Integer id;
 
@@ -48,7 +48,7 @@ public class Product implements Entity<Product,Integer>, Serializable {
 
     private Integer repaymentEvery;
 
-    private RepaymentFrequencyType repaymentFrequencyType;
+    private FrequencyType frequencyType;
 
     private Boolean isLinkedToFloatingInterestRates;
 
@@ -58,7 +58,7 @@ public class Product implements Entity<Product,Integer>, Serializable {
 
     private BigDecimal maxInterestRatePerPeriod;
 
-    private RepaymentFrequencyType interestRateFrequencyType;
+    private FrequencyType interestRateFrequencyType;
 
     private Integer floatingRatesId;
 
