@@ -53,10 +53,12 @@ public class UserEntity {
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "office_id", nullable = false)
+    @ToString.Exclude
     private OfficeEntity office;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "staff_id")
+    @ToString.Exclude
     private StaffEntity staff;
 
     @Column(name = "created_at")

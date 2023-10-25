@@ -13,4 +13,7 @@ public abstract class Command extends DTO {
     private static final long serialVersionUID = 5066160917047313490L;
 
     String transactionNo;
+
+
+    public abstract void getExecutor();
 }

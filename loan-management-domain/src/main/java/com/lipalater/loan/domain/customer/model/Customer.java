@@ -106,4 +106,5 @@ public class Customer implements Entity<Customer,Integer>,Serializable {
     public Integer id() {
         return id;
     }
+
 }

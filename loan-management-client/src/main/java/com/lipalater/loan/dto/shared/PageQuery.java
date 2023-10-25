@@ -1,12 +1,16 @@
 package com.lipalater.loan.dto.shared;
 
+import java.io.Serial;
+
 /**
  * Page Query Param
  *
  * @author jacky
  */
 public abstract class PageQuery extends Query {
-    private static final long serialVersionUID = 1L;
+
+    @Serial
+    private static final long serialVersionUID = -5256717154048620026L;
 
     public static final String ASC = "ASC";
 
@@ -16,25 +20,18 @@ public abstract class PageQuery extends Query {
 
     private int pageSize = DEFAULT_PAGE_SIZE;
 
-    private int pageIndex = 1;
+    private int pageNumber = 0;
 
     private String orderBy;
 
     private String orderDirection = DESC;
 
-    private String groupBy;
-
-    private boolean needTotalCount = true;
-
-    public int getPageIndex() {
-        if (pageIndex < 1) {
-            return 1;
-        }
-        return pageIndex;
+    public int getPageNumber() {
+        return Math.max(pageNumber, 0);
     }
 
-    public PageQuery setPageIndex(int pageIndex) {
-        this.pageIndex = pageIndex;
+    public PageQuery setPageNumber(int pageNumber) {
+        this.pageNumber = pageNumber;
         return this;
     }
 
@@ -54,7 +51,7 @@ public abstract class PageQuery extends Query {
     }
 
     public int getOffset() {
-        return (getPageIndex() - 1) * getPageSize();
+        return getPageNumber() * getPageSize();
     }
 
     public String getOrderBy() {
@@ -77,20 +74,8 @@ public abstract class PageQuery extends Query {
         return this;
     }
 
-    public String getGroupBy() {
-        return groupBy;
-    }
-
-    public void setGroupBy(String groupBy) {
-        this.groupBy = groupBy;
-    }
-
-    public boolean isNeedTotalCount() {
-        return needTotalCount;
-    }
-
-    public void setNeedTotalCount(boolean needTotalCount) {
-        this.needTotalCount = needTotalCount;
+    public boolean isAsc(){
+        return ASC.equalsIgnoreCase(orderDirection);
     }
 
 }

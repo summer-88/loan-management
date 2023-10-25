@@ -24,6 +24,8 @@ public class JWTFilter extends GenericFilterBean {
 
    public static final String AUTHORIZATION_HEADER = "Authorization";
 
+   public static final String BEARER = "Bearer ";
+
    private final TokenProvider tokenProvider;
 
    public JWTFilter(TokenProvider tokenProvider) {
@@ -50,7 +52,7 @@ public class JWTFilter extends GenericFilterBean {
 
    private String resolveToken(HttpServletRequest request) {
       String bearerToken = request.getHeader(AUTHORIZATION_HEADER);
-      if (StringUtils.hasText(bearerToken) && bearerToken.startsWith("Bearer ")) {
+      if (StringUtils.hasText(bearerToken) && bearerToken.startsWith(BEARER)) {
          return bearerToken.substring(7);
       }
       return null;

@@ -1,8 +1,10 @@
 package com.lipalater.loan.infrastracture.customer;
 
-import com.lipalater.loan.domain.customer.repository.CustomerRepository;
 import com.lipalater.loan.domain.customer.model.Customer;
+import com.lipalater.loan.domain.customer.repository.CustomerRepository;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
+import com.lipalater.loan.dto.shared.PageQuery;
+import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastracture.customer.entity.CustomerEntity;
 import com.lipalater.loan.infrastracture.customer.mapper.CustomerMapper;
 import com.lipalater.loan.infrastracture.customer.repository.CustomerJpaRepository;
@@ -21,7 +23,6 @@ public class CustomerRepositoryImpl implements CustomerRepository {
     @Override
     public Customer save(Customer customer) {
         CustomerEntity entity = customerMapper.toEntity(customer);
-
         entity = customerJpaRepository.save(entity);
         return customerMapper.toDomain(entity);
     }
@@ -37,5 +38,10 @@ public class CustomerRepositoryImpl implements CustomerRepository {
         customerJpaRepository.deleteById(id);
 
         return id;
+    }
+
+    @Override
+    public PageResponse<Customer> page(PageQuery pageQuery) {
+        return null;
     }
 }

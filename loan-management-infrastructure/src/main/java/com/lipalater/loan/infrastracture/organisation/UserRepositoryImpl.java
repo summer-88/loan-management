@@ -8,6 +8,9 @@ import com.lipalater.loan.infrastracture.organisation.mapper.UserMapper;
 import com.lipalater.loan.infrastracture.organisation.repository.UserJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.Optional;
 
 @RequiredArgsConstructor
 @Repository
@@ -37,8 +40,11 @@ public class UserRepositoryImpl implements UserRepository {
         return id;
     }
 
+    @Transactional
     @Override
     public User findByEmail(String email) {
-        return userJpaRepository.findByEmail(email).map(userMapper::toDomain).orElse(null);
+        Optional<UserEntity> byEmail = userJpaRepository.findByEmail(email);
+        Optional<User> user = byEmail.map(userMapper::toDomain);
+        return user.orElse(null);
     }
 }

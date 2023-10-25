@@ -16,6 +16,9 @@ public class JwtAccessDeniedHandler implements AccessDeniedHandler {
       // This is invoked when user tries to access a secured REST resource without the necessary authorization
       // We should just send a 403 Forbidden response because there is no 'error' page to redirect to
       // Here you can place any message you want
-      response.sendError(HttpServletResponse.SC_FORBIDDEN, accessDeniedException.getMessage());
+      response.setContentType("application/json"); // 设置内容类型为 JSON
+      String json = "{\"code\":403,\"message\":\"权限不足\"}";
+      response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+      response.getWriter().write(json);
    }
 }

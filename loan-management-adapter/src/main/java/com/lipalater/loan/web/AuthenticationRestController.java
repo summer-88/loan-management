@@ -1,9 +1,10 @@
 package com.lipalater.loan.web;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.security.jwt.JWTFilter;
 import com.lipalater.loan.security.jwt.TokenProvider;
 import com.lipalater.loan.security.rest.dto.LoginDto;
+import com.lipalater.loan.vo.LoginVo;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,14 +14,12 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
  * Controller to authenticate users.
  */
 @RestController
-@RequestMapping("/api")
 public class AuthenticationRestController {
 
    private final TokenProvider tokenProvider;
@@ -32,8 +31,9 @@ public class AuthenticationRestController {
       this.authenticationManagerBuilder = authenticationManagerBuilder;
    }
 
+   @ApiVersion("1")
    @PostMapping("/authenticate")
-   public ResponseEntity<JWTToken> authorize(@RequestBody LoginDto loginDto) {
+   public ResponseEntity<LoginVo> authorize(@RequestBody LoginDto loginDto) {
 
       UsernamePasswordAuthenticationToken authenticationToken =
          new UsernamePasswordAuthenticationToken(loginDto.getUsername(), loginDto.getPassword());
@@ -41,33 +41,12 @@ public class AuthenticationRestController {
       Authentication authentication = authenticationManagerBuilder.getObject().authenticate(authenticationToken);
       SecurityContextHolder.getContext().setAuthentication(authentication);
 
-      boolean rememberMe = (loginDto.isRememberMe() == null) ? false : loginDto.isRememberMe();
-      String jwt = tokenProvider.createToken(authentication, rememberMe);
+      String jwt = tokenProvider.createToken(authentication, loginDto.isRememberMe());
 
       HttpHeaders httpHeaders = new HttpHeaders();
-      httpHeaders.add(JWTFilter.AUTHORIZATION_HEADER, "Bearer " + jwt);
+      httpHeaders.add(JWTFilter.AUTHORIZATION_HEADER, JWTFilter.BEARER + jwt);
 
-      return new ResponseEntity<>(new JWTToken(jwt), httpHeaders, HttpStatus.OK);
+      return new ResponseEntity<>(new LoginVo(jwt), httpHeaders, HttpStatus.OK);
    }
 
-   /**
-    * Object to return as body in JWT Authentication.
-    */
-   static class JWTToken {
-
-      private String idToken;
-
-      JWTToken(String idToken) {
-         this.idToken = idToken;
-      }
-
-      @JsonProperty("id_token")
-      String getIdToken() {
-         return idToken;
-      }
-
-      void setIdToken(String idToken) {
-         this.idToken = idToken;
-      }
-   }
 }
