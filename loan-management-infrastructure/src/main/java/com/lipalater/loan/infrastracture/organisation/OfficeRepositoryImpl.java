@@ -1,13 +1,14 @@
 package com.lipalater.loan.infrastracture.organisation;
 
-import com.lipalater.loan.domain.exception.ExceptionFactory;
-import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
 import com.lipalater.loan.domain.organisation.model.Office;
+import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
 import com.lipalater.loan.infrastracture.organisation.entity.OfficeEntity;
 import com.lipalater.loan.infrastracture.organisation.mapper.OfficeMapper;
 import com.lipalater.loan.infrastracture.organisation.repository.OfficeJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
 
 @RequiredArgsConstructor
 @Repository
@@ -25,9 +26,8 @@ public class OfficeRepositoryImpl implements OfficeRepository {
     }
 
     @Override
-    public Office find(Integer officeId) {
-        return officeJpaRepository.findById(officeId).map(officeMapper::toDomain)
-                .orElseThrow(() -> ExceptionFactory.notFound("Office", officeId));
+    public Optional<Office> find(Integer officeId) {
+        return officeJpaRepository.findById(officeId).map(officeMapper::toDomain);
     }
 
     @Override

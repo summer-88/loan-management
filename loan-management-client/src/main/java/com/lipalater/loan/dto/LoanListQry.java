@@ -20,8 +20,4 @@ public class LoanListQry extends Query {
 
     private Long modifiedSinceTimestamp;
 
-    @Override
-    public void getExecutor() {
-
-    }
 }

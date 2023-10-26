@@ -9,4 +9,5 @@ public interface UserJpaRepository extends JpaRepository<UserEntity, Integer> {
 
     Optional<UserEntity> findByEmail(String email);
 
+    Optional<UserEntity> findByUserName(String userName);
 }

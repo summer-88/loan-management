@@ -1,5 +1,6 @@
 package com.lipalater.loan.domain.loan.handler.impl;
 
+import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.handler.ProductChargeService;
 import com.lipalater.loan.domain.loan.model.ProductCharge;
 import com.lipalater.loan.domain.loan.repository.ProductChargeRepository;
@@ -20,13 +21,13 @@ public class ProductChargeServiceImpl implements ProductChargeService {
     }
 
     @Override
-    public Integer save(ProductCharge ProductCharge) {
-        return chargeRepository.save(ProductCharge).getId();
+    public Integer save(ProductCharge productCharge) {
+        return chargeRepository.save(productCharge).getId();
     }
 
     @Override
     public ProductCharge findById(Integer id) {
-        return chargeRepository.find(id);
+        return chargeRepository.find(id).orElseThrow(() -> ExceptionFactory.notFound("loan product charge", id));
     }
 
     @Override

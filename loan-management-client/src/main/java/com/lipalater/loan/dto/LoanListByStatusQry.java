@@ -14,8 +14,4 @@ public class LoanListByStatusQry extends Query {
 
     private Integer loanOfficerId;
 
-    @Override
-    public void getExecutor() {
-
-    }
 }

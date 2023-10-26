@@ -14,6 +14,4 @@ public abstract class Command extends DTO {
 
     String transactionNo;
 
-
-    public abstract void getExecutor();
 }

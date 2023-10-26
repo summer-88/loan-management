@@ -1,5 +1,6 @@
 package com.lipalater.loan.domain.organisation.handler.impl;
 
+import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.domain.organisation.handler.OfficeService;
@@ -14,6 +15,6 @@ public class OfficeServiceImpl implements OfficeService {
 
     @Override
     public Office getById(Integer id) {
-        return officeRepository.find(id);
+        return officeRepository.find(id).orElseThrow(()->ExceptionFactory.notFound("office", id));
     }
 }

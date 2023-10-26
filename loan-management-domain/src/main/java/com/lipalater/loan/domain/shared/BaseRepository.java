@@ -1,6 +1,7 @@
 package com.lipalater.loan.domain.shared;
 
 import java.io.Serializable;
+import java.util.Optional;
 
 public interface BaseRepository<T extends Entity<T, D>, D extends Serializable> {
 
@@ -18,7 +19,7 @@ public interface BaseRepository<T extends Entity<T, D>, D extends Serializable> 
      * @param id 查询主键
      * @return 返回实体
      */
-    T find(D id);
+    Optional<T> find(D id);
 
     /**
      * 删除实体

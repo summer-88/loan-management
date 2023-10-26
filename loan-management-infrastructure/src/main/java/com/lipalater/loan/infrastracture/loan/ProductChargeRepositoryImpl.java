@@ -1,7 +1,5 @@
 package com.lipalater.loan.infrastracture.loan;
 
-import cn.hutool.core.util.StrUtil;
-import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.model.ProductCharge;
 import com.lipalater.loan.domain.loan.repository.ProductChargeRepository;
 import com.lipalater.loan.dto.shared.PageQuery;
@@ -13,6 +11,9 @@ import com.lipalater.loan.infrastracture.util.PageUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Repository;
+import org.springframework.util.StringUtils;
+
+import java.util.Optional;
 
 @RequiredArgsConstructor
 @Repository
@@ -28,7 +29,7 @@ public class ProductChargeRepositoryImpl implements ProductChargeRepository {
     public PageResponse<ProductCharge> findByName(String name, PageQuery pageQuery) {
         Page<ProductChargeEntity> page;
 
-        if (StrUtil.isBlank(name)) {
+        if (StringUtils.hasText(name)) {
             page = productChargeJpaRepository.findAll(pageUtils.getPageRequest(pageQuery));
         } else {
             page = productChargeJpaRepository.findByName(name, pageUtils.getPageRequest(pageQuery));
@@ -38,16 +39,15 @@ public class ProductChargeRepositoryImpl implements ProductChargeRepository {
     }
 
     @Override
-    public ProductCharge save(ProductCharge ProductCharge) {
-        ProductChargeEntity entity = productChargeMapper.toEntity(ProductCharge);
+    public ProductCharge save(ProductCharge productCharge) {
+        ProductChargeEntity entity = productChargeMapper.toEntity(productCharge);
         entity = productChargeJpaRepository.save(entity);
         return productChargeMapper.toDomain(entity);
     }
 
     @Override
-    public ProductCharge find(Integer id) {
-        return productChargeJpaRepository.findById(id).map(productChargeMapper::toDomain)
-                .orElseThrow(() -> ExceptionFactory.notFound("ProductCharge", id));
+    public Optional<ProductCharge> find(Integer id) {
+        return productChargeJpaRepository.findById(id).map(productChargeMapper::toDomain);
     }
 
     @Override

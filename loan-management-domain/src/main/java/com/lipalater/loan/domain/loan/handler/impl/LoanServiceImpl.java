@@ -1,5 +1,6 @@
 package com.lipalater.loan.domain.loan.handler.impl;
 
+import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.handler.LoanService;
 import com.lipalater.loan.domain.loan.model.Loan;
 import com.lipalater.loan.domain.loan.repository.LoanRepository;
@@ -23,7 +24,7 @@ public class LoanServiceImpl implements LoanService {
 
     @Override
     public Loan findById(Integer id) {
-        return loanRepository.find(id);
+        return loanRepository.find(id).orElseThrow(() -> ExceptionFactory.notFound("Loan not found", id));
     }
 
     @Override

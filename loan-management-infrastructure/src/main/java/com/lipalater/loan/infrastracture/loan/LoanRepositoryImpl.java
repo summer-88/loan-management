@@ -1,8 +1,6 @@
 package com.lipalater.loan.infrastracture.loan;
 
 import cn.hutool.core.date.DateUtil;
-import cn.hutool.core.util.StrUtil;
-import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.model.Loan;
 import com.lipalater.loan.domain.loan.repository.LoanRepository;
 import com.lipalater.loan.dto.LoanListByStatusQry;
@@ -19,10 +17,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @RequiredArgsConstructor
 @Repository
@@ -43,9 +43,8 @@ public class LoanRepositoryImpl implements LoanRepository {
     }
 
     @Override
-    public Loan find(Integer id) {
-        return loanJpaRepository.findById(id).map(loanMapper::toDomain)
-                .orElseThrow(() -> ExceptionFactory.notFound("Loan", id));
+    public Optional<Loan> find(Integer id) {
+        return loanJpaRepository.findById(id).map(loanMapper::toDomain);
     }
 
     @Override
@@ -74,10 +73,10 @@ public class LoanRepositoryImpl implements LoanRepository {
             if(loanListByStatusQry.getOfficeId() != null){
                 predicates.add(cb.equal(root.get("officeId") , loanListByStatusQry.getOfficeId()));
             }
-            if(StrUtil.isNotBlank(loanListByStatusQry.getStateName())){
+            if(StringUtils.hasText(loanListByStatusQry.getStateName())){
                 predicates.add(cb.equal(root.get("status") , loanListByStatusQry.getStateName()));
             }
-            return cb.and(predicates.toArray(new Predicate[predicates.size()]));
+            return cb.and(predicates.toArray(new Predicate[0]));
         };
     }
 
@@ -88,13 +87,13 @@ public class LoanRepositoryImpl implements LoanRepository {
             if(loanListQry.getOfficeId() != null){
                 predicates.add(cb.equal(root.get("officeId") , loanListQry.getOfficeId()));
             }
-            if(StrUtil.isNotBlank(loanListQry.getExternalId())){
+            if(StringUtils.hasText(loanListQry.getExternalId())){
                 predicates.add(cb.equal(root.get("externalId") , loanListQry.getExternalId()));
             }
             if(loanListQry.getGroupId() != null){
                 predicates.add(cb.equal(root.get("groupId") , loanListQry.getGroupId()));
             }
-            if(StrUtil.isNotBlank(loanListQry.getAccountNo())){
+            if(StringUtils.hasText(loanListQry.getAccountNo())){
                 predicates.add(cb.equal(root.get("accountNo") , loanListQry.getAccountNo()));
             }
             if (loanListQry.getDisbursementFromDate() != null) {
@@ -107,7 +106,7 @@ public class LoanRepositoryImpl implements LoanRepository {
                 predicates.add(cb.lessThanOrEqualTo(root.get("updatedAt"), new Timestamp(loanListQry.getModifiedSinceTimestamp())));
             }
 
-            return cb.and(predicates.toArray(new Predicate[predicates.size()]));
+            return cb.and(predicates.toArray(new Predicate[0]));
         };
     }
 }

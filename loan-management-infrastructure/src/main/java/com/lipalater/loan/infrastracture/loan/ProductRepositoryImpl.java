@@ -1,6 +1,5 @@
 package com.lipalater.loan.infrastracture.loan;
 
-import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.model.Product;
 import com.lipalater.loan.domain.loan.repository.ProductRepository;
 import com.lipalater.loan.infrastracture.loan.entity.ProductEntity;
@@ -10,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @RequiredArgsConstructor
 @Repository
@@ -32,9 +32,8 @@ public class ProductRepositoryImpl implements ProductRepository {
     }
 
     @Override
-    public Product find(Integer id) {
-        return productJpaRepository.findById(id).map(productMapper::toDomain)
-                .orElseThrow(() -> ExceptionFactory.notFound("Product", id));
+    public Optional<Product> find(Integer id) {
+        return productJpaRepository.findById(id).map(productMapper::toDomain);
     }
 
     @Override

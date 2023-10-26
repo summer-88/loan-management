@@ -52,8 +52,8 @@ public class JWTFilter extends GenericFilterBean {
 
    private String resolveToken(HttpServletRequest request) {
       String bearerToken = request.getHeader(AUTHORIZATION_HEADER);
-      if (StringUtils.hasText(bearerToken) && bearerToken.startsWith(BEARER)) {
-         return bearerToken.substring(7);
+      if (StringUtils.hasText(bearerToken)) {
+         return bearerToken.startsWith(BEARER) ? bearerToken.substring(7) : bearerToken;
       }
       return null;
    }

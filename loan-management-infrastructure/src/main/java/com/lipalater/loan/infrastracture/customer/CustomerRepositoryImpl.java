@@ -2,7 +2,6 @@ package com.lipalater.loan.infrastracture.customer;
 
 import com.lipalater.loan.domain.customer.model.Customer;
 import com.lipalater.loan.domain.customer.repository.CustomerRepository;
-import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastracture.customer.entity.CustomerEntity;
@@ -10,6 +9,8 @@ import com.lipalater.loan.infrastracture.customer.mapper.CustomerMapper;
 import com.lipalater.loan.infrastracture.customer.repository.CustomerJpaRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
 
 
 @RequiredArgsConstructor
@@ -28,9 +29,8 @@ public class CustomerRepositoryImpl implements CustomerRepository {
     }
 
     @Override
-    public Customer find(Integer id){
-      return customerJpaRepository.findById(id).map(customerMapper::toDomain)
-                .orElseThrow(() -> ExceptionFactory.notFound("Customer", id));
+    public Optional<Customer> find(Integer id){
+      return customerJpaRepository.findById(id).map(customerMapper::toDomain);
     }
 
     @Override

@@ -1,5 +1,6 @@
 package com.lipalater.loan.domain.loan.handler.impl;
 
+import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.handler.ProductService;
 import com.lipalater.loan.domain.loan.model.Product;
 import com.lipalater.loan.domain.loan.repository.ProductRepository;
@@ -21,7 +22,7 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Product findById(Integer id) {
-        return productRepository.find(id);
+        return productRepository.find(id).orElseThrow(() -> ExceptionFactory.notFound("loan product", id));
     }
 
     @Override

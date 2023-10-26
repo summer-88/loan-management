@@ -51,4 +51,8 @@ public class User implements Entity<User,Integer>, Serializable {
     public Integer id() {
         return id;
     }
+
+    public boolean idActive() {
+        return status.equals(UserStatus.ACTIVE);
+    }
 }

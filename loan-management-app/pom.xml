@@ -28,6 +28,12 @@
             <artifactId>hibernate-validator</artifactId>
         </dependency>
         <!-- JSR 303 Validation End-->
+
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+        </dependency>
+
     </dependencies>
     <build>
         <plugins>

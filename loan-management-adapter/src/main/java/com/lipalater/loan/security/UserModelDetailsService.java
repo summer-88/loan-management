@@ -33,6 +33,9 @@ public class UserModelDetailsService implements UserDetailsService {
    public UserDetails loadUserByUsername(final String login) {
       log.debug("Authenticating user '{}'", login);
       SingleResponse<UserDTO> userDTOSingleResponse = userService.findUserByEmail(login);
+      if(userDTOSingleResponse.getData() == null){
+         userDTOSingleResponse = userService.findUserByUserName(login);
+      }
       Optional<UserDTO> userDTO = Optional.of(userDTOSingleResponse.getData());
       return userDTO.map(user -> createSpringSecurityUser(login, user))
               .orElseThrow(() -> new UsernameNotFoundException("User with email " + login + " was not found in the database"));
