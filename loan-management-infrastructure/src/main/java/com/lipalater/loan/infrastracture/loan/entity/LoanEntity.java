@@ -1,0 +1,171 @@
+package com.lipalater.loan.infrastracture.loan.entity;
+
+import com.lipalater.loan.domain.loan.enums.*;
+import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.List;
+
+@Getter
+@Setter
+@ToString
+@DynamicInsert
+@DynamicUpdate
+@Entity
+@Table(name = "loan")
+public class LoanEntity extends BaseEntity {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id", nullable = false)
+    private Integer id;
+
+    @Size(max = 32)
+    @NotNull
+    @Column(name = "loan_type", nullable = false, length = 32)
+    private LoanType loanType;
+
+    @NotNull
+    @Column(name = "product_id", nullable = false)
+    private Integer productId;
+
+    @Column(name = "client_id")
+    private Integer clientId;
+
+    @Column(name = "group_id")
+    private Integer groupId;
+
+    @Column(name = "calendar_id")
+    private Integer calendarId;
+
+    @Column(name = "sync_disbursement_with_meeting")
+    private Boolean syncDisbursementWithMeeting;
+
+    @NotNull
+    @Column(name = "principal", nullable = false, precision = 16, scale = 6)
+    private BigDecimal principal;
+
+    @NotNull
+    @Column(name = "loan_term_frequency", nullable = false)
+    private Integer loanTermFrequency;
+
+    @Size(max = 32)
+    @NotNull
+    @Column(name = "loan_term_frequency_type", nullable = false, length = 32)
+    private FrequencyType loanTermFrequencyType;
+
+    @NotNull
+    @Column(name = "number_of_repayments", nullable = false)
+    private Integer numberOfRepayments;
+
+    @NotNull
+    @Column(name = "repayment_every", nullable = false)
+    private Integer repaymentEvery;
+
+    @Size(max = 32)
+    @NotNull
+    @Column(name = "repayment_frequency_type", nullable = false, length = 32)
+    private FrequencyType repaymentFrequencyType;
+
+    @Size(max = 32)
+    @Column(name = "repayment_frequency_nth_day_type", length = 32)
+    private FrequencyNthDayType repaymentFrequencyNthDayType;
+
+    @Size(max = 32)
+    @Column(name = "repayment_frequency_day_of_week_type", length = 32)
+    private FrequencyDayOfWeekType repaymentFrequencyDayOfWeekType;
+
+    @Size(max = 32)
+    @NotNull
+    @Column(name = "interest_type", nullable = false, length = 32)
+    private InterestType interestType;
+
+    @Size(max = 64)
+    @Column(name = "interest_calculation_period_type", length = 64)
+    private InterestCalculationPeriodType interestCalculationPeriodType;
+
+    @Size(max = 32)
+    @NotNull
+    @Column(name = "amortization_type", nullable = false, length = 32)
+    private AmortizationType amortizationType;
+
+    @Size(max = 128)
+    @NotNull
+    @Column(name = "transaction_processing_strategy_id", nullable = false, length = 128)
+    private TransactionProcessingStrategyId transactionProcessingStrategyId;
+
+    @NotNull
+    @Column(name = "expected_disbursement_date", nullable = false)
+    private LocalDate expectedDisbursementDate;
+
+    @NotNull
+    @Column(name = "submitted_on_date", nullable = false)
+    private LocalDate submittedOnDate;
+
+    @Size(max = 512)
+    @Column(name = "submitted_on_note", length = 512)
+    private String submittedOnNote;
+
+    @Column(name = "repayments_starting_from_date")
+    private LocalDate repaymentsStartingFromDate;
+
+    @Column(name = "grace_on_principal_payment")
+    private Integer graceOnPrincipalPayment;
+
+    @Column(name = "grace_on_interest_payment")
+    private Integer graceOnInterestPayment;
+
+    @Column(name = "grace_on_interest_charged")
+    private Integer graceOnInterestCharged;
+
+    @Column(name = "fund_id")
+    private Integer fundId;
+
+    @Column(name = "office_id")
+    private Integer officeId;
+
+    @Column(name = "loan_officer_id")
+    private Integer loanOfficerId;
+
+    @Column(name = "loan_purpose_id")
+    private Integer loanPurposeId;
+
+    @Column(name = "link_account_id")
+    private Integer linkAccountId;
+
+    @Size(max = 64)
+    @Column(name = "account_no", length = 64)
+    private String accountNo;
+
+    @Size(max = 128)
+    @Column(name = "external_id", length = 128)
+    private String externalId;
+
+    @NotNull
+    @Column(name = "allow_partial_period_interest_calculation", nullable = false)
+    private Boolean allowPartialPeriodInterestCalculation = false;
+
+    @NotNull
+    @Column(name = "create_standing_instruction_at_disbursement", nullable = false)
+    private Boolean createStandingInstructionAtDisbursement = false;
+
+    @Size(max = 64)
+    @NotNull
+    @Column(name = "status")
+    private LoanStatus status;
+
+    @Column(name = "disbursement_date")
+    private LocalDate disbursementDate;
+
+    @ToString.Exclude
+    @OneToMany(mappedBy="loanEntity", cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
+    private List<ChargeEntity> chargeList;
+}

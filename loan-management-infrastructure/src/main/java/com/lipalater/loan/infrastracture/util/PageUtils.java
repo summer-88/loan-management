@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastracture.util;
 
-import cn.hutool.core.util.StrUtil;
+import cn.hutool.core.collection.CollUtil;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
 import org.springframework.data.domain.Page;
@@ -9,15 +9,24 @@ import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.List;
 
 @Component
-public class PageUtil {
+public class PageUtils {
 
     public PageRequest getPageRequest(PageQuery pageQuery) {
-        PageRequest pageRequest =  PageRequest.of(pageQuery.getPageNumber(), pageQuery.getPageSize());
-        if (StrUtil.isNotBlank(pageQuery.getOrderBy())) {
-            pageRequest = pageRequest.withSort(pageQuery.isAsc() ? Sort.Direction.ASC : Sort.Direction.DESC, pageQuery.getOrderBy());
+        PageRequest pageRequest;
+
+        if (CollUtil.isNotEmpty(pageQuery.getOrderObjectList())) {
+            List<Sort.Order> sortList = new ArrayList<>();
+            pageQuery.getOrderObjectList().forEach(o -> {
+                sortList.add(new Sort.Order(Sort.Direction.fromString(o.getOrderDirection()), o.getOrderBy()));
+            });
+
+            pageRequest = PageRequest.of(pageQuery.getPageNumber(), pageQuery.getPageSize(), Sort.by(sortList));
+        } else {
+            pageRequest = PageRequest.of(pageQuery.getPageNumber(), pageQuery.getPageSize());
         }
 
         return pageRequest;

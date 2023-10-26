@@ -9,7 +9,7 @@ import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastracture.loan.entity.ProductChargeEntity;
 import com.lipalater.loan.infrastracture.loan.mapper.ProductChargeMapper;
 import com.lipalater.loan.infrastracture.loan.repository.ProductChargeJpaRepository;
-import com.lipalater.loan.infrastracture.util.PageUtil;
+import com.lipalater.loan.infrastracture.util.PageUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Repository;
@@ -22,19 +22,19 @@ public class ProductChargeRepositoryImpl implements ProductChargeRepository {
 
     private final ProductChargeMapper productChargeMapper;
 
-    private final PageUtil pageUtil;
+    private final PageUtils pageUtils;
 
     @Override
     public PageResponse<ProductCharge> findByName(String name, PageQuery pageQuery) {
         Page<ProductChargeEntity> page;
 
         if (StrUtil.isBlank(name)) {
-            page = productChargeJpaRepository.findAll(pageUtil.getPageRequest(pageQuery));
+            page = productChargeJpaRepository.findAll(pageUtils.getPageRequest(pageQuery));
         } else {
-            page = productChargeJpaRepository.findByName(name, pageUtil.getPageRequest(pageQuery));
+            page = productChargeJpaRepository.findByName(name, pageUtils.getPageRequest(pageQuery));
         }
 
-        return pageUtil.getPageResponse(page, productChargeMapper.toDomainList(page.getContent()));
+        return pageUtils.getPageResponse(page, productChargeMapper.toDomainList(page.getContent()));
     }
 
     @Override

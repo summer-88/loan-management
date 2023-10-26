@@ -6,4 +6,9 @@ import lombok.Data;
 @Data
 public class CustomerListByNameQry extends Query {
    private String name;
+
+   @Override
+   public void getExecutor() {
+
+   }
 }
