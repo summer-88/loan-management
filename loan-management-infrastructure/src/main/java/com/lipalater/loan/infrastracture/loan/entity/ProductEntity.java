@@ -60,8 +60,8 @@ public class ProductEntity extends BaseEntity {
     private Integer inMultiplesOf;
 
     @NotNull
-    @Column(name = "installment_amountI_in_multiples_of", nullable = false)
-    private Integer installmentAmountiInMultiplesOf;
+    @Column(name = "installment_amount_in_multiples_of", nullable = false)
+    private Integer installmentAmountInMultiplesOf;
 
     @Column(name = "principal", precision = 16, scale = 6)
     private BigDecimal principal;
@@ -158,8 +158,8 @@ public class ProductEntity extends BaseEntity {
     @Column(name = "grace_on_arrears_ageing")
     private Boolean graceOnArrearsAgeing;
 
-    @Column(name = "can_use_for_topup")
-    private Boolean canUseForTopup;
+    @Column(name = "can_use_for_top_up")
+    private Boolean canUseForTopUp;
 
     @Size(max = 32)
     @NotNull
@@ -286,11 +286,11 @@ public class ProductEntity extends BaseEntity {
     @Column(name = "income_from_fee_account_id")
     private Integer incomeFromFeeAccountId;
 
-    @Column(name = "income_from_penalty_accountId")
-    private Integer incomeFromPenaltyAccountid;
+    @Column(name = "income_from_penalty_account_id")
+    private Integer incomeFromPenaltyAccountId;
 
-    @Column(name = "income_from_recovery_accountId")
-    private Integer incomeFromRecoveryAccountid;
+    @Column(name = "income_from_recovery_account_id")
+    private Integer incomeFromRecoveryAccountId;
 
     @Column(name = "write_off_account_id")
     private Integer writeOffAccountId;
