@@ -31,7 +31,6 @@ public class WebSecurityConfig {
    private final JwtAuthenticationEntryPoint authenticationErrorHandler;
    private final JwtAccessDeniedHandler jwtAccessDeniedHandler;
 
-   private final JWTFilter jwtFilter;
 
    public WebSecurityConfig(
       TokenProvider tokenProvider,
@@ -43,7 +42,6 @@ public class WebSecurityConfig {
       this.corsFilter = corsFilter;
       this.authenticationErrorHandler = authenticationErrorHandler;
       this.jwtAccessDeniedHandler = jwtAccessDeniedHandler;
-      this.jwtFilter = new JWTFilter(tokenProvider);
    }
 
    // Configure BCrypt password encoder =====================================================================
@@ -58,34 +56,35 @@ public class WebSecurityConfig {
    @Bean
    public SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
       http
-              // 禁用basic明文验证
+              // Disable basic plaintext authentication
               .httpBasic(HttpBasicConfigurer::disable)
-              // 前后端分离架构不需要csrf保护
+              // Separate front-end and back-end architecture without csrf protection
               .csrf(CsrfConfigurer::disable)
-              // 禁用默认登录页
+              // Disable default login page
               .formLogin(FormLoginConfigurer::disable)
-              // 禁用默认登出页
+              // Disable default logout page
               .logout(LogoutConfigurer::disable)
-              // 设置异常的EntryPoint，如果不设置，默认使用Http403ForbiddenEntryPoint
+              // Set the EntryPoint of the exception, if not set, the default use Http403ForbiddenEntryPoint
               .exceptionHandling(exceptionHandling -> exceptionHandling
                       .authenticationEntryPoint(authenticationErrorHandler)
                       .accessDeniedHandler(jwtAccessDeniedHandler))
-              // 前后端分离是无状态的，不需要session了，直接禁用。
+              // The front-end and back-end separation is stateless, no need for session anymore, just disable it.
               .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
               .authorizeHttpRequests(authorizeHttpRequests -> authorizeHttpRequests
-                      // 允许所有OPTIONS请求
+                      // Allow all OPTIONS requests
                       .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                      // 允许直接访问授权登录接口
+                      // Allow direct access to authorised login interfaces
                       .requestMatchers(HttpMethod.POST, "/v1/authenticate").permitAll()
-                      // 允许 SpringMVC 的默认错误地址匿名访问
+                      // Allow anonymous access to SpringMVC's default error address
                       .requestMatchers("/error").permitAll()
-                      // 其他所有接口必须有Authority信息，Authority在登录成功后的UserDetailsImpl对象中默认设置“ROLE_USER”
+                      // All other interfaces must have Authority information, which is set by default to "ROLE_USER" in the UserDetailsImpl object after successful login.
                       //.requestMatchers("/**").hasAnyAuthority("ROLE_USER")
                       .requestMatchers("/api/person").hasAuthority("ROLE_USER")
                       .requestMatchers("/api/admin").hasAuthority("ROLE_ADMIN")
-                      // 允许任意请求被已登录用户访问，不检查Authority
+                      // Allow arbitrary requests to be accessed by logged in users without checking Authority
                       .anyRequest().authenticated())
-              .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
+              .addFilterBefore(corsFilter, UsernamePasswordAuthenticationFilter.class)
+              .addFilterBefore(new JWTFilter(tokenProvider), UsernamePasswordAuthenticationFilter.class);
 
       return http.build();
    }
