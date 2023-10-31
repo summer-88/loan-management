@@ -17,10 +17,11 @@ public class UserAddCmdExe {
     private final EmailUniqeValidator emailUniqeValidator;
     public User execute(UserAddCmd userAddCmd) {
         log.info("Executing user add command");
-        DataValidator
+        DataValidator<UserAddCmd> userAddCmdDataValidator = DataValidator
                 .forData(userAddCmd)
                 .addValidator(userNameUniqeValidator)
                 .addValidator(emailUniqeValidator);
+
         return new User();
     }
 }

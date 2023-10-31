@@ -77,6 +77,11 @@ public class WebSecurityConfig {
                       .requestMatchers(HttpMethod.POST, "/v1/authenticate").permitAll()
                       // Allow anonymous access to SpringMVC's default error address
                       .requestMatchers("/error").permitAll()
+                      .requestMatchers("/v3/api-docs/**").permitAll()
+                      .requestMatchers("/swagger-ui/**").permitAll()
+                      .requestMatchers("/doc.html").permitAll()
+                      .requestMatchers("/webjars/**").permitAll()
+                      .requestMatchers("/favicon.ico").permitAll()
                       // All other interfaces must have Authority information, which is set by default to "ROLE_USER" in the UserDetailsImpl object after successful login.
                       //.requestMatchers("/**").hasAnyAuthority("ROLE_USER")
                       .requestMatchers("/api/person").hasAuthority("ROLE_USER")

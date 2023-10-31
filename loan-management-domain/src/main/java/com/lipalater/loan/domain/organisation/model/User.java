@@ -52,7 +52,7 @@ public class User implements Entity<User,Integer>, Serializable {
         return id;
     }
 
-    public boolean idActive() {
+    public boolean isActivated() {
         return status.equals(UserStatus.ACTIVE);
     }
 }

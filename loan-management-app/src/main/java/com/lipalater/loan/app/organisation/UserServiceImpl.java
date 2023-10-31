@@ -32,7 +32,7 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public SingleResponse<UserDTO> singUp(UserAddCmd userAddCmd) {
-        return null;
+        return SingleResponse.of(userMapper.toDTO(userAddCmdExe.execute(userAddCmd)));
     }
 
 }

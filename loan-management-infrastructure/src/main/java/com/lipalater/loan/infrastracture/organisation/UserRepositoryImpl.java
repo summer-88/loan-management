@@ -41,11 +41,11 @@ public class UserRepositoryImpl implements UserRepository {
     @Transactional
     @Override
     public Optional<User> findByEmail(String email) {
-        return userJpaRepository.findByEmail(email).map(userMapper::toDomain);
+        return userJpaRepository.findByEmailIgnoreCase(email).map(userMapper::toDomain);
     }
 
     @Override
     public Optional<User> findByUserName(String userName) {
-        return userJpaRepository.findByUserName(userName).map(userMapper::toDomain);
+        return userJpaRepository.findByUserNameIgnoreCase(userName).map(userMapper::toDomain);
     }
 }
