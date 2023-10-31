@@ -15,7 +15,7 @@ public abstract class Identity implements ValueObject<Identity> {
     public final String id;
 
     protected Identity() {
-        this.id = String.format(getPrefix(), UUID.randomUUID().toString());
+        this.id = String.format(getPrefix(), UUID.randomUUID());
     }
 
     protected Identity(String id) {

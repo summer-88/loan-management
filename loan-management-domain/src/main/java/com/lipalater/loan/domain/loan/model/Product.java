@@ -32,7 +32,7 @@ public class Product implements Entity<Product,Integer>, Serializable {
 
     private Integer inMultiplesOf;
 
-    private Integer installmentAmountiInMultiplesOf;
+    private Integer installmentAmountInMultiplesOf;
 
     private BigDecimal principal;
 
@@ -94,7 +94,7 @@ public class Product implements Entity<Product,Integer>, Serializable {
 
     private Boolean graceOnArrearsAgeing;
 
-    private Boolean canUseForTopup;
+    private Boolean canUseForTopUp;
 
     private InterestType interestType;
 
@@ -166,9 +166,9 @@ public class Product implements Entity<Product,Integer>, Serializable {
 
     private Integer incomeFromFeeAccountId;
 
-    private Integer incomeFromPenaltyAccountid;
+    private Integer incomeFromPenaltyAccountId;
 
-    private Integer incomeFromRecoveryAccountid;
+    private Integer incomeFromRecoveryAccountId;
 
     private Integer writeOffAccountId;
 

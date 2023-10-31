@@ -90,24 +90,7 @@ public class Loan implements Entity<Loan,Integer>, Serializable {
 
     private LocalDate disbursementDate;
 
-    private List<Charge> chargeList;
-
-    @Data
-    public static class Charge {
-        private Integer id;
-
-        private Integer loanId;
-
-        private Integer chargeId;
-
-        private BigDecimal amount;
-
-        private ChargeTimeType chargeTimeType;
-
-        private ChargeCalculationType chargeCalculationType;
-
-        private LocalDate dueDate;
-    }
+    private List<LoanCharge> loanChargeList;
 
     @Override
     public Integer id() {

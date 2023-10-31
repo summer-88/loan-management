@@ -5,7 +5,7 @@ import java.io.Serializable;
 /**
  * An entity, as explained in the DDD book.
  */
-public interface Entity<T extends Entity<T,D>, D extends Serializable> {
+public interface Entity<T extends Entity<T, D>, D extends Serializable> {
 
     /**
      * Entities compare by identity, not by attributes.
@@ -13,8 +13,8 @@ public interface Entity<T extends Entity<T,D>, D extends Serializable> {
      * @param other The other entity.
      * @return true if the identities are the same, regardless of other attributes.
      */
-    default boolean sameIdentityAs(T other){
-        return this.id().equals(other.id());
+    default boolean sameIdentityAs(T other) {
+        return other != null && this.id().equals(other.id());
     }
 
     D id();

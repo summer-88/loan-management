@@ -39,7 +39,7 @@ public class User implements Entity<User,Integer>, Serializable {
 
     private UserStatus status;
 
-    private Integer officeId;
+    private Office office;
 
     private Integer staffId;
 

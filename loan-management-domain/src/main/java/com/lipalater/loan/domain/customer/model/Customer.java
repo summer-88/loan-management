@@ -96,12 +96,6 @@ public class Customer implements Entity<Customer,Integer>,Serializable {
      */
     private OriginChannel originChannel;
 
-
-    @Override
-    public boolean sameIdentityAs(Customer other) {
-        return other != null && id.equals(other.id);
-    }
-
     @Override
     public Integer id() {
         return id;

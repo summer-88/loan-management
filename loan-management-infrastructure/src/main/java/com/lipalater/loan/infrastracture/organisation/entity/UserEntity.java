@@ -1,20 +1,21 @@
 package com.lipalater.loan.infrastracture.organisation.entity;
 
+import com.lipalater.loan.domain.organisation.enums.UserStatus;
+import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
-import java.time.Instant;
-
 @Getter
 @Setter
 @ToString
 @Entity
 @Table(name = "org_user")
-public class UserEntity {
+public class UserEntity extends BaseEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
@@ -36,6 +37,7 @@ public class UserEntity {
     private String lastName;
 
     @Size(max = 255)
+    @Email
     @NotNull
     @Column(name = "email", nullable = false)
     private String email;
@@ -48,7 +50,7 @@ public class UserEntity {
     @Size(max = 255)
     @NotNull
     @Column(name = "status", nullable = false)
-    private String status;
+    private UserStatus status;
 
     @NotNull
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
@@ -60,11 +62,5 @@ public class UserEntity {
     @JoinColumn(name = "staff_id")
     @ToString.Exclude
     private StaffEntity staff;
-
-    @Column(name = "created_at")
-    private Instant createdAt;
-
-    @Column(name = "updated_at")
-    private Instant updatedAt;
 
 }
