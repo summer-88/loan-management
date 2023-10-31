@@ -1,5 +1,6 @@
 package com.lipalater.loan.infrastracture.organisation;
 
+import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
 import com.lipalater.loan.infrastracture.organisation.entity.OfficeEntity;
@@ -20,7 +21,10 @@ public class OfficeRepositoryImpl implements OfficeRepository {
 
     @Override
     public Office save(Office office) {
+        OfficeEntity parentOffice = officeJpaRepository.findById(office.getParentId())
+                .orElseThrow(() -> ExceptionFactory.notFound("Office", office.getParentId()));
         OfficeEntity entity = officeMapper.toEntity(office);
+        entity.setParent(parentOffice);
         entity = officeJpaRepository.save(entity);
         return officeMapper.toDomain(entity);
     }

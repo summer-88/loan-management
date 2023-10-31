@@ -20,6 +20,8 @@ public class Office implements Entity<Office,Integer>,Serializable {
 
     private LocalDate openingDate;
 
+    private String hierarchy;
+
     private Integer parentId;
 
     private String parentName;
@@ -28,4 +30,9 @@ public class Office implements Entity<Office,Integer>,Serializable {
     public Integer id() {
         return id;
     }
+
+    public boolean isActivated() {
+        return openingDate.isBefore(LocalDate.now());
+    }
+
 }
