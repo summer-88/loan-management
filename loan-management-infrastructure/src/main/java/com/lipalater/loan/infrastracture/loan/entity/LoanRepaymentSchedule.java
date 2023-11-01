@@ -1,4 +1,4 @@
-package com.lipalater.loan;
+package com.lipalater.loan.infrastracture.loan.entity;
 
 import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
 import jakarta.persistence.*;
