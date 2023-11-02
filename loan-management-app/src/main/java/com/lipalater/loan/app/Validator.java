@@ -1,7 +1,9 @@
 package com.lipalater.loan.app;
 
-public interface Validator<T> {
-    boolean validate(T data);
+import io.vavr.control.Either;
 
-    String errorMessage();
+public interface Validator<T> {
+
+    Either<Boolean,String> validate(T data);
+
 }

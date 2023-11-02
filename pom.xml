@@ -18,6 +18,7 @@
         <jjwt.version>0.12.3</jjwt.version>
         <knife4j.version>4.3.0</knife4j.version>
         <hutool.version>5.8.22</hutool.version>
+        <liquibase.version>4.24.0</liquibase.version>
     </properties>
 
     <modules>
@@ -117,6 +118,14 @@
                 <artifactId>hutool-all</artifactId>
                 <version>${hutool.version}</version>
             </dependency>
+
+            <!-- https://mvnrepository.com/artifact/org.liquibase/liquibase-core -->
+            <dependency>
+                <groupId>org.liquibase</groupId>
+                <artifactId>liquibase-core</artifactId>
+                <version>${liquibase.version}</version>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
@@ -143,7 +152,11 @@
                      <artifactId>maven-deploy-plugin</artifactId>
                     <version>3.1.1</version>
                 </plugin>
-
+                <plugin>
+                    <groupId>org.liquibase</groupId>
+                    <artifactId>liquibase-maven-plugin</artifactId>
+                    <version>${liquibase.version}</version>
+                </plugin>
                 <plugin>
                     <groupId>org.springframework.boot</groupId>
                     <artifactId>spring-boot-maven-plugin</artifactId>

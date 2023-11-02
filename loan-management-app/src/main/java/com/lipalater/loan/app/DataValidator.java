@@ -1,5 +1,6 @@
 package com.lipalater.loan.app;
 
+import io.vavr.control.Either;
 import lombok.Getter;
 
 import java.util.ArrayList;
@@ -34,8 +35,9 @@ public class DataValidator<T> {
     public boolean validateData() {
         if(!isVerified()){
             for (Validator<T> validator : validators) {
-                if (!validator.validate(data)) {
-                    errorMessage = validator.errorMessage();
+                Either<Boolean, String> validated = validator.validate(data);
+                if(validated.isRight()){
+                    errorMessage = validated.get();
                     return false;
                 }
             }

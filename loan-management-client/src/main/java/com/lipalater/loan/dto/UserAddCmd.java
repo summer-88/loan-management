@@ -1,10 +1,7 @@
 package com.lipalater.loan.dto;
 
 import com.lipalater.loan.dto.shared.Command;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -31,6 +28,7 @@ public class UserAddCmd extends Command {
     private String lastName;
 
     @Size(max = 255)
+    @Email
     @NotBlank
     private String email;
 
