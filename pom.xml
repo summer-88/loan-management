@@ -19,6 +19,7 @@
         <knife4j.version>4.3.0</knife4j.version>
         <hutool.version>5.8.22</hutool.version>
         <liquibase.version>4.24.0</liquibase.version>
+        <vavr.version>0.10.4</vavr.version>
     </properties>
 
     <modules>
@@ -124,6 +125,13 @@
                 <groupId>org.liquibase</groupId>
                 <artifactId>liquibase-core</artifactId>
                 <version>${liquibase.version}</version>
+            </dependency>
+
+            <!-- https://mvnrepository.com/artifact/io.vavr/vavr -->
+            <dependency>
+                <groupId>io.vavr</groupId>
+                <artifactId>vavr</artifactId>
+                <version>${vavr.version}</version>
             </dependency>
 
         </dependencies>
