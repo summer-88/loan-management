@@ -50,6 +50,7 @@ public class UserEntity extends BaseEntity {
     @Size(max = 255)
     @NotNull
     @Column(name = "status", nullable = false)
+    @Enumerated(EnumType.STRING)
     private UserStatus status;
 
     @NotNull
