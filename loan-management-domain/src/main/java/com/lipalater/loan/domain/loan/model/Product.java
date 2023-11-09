@@ -188,6 +188,8 @@ public class Product implements Entity<Product,Integer>, Serializable {
 
     private Integer suspendedInterestIncomeAccountId;
 
+    private ProductStatus status;
+
     @Override
     public Integer id() {
         return id;

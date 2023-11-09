@@ -86,9 +86,9 @@ public class ProductEntity extends BaseEntity {
     @Column(name = "repayment_every", nullable = false)
     private Integer repaymentEvery;
 
-    @Size(max = 16)
     @NotNull
     @Column(name = "repayment_frequency_type", nullable = false, length = 16)
+    @Enumerated(EnumType.STRING)
     private FrequencyType frequencyType;
 
     @Column(name = "is_linked_to_floating_interest_rates")
@@ -103,8 +103,9 @@ public class ProductEntity extends BaseEntity {
     @Column(name = "max_interest_rate_per_period", precision = 10, scale = 6)
     private BigDecimal maxInterestRatePerPeriod;
 
-    @Size(max = 16)
+
     @Column(name = "interest_rate_frequency_type", length = 16)
+    @Enumerated(EnumType.STRING)
     private FrequencyType interestRateFrequencyType;
 
     @Column(name = "floating_rates_id")
@@ -161,9 +162,9 @@ public class ProductEntity extends BaseEntity {
     @Column(name = "can_use_for_top_up")
     private Boolean canUseForTopUp;
 
-    @Size(max = 32)
     @NotNull
     @Column(name = "interest_type", nullable = false, length = 32)
+    @Enumerated(EnumType.STRING)
     private InterestType interestType;
 
     @Column(name = "is_interest_recalculation_enabled")
@@ -175,48 +176,48 @@ public class ProductEntity extends BaseEntity {
     @Column(name = "recalculate_interest_on_arrears")
     private Boolean recalculateInterestOnArrears;
 
-    @Size(max = 32)
     @Column(name = "interest_recalculation_compounding_method", length = 32)
+    @Enumerated(EnumType.STRING)
     private InterestRecalculationCompoundingMethod interestRecalculationCompoundingMethod;
 
-    @Size(max = 64)
     @Column(name = "reschedule_strategy_method", length = 64)
+    @Enumerated(EnumType.STRING)
     private RescheduleStrategyMethod rescheduleStrategyMethod;
 
-    @Size(max = 64)
     @Column(name = "recalculation_rest_frequency_type", length = 64)
+    @Enumerated(EnumType.STRING)
     private RecalculationRestFrequencyType recalculationRestFrequencyType;
 
-    @Size(max = 64)
     @Column(name = "pre_closure_interest_calculation_strategy", length = 64)
+    @Enumerated(EnumType.STRING)
     private PreClosureInterestCalculationStrategy preClosureInterestCalculationStrategy;
 
     @Column(name = "in_duplum")
     private Boolean inDuplum;
 
-    @Size(max = 32)
     @NotNull
     @Column(name = "amortization_type", nullable = false, length = 32)
+    @Enumerated(EnumType.STRING)
     private AmortizationType amortizationType;
 
-    @Size(max = 64)
     @NotNull
     @Column(name = "interest_calculation_period_type", nullable = false, length = 64)
+    @Enumerated(EnumType.STRING)
     private InterestCalculationPeriodType interestCalculationPeriodType;
 
-    @Size(max = 16)
     @NotNull
-    @Column(name = "days_in_year_type", nullable = false, length = 16)
+    @Column(name = "days_in_year_type", nullable = false, length = 32)
+    @Enumerated(EnumType.STRING)
     private DaysInYearType daysInYearType;
 
-    @Size(max = 16)
     @NotNull
     @Column(name = "days_in_month_type", nullable = false, length = 16)
+    @Enumerated(EnumType.STRING)
     private DaysInMonthType daysInMonthType;
 
-    @Size(max = 128)
     @NotNull
     @Column(name = "transaction_processing_strategy_id", nullable = false, length = 128)
+    @Enumerated(EnumType.STRING)
     private TransactionProcessingStrategyId transactionProcessingStrategyId;
 
     @Column(name = "include_in_borrower_cycle")
@@ -267,8 +268,8 @@ public class ProductEntity extends BaseEntity {
     @Column(name = "mandatory_savings_percentage", precision = 10, scale = 6)
     private BigDecimal mandatorySavingsPercentage;
 
-    @Size(max = 32)
     @Column(name = "accounting_rule", length = 32)
+    @Enumerated(EnumType.STRING)
     private AccountingRule accountingRule;
 
     @Column(name = "fund_source_account_id")
@@ -318,4 +319,8 @@ public class ProductEntity extends BaseEntity {
 
     @Column(name = "suspended_interest_income_account_id")
     private Integer suspendedInterestIncomeAccountId;
+
+    @Column(name = "status", length = 32)
+    @Enumerated(EnumType.STRING)
+    private ProductStatus status;
 }

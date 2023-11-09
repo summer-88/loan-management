@@ -11,4 +11,6 @@ public interface ProductService {
     Product findById(Integer id);
 
     List<Product> findAll();
+
+    Integer changeStatus(Integer id, String status);
 }

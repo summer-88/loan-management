@@ -29,4 +29,9 @@ public class ProductServiceImpl implements ProductService {
     public List<Product> findAll() {
         return productRepository.findAll();
     }
+
+    @Override
+    public Integer changeStatus(Integer id, String status) {
+        return productRepository.changeStatus(id, status).getId();
+    }
 }

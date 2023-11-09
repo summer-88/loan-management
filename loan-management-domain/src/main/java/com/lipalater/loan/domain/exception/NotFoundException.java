@@ -11,5 +11,4 @@ public class NotFoundException extends BaseException{
     public NotFoundException(String errMessage) {
         super(DEFAULT_ERR_CODE, errMessage);
     }
-
 }

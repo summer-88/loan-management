@@ -8,4 +8,6 @@ import java.util.List;
 public interface ProductRepository extends BaseRepository<Product,Integer> {
 
     List<Product> findAll();
+
+    Product changeStatus(Integer id, String status);
 }

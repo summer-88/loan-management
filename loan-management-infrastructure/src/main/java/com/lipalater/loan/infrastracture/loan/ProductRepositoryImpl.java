@@ -1,5 +1,7 @@
 package com.lipalater.loan.infrastracture.loan;
 
+import com.lipalater.loan.domain.exception.ExceptionFactory;
+import com.lipalater.loan.domain.loan.enums.ProductStatus;
 import com.lipalater.loan.domain.loan.model.Product;
 import com.lipalater.loan.domain.loan.repository.ProductRepository;
 import com.lipalater.loan.infrastracture.loan.entity.ProductEntity;
@@ -22,6 +24,13 @@ public class ProductRepositoryImpl implements ProductRepository {
     @Override
     public List<Product> findAll() {
         return productMapper.toDomainList(productJpaRepository.findAll());
+    }
+
+    @Override
+    public Product changeStatus(Integer id, String status) {
+        ProductEntity productEntity = productJpaRepository.findById(id).orElseThrow(() -> ExceptionFactory.notFound("loan product", id));
+        productEntity.setStatus(ProductStatus.valueOf(status.toUpperCase()));
+        return productMapper.toDomain(productJpaRepository.save(productEntity));
     }
 
     @Override
