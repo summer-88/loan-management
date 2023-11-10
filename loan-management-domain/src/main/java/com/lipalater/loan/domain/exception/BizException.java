@@ -5,7 +5,7 @@ import java.io.Serial;
 /**
  * BizException is known Exception, no need retry
  *
- * @author Frank Zhang
+ * @author Tony Xia
  */
 public class BizException extends BaseException {
 

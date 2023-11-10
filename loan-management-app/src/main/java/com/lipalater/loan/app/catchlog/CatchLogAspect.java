@@ -13,10 +13,9 @@ import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 
 /**
- * @Description   :  Catching and Logging
- * @author        :  Frank Zhang
- * @CreateDate    :  2020/11/09
- * @version       :  1.0
+ * Catching and Logging
+ * @author Tony Xia
+ * @version 1.0
  */
 @Aspect
 @Slf4j

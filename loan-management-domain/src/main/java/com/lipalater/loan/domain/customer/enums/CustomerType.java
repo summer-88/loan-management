@@ -3,8 +3,7 @@ package com.lipalater.loan.domain.customer.enums;
 /**
  * CustomerType
  *
- * @author Frank Zhang
- * @date 2018-01-08 8:51 AM
+ * @author Tony Xia
  */
 public enum CustomerType {
     EMPLOYED,

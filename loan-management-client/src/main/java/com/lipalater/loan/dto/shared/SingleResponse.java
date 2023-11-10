@@ -21,19 +21,17 @@ public class SingleResponse<T extends Serializable> extends Response {
 
     private T data;
 
+    protected SingleResponse(boolean success, String errCode, String errMessage, T data) {
+        super(success, errCode, errMessage);
+        this.data = data;
+    }
+
     public static <T extends Serializable> SingleResponse<T> failure(String errCode, String errMessage) {
-        SingleResponse<T> response = new SingleResponse<>();
-        response.setSuccess(false);
-        response.setErrCode(errCode);
-        response.setErrMessage(errMessage);
-        return response;
+        return new SingleResponse<>(false, errCode, errMessage, null);
     }
 
     public static <T extends Serializable> SingleResponse<T> of(T data) {
-        SingleResponse<T> response = new SingleResponse<>();
-        response.setSuccess(true);
-        response.setData(data);
-        return response;
+        return new SingleResponse<>(true, null, null, data);
     }
 
 }

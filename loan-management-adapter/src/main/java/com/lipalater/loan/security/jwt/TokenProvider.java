@@ -1,6 +1,7 @@
 package com.lipalater.loan.security.jwt;
 
 
+import com.lipalater.loan.config.JWTProperties;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.organisation.enums.UserStatus;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
@@ -11,7 +12,6 @@ import io.jsonwebtoken.security.Keys;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.InitializingBean;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
@@ -28,91 +28,90 @@ import java.util.stream.Collectors;
 @Component
 public class TokenProvider implements InitializingBean {
 
-   private static final String AUTHORITIES_KEY = "auth";
+    private static final String AUTHORITIES_KEY = "auth";
 
-   private final String base64Secret;
-   private final long tokenValidityInMilliseconds;
-   private final long tokenValidityInMillisecondsForRememberMe;
+    private final String base64Secret;
+    private final long tokenValidityInMilliseconds;
+    private final long tokenValidityInMillisecondsForRememberMe;
 
-   private SecretKey key;
+    private SecretKey key;
 
-   @Resource
-   private UserRepository userRepository;
+    @Resource
+    private UserRepository userRepository;
 
-   public TokenProvider(
-      @Value("${jwt.base64-secret}") String base64Secret,
-      @Value("${jwt.token-validity-in-seconds}") long tokenValidityInSeconds,
-      @Value("${jwt.token-validity-in-seconds-for-remember-me}") long tokenValidityInSecondsForRememberMe) {
-      this.base64Secret = base64Secret;
-      this.tokenValidityInMilliseconds = tokenValidityInSeconds * 1000;
-      this.tokenValidityInMillisecondsForRememberMe = tokenValidityInSecondsForRememberMe * 1000;
-   }
+    public TokenProvider(JWTProperties jwtProperties) {
+        this.base64Secret = jwtProperties.getBase64Secret();
+        this.tokenValidityInMilliseconds = jwtProperties.getTokenValidityInSeconds() * 1000;
+        this.tokenValidityInMillisecondsForRememberMe = jwtProperties.getTokenValidityInSecondsForRememberMe() * 1000;
+    }
 
-   @Override
-   public void afterPropertiesSet() {
-      byte[] keyBytes = Decoders.BASE64.decode(base64Secret);
-      this.key = Keys.hmacShaKeyFor(keyBytes);
-   }
+    @Override
+    public void afterPropertiesSet() {
+        byte[] keyBytes = Decoders.BASE64.decode(base64Secret);
+        this.key = Keys.hmacShaKeyFor(keyBytes);
+    }
 
-   public String createToken(Authentication authentication, boolean rememberMe) {
-      String authorities = authentication.getAuthorities().stream()
-         .map(GrantedAuthority::getAuthority)
-         .collect(Collectors.joining(","));
+    public String createToken(Authentication authentication, boolean rememberMe) {
+        String authorities = authentication.getAuthorities().stream()
+                .map(GrantedAuthority::getAuthority)
+                .collect(Collectors.joining(","));
 
-      long now = (new Date()).getTime();
-      Date validity;
-      if (rememberMe) {
-         validity = new Date(now + this.tokenValidityInMillisecondsForRememberMe);
-      } else {
-         validity = new Date(now + this.tokenValidityInMilliseconds);
-      }
+        long now = (new Date()).getTime();
+        Date validity;
+        if (rememberMe) {
+            validity = new Date(now + this.tokenValidityInMillisecondsForRememberMe);
+        } else {
+            validity = new Date(now + this.tokenValidityInMilliseconds);
+        }
 
-      return Jwts.builder()
-         .subject(authentication.getName())
-         .claim(AUTHORITIES_KEY, authorities)
-         .signWith(key, Jwts.SIG.HS512)
-         .expiration(validity)
-         .compact();
-   }
+        return Jwts.builder()
+                .subject(authentication.getName())
+                .claim(AUTHORITIES_KEY, authorities)
+                .signWith(key, Jwts.SIG.HS512)
+                .expiration(validity)
+                .compact();
+    }
 
-   public Authentication getAuthentication(String token) {
-      Claims claims = Jwts.parser()
-         .verifyWith(key)
-         .build()
-         .parseSignedClaims(token)
-         .getPayload();
+    public Authentication getAuthentication(String token) {
+        Claims claims = Jwts.parser()
+                .verifyWith(key)
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
 
-      com.lipalater.loan.domain.organisation.model.User user =  userRepository.findByUserName(claims.getSubject()).orElse(null);
-      Assert.isTrue(user != null, "User does not exist now");
-      Assert.isTrue(user.getStatus().equals(UserStatus.ACTIVE), "User status is not active");
+        Collection<? extends GrantedAuthority> authorities =
+                Arrays.stream(claims.get(AUTHORITIES_KEY).toString().split(","))
+                        .map(SimpleGrantedAuthority::new)
+                        .toList();
 
-      Collection<? extends GrantedAuthority> authorities =
-         Arrays.stream(claims.get(AUTHORITIES_KEY).toString().split(","))
-            .map(SimpleGrantedAuthority::new)
-            .toList();
+        com.lipalater.loan.domain.organisation.model.User user = userRepository.findByUserName(claims.getSubject()).orElse(null);
+        Assert.isTrue(user != null, "User does not exist now");
+        Assert.isTrue(user.getStatus().equals(UserStatus.ACTIVE), "User status is not active");
 
-      CustomUser principal = new CustomUser(claims.getSubject(), "", authorities, user.getId());
 
-      return new UsernamePasswordAuthenticationToken(principal, token, authorities);
-   }
+        CustomUser principal = new CustomUser(claims.getSubject(), "", authorities, user.getId());
 
-   public boolean validateToken(String authToken) {
-      try {
-         Jwts.parser().verifyWith(key).build().parseSignedClaims(authToken);
-         return true;
-      } catch (io.jsonwebtoken.security.SecurityException | MalformedJwtException e) {
-         log.info("Invalid JWT signature.");
-         log.trace("Invalid JWT signature trace:", e);
-      } catch (ExpiredJwtException e) {
-         log.info("Expired JWT token.");
-         log.trace("Expired JWT token trace:", e);
-      } catch (UnsupportedJwtException e) {
-         log.info("Unsupported JWT token.");
-         log.trace("Unsupported JWT token trace:", e);
-      } catch (IllegalArgumentException e) {
-         log.info("JWT token compact of handler are invalid.");
-         log.trace("JWT token compact of handler are invalid trace:", e);
-      }
-      return false;
-   }
+        return new UsernamePasswordAuthenticationToken(principal, token, authorities);
+    }
+
+
+    public boolean validateToken(String authToken) {
+        try {
+            Jwts.parser().verifyWith(key).build().parseSignedClaims(authToken);
+            return true;
+        } catch (io.jsonwebtoken.security.SecurityException | MalformedJwtException e) {
+            log.info("Invalid JWT signature.");
+            log.trace("Invalid JWT signature trace:", e);
+        } catch (ExpiredJwtException e) {
+            log.info("Expired JWT token.");
+            log.trace("Expired JWT token trace:", e);
+        } catch (UnsupportedJwtException e) {
+            log.info("Unsupported JWT token.");
+            log.trace("Unsupported JWT token trace:", e);
+        } catch (IllegalArgumentException e) {
+            log.info("JWT token compact of handler are invalid.");
+            log.trace("JWT token compact of handler are invalid trace:", e);
+        }
+        return false;
+    }
 }

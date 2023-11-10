@@ -7,7 +7,7 @@ import java.io.Serial;
 /**
  * Base Exception is the parent of all exceptions
  *
- * @author fulan.zjf 2017年10月22日 上午12:00:39
+ * @author Tony Xia
  */
 @Getter
 public abstract class BaseException extends RuntimeException {

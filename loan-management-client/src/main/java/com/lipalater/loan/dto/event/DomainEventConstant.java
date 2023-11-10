@@ -1,8 +1,7 @@
 package com.lipalater.loan.dto.event;
 
 /**
- * @author niexiaolong
- * @date 2019/4/16
+ * @author Tony Xia
  */
 public class DomainEventConstant {
 

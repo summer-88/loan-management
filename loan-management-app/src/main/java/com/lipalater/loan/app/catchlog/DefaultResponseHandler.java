@@ -8,8 +8,7 @@ import lombok.extern.slf4j.Slf4j;
 /**
  * ResponseHandler
  *
- * @author Frank Zhang
- * @date 2020-11-10 3:18 PM
+ * @author Tony Xia
  */
 @Slf4j
 public class DefaultResponseHandler {

@@ -5,7 +5,7 @@ import java.io.Serial;
 /**
  * System Exception is unexpected Exception, retry might work again
  *
- * @author Danny.Lee 2018/1/27
+ * @author Tony Xia
  */
 public class SysException extends BaseException {
 

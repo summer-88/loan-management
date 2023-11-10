@@ -9,7 +9,7 @@ import java.io.Serial;
 /**
  * Response to caller
  *
- * @author fulan.zjf 2017年10月21日 下午8:53:17
+ * @author Tony Xia
  */
 @Getter
 @Setter
@@ -24,18 +24,30 @@ public class Response extends DTO {
 
     private String errMessage;
 
+    protected Response() {
+    }
+
+    protected Response(boolean success, String errCode, String errMessage) {
+        this.errCode = errCode;
+        this.errMessage = errMessage;
+        this.success = success;
+    }
+
+
     public static Response buildSuccess() {
-        Response response = new Response();
-        response.setSuccess(true);
-        return response;
+        return new Response(false, null, null);
     }
 
     public static Response buildFailure(String errCode, String errMessage) {
-        Response response = new Response();
-        response.setSuccess(false);
-        response.setErrCode(errCode);
-        response.setErrMessage(errMessage);
-        return response;
+        return new Response(false, errCode, errMessage);
+    }
+
+    public static Response unauthorized(String message){
+        return new Response(false, "401", message);
+    }
+
+    public static Response forbidden(String message){
+        return new Response(false, "403", message);
     }
 
 }

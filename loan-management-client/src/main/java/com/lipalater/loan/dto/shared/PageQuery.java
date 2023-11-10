@@ -10,7 +10,7 @@ import java.util.List;
 /**
  * Page Query Param
  *
- * @author jacky
+ * @author Tony Xia
  */
 public abstract class PageQuery extends Query {
 

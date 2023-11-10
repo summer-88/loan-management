@@ -5,7 +5,7 @@ import java.io.Serial;
 /**
  * Command request from Client.
  *
- * @author Frank Zhang 2020.11.13
+ * @author Tony Xia
  *
  */
 public abstract class Command extends DTO {

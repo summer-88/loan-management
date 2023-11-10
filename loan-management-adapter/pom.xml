@@ -17,7 +17,6 @@
             <groupId>com.lipalater.loan</groupId>
             <artifactId>loan-management-app</artifactId>
         </dependency>
-
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>

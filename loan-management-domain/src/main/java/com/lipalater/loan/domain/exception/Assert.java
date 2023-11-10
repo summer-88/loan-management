@@ -19,8 +19,7 @@ import java.util.Map;
  *
  * This class is empowered by  {@link org.springframework.util.Assert}
  *
- * @author Frank Zhang
- * @since 2019-01-13 11:49 AM
+ * @author Tony Xia
  */
 public abstract class Assert {
 

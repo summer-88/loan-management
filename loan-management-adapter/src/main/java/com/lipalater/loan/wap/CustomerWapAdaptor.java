@@ -2,11 +2,9 @@ package com.lipalater.loan.wap;
 
 /**
  * Customer Wap Adaptor
- *
  * WAP : Wireless Application Protocol)
  *
- * @author Frank Zhang
- * @date 2020-10-27 8:03 PM
+ * @author Tony Xia
  */
 public class CustomerWapAdaptor {
 }

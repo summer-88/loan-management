@@ -5,7 +5,7 @@ import java.io.Serial;
 /**
  * Query request from Client.
  *
- * @author Frank Zhang 2020.11.13
+ * @author Tony Xia
  *
  */
 public abstract class Query extends Command {

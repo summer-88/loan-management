@@ -6,10 +6,9 @@ import java.time.Instant;
 
 /**
  * Data Transfer object, including Command, Query and Response,
- *
  * Command and Query is CQRS concept.
  *
- * @author Frank Zhang 2020.11.13
+ * @author Tony Xia
  *
  */
 public abstract class DTO implements Serializable {

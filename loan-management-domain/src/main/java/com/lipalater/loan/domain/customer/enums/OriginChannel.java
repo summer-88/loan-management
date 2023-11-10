@@ -3,8 +3,7 @@ package com.lipalater.loan.domain.customer.enums;
 /**
  * SourceType
  *
- * @author Frank Zhang
- * @date 2018-01-08 11:09 AM
+ * @author Tony Xia
  */
 public enum OriginChannel {
     WEB,

@@ -1,12 +1,9 @@
 package com.lipalater.loan.dto.event;
 
-import static com.lipalater.loan.dto.event.DomainEventConstant.CUSTOMER_CREATED_TOPIC;
-
 /**
  * CustomerCreatedEvent
  *
- * @author Frank Zhang
- * @date 2019-01-04 10:32 AM
+ * @author Tony Xia
  */
 public class CustomerCreatedEvent{
 
