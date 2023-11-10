@@ -45,6 +45,7 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
+    @Transactional
     public Optional<User> findByUserName(String userName) {
         return userJpaRepository.findByUserNameIgnoreCase(userName).map(userMapper::toDomain);
     }

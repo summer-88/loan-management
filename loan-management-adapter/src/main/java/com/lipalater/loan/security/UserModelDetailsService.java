@@ -6,7 +6,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.hibernate.validator.internal.constraintvalidators.hv.EmailValidator;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -38,18 +37,17 @@ public class UserModelDetailsService implements UserDetailsService {
       return userRepository.findByUserName(login)
               .map(user -> createSpringSecurityUser(login, user))
               .orElseThrow(() -> new UsernameNotFoundException("User " + login + " was not found in the database"));
-
    }
 
-   private User createSpringSecurityUser(String lowercaseLogin, com.lipalater.loan.domain.organisation.model.User user) {
+   private CustomUser createSpringSecurityUser(String lowercaseLogin, com.lipalater.loan.domain.organisation.model.User user) {
       if (!user.isActivated()) {
          throw new UserNotActivatedException("User " + lowercaseLogin + " was not activated");
       }
       List<GrantedAuthority> grantedAuthorities = new ArrayList<>(1);
       SimpleGrantedAuthority simpleGrantedAuthority = new SimpleGrantedAuthority("all");
       grantedAuthorities.add(simpleGrantedAuthority);
-      return new User(user.getUserName(),
+      return new CustomUser(user.getUserName(),
               user.getPassword(),
-         grantedAuthorities);
+         grantedAuthorities, user.getId());
    }
 }

@@ -1,9 +1,14 @@
 package com.lipalater.loan.security.jwt;
 
 
+import com.lipalater.loan.domain.exception.Assert;
+import com.lipalater.loan.domain.organisation.enums.UserStatus;
+import com.lipalater.loan.domain.organisation.repository.UserRepository;
+import com.lipalater.loan.security.CustomUser;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Value;
@@ -11,7 +16,6 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.User;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
@@ -32,6 +36,8 @@ public class TokenProvider implements InitializingBean {
 
    private SecretKey key;
 
+   @Resource
+   private UserRepository userRepository;
 
    public TokenProvider(
       @Value("${jwt.base64-secret}") String base64Secret,
@@ -76,12 +82,16 @@ public class TokenProvider implements InitializingBean {
          .parseSignedClaims(token)
          .getPayload();
 
+      com.lipalater.loan.domain.organisation.model.User user =  userRepository.findByUserName(claims.getSubject()).orElse(null);
+      Assert.isTrue(user != null, "User does not exist now");
+      Assert.isTrue(user.getStatus().equals(UserStatus.ACTIVE), "User status is not active");
+
       Collection<? extends GrantedAuthority> authorities =
          Arrays.stream(claims.get(AUTHORITIES_KEY).toString().split(","))
             .map(SimpleGrantedAuthority::new)
             .toList();
 
-      User principal = new User(claims.getSubject(), "", authorities);
+      CustomUser principal = new CustomUser(claims.getSubject(), "", authorities, user.getId());
 
       return new UsernamePasswordAuthenticationToken(principal, token, authorities);
    }

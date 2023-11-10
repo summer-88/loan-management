@@ -1,7 +1,6 @@
 package com.lipalater.loan.infrastracture.loan.entity;
 
 import com.lipalater.loan.domain.loan.enums.*;
-import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -11,8 +10,13 @@ import lombok.Setter;
 import lombok.ToString;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
+import org.springframework.data.annotation.CreatedBy;
+import org.springframework.data.annotation.LastModifiedBy;
+import org.springframework.data.jpa.domain.support.AuditingEntityListener;
 
+import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.Instant;
 
 @Getter
 @Setter
@@ -20,8 +24,9 @@ import java.math.BigDecimal;
 @DynamicInsert
 @DynamicUpdate
 @Entity
+@EntityListeners(AuditingEntityListener.class)
 @Table(name = "loan_product")
-public class ProductEntity extends BaseEntity {
+public class ProductEntity implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
@@ -323,4 +328,18 @@ public class ProductEntity extends BaseEntity {
     @Column(name = "status", length = 32)
     @Enumerated(EnumType.STRING)
     private ProductStatus status;
+
+    @Column(name = "created_at", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+    private Instant createdAt;
+
+    @Column(name = "updated_at", columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+    private Instant updatedAt;
+
+    @CreatedBy
+    @Column(name = "created_by")
+    private Integer createdBy;
+
+    @LastModifiedBy
+    @Column(name = "updated_by")
+    private Integer updatedBy;
 }
