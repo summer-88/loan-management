@@ -1,11 +1,11 @@
 package com.lipalater.loan.dto;
 
-import com.lipalater.loan.dto.shared.Query;
+import com.lipalater.loan.dto.shared.PageQuery;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 
 @Data
-public class LoanListByStatusQry extends Query {
+public class LoanListByStatusQry extends PageQuery {
 
     @NotBlank
     private String stateName;
@@ -13,5 +13,4 @@ public class LoanListByStatusQry extends Query {
     private Integer officeId;
 
     private Integer loanOfficerId;
-
 }

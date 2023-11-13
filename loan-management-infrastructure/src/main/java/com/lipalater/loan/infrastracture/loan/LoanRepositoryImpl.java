@@ -5,7 +5,6 @@ import com.lipalater.loan.domain.loan.model.Loan;
 import com.lipalater.loan.domain.loan.repository.LoanRepository;
 import com.lipalater.loan.dto.LoanListByStatusQry;
 import com.lipalater.loan.dto.LoanListQry;
-import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastracture.loan.entity.LoanEntity;
 import com.lipalater.loan.infrastracture.loan.mapper.LoanMapper;
@@ -53,14 +52,14 @@ public class LoanRepositoryImpl implements LoanRepository {
     }
 
     @Override
-    public PageResponse<Loan> findByStatus(LoanListByStatusQry loanListByStatusQry, PageQuery pageQuery) {
-        Page<LoanEntity> page = loanJpaRepository.findAll(getStatusConditionSpecification(loanListByStatusQry), pageUtils.getPageRequest(pageQuery));
+    public PageResponse<Loan> findByStatus(LoanListByStatusQry loanListByStatusQry) {
+        Page<LoanEntity> page = loanJpaRepository.findAll(getStatusConditionSpecification(loanListByStatusQry), pageUtils.getPageRequest(loanListByStatusQry));
         return pageUtils.getPageResponse(page, loanMapper.toDomainList(page.getContent()));
     }
 
     @Override
-    public PageResponse<Loan> findAll(LoanListQry loanListQry, PageQuery pageQuery) {
-        Page<LoanEntity> page = loanJpaRepository.findAll(getConditionSpecification(loanListQry), pageUtils.getPageRequest(pageQuery));
+    public PageResponse<Loan> findAll(LoanListQry loanListQry) {
+        Page<LoanEntity> page = loanJpaRepository.findAll(getConditionSpecification(loanListQry), pageUtils.getPageRequest(loanListQry));
         return pageUtils.getPageResponse(page, loanMapper.toDomainList(page.getContent()));
     }
 

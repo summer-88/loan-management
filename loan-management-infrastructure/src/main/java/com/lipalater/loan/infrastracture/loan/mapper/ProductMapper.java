@@ -51,4 +51,7 @@ public interface ProductMapper {
     @Mapping(target = "accountingRule" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(product.getAccountingRule()))")
     @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(product.getStatus()))")
     LoanProductDTO toDTO(Product product);
+
+    @IterableMapping(qualifiedByName = "toDTO")
+    List<LoanProductDTO> toDTOList(List<Product> products);
 }

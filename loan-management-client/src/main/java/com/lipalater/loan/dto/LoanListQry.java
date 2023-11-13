@@ -1,10 +1,10 @@
 package com.lipalater.loan.dto;
 
-import com.lipalater.loan.dto.shared.Query;
+import com.lipalater.loan.dto.shared.PageQuery;
 import lombok.Data;
 
 @Data
-public class LoanListQry extends Query {
+public class LoanListQry extends PageQuery {
 
     private Integer officeId;
 

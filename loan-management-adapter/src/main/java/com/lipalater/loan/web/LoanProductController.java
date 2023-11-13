@@ -2,9 +2,12 @@ package com.lipalater.loan.web;
 
 import com.lipalater.loan.api.LoanProductService;
 import com.lipalater.loan.api.version.ApiVersion;
+import com.lipalater.loan.dto.LoanProductListQry;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.LoanProductDTO;
 import com.lipalater.loan.dto.loan.LoanProductSaveCmd;
+import com.lipalater.loan.dto.shared.MultiResponse;
+import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -30,5 +33,10 @@ public class LoanProductController {
     @PostMapping(value = "/changeStatus")
     public SingleResponse<Result> changeStatus(@RequestParam Integer id, @RequestParam String status){
         return loanProductService.changeStatus(id, status);
+    }
+
+    @GetMapping(value = "/list")
+    public PageResponse<LoanProductDTO> list(LoanProductListQry loanProductListQry) {
+        return loanProductService.list(loanProductListQry);
     }
 }
