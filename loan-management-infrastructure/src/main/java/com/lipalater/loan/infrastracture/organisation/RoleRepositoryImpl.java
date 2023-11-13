@@ -1,0 +1,78 @@
+package com.lipalater.loan.infrastracture.organisation;
+
+import com.lipalater.loan.domain.common.enums.CommonStatus;
+import com.lipalater.loan.domain.organisation.model.Role;
+import com.lipalater.loan.domain.organisation.repository.RoleRepository;
+import com.lipalater.loan.domain.shared.BaseEnum;
+import com.lipalater.loan.dto.organization.RoleListQry;
+import com.lipalater.loan.dto.shared.PageResponse;
+import com.lipalater.loan.infrastracture.organisation.entity.RoleEntity;
+import com.lipalater.loan.infrastracture.organisation.mapper.RoleMapper;
+import com.lipalater.loan.infrastracture.organisation.repository.RoleJpaRepository;
+import com.lipalater.loan.infrastracture.util.PageUtils;
+import jakarta.persistence.criteria.Predicate;
+import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.jpa.domain.Specification;
+import org.springframework.stereotype.Repository;
+import org.springframework.util.StringUtils;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+
+@RequiredArgsConstructor
+@Repository
+public class RoleRepositoryImpl implements RoleRepository {
+
+    private final RoleMapper roleMapper;
+
+    private final RoleJpaRepository roleJpaRepository;
+
+    private final PageUtils pageUtils;
+
+    @Override
+    public Role save(Role role) {
+        RoleEntity entity = roleMapper.toEntity(role);
+        entity = roleJpaRepository.save(entity);
+        return roleMapper.toDomain(entity);
+    }
+
+    @Override
+    public Optional<Role> find(Integer id) {
+        return roleJpaRepository.findById(id).map(roleMapper::toDomain);
+    }
+
+    @Override
+    public Integer delete(Integer id) {
+        roleJpaRepository.deleteById(id);
+        return id;
+    }
+
+    @Override
+    public Role findByNameIgnoreCase(String name) {
+        return roleJpaRepository.findByNameIgnoreCase(name).map(roleMapper::toDomain).orElse(null);
+    }
+
+    @Override
+    public PageResponse<Role> findAll(RoleListQry roleListQry) {
+        Page<RoleEntity> page = roleJpaRepository.findAll(getConditionSpecification(roleListQry), pageUtils.getPageRequest(roleListQry));
+        return pageUtils.getPageResponse(page, roleMapper.toDomainList(page.getContent()));
+    }
+
+    private Specification<RoleEntity> getConditionSpecification(RoleListQry roleListQry) {
+        return (root, query, cb) -> {
+            List<Predicate> predicates = new ArrayList<>();
+
+            if (StringUtils.hasText(roleListQry.getRoleName())) {
+                predicates.add(cb.equal(root.get("name"), roleListQry.getRoleName()));
+            }
+
+            if (StringUtils.hasText(roleListQry.getStatus())) {
+                predicates.add(cb.equal(root.get("status"), BaseEnum.getEnumFromString(CommonStatus.class, roleListQry.getStatus())));
+            }
+
+            return cb.and(predicates.toArray(new Predicate[0]));
+        };
+    }
+}

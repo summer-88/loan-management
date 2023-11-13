@@ -1,7 +1,9 @@
 package com.lipalater.loan.infrastracture.organisation.entity;
 
+import com.lipalater.loan.domain.common.enums.CommonStatus;
 import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -23,6 +25,7 @@ public class RoleEntity extends BaseEntity {
     private Integer id;
 
     @Size(max = 255)
+    @NotNull
     @Column(name = "name")
     private String name;
 
@@ -30,4 +33,11 @@ public class RoleEntity extends BaseEntity {
     @Column(name = "description")
     private String description;
 
+    @Column(name = "sort")
+    private Integer sort;
+
+    @NotNull
+    @Column(name = "status", nullable = false, length = 32)
+    @Enumerated(EnumType.STRING)
+    private CommonStatus status;
 }
