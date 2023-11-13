@@ -6,7 +6,6 @@ import com.lipalater.loan.domain.loan.model.Loan;
 import com.lipalater.loan.domain.loan.repository.LoanRepository;
 import com.lipalater.loan.dto.LoanListByStatusQry;
 import com.lipalater.loan.dto.LoanListQry;
-import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -28,12 +27,12 @@ public class LoanServiceImpl implements LoanService {
     }
 
     @Override
-    public PageResponse<Loan> findByStatus(LoanListByStatusQry loanListByStatusQry, PageQuery pageQuery) {
-        return loanRepository.findByStatus(loanListByStatusQry, pageQuery);
+    public PageResponse<Loan> findByStatus(LoanListByStatusQry loanListByStatusQry) {
+        return loanRepository.findByStatus(loanListByStatusQry);
     }
 
     @Override
-    public PageResponse<Loan> findAll(LoanListQry loanListQry, PageQuery pageQuery) {
-        return loanRepository.findAll(loanListQry, pageQuery);
+    public PageResponse<Loan> findAll(LoanListQry loanListQry) {
+        return loanRepository.findAll(loanListQry);
     }
 }
