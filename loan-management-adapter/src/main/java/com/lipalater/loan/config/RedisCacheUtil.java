@@ -34,7 +34,6 @@ public class RedisCacheUtil {
     public boolean expire(String key, long time) {
         try {
             if (time > 0) {
-
                 redisTemplate.expire(getKey(key), time, TimeUnit.SECONDS);
             }
             return true;
