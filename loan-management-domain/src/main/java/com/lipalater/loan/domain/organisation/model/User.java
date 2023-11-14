@@ -41,18 +41,27 @@ public class User implements Entity<User,Integer>, Serializable {
 
     private Office office;
 
-    private Integer staffId;
+    private Staff staff;
 
     private Instant createdAt;
 
+    private Integer createdBy;
+
     private Instant updatedAt;
+
+    private Integer updatedBy;
 
     @Override
     public Integer id() {
         return id;
     }
 
-    public boolean isActivated() {
+    public boolean isEnabled() {
         return status.equals(UserStatus.ACTIVE);
     }
+
+    public boolean isAccountNonLocked(){
+        return !status.equals(UserStatus.LOCKED);
+    }
+
 }

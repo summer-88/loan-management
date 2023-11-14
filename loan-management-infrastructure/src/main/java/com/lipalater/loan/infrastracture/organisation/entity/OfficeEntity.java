@@ -10,6 +10,7 @@ import lombok.ToString;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
 
+import java.io.Serial;
 import java.time.LocalDate;
 
 @Getter
@@ -20,6 +21,9 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "org_office")
 public class OfficeEntity extends BaseEntity {
+    @Serial
+    private static final long serialVersionUID = -3529908063928558125L;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)

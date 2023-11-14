@@ -10,12 +10,17 @@ import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 
+import java.io.Serial;
+
 @Getter
 @Setter
 @ToString
 @Entity
 @Table(name = "org_user")
 public class UserEntity extends BaseEntity {
+    @Serial
+    private static final long serialVersionUID = -6259487041749772104L;
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
@@ -54,12 +59,12 @@ public class UserEntity extends BaseEntity {
     private UserStatus status;
 
     @NotNull
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "office_id", nullable = false)
     @ToString.Exclude
     private OfficeEntity office;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "staff_id")
     @ToString.Exclude
     private StaffEntity staff;

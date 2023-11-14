@@ -1,17 +1,16 @@
 package com.lipalater.loan.app;
 
 import com.lipalater.loan.dto.shared.Command;
+import com.lipalater.loan.dto.shared.Response;
 
-public abstract class CommandExecutor<C extends Command> {
+public abstract class CommandExecutor<C extends Command,R extends Response> {
 
-
-    public void execute(C cmd){
-        handler(cmd);
-
-
-        
+    public R execute(C cmd){
+        R execute = handler(cmd);
+        String errCode = execute.getErrCode();
+        return execute;
     }
 
-    public abstract void handler(C cmd);
 
+    protected abstract R handler(C cmd);
 }

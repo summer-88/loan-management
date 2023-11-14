@@ -11,6 +11,8 @@ import lombok.ToString;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
 
+import java.io.Serial;
+
 @Getter
 @Setter
 @ToString
@@ -19,6 +21,8 @@ import org.hibernate.annotations.DynamicUpdate;
 @Entity
 @Table(name = "org_role")
 public class RoleEntity extends BaseEntity {
+    @Serial
+    private static final long serialVersionUID = 4452414197148965634L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)

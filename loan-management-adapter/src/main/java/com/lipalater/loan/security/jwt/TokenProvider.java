@@ -4,6 +4,7 @@ package com.lipalater.loan.security.jwt;
 import com.lipalater.loan.config.JWTProperties;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.organisation.enums.UserStatus;
+import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
 import com.lipalater.loan.security.CustomUser;
 import io.jsonwebtoken.*;
@@ -84,12 +85,12 @@ public class TokenProvider implements InitializingBean {
                         .map(SimpleGrantedAuthority::new)
                         .toList();
 
-        com.lipalater.loan.domain.organisation.model.User user = userRepository.findByUserName(claims.getSubject()).orElse(null);
+        User user = userRepository.findByUserName(claims.getSubject()).orElse(null);
         Assert.isTrue(user != null, "User does not exist now");
         Assert.isTrue(user.getStatus().equals(UserStatus.ACTIVE), "User status is not active");
 
 
-        CustomUser principal = new CustomUser(claims.getSubject(), "", authorities, user.getId());
+        CustomUser principal = new CustomUser(user);
 
         return new UsernamePasswordAuthenticationToken(principal, token, authorities);
     }

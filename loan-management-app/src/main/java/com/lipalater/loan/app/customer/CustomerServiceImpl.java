@@ -5,7 +5,7 @@ import com.lipalater.loan.api.CustomerService;
 import com.lipalater.loan.app.customer.executor.CustomerAddCmdExe;
 import com.lipalater.loan.app.customer.executor.query.CustomerListQueryExecutor;
 import com.lipalater.loan.app.customer.executor.query.CustomerQueryExecutor;
-import com.lipalater.loan.dto.CustomerAddCmd;
+import com.lipalater.loan.dto.CustomerCreate;
 import com.lipalater.loan.dto.CustomerListByNameQry;
 import com.lipalater.loan.dto.data.CustomerDTO;
 import com.lipalater.loan.dto.shared.MultiResponse;
@@ -23,8 +23,12 @@ public class CustomerServiceImpl implements CustomerService {
     private final CustomerQueryExecutor customerQueryExecutor;
     private final CustomerListQueryExecutor customerListQueryExecutor;
 
-    public Response addCustomer(CustomerAddCmd customerAddCmd) {
-        return customerAddCmdExe.execute(customerAddCmd);
+    public Response addCustomer(CustomerCreate customerCreate) {
+
+
+
+
+        return null;
     }
 
     @Override

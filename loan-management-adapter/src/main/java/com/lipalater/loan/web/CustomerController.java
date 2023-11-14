@@ -3,7 +3,7 @@ package com.lipalater.loan.web;
 
 import com.lipalater.loan.api.CustomerService;
 import com.lipalater.loan.api.version.ApiVersion;
-import com.lipalater.loan.dto.CustomerAddCmd;
+import com.lipalater.loan.dto.CustomerCreate;
 import com.lipalater.loan.dto.CustomerListByNameQry;
 import com.lipalater.loan.dto.data.CustomerDTO;
 import com.lipalater.loan.dto.shared.MultiResponse;
@@ -39,7 +39,7 @@ public class CustomerController {
     }
 
     @PostMapping(value = "/customer")
-    public Response addCustomer(@RequestBody CustomerAddCmd customerAddCmd){
-        return customerService.addCustomer(customerAddCmd);
+    public Response addCustomer(@RequestBody CustomerCreate customerCreate){
+        return customerService.addCustomer(customerCreate);
     }
 }
