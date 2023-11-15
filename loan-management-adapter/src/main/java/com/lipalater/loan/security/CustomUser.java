@@ -2,7 +2,7 @@ package com.lipalater.loan.security;
 
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.dto.data.PermissionDTO;
-import com.lipalater.loan.dto.data.RoleDTO;
+import com.lipalater.loan.dto.organization.RoleDTO;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.ToString;

@@ -5,6 +5,7 @@ import lombok.Setter;
 import lombok.ToString;
 
 import java.io.Serial;
+import java.io.Serializable;
 
 /**
  * Response to caller
@@ -14,7 +15,7 @@ import java.io.Serial;
 @Getter
 @Setter
 @ToString
-public class Response extends DTO {
+public class Response implements Serializable {
     @Serial
     private static final long serialVersionUID = 5149188420294403500L;
 
@@ -32,7 +33,6 @@ public class Response extends DTO {
         this.errMessage = errMessage;
         this.success = success;
     }
-
 
     public static Response buildSuccess() {
         return new Response(false, null, null);

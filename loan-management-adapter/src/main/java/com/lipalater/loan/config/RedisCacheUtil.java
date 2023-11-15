@@ -589,6 +589,7 @@ public class RedisCacheUtil {
     private String appName;
 
     private String getKey(String key) {
+        // TODO 要考虑多租户
         return String.format("%s:%s", StringUtils.defaultString(appName, "default"), key);
     }
 }

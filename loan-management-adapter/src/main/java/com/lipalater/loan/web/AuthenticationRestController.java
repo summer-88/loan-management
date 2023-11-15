@@ -1,12 +1,16 @@
 package com.lipalater.loan.web;
 
 import com.lipalater.loan.api.version.ApiVersion;
+import com.lipalater.loan.config.RedisCacheUtil;
+import com.lipalater.loan.dto.data.RedisKey;
 import com.lipalater.loan.dto.shared.Response;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.security.CustomUser;
 import com.lipalater.loan.security.jwt.JWTFilter;
 import com.lipalater.loan.security.jwt.TokenProvider;
 import com.lipalater.loan.security.rest.dto.LoginDto;
 import com.lipalater.loan.vo.LoginVo;
+import jakarta.annotation.Resource;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,6 +35,9 @@ public class AuthenticationRestController {
     private final TokenProvider tokenProvider;
 
     private final AuthenticationManagerBuilder authenticationManagerBuilder;
+
+    @Resource
+    RedisCacheUtil redisCacheUtil;
 
     public AuthenticationRestController(TokenProvider tokenProvider, AuthenticationManagerBuilder authenticationManagerBuilder) {
         this.tokenProvider = tokenProvider;
@@ -59,6 +66,13 @@ public class AuthenticationRestController {
             };
         }
         SecurityContextHolder.getContext().setAuthentication(authentication);
+
+        Object object = authentication.getPrincipal();
+        if (object instanceof CustomUser) {
+            CustomUser customUser = (CustomUser) object;
+
+            redisCacheUtil.set(RedisKey.LOGIN + customUser.getId(), customUser.getUsername());
+        }
 
         String jwt = tokenProvider.createToken(authentication, loginDto.isRememberMe());
 

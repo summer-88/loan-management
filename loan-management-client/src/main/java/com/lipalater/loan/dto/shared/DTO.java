@@ -22,4 +22,28 @@ public abstract class DTO implements Serializable {
     private String createdBy;
 
     private String updatedBy;
+
+    public void setCreatedAt(Instant createdAt) {
+        this.createdAt = createdAt;
+    }
+
+    public void setUpdatedAt(Instant updatedAt) {
+        this.updatedAt = updatedAt;
+    }
+
+    public void setCreatedBy(String createdBy) {
+        this.createdBy = createdBy;
+    }
+
+    public void setUpdatedBy(String updatedBy) {
+        this.updatedBy = updatedBy;
+    }
+
+    public Long getCreateTime() {
+        return this.createdAt.toEpochMilli();
+    }
+
+    public Long getUpdateTime() {
+        return this.updatedAt.toEpochMilli();
+    }
 }
