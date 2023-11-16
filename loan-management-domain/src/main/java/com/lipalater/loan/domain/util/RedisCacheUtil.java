@@ -1,8 +1,6 @@
-package com.lipalater.loan.config;
+package com.lipalater.loan.domain.util;
 
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.util.CollectionUtils;
@@ -585,11 +583,8 @@ public class RedisCacheUtil {
         }
     }
 
-    @Value("${spring.application.name}")
-    private String appName;
-
     private String getKey(String key) {
         // TODO 要考虑多租户
-        return String.format("%s:%s", StringUtils.defaultString(appName, "default"), key);
+        return String.format("%s", key);
     }
 }

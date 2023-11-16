@@ -3,6 +3,7 @@ package com.lipalater.loan.dto.shared;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.Instant;
+import java.util.Optional;
 
 /**
  * Data Transfer object, including Command, Query and Response,
@@ -40,10 +41,26 @@ public abstract class DTO implements Serializable {
     }
 
     public Long getCreateTime() {
-        return this.createdAt.toEpochMilli();
+        return Optional.ofNullable(createdAt).map(Instant::toEpochMilli).orElse(null);
     }
 
     public Long getUpdateTime() {
-        return this.updatedAt.toEpochMilli();
+        return Optional.ofNullable(updatedAt).map(Instant::toEpochMilli).orElse(null);
+    }
+
+    public String getCreatedBy() {
+        return createdBy;
+    }
+
+    public void setCreatedBy() {
+        this.createdBy = createdBy;
+    }
+
+    public String getUpdatedBy() {
+        return updatedBy;
+    }
+
+    public void setUpdatedBy() {
+        this.updatedBy = updatedBy;
     }
 }

@@ -1,24 +1,18 @@
 package com.lipalater.loan.infrastracture.loan.mapper;
 
 import com.lipalater.loan.domain.loan.model.Product;
+import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.loan.LoanProductDTO;
 import com.lipalater.loan.dto.loan.LoanProductSaveCmd;
+import com.lipalater.loan.infrastracture.common.mapper.BaseMapper;
 import com.lipalater.loan.infrastracture.loan.entity.ProductEntity;
-import org.mapstruct.*;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingConstants;
+import org.mapstruct.Named;
 
-import java.util.List;
-
-@Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
-public interface ProductMapper {
-
-    @Named("toDomain")
-    Product toDomain(ProductEntity productEntity);
-
-    @IterableMapping(qualifiedByName = "toDomain")
-    List<Product> toDomainList(List<ProductEntity> entities);
-
-    ProductEntity toEntity(Product product);
-
+@Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
+public abstract class ProductMapper extends BaseMapper<Product, LoanProductDTO, ProductEntity> {
     @Mapping(target = "frequencyType" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.loan.enums.FrequencyType.class, loanProductSaveCmd.getFrequencyType()))")
     @Mapping(target = "interestRateFrequencyType" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.loan.enums.FrequencyType.class, loanProductSaveCmd.getInterestRateFrequencyType()))")
     @Mapping(target = "interestType" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.loan.enums.InterestType.class, loanProductSaveCmd.getInterestType()))")
@@ -33,8 +27,9 @@ public interface ProductMapper {
     @Mapping(target = "transactionProcessingStrategyId" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.loan.enums.TransactionProcessingStrategyId.class, loanProductSaveCmd.getTransactionProcessingStrategyId()))")
     @Mapping(target = "accountingRule" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.loan.enums.AccountingRule.class, loanProductSaveCmd.getAccountingRule()))")
     @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.loan.enums.ProductStatus.class, loanProductSaveCmd.getStatus()))")
-    Product cmdToDomain(LoanProductSaveCmd loanProductSaveCmd);
+    public abstract Product cmdToDomain(LoanProductSaveCmd loanProductSaveCmd);
 
+    @Override
     @Named("toDTO")
     @Mapping(target = "frequencyType" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(product.getFrequencyType()))")
     @Mapping(target = "interestRateFrequencyType" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(product.getInterestRateFrequencyType()))")
@@ -50,8 +45,5 @@ public interface ProductMapper {
     @Mapping(target = "transactionProcessingStrategyId" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(product.getTransactionProcessingStrategyId()))")
     @Mapping(target = "accountingRule" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(product.getAccountingRule()))")
     @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(product.getStatus()))")
-    LoanProductDTO toDTO(Product product);
-
-    @IterableMapping(qualifiedByName = "toDTO")
-    List<LoanProductDTO> toDTOList(List<Product> products);
+    public abstract LoanProductDTO toDTO(Product product);
 }

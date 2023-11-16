@@ -1,5 +1,6 @@
 package com.lipalater.loan.domain.loan.model;
 
+import com.lipalater.loan.domain.common.model.BaseModel;
 import com.lipalater.loan.domain.loan.enums.ChargeAppliesTo;
 import com.lipalater.loan.domain.loan.enums.ChargeOption;
 import com.lipalater.loan.domain.loan.enums.ChargePaymentMode;
@@ -12,7 +13,7 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 
 @Data
-public class ProductCharge implements Entity<ProductCharge,Integer>, Serializable {
+public class ProductCharge extends BaseModel implements Entity<ProductCharge,Integer>, Serializable {
 
     @Serial
     private static final long serialVersionUID = 7708423126448211711L;

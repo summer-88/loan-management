@@ -1,31 +1,24 @@
 package com.lipalater.loan.infrastracture.organisation.mapper;
 
 import com.lipalater.loan.domain.organisation.model.Role;
+import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.organization.RoleDTO;
 import com.lipalater.loan.dto.organization.RoleSaveCmd;
+import com.lipalater.loan.infrastracture.common.mapper.BaseMapper;
 import com.lipalater.loan.infrastracture.organisation.entity.RoleEntity;
-import org.mapstruct.*;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingConstants;
+import org.mapstruct.Named;
 
-import java.util.List;
-
-@Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
-public interface RoleMapper {
-
-    @Named("toDomain")
-    Role toDomain(RoleEntity roleEntity);
-
-    @IterableMapping(qualifiedByName = "toDomain")
-    List<Role> toDomainList(List<RoleEntity> entities);
-
-    RoleEntity toEntity(Role role);
+@Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
+public abstract class RoleMapper extends BaseMapper<Role, RoleDTO, RoleEntity> {
 
     @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.common.enums.CommonStatus.class, roleSaveCmd.getStatus()))")
-    Role cmdToDomain(RoleSaveCmd roleSaveCmd);
+    public abstract Role cmdToDomain(RoleSaveCmd roleSaveCmd);
 
+    @Override
     @Named("toDTO")
     @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(role.getStatus()))")
-    RoleDTO toDTO(Role role);
-
-    @IterableMapping(qualifiedByName = "toDTO")
-    List<RoleDTO> toDTOList(List<Role> roles);
+    public abstract RoleDTO toDTO(Role role);
 }

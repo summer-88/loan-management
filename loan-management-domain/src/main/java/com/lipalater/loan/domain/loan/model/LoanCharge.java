@@ -1,5 +1,6 @@
 package com.lipalater.loan.domain.loan.model;
 
+import com.lipalater.loan.domain.common.model.BaseModel;
 import com.lipalater.loan.domain.loan.enums.ChargeCalculationType;
 import com.lipalater.loan.domain.loan.enums.ChargeTimeType;
 import com.lipalater.loan.domain.shared.Entity;
@@ -11,7 +12,7 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Data
-public class LoanCharge implements Entity<LoanCharge, Integer>, Serializable {
+public class LoanCharge extends BaseModel implements Entity<LoanCharge, Integer>, Serializable {
     @Serial
     private static final long serialVersionUID = -7891428079602491392L;
 

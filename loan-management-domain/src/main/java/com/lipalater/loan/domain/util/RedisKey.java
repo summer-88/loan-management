@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.data;
+package com.lipalater.loan.domain.util;
 
 public class RedisKey {
 

@@ -10,5 +10,4 @@ public interface UserRepository extends BaseRepository<User,Integer> {
     Optional<User> findByEmail(String email);
 
     Optional<User> findByUserName(String userName);
-
 }

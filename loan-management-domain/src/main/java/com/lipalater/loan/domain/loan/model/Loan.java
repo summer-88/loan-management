@@ -1,5 +1,6 @@
 package com.lipalater.loan.domain.loan.model;
 
+import com.lipalater.loan.domain.common.model.BaseModel;
 import com.lipalater.loan.domain.loan.enums.*;
 import com.lipalater.loan.domain.shared.Entity;
 import lombok.Data;
@@ -11,7 +12,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Data
-public class Loan implements Entity<Loan,Integer>, Serializable {
+public class Loan extends BaseModel implements Entity<Loan,Integer>, Serializable {
 
     @Serial
     private static final long serialVersionUID = -8878026289977890517L;

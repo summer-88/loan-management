@@ -1,8 +1,8 @@
 package com.lipalater.loan.web;
 
 import com.lipalater.loan.api.version.ApiVersion;
-import com.lipalater.loan.config.RedisCacheUtil;
-import com.lipalater.loan.dto.data.RedisKey;
+import com.lipalater.loan.domain.util.RedisKey;
+import com.lipalater.loan.domain.util.RedisCacheUtil;
 import com.lipalater.loan.dto.shared.Response;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.security.CustomUser;
@@ -70,7 +70,6 @@ public class AuthenticationRestController {
         Object object = authentication.getPrincipal();
         if (object instanceof CustomUser) {
             CustomUser customUser = (CustomUser) object;
-
             redisCacheUtil.set(RedisKey.LOGIN + customUser.getId(), customUser.getUsername());
         }
 

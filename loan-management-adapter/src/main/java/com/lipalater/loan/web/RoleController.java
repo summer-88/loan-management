@@ -8,6 +8,7 @@ import com.lipalater.loan.dto.organization.RoleListQry;
 import com.lipalater.loan.dto.organization.RoleSaveCmd;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
@@ -20,21 +21,25 @@ public class RoleController {
     private final OrganizationRoleService organizationRoleService;
 
     @PostMapping(value = "/save")
+    @Operation(summary = "saveRoleInfo")
     public SingleResponse<Result> saveRole(@RequestBody RoleSaveCmd roleSaveCmd){
         return organizationRoleService.saveRole(roleSaveCmd);
     }
 
     @GetMapping(value = "/detail")
+    @Operation(summary = "getRoleDetail")
     public SingleResponse<RoleDTO> detail(@RequestParam Integer id) {
         return organizationRoleService.detail(id);
     }
 
     @DeleteMapping(value = "/delete")
+    @Operation(summary = "deleteRole")
     public SingleResponse<Result> delete(@RequestParam Integer id) {
         return organizationRoleService.delete(id);
     }
 
     @GetMapping(value = "/list")
+    @Operation(summary = "getRoleList")
     public PageResponse<RoleDTO> list(RoleListQry roleListQry) {
         return organizationRoleService.list(roleListQry);
     }
