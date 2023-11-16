@@ -1,0 +1,15 @@
+name: Jenkins Staging Deployment On Push
+
+on: push
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Jenkins Deployment Loan Management
+        env:
+          JENKINS_BUILD_TOKEN: ${{ secrets.JENKINS_BUILD_TOKEN }}
+          JENKINS_URL: ${{ vars.JENKINS_URL }}
+        run: |
+          curl -X GET "${JENKINS_URL}/job/loan-management/buildWithParameters?token=${JENKINS_BUILD_TOKEN}"
+          echo "Trigger deployment of loan-management" 
