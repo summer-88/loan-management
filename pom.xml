@@ -134,6 +134,19 @@
                 <version>${vavr.version}</version>
             </dependency>
 
+            <!-- https://mvnrepository.com/artifact/com.ctrip.framework.apollo/apollo-client-config-data -->
+            <dependency>
+                <groupId>com.ctrip.framework.apollo</groupId>
+                <artifactId>apollo-client-config-data</artifactId>
+                <version>2.1.0</version>
+                <exclusions>
+                    <exclusion>
+                        <groupId>org.yaml</groupId>
+                        <artifactId>snakeyaml</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+
         </dependencies>
     </dependencyManagement>
 
