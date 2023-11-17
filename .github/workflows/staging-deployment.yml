@@ -8,10 +8,6 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@main
-      - name: Google Java Format
-        uses: axel-op/googlejavaformat-action@v3
-        with:
-          args: "--replace"
       - name: Trigger Jenkins Deployment Loan Management
         env:
           JENKINS_BUILD_TOKEN: ${{ secrets.JENKINS_BUILD_TOKEN }}
@@ -19,5 +15,5 @@ jobs:
         run: |
           echo "JENKINS_URL: ${JENKINS_URL}"
           echo "JENKINS_BUILD_TOKEN: ${JENKINS_BUILD_TOKEN}"
-          curl -X GET "${JENKINS_URL}buildByToken/buildWithParameters?job=loan-management&token=${JENKINS_BUILD_TOKEN}"
+          curl -X GET "${JENKINS_URL}/buildByToken/buildWithParameters?job=loan-management&token=${JENKINS_BUILD_TOKEN}"
           echo "Trigger deployment of loan-management" 
