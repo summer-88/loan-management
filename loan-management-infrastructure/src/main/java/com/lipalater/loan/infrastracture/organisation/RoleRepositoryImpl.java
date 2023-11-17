@@ -4,7 +4,7 @@ import com.lipalater.loan.domain.common.enums.CommonStatus;
 import com.lipalater.loan.domain.organisation.model.Role;
 import com.lipalater.loan.domain.organisation.repository.RoleRepository;
 import com.lipalater.loan.domain.shared.BaseEnum;
-import com.lipalater.loan.dto.organization.RoleListQry;
+import com.lipalater.loan.dto.organization.role.RoleListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastracture.organisation.entity.RoleEntity;
 import com.lipalater.loan.infrastracture.organisation.mapper.RoleMapper;

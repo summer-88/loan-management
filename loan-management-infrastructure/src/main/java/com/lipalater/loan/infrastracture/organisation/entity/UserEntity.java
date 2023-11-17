@@ -52,7 +52,6 @@ public class UserEntity extends BaseEntity {
     @Column(name = "password", nullable = false)
     private String password;
 
-    @Size(max = 255)
     @NotNull
     @Column(name = "status", nullable = false)
     @Enumerated(EnumType.STRING)
@@ -68,5 +67,4 @@ public class UserEntity extends BaseEntity {
     @JoinColumn(name = "staff_id")
     @ToString.Exclude
     private StaffEntity staff;
-
 }

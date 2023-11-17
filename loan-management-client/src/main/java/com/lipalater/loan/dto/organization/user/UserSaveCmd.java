@@ -1,19 +1,15 @@
-package com.lipalater.loan.dto;
+package com.lipalater.loan.dto.organization.user;
 
 import com.lipalater.loan.dto.shared.Command;
 import jakarta.validation.constraints.*;
 import lombok.Getter;
 import lombok.Setter;
 
-import java.io.Serial;
-
 @Getter
 @Setter
-public class UserAddCmd extends Command {
+public class UserSaveCmd extends Command {
 
-    @Serial
-    private static final long serialVersionUID = -3888449045284082197L;
-
+    private Integer id;
 
     @Size(max = 255)
     @NotBlank
@@ -33,11 +29,12 @@ public class UserAddCmd extends Command {
     private String email;
 
     @Size(max = 255)
-    @NotBlank
     private String password;
 
     @Min(1)
     @NotNull
     private Integer officeId;
 
+    @NotBlank
+    private String status;
 }

@@ -1,9 +1,9 @@
 package com.lipalater.loan.api;
 
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.organization.RoleDTO;
-import com.lipalater.loan.dto.organization.RoleListQry;
-import com.lipalater.loan.dto.organization.RoleSaveCmd;
+import com.lipalater.loan.dto.organization.role.RoleDTO;
+import com.lipalater.loan.dto.organization.role.RoleListQry;
+import com.lipalater.loan.dto.organization.role.RoleSaveCmd;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 

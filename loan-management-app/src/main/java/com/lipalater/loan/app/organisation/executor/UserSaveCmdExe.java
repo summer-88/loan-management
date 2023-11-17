@@ -1,0 +1,68 @@
+package com.lipalater.loan.app.organisation.executor;
+
+import cn.hutool.core.text.CharSequenceUtil;
+import com.lipalater.loan.app.DataValidator;
+import com.lipalater.loan.domain.exception.Assert;
+import com.lipalater.loan.domain.organisation.model.User;
+import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
+import com.lipalater.loan.domain.organisation.repository.UserRepository;
+import com.lipalater.loan.dto.organization.user.UserSaveCmd;
+import com.lipalater.loan.infrastracture.organisation.mapper.UserMapper;
+import io.vavr.control.Either;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Component;
+
+@Slf4j
+@RequiredArgsConstructor
+@Component
+public class UserSaveCmdExe {
+    private final UserRepository userRepository;
+    private final OfficeRepository officeRepository;
+    private final UserMapper userMapper;
+
+    public User execute(UserSaveCmd userSaveCmd) {
+        DataValidator dataValidator;
+
+        if (userSaveCmd.getId() == null) {
+            dataValidator = DataValidator
+                    .forData(userSaveCmd)
+                    .addValidator(user -> CharSequenceUtil.isNotBlank(user.getPassword()) ? Either.left(Boolean.TRUE) : Either.right("Password is required"))
+                    .addValidator(user -> userRepository.findByEmail(user.getEmail()).isEmpty() ? Either.left(Boolean.TRUE) : Either.right("Email already exists"))
+                    .addValidator(user -> userRepository.findByUserName(user.getUserName()).isEmpty() ? Either.left(Boolean.TRUE) : Either.right("User name already exists"))
+                    .addValidator(user -> officeRepository.find(user.getOfficeId()).isPresent() ? Either.left(Boolean.TRUE) : Either.right("Office does not exist"))
+                    ;
+        } else {
+            dataValidator =  DataValidator
+                    .forData(userSaveCmd)
+                    .addValidator(u -> {
+                        User user = userRepository.find(u.getId()).orElse(null);
+
+                        if (user == null) {
+                            return Either.right("User does not exist");
+                        }
+
+                        if (!u.getUserName().equalsIgnoreCase(user.getUserName())) {
+                            User userExist = userRepository.findByUserName(u.getUserName()).orElse(null);
+                            if (userExist != null) {
+                                return Either.right("User name already exists");
+                            }
+                        }
+
+                        if (!u.getEmail().equalsIgnoreCase(user.getEmail())) {
+                            User userExist = userRepository.findByEmail(u.getEmail()).orElse(null);
+                            if (userExist != null) {
+                                return Either.right("User email already exists");
+                            }
+                        }
+
+                        return Either.left(Boolean.TRUE);
+                    })
+                    ;
+        }
+
+        Assert.isTrue(dataValidator.validateData(), dataValidator.getErrorMessage());
+
+        return userRepository.save(userMapper.cmdToDomain(userSaveCmd));
+    }
+}

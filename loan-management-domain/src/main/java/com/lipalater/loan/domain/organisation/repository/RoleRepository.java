@@ -2,7 +2,7 @@ package com.lipalater.loan.domain.organisation.repository;
 
 import com.lipalater.loan.domain.organisation.model.Role;
 import com.lipalater.loan.domain.shared.BaseRepository;
-import com.lipalater.loan.dto.organization.RoleListQry;
+import com.lipalater.loan.dto.organization.role.RoleListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 
 public interface RoleRepository extends BaseRepository<Role,Integer> {

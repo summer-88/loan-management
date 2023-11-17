@@ -10,4 +10,6 @@ public class BaseTimeModel {
     private Instant createdAt;
 
     private Instant updatedAt;
+
+    private Integer id;
 }

@@ -28,9 +28,9 @@ public class LoanEntity extends BaseEntity {
     @Column(name = "id", nullable = false)
     private Integer id;
 
-    @Size(max = 32)
     @NotNull
     @Column(name = "loan_type", nullable = false, length = 32)
+    @Enumerated(EnumType.STRING)
     private LoanType loanType;
 
     @NotNull
@@ -57,9 +57,9 @@ public class LoanEntity extends BaseEntity {
     @Column(name = "loan_term_frequency", nullable = false)
     private Integer loanTermFrequency;
 
-    @Size(max = 32)
     @NotNull
     @Column(name = "loan_term_frequency_type", nullable = false, length = 32)
+    @Enumerated(EnumType.STRING)
     private FrequencyType loanTermFrequencyType;
 
     @NotNull
@@ -70,36 +70,36 @@ public class LoanEntity extends BaseEntity {
     @Column(name = "repayment_every", nullable = false)
     private Integer repaymentEvery;
 
-    @Size(max = 32)
     @NotNull
     @Column(name = "repayment_frequency_type", nullable = false, length = 32)
+    @Enumerated(EnumType.STRING)
     private FrequencyType repaymentFrequencyType;
 
-    @Size(max = 32)
     @Column(name = "repayment_frequency_nth_day_type", length = 32)
+    @Enumerated(EnumType.STRING)
     private FrequencyNthDayType repaymentFrequencyNthDayType;
 
-    @Size(max = 32)
     @Column(name = "repayment_frequency_day_of_week_type", length = 32)
+    @Enumerated(EnumType.STRING)
     private FrequencyDayOfWeekType repaymentFrequencyDayOfWeekType;
 
-    @Size(max = 32)
     @NotNull
     @Column(name = "interest_type", nullable = false, length = 32)
+    @Enumerated(EnumType.STRING)
     private InterestType interestType;
 
-    @Size(max = 64)
     @Column(name = "interest_calculation_period_type", length = 64)
+    @Enumerated(EnumType.STRING)
     private InterestCalculationPeriodType interestCalculationPeriodType;
 
-    @Size(max = 32)
     @NotNull
     @Column(name = "amortization_type", nullable = false, length = 32)
+    @Enumerated(EnumType.STRING)
     private AmortizationType amortizationType;
 
-    @Size(max = 128)
     @NotNull
     @Column(name = "transaction_processing_strategy_id", nullable = false, length = 128)
+    @Enumerated(EnumType.STRING)
     private TransactionProcessingStrategyId transactionProcessingStrategyId;
 
     @NotNull
@@ -157,9 +157,9 @@ public class LoanEntity extends BaseEntity {
     @Column(name = "create_standing_instruction_at_disbursement", nullable = false)
     private Boolean createStandingInstructionAtDisbursement = false;
 
-    @Size(max = 64)
     @NotNull
     @Column(name = "status")
+    @Enumerated(EnumType.STRING)
     private LoanStatus status;
 
     @Column(name = "disbursement_date")

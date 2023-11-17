@@ -1,10 +1,9 @@
 package com.lipalater.loan.app.organisation.executor.query;
 
-import com.lipalater.loan.domain.loan.model.Product;
-import com.lipalater.loan.domain.organisation.handler.RoleService;
 import com.lipalater.loan.domain.organisation.model.Role;
-import com.lipalater.loan.dto.organization.RoleDTO;
-import com.lipalater.loan.dto.organization.RoleListQry;
+import com.lipalater.loan.domain.organisation.repository.RoleRepository;
+import com.lipalater.loan.dto.organization.role.RoleDTO;
+import com.lipalater.loan.dto.organization.role.RoleListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastracture.organisation.mapper.RoleMapper;
@@ -15,17 +14,16 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class RoleQueryExecutor {
 
-    private final RoleService roleService;
+    private final RoleRepository roleRepository;
 
     private final RoleMapper roleMapper;
 
     public SingleResponse<RoleDTO> execute(Integer id) {
-        Role role = roleService.findById(id);
-        return SingleResponse.of(roleMapper.toDTO(role));
+        return SingleResponse.of(roleMapper.toDTO(roleRepository.find(id).orElse(null)));
     }
 
     public PageResponse<RoleDTO> list(RoleListQry roleListQry) {
-        PageResponse<Role> pageResponse = roleService.findAll(roleListQry);
+        PageResponse<Role> pageResponse = roleRepository.findAll(roleListQry);
         return PageResponse.of(roleMapper.toDTOList(pageResponse.getData()), pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
     }
 }

@@ -55,5 +55,4 @@ public class User extends BaseModel implements Entity<User,Integer>, Serializabl
     public boolean isAccountNonLocked(){
         return !status.equals(UserStatus.LOCKED);
     }
-
 }
