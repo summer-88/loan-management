@@ -8,7 +8,10 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@main
-
+      - name: Google Java Format
+        uses: axel-op/googlejavaformat-action@v3
+        with:
+          args: "--replace"
       - name: Trigger Jenkins Deployment Loan Management
         env:
           JENKINS_BUILD_TOKEN: ${{ secrets.JENKINS_BUILD_TOKEN }}
