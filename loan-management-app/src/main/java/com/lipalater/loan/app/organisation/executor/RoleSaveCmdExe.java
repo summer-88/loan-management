@@ -4,9 +4,7 @@ import com.lipalater.loan.app.DataValidator;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.organisation.model.Role;
 import com.lipalater.loan.domain.organisation.repository.RoleRepository;
-import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.role.RoleSaveCmd;
-import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastracture.organisation.mapper.RoleMapper;
 import io.vavr.control.Either;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +18,7 @@ public class RoleSaveCmdExe {
 
     private final RoleMapper roleMapper;
 
-    public SingleResponse<Result> execute(RoleSaveCmd roleSaveCmd) {
+    public Role execute(RoleSaveCmd roleSaveCmd) {
         DataValidator dataValidator = DataValidator
                 .forData(roleSaveCmd)
                 .addValidator(p -> {
@@ -49,6 +47,6 @@ public class RoleSaveCmdExe {
 
         Assert.isTrue(dataValidator.validateData(), dataValidator.getErrorMessage());
 
-        return SingleResponse.of(Result.builder().resourceId(roleRepository.save(roleMapper.cmdToDomain(roleSaveCmd)).getId()).build());
+        return roleRepository.save(roleMapper.cmdToDomain(roleSaveCmd));
     }
 }

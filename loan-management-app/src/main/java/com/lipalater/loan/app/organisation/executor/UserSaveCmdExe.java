@@ -65,4 +65,12 @@ public class UserSaveCmdExe {
 
         return userRepository.save(userMapper.cmdToDomain(userSaveCmd));
     }
+
+    public User resetExecute(Integer id, String newPassword) {
+        User user = userRepository.find(id).orElse(null);
+        Assert.isTrue(user != null, "User does not exist");
+
+        user.setPassword(newPassword);
+        return userRepository.save(user);
+    }
 }

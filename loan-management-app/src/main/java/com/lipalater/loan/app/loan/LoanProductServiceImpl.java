@@ -3,13 +3,14 @@ package com.lipalater.loan.app.loan;
 import com.lipalater.loan.api.LoanProductService;
 import com.lipalater.loan.app.loan.executor.LoanProductQueryExecutor;
 import com.lipalater.loan.app.loan.executor.LoanProductSaveCmdExe;
+import com.lipalater.loan.domain.loan.model.Product;
 import com.lipalater.loan.dto.LoanProductListQry;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.LoanProductDTO;
 import com.lipalater.loan.dto.loan.LoanProductSaveCmd;
-import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.infrastracture.loan.mapper.ProductMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -21,23 +22,26 @@ public class LoanProductServiceImpl implements LoanProductService {
 
     private final LoanProductQueryExecutor loanProductQueryExecutor;
 
+    private final ProductMapper productMapper;
+
     @Override
     public SingleResponse<Result> saveLoanProduct(LoanProductSaveCmd loanProductSaveCmd) {
-        return loanProductSaveCmdExe.execute(loanProductSaveCmd);
+        return SingleResponse.of(Result.builder().resourceId(loanProductSaveCmdExe.execute(loanProductSaveCmd).getId()).build());
     }
 
     @Override
     public SingleResponse<LoanProductDTO> detail(Integer id) {
-        return loanProductQueryExecutor.execute(id);
+        return SingleResponse.of(productMapper.toDTO(loanProductQueryExecutor.execute(id)));
     }
 
     @Override
     public SingleResponse<Result> changeStatus(Integer id, String status) {
-        return loanProductSaveCmdExe.executeStatus(id, status);
+        return SingleResponse.of(Result.builder().resourceId(loanProductSaveCmdExe.executeStatus(id, status).getId()).build());
     }
 
     @Override
     public PageResponse<LoanProductDTO> list(LoanProductListQry loanProductListQry) {
-        return loanProductQueryExecutor.list(loanProductListQry);
+        PageResponse<Product> pageResponse = loanProductQueryExecutor.list(loanProductListQry);
+        return PageResponse.of(productMapper.toDTOList(pageResponse.getData()), pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
     }
 }

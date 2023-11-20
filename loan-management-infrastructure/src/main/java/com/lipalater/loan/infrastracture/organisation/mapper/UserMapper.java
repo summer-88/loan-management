@@ -21,6 +21,6 @@ public interface UserMapper {
     UserDTO toDTO(User user);
 
     @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.organisation.enums.UserStatus.class, userSaveCmd.getStatus()))")
-    @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(new com.lipalater.loan.domain.organisation.model.Office(), userSaveCmd.getOfficeId()))")
+    @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, userSaveCmd.getOfficeId()))")
     User cmdToDomain(UserSaveCmd userSaveCmd);
 }

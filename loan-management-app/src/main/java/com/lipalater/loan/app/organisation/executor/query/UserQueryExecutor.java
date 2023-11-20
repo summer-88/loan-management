@@ -20,4 +20,8 @@ public class UserQueryExecutor {
     public User getUserByUserName(String userName) {
         return userQueryHandler.findByUserName(userName);
     }
+
+    public User getUserById(Integer id) {
+        return userQueryHandler.findById(id);
+    }
 }

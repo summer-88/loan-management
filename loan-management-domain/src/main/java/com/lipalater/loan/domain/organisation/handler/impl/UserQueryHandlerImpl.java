@@ -21,4 +21,9 @@ public class UserQueryHandlerImpl implements UserQueryHandler {
     public User findByUserName(String userName) {
         return userRepository.findByUserName(userName).orElse(null);
     }
+
+    @Override
+    public User findById(Integer id) {
+        return userRepository.find(id).orElse(null);
+    }
 }

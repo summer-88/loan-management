@@ -4,12 +4,14 @@ import com.lipalater.loan.api.OrganizationRoleService;
 import com.lipalater.loan.app.organisation.executor.RoleDeleteCmdExe;
 import com.lipalater.loan.app.organisation.executor.RoleSaveCmdExe;
 import com.lipalater.loan.app.organisation.executor.query.RoleQueryExecutor;
+import com.lipalater.loan.domain.organisation.model.Role;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.role.RoleDTO;
 import com.lipalater.loan.dto.organization.role.RoleListQry;
 import com.lipalater.loan.dto.organization.role.RoleSaveCmd;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.infrastracture.organisation.mapper.RoleMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -23,23 +25,27 @@ public class OrganisationRoleServiceImpl implements OrganizationRoleService {
 
     private final RoleDeleteCmdExe roleDeleteCmdExe;
 
+    private final RoleMapper roleMapper;
+
     @Override
     public SingleResponse<Result> saveRole(RoleSaveCmd roleSaveCmd) {
-        return roleSaveCmdExe.execute(roleSaveCmd);
+        return SingleResponse.of(Result.builder().resourceId(roleSaveCmdExe.execute(roleSaveCmd).getId()).build());
     }
 
     @Override
     public SingleResponse<RoleDTO> detail(Integer id) {
-        return roleQueryExecutor.execute(id);
+        return SingleResponse.of(roleMapper.toDTO(roleQueryExecutor.execute(id)));
     }
 
     @Override
     public SingleResponse<Result> delete(Integer id) {
-        return roleDeleteCmdExe.execute(id);
+        return SingleResponse.of(Result.builder().resourceId(roleDeleteCmdExe.execute(id)).build());
     }
 
     @Override
     public PageResponse<RoleDTO> list(RoleListQry roleListQry) {
-        return roleQueryExecutor.list(roleListQry);
+        PageResponse<Role> pageResponse = roleQueryExecutor.list(roleListQry);
+
+        return PageResponse.of(roleMapper.toDTOList(pageResponse.getData()), pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
     }
 }

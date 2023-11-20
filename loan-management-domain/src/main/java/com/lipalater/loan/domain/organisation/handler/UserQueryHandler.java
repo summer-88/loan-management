@@ -7,4 +7,6 @@ public interface UserQueryHandler {
     User findByEmail(String email);
 
     User findByUserName(String userName);
+
+    User findById(Integer id);
 }
