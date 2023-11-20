@@ -31,6 +31,14 @@ public class UserSaveCmd extends Command {
     @Size(max = 255)
     private String password;
 
+    @Size(max = 8)
+    @NotBlank
+    private String callingCode;
+
+    @Size(max = 32)
+    @NotBlank
+    private String phoneNumber;
+
     @Min(1)
     @NotNull
     private Integer officeId;

@@ -5,6 +5,10 @@ import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.dto.shared.Response;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+import org.springframework.validation.BindException;
+import org.springframework.validation.BindingResult;
+import org.springframework.validation.FieldError;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -14,12 +18,33 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler({BizException.class})
     public Response handleBizException(BizException e) {
+        log.error("biz error:", e);
         return Response.buildFailure(e.getErrCode(), e.getMessage());
     }
 
     @ExceptionHandler({NotFoundException.class})
     public Response handleNotFoundException(NotFoundException e) {
+        log.error("no found error:", e);
         return Response.buildFailure(e.getErrCode(), e.getMessage());
+    }
+
+    @ExceptionHandler(value= {MethodArgumentNotValidException.class, BindException.class})
+    public Response onParamException(Exception e) {
+        log.error("param error:", e);
+
+        BindingResult bindingResult = null;
+        if (e instanceof MethodArgumentNotValidException mavException) {
+            bindingResult = mavException.getBindingResult();
+        } else if (e instanceof BindException bindException) {
+            bindingResult = bindException.getBindingResult();
+        }
+        StringBuilder sb = new StringBuilder("Parameter verification failure:");
+        for (FieldError fieldError : bindingResult.getFieldErrors()) {
+            sb.append(fieldError.getField()).append("：").append(fieldError.getDefaultMessage()).append(", ");
+        }
+
+        log.error(sb.toString());
+        return Response.buildFailure(HttpStatus.BAD_REQUEST.toString(), sb.toString());
     }
 
     @ExceptionHandler({Exception.class})

@@ -37,6 +37,12 @@ public class User extends BaseModel implements Entity<User,Integer>, Serializabl
     @Size(max = 255)
     private String password;
 
+    @Size(max = 8)
+    private String callingCode;
+
+    @Size(max = 32)
+    private String phoneNumber;
+
     private UserStatus status;
 
     private Office office;

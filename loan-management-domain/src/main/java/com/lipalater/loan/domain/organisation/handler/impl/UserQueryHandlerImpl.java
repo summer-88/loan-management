@@ -3,6 +3,8 @@ package com.lipalater.loan.domain.organisation.handler.impl;
 import com.lipalater.loan.domain.organisation.handler.UserQueryHandler;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
+import com.lipalater.loan.dto.organization.user.UserListQry;
+import com.lipalater.loan.dto.shared.PageResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -25,5 +27,10 @@ public class UserQueryHandlerImpl implements UserQueryHandler {
     @Override
     public User findById(Integer id) {
         return userRepository.find(id).orElse(null);
+    }
+
+    @Override
+    public PageResponse<User> findAll(UserListQry userListQry) {
+        return userRepository.findAll(userListQry);
     }
 }

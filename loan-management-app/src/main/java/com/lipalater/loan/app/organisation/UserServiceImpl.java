@@ -4,10 +4,14 @@ import com.lipalater.loan.api.UserService;
 import com.lipalater.loan.app.organisation.executor.UserDeleteCmdExe;
 import com.lipalater.loan.app.organisation.executor.UserSaveCmdExe;
 import com.lipalater.loan.app.organisation.executor.query.UserQueryExecutor;
+import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.data.StringResult;
 import com.lipalater.loan.dto.data.UserDTO;
+import com.lipalater.loan.dto.organization.user.UserListQry;
 import com.lipalater.loan.dto.organization.user.UserSaveCmd;
+import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastracture.organisation.mapper.UserMapper;
 import lombok.RequiredArgsConstructor;
@@ -50,13 +54,20 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public SingleResponse<Result> delete(Integer id) {
-        return SingleResponse.of(Result.builder().resourceId(userDeleteCmdExe.execute(id)).build());
+    public SingleResponse<StringResult> deleteByIds(String ids) {
+        userDeleteCmdExe.execute(ids);
+        return SingleResponse.of(StringResult.builder().resourceIds(ids).build());
     }
 
     @Override
     public SingleResponse<Result> reset(Integer id, String newPassword) {
         return SingleResponse.of(Result.builder().resourceId(userSaveCmdExe.resetExecute(id, newPassword).getId()).build());
+    }
+
+    @Override
+    public PageResponse<UserDTO> list(UserListQry userListQry) {
+        PageResponse<User> pageResponse = userQueryExecutor.list(userListQry);
+        return PageResponse.of(userMapper.toDTOList(pageResponse.getData()).stream().map(this::setName).toList(), pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
     }
 
     // 由于循环依赖，不能在UserMapper中注入UserIdNameHandler，所以在这里处理

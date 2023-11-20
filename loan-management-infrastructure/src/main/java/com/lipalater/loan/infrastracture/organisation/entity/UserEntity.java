@@ -4,6 +4,7 @@ import com.lipalater.loan.domain.organisation.enums.UserStatus;
 import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
@@ -27,30 +28,40 @@ public class UserEntity extends BaseEntity {
     private Integer id;
 
     @Size(max = 255)
-    @NotNull
+    @NotBlank
     @Column(name = "user_name", nullable = false)
     private String userName;
 
     @Size(max = 255)
-    @NotNull
+    @NotBlank
     @Column(name = "first_name", nullable = false)
     private String firstName;
 
     @Size(max = 255)
-    @NotNull
+    @NotBlank
     @Column(name = "last_name", nullable = false)
     private String lastName;
 
     @Size(max = 255)
     @Email
-    @NotNull
+    @NotBlank
     @Column(name = "email", nullable = false)
     private String email;
 
     @Size(max = 255)
-    @NotNull
+    @NotBlank
     @Column(name = "password", nullable = false)
     private String password;
+
+    @Size(max = 8)
+    @NotBlank
+    @Column(name = "calling_code", nullable = false)
+    private String callingCode;
+
+    @Size(max = 32)
+    @NotBlank
+    @Column(name = "phone_number", nullable = false)
+    private String phoneNumber;
 
     @NotNull
     @Column(name = "status", nullable = false)

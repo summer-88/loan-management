@@ -4,9 +4,12 @@ import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.api.UserService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.data.StringResult;
 import com.lipalater.loan.dto.data.UserDTO;
+import com.lipalater.loan.dto.organization.user.UserListQry;
 import com.lipalater.loan.dto.organization.user.UserSaveCmd;
 import com.lipalater.loan.dto.shared.IdCmd;
+import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
@@ -43,10 +46,10 @@ public class UserController {
         return userService.findUserById(id);
     }
 
-    @DeleteMapping(value = "/delete")
-    @Operation(summary = "deleteUser")
-    public SingleResponse<Result> delete(@RequestParam Integer id) {
-        return userService.delete(id);
+    @DeleteMapping(value = "/deleteByIds")
+    @Operation(summary = "deleteUsers")
+    public SingleResponse<StringResult> deleteByIds(@RequestParam String ids) {
+        return userService.deleteByIds(ids);
     }
 
     @PostMapping(value = "/reset")
@@ -54,5 +57,11 @@ public class UserController {
     public SingleResponse<Result> reset(@RequestBody @Validated IdCmd idCmd) {
         BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
         return userService.reset(idCmd.getId(), encoder.encode(defaultPassword));
+    }
+
+    @GetMapping(value = "/list")
+    @Operation(summary = "getUserList")
+    public PageResponse<UserDTO> list(UserListQry userListQry) {
+        return userService.list(userListQry);
     }
 }
