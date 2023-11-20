@@ -32,15 +32,12 @@ public class ApiVersionRequestCondition implements RequestCondition<ApiVersionRe
     @Override
     public ApiVersionRequestCondition getMatchingCondition(@NonNull HttpServletRequest request) {
         ApiVersionProperties.Type type = apiVersionProperties.getType();
-        String version = null;
-        switch (type) {
-            case HEADER:
-                version = request.getHeader(apiVersionProperties.getHeader());
-                break;
-            case PARAM:
-                version = request.getParameter(apiVersionProperties.getParam());
-                break;
-        }
+        String version;
+        version = switch (type) {
+            case HEADER -> request.getHeader(apiVersionProperties.getHeader());
+            case PARAM -> request.getParameter(apiVersionProperties.getParam());
+            case URI -> null;
+        };
         boolean match = version != null && !version.isEmpty() && version.trim().equals(apiVersion);
         if (match) {
             return this;

@@ -8,10 +8,10 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * 开启多版本API控制
+ * Enable multi-version API control
  *
- * @see ApiVersionProperties 配置属性
- * @see ApiVersionAutoConfiguration 配置类
+ * @see ApiVersionProperties Configuration Properties
+ * @see ApiVersionAutoConfiguration Configuration Class
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)

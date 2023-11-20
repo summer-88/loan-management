@@ -19,7 +19,7 @@ import java.lang.reflect.Method;
 public class VersionedRequestMappingHandlerMapping extends RequestMappingHandlerMapping {
 
     /**
-     * 多版本配置属性
+     * Multi-version configuration properties
      */
     private ApiVersionProperties apiVersionProperties;
 
@@ -46,7 +46,7 @@ public class VersionedRequestMappingHandlerMapping extends RequestMappingHandler
         return new ApiVersionRequestCondition(version, apiVersionProperties);
     }
 
-    //--------------------- 动态注册URI -----------------------//
+    //--------------------- Dynamic registration of URIs -----------------------//
     @Override
     protected RequestMappingInfo getMappingForMethod(@NonNull Method method, @NonNull Class<?> handlerType) {
         RequestMappingInfo info = this.createRequestMapping(method);

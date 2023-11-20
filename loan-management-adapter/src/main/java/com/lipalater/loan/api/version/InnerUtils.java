@@ -11,7 +11,7 @@ class InnerUtils {
     private static final Pattern VERSION_NUMBER_PATTERN = Pattern.compile("^\\d+(\\.\\d+){0,2}$");
 
     /**
-     * 检查版本匹配是否复合(最大三个版本)
+     * Check if version matches are composite (up to three versions)
      */
     public static void checkVersionNumber(String version, Object targetMethodOrType) {
         if (!matchVersionNumber(version)) {
@@ -20,7 +20,7 @@ class InnerUtils {
     }
 
     /**
-     * 判断是否满足最大3个版本号的匹配
+     * Determine if the maximum 3 version number matches are met
      */
     public static boolean matchVersionNumber(String version) {
         return !version.isEmpty() && VERSION_NUMBER_PATTERN.matcher(version).find();

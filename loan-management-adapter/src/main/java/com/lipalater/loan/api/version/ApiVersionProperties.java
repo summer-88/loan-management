@@ -7,7 +7,7 @@ import java.io.Serial;
 import java.io.Serializable;
 
 /**
- * Api-Version配置
+ * Api-Version configure
  */
 @Data
 @ConfigurationProperties(prefix = "api.version")
@@ -17,41 +17,41 @@ public class ApiVersionProperties implements Serializable {
     private static final long serialVersionUID = -768099913679630714L;
 
     /**
-     * 实现多版本的方式
+     * Ways to implement multiple versions
      */
     private Type type = Type.URI;
 
     /**
-     * URI地址前缀, 例如: /api
+     * URI address prefix, for example: /api
      */
     private String uriPrefix;
 
     /**
-     * URI的位置
+     * Location of the URI
      */
     private UriLocation uriLocation = UriLocation.BEGIN;
 
     /**
-     * 版本请求头名
+     * Version Request Header Name
      */
     private String header = "X-API-VERSION";
 
     /**
-     * 版本请求参数名
+     * Version Request Parameter Name
      */
     private String param = "api_version";
 
     public enum Type {
         /**
-         * URI路径
+         * URI path
          */
         URI,
         /**
-         * 请求头
+         * request header
          */
         HEADER,
         /**
-         * 请求参数
+         * request parameter
          */
         PARAM;
     }
