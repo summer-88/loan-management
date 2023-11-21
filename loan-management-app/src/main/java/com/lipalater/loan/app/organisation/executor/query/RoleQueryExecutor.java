@@ -7,6 +7,8 @@ import com.lipalater.loan.dto.shared.PageResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 @RequiredArgsConstructor
 public class RoleQueryExecutor {
@@ -17,7 +19,11 @@ public class RoleQueryExecutor {
         return roleQueryHandler.findById(id);
     }
 
-    public PageResponse<Role> list(RoleListQry roleListQry) {
+    public PageResponse<Role> page(RoleListQry roleListQry) {
         return roleQueryHandler.findAll(roleListQry);
+    }
+
+    public List<Role> list(RoleListQry roleListQry) {
+        return roleQueryHandler.findList(roleListQry);
     }
 }

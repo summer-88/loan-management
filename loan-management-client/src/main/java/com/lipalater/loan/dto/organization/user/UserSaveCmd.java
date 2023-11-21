@@ -45,4 +45,7 @@ public class UserSaveCmd extends Command {
 
     @NotBlank
     private String status;
+
+    @NotBlank
+    private String roleIds;
 }

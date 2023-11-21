@@ -27,7 +27,7 @@ public class UserQueryExecutor {
         return userQueryHandler.findById(id);
     }
 
-    public PageResponse<User> list(UserListQry userListQry) {
+    public PageResponse<User> page(UserListQry userListQry) {
         return userQueryHandler.findAll(userListQry);
     }
 }

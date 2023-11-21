@@ -17,7 +17,7 @@ public class LoanProductQueryExecutor {
         return productQueryHandler.findById(id);
     }
 
-    public PageResponse<Product> list(LoanProductListQry loanProductListQry) {
+    public PageResponse<Product> page(LoanProductListQry loanProductListQry) {
         return productQueryHandler.findAll(loanProductListQry);
     }
 }

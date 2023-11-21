@@ -40,8 +40,8 @@ public class LoanProductServiceImpl implements LoanProductService {
     }
 
     @Override
-    public PageResponse<LoanProductDTO> list(LoanProductListQry loanProductListQry) {
-        PageResponse<Product> pageResponse = loanProductQueryExecutor.list(loanProductListQry);
+    public PageResponse<LoanProductDTO> page(LoanProductListQry loanProductListQry) {
+        PageResponse<Product> pageResponse = loanProductQueryExecutor.page(loanProductListQry);
         return PageResponse.of(productMapper.toDTOList(pageResponse.getData()), pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
     }
 }

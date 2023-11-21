@@ -9,6 +9,7 @@ import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.role.RoleDTO;
 import com.lipalater.loan.dto.organization.role.RoleListQry;
 import com.lipalater.loan.dto.organization.role.RoleSaveCmd;
+import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastracture.organisation.mapper.RoleMapper;
@@ -43,9 +44,14 @@ public class OrganisationRoleServiceImpl implements OrganizationRoleService {
     }
 
     @Override
-    public PageResponse<RoleDTO> list(RoleListQry roleListQry) {
-        PageResponse<Role> pageResponse = roleQueryExecutor.list(roleListQry);
+    public PageResponse<RoleDTO> page(RoleListQry roleListQry) {
+        PageResponse<Role> pageResponse = roleQueryExecutor.page(roleListQry);
 
         return PageResponse.of(roleMapper.toDTOList(pageResponse.getData()), pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
+    }
+
+    @Override
+    public MultiResponse<RoleDTO> list(RoleListQry roleListQry) {
+        return MultiResponse.of(roleMapper.toDTOList(roleQueryExecutor.list(roleListQry)));
     }
 }

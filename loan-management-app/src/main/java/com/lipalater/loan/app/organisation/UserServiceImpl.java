@@ -8,16 +8,17 @@ import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.data.StringResult;
-import com.lipalater.loan.dto.data.UserDTO;
+import com.lipalater.loan.dto.organization.user.UserDTO;
+import com.lipalater.loan.dto.organization.user.UserDetailDTO;
 import com.lipalater.loan.dto.organization.user.UserListQry;
 import com.lipalater.loan.dto.organization.user.UserSaveCmd;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.infrastracture.organisation.mapper.RoleMapper;
 import com.lipalater.loan.infrastracture.organisation.mapper.UserMapper;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-
-import java.util.Optional;
 
 @RequiredArgsConstructor
 @Service
@@ -33,6 +34,8 @@ public class UserServiceImpl implements UserService {
 
     private final UserDeleteCmdExe userDeleteCmdExe;
 
+    private final RoleMapper roleMapper;
+
     @Override
     public SingleResponse<UserDTO> findUserByUserName(String userName) {
         return SingleResponse.of(setName(userMapper.toDTO(userQueryExecutor.getUserByUserName(userName))));
@@ -44,13 +47,13 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public SingleResponse<UserDTO> findUserById(Integer id) {
-        return SingleResponse.of(setName(userMapper.toDTO(userQueryExecutor.getUserById(id))));
+    public SingleResponse<UserDetailDTO> findUserById(Integer id) {
+        return SingleResponse.of(setName(userMapper.toDetail(userQueryExecutor.getUserById(id))));
     }
 
     @Override
-    public SingleResponse<UserDTO> saveUser(UserSaveCmd userSaveCmd) {
-        return SingleResponse.of(setName(userMapper.toDTO(userSaveCmdExe.execute(userSaveCmd))));
+    public SingleResponse<Result> saveUser(UserSaveCmd userSaveCmd) {
+        return SingleResponse.of(Result.builder().resourceId(userSaveCmdExe.execute(userSaveCmd).getId()).build());
     }
 
     @Override
@@ -65,8 +68,8 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public PageResponse<UserDTO> list(UserListQry userListQry) {
-        PageResponse<User> pageResponse = userQueryExecutor.list(userListQry);
+    public PageResponse<UserDTO> page(UserListQry userListQry) {
+        PageResponse<User> pageResponse = userQueryExecutor.page(userListQry);
         return PageResponse.of(userMapper.toDTOList(pageResponse.getData()).stream().map(this::setName).toList(), pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
     }
 
@@ -75,5 +78,15 @@ public class UserServiceImpl implements UserService {
         userDTO.setCreatedBy(userIdNameHandler.getUserName(Optional.ofNullable(userDTO.getCreatedBy()).map(Integer::parseInt).orElse(null)));
         userDTO.setUpdatedBy(userIdNameHandler.getUserName(Optional.ofNullable(userDTO.getUpdatedBy()).map(Integer::parseInt).orElse(null)));
         return userDTO;
+    }
+
+    private UserDetailDTO setName(UserDetailDTO userDetailDTO) {
+        userDetailDTO.setCreatedBy(userIdNameHandler.getUserName(Optional.ofNullable(userDetailDTO.getCreatedBy()).map(Integer::parseInt).orElse(null)));
+        userDetailDTO.setUpdatedBy(userIdNameHandler.getUserName(Optional.ofNullable(userDetailDTO.getUpdatedBy()).map(Integer::parseInt).orElse(null)));
+        userDetailDTO.getRoles().forEach(r -> {
+            r.setCreatedBy(userIdNameHandler.getUserName(Optional.ofNullable(r.getCreatedBy()).map(Integer::parseInt).orElse(null)));
+            r.setUpdatedBy(userIdNameHandler.getUserName(Optional.ofNullable(r.getUpdatedBy()).map(Integer::parseInt).orElse(null)));
+        });
+        return userDetailDTO;
     }
 }

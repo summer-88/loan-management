@@ -5,7 +5,8 @@ import com.lipalater.loan.api.UserService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.data.StringResult;
-import com.lipalater.loan.dto.data.UserDTO;
+import com.lipalater.loan.dto.organization.user.UserDTO;
+import com.lipalater.loan.dto.organization.user.UserDetailDTO;
 import com.lipalater.loan.dto.organization.user.UserListQry;
 import com.lipalater.loan.dto.organization.user.UserSaveCmd;
 import com.lipalater.loan.dto.shared.IdCmd;
@@ -31,7 +32,7 @@ public class UserController {
 
     @PostMapping(value = "/save")
     @Operation(summary = "saveUser")
-    public SingleResponse<UserDTO> saveUser(@RequestBody @Validated UserSaveCmd userSaveCmd){
+    public SingleResponse<Result> saveUser(@RequestBody @Validated UserSaveCmd userSaveCmd){
         if (userSaveCmd.getId() == null && CharSequenceUtil.isNotBlank(userSaveCmd.getPassword())) {
             BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
             userSaveCmd.setPassword(encoder.encode(userSaveCmd.getPassword()));
@@ -42,7 +43,7 @@ public class UserController {
 
     @GetMapping(value = "/detail")
     @Operation(summary = "getUserDetail")
-    public SingleResponse<UserDTO> detail(@RequestParam Integer id) {
+    public SingleResponse<UserDetailDTO> detail(@RequestParam Integer id) {
         return userService.findUserById(id);
     }
 
@@ -59,9 +60,9 @@ public class UserController {
         return userService.reset(idCmd.getId(), encoder.encode(defaultPassword));
     }
 
-    @GetMapping(value = "/list")
-    @Operation(summary = "getUserList")
-    public PageResponse<UserDTO> list(UserListQry userListQry) {
-        return userService.list(userListQry);
+    @GetMapping(value = "/page")
+    @Operation(summary = "getUserPage")
+    public PageResponse<UserDTO> page(UserListQry userListQry) {
+        return userService.page(userListQry);
     }
 }

@@ -3,10 +3,9 @@ package com.lipalater.loan.domain.organisation.model;
 import com.lipalater.loan.domain.common.enums.CommonStatus;
 import com.lipalater.loan.domain.common.model.BaseModel;
 import com.lipalater.loan.domain.shared.Entity;
-import lombok.Data;
-
 import java.io.Serial;
 import java.io.Serializable;
+import lombok.Data;
 
 @Data
 public class Role extends BaseModel implements Entity<Role,Integer>, Serializable {

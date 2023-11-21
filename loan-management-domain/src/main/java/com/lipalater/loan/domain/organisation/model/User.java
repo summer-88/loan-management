@@ -5,16 +5,12 @@ import com.lipalater.loan.domain.common.model.BaseModel;
 import com.lipalater.loan.domain.organisation.enums.UserStatus;
 import com.lipalater.loan.domain.shared.Entity;
 import jakarta.validation.constraints.Size;
-import lombok.Getter;
-import lombok.Setter;
-import lombok.ToString;
-
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.List;
+import lombok.Data;
 
-@Getter
-@Setter
-@ToString
+@Data
 public class User extends BaseModel implements Entity<User,Integer>, Serializable {
 
     @Serial
@@ -48,6 +44,8 @@ public class User extends BaseModel implements Entity<User,Integer>, Serializabl
     private Office office;
 
     private Staff staff;
+
+    private List<Role> roles;
 
     @Override
     public Integer id() {

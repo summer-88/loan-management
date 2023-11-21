@@ -60,6 +60,11 @@ public class RoleRepositoryImpl implements RoleRepository {
         return pageUtils.getPageResponse(page, roleMapper.toDomainList(page.getContent()));
     }
 
+    @Override
+    public List<Role> findList(RoleListQry roleListQry) {
+        return roleMapper.toDomainList(roleJpaRepository.findAll(getConditionSpecification(roleListQry)));
+    }
+
     private Specification<RoleEntity> getConditionSpecification(RoleListQry roleListQry) {
         return (root, query, cb) -> {
             List<Predicate> predicates = new ArrayList<>();

@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.data;
+package com.lipalater.loan.dto.organization.user;
 
 import com.lipalater.loan.dto.shared.DTO;
 import jakarta.validation.constraints.Size;

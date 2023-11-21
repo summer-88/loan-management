@@ -41,6 +41,7 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
+    @Transactional
     public Optional<User> find(Integer id) {
         return userJpaRepository.findById(id).map(userMapper::toDomain);
     }
@@ -53,11 +54,13 @@ public class UserRepositoryImpl implements UserRepository {
     }
 
     @Override
+    @Transactional
     public Optional<User> findByEmail(String email) {
         return userJpaRepository.findByEmailIgnoreCase(email).map(userMapper::toDomain);
     }
 
     @Override
+    @Transactional
     public Optional<User> findByUserName(String userName) {
         return userJpaRepository.findByUserNameIgnoreCase(userName).map(userMapper::toDomain);
     }

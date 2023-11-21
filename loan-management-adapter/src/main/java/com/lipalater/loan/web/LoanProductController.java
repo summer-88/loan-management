@@ -38,9 +38,9 @@ public class LoanProductController {
         return loanProductService.changeStatus(id, status);
     }
 
-    @GetMapping(value = "/list")
-    @Operation(summary = "getProductList")
-    public PageResponse<LoanProductDTO> list(LoanProductListQry loanProductListQry) {
-        return loanProductService.list(loanProductListQry);
+    @GetMapping(value = "/page")
+    @Operation(summary = "getProductPage")
+    public PageResponse<LoanProductDTO> page(LoanProductListQry loanProductListQry) {
+        return loanProductService.page(loanProductListQry);
     }
 }

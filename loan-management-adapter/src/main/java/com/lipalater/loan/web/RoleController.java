@@ -5,7 +5,9 @@ import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.role.RoleDTO;
 import com.lipalater.loan.dto.organization.role.RoleListQry;
+import com.lipalater.loan.dto.organization.role.RoleQry;
 import com.lipalater.loan.dto.organization.role.RoleSaveCmd;
+import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -38,9 +40,15 @@ public class RoleController {
         return organizationRoleService.delete(id);
     }
 
+    @GetMapping(value = "/page")
+    @Operation(summary = "getRolePage")
+    public PageResponse<RoleDTO> page(RoleListQry roleListQry) {
+        return organizationRoleService.page(roleListQry);
+    }
+
     @GetMapping(value = "/list")
     @Operation(summary = "getRoleList")
-    public PageResponse<RoleDTO> list(RoleListQry roleListQry) {
-        return organizationRoleService.list(roleListQry);
+    public MultiResponse<RoleDTO> list(RoleQry roleQry) {
+        return organizationRoleService.list(RoleListQry.builder().status(roleQry.getStatus()).build());
     }
 }

@@ -8,6 +8,8 @@ import com.lipalater.loan.dto.shared.PageResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @RequiredArgsConstructor
 @Service
 public class RoleQueryHandlerImpl implements RoleQueryHandler {
@@ -22,5 +24,10 @@ public class RoleQueryHandlerImpl implements RoleQueryHandler {
     @Override
     public PageResponse<Role> findAll(RoleListQry roleListQry) {
         return roleRepository.findAll(roleListQry);
+    }
+
+    @Override
+    public List<Role> findList(RoleListQry roleListQry) {
+        return roleRepository.findList(roleListQry);
     }
 }

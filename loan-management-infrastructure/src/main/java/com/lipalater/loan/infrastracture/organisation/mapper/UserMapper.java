@@ -1,12 +1,16 @@
 package com.lipalater.loan.infrastracture.organisation.mapper;
 
 import com.lipalater.loan.domain.organisation.model.User;
-import com.lipalater.loan.dto.data.UserDTO;
+import com.lipalater.loan.dto.organization.user.UserDTO;
+import com.lipalater.loan.dto.organization.user.UserDetailDTO;
 import com.lipalater.loan.dto.organization.user.UserSaveCmd;
 import com.lipalater.loan.infrastracture.organisation.entity.UserEntity;
-import org.mapstruct.*;
-
 import java.util.List;
+import org.mapstruct.IterableMapping;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingConstants;
+import org.mapstruct.Named;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface UserMapper {
@@ -22,6 +26,7 @@ public interface UserMapper {
     @Named("toDTO")
     @Mapping(target = "officeId", source = "office.id")
     @Mapping(target = "staffId", source = "staff.id")
+    @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(user.getStatus()))")
     @Mapping(ignore = true, target = "password")
     UserDTO toDTO(User user);
 
@@ -31,4 +36,10 @@ public interface UserMapper {
 
     @IterableMapping(qualifiedByName = "toDTO")
     List<UserDTO> toDTOList(List<User> userList);
+
+    @Mapping(target = "officeId", source = "office.id")
+    @Mapping(target = "staffId", source = "staff.id")
+    @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(user.getStatus()))")
+    @Mapping(ignore = true, target = "password")
+    UserDetailDTO toDetail(User user);
 }
