@@ -7,6 +7,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.jms.annotation.JmsListener;
 import org.springframework.stereotype.Component;
 
+/**
+ * just a demo, can be deleted later
+ */
 @Slf4j
 @Component
 public class MqDemo {
