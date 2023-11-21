@@ -1,5 +1,6 @@
 package com.lipalater.loan.security;
 
+import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,15 +23,16 @@ public class UserModelDetailsService implements UserDetailsService {
 
    @Override
    @Transactional
-   public UserDetails loadUserByUsername(final String login) {
+   public UserDetails loadUserByUsername(final String login) throws UsernameNotFoundException {
       log.debug("Authenticating user '{}'", login);
+      User user;
       if (new EmailValidator().isValid(login, null)) {
-         return userRepository.findByEmail(login)
-                 .map(CustomUser::new)
+         user = userRepository.findByEmail(login)
                  .orElseThrow(() -> new UsernameNotFoundException("User with email " + login + " was not found in the database"));
+      }else {
+          user = userRepository.findByUserName(login)
+                  .orElseThrow(() -> new UsernameNotFoundException("User " + login + " was not found in the database"));
       }
-      return userRepository.findByUserName(login)
-              .map(CustomUser::new)
-              .orElseThrow(() -> new UsernameNotFoundException("User " + login + " was not found in the database"));
+      return new CustomUser(user);
    }
 }

@@ -1,7 +1,7 @@
 package com.lipalater.loan.security.rest.dto;
 
 
-import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,11 +13,11 @@ import lombok.Setter;
 @Setter
 public class LoginDto {
 
-   @NotNull
+   @NotBlank
    @Size(min = 1, max = 50)
    private String username;
 
-   @NotNull
+   @NotBlank
    @Size(min = 4, max = 100)
    private String password;
 
