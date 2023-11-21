@@ -1,6 +1,7 @@
 package com.lipalater.loan.web;
 
 import cn.hutool.core.text.CharSequenceUtil;
+import com.lipalater.loan.activemq.MqDemo;
 import com.lipalater.loan.api.UserService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
@@ -27,6 +28,8 @@ public class UserController {
 
     private final UserService userService;
 
+    private final MqDemo mqDemo;
+
     @Value("${user.default-password}")
     private String defaultPassword;
 
@@ -44,6 +47,8 @@ public class UserController {
     @GetMapping(value = "/detail")
     @Operation(summary = "getUserDetail")
     public SingleResponse<UserDetailDTO> detail(@RequestParam Integer id) {
+        mqDemo.send();
+
         return userService.findUserById(id);
     }
 
