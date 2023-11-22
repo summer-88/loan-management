@@ -24,7 +24,6 @@ public interface UserMapper {
     UserEntity toEntity(User user);
 
     @Named("toDTO")
-    @Mapping(target = "officeId", source = "office.id")
     @Mapping(target = "staffId", source = "staff.id")
     @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(user.getStatus()))")
     UserDTO toDTO(User user);
@@ -36,8 +35,11 @@ public interface UserMapper {
     @IterableMapping(qualifiedByName = "toDTO")
     List<UserDTO> toDTOList(List<User> userList);
 
-    @Mapping(target = "officeId", source = "office.id")
+    @Named("toDetail")
     @Mapping(target = "staffId", source = "staff.id")
     @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(user.getStatus()))")
     UserDetailDTO toDetail(User user);
+
+    @IterableMapping(qualifiedByName = "toDetail")
+    List<UserDetailDTO> toDetailList(List<User> userList);
 }

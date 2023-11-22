@@ -10,4 +10,6 @@ public interface UserRoleRepository extends BaseRepository<UserRole,Integer> {
     List<UserRole> saveAll(List<UserRole> userRoles);
 
     void deleteByUserId(Integer userId);
+
+    boolean existsByRoleId(Integer roleId);
 }

@@ -46,4 +46,9 @@ public class UserRoleRepositoryImpl implements UserRoleRepository {
     public void deleteByUserId(Integer userId) {
         userRoleJpaRepository.deleteByUserId(userId);
     }
+
+    @Override
+    public boolean existsByRoleId(Integer roleId) {
+        return userRoleJpaRepository.existsByRoleId(roleId);
+    }
 }

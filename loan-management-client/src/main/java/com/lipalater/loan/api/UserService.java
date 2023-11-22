@@ -22,5 +22,5 @@ public interface UserService {
 
     SingleResponse<Result> reset(Integer id, String newPassword);
 
-    PageResponse<UserDTO> page(UserListQry userListQry);
+    PageResponse<UserDetailDTO> page(UserListQry userListQry);
 }

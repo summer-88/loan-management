@@ -4,7 +4,6 @@ import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.api.UserService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.organization.user.UserDTO;
 import com.lipalater.loan.dto.organization.user.UserDetailDTO;
 import com.lipalater.loan.dto.organization.user.UserListQry;
 import com.lipalater.loan.dto.organization.user.UserSaveCmd;
@@ -67,7 +66,7 @@ public class UserController {
 
     @GetMapping(value = "/page")
     @Operation(summary = "getUserPage")
-    public PageResponse<UserDTO> page(UserListQry userListQry) {
+    public PageResponse<UserDetailDTO> page(UserListQry userListQry) {
         return userService.page(userListQry);
     }
 }

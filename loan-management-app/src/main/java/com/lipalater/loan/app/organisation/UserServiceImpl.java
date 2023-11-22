@@ -64,9 +64,9 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public PageResponse<UserDTO> page(UserListQry userListQry) {
+    public PageResponse<UserDetailDTO> page(UserListQry userListQry) {
         PageResponse<User> pageResponse = userQueryExecutor.page(userListQry);
-        return PageResponse.of(userMapper.toDTOList(pageResponse.getData()).stream().map(this::setName).toList(), pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
+        return PageResponse.of(userMapper.toDetailList(pageResponse.getData()).stream().map(this::setName).toList(), pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
     }
 
     // 由于循环依赖，不能在UserMapper中注入UserIdNameHandler，所以在这里处理

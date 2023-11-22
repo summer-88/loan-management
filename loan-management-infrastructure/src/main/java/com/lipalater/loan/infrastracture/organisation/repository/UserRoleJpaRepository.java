@@ -6,4 +6,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface UserRoleJpaRepository extends JpaRepository<UserRoleEntity, Integer> {
 
     void deleteByUserId(Integer userId);
+
+    boolean existsByRoleId(Integer roleId);
 }
