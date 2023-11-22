@@ -1,5 +1,7 @@
 package com.lipalater.loan.infrastracture.organisation;
 
+import cn.hutool.core.text.CharSequenceUtil;
+import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.organisation.enums.UserStatus;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
@@ -35,6 +37,9 @@ public class UserRepositoryImpl implements UserRepository {
 
     @Override
     public User save(User user) {
+        if (CharSequenceUtil.isBlank(user.getPassword())) {
+            user.setPassword(userJpaRepository.findById(user.getId()).orElseThrow(() -> ExceptionFactory.notFound("user", user.getId())).getPassword());
+        }
         UserEntity entity = userMapper.toEntity(user);
         entity = userJpaRepository.save(entity);
         return userMapper.toDomain(entity);
@@ -92,15 +97,6 @@ public class UserRepositoryImpl implements UserRepository {
                 } else {
                     predicates.add(cb.and(cb.like(root.get("firstName"), "%" + userListQry.getFullName().split(" ")[0] + "%"),
                             cb.like(root.get("lastName"), "%" + userListQry.getFullName().split(" ")[1] + "%")));
-                }
-            }
-
-            if (StringUtils.hasText(userListQry.getPhoneNumber())) {
-                if (userListQry.getPhoneNumber().split(" ").length == 1) {
-                    predicates.add(cb.equal(root.get("phoneNumber"), userListQry.getPhoneNumber()));
-                } else {
-                    predicates.add(cb.and(cb.equal(root.get("callingCode"), userListQry.getPhoneNumber().split(" ")[0]),
-                            cb.equal(root.get("phoneNumber"), userListQry.getPhoneNumber().split(" ")[1])));
                 }
             }
 

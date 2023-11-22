@@ -21,11 +21,9 @@ public class Office extends BaseModel implements Entity<Office,Integer>,Serializ
 
     private LocalDate openingDate;
 
-    private String hierarchy;
+    private Integer hierarchy;
 
-    private Integer parentId;
-
-    private String parentName;
+    private Office parent;
 
     @Override
     public Integer id() {

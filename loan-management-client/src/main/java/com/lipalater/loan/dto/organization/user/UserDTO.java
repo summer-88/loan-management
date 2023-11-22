@@ -28,12 +28,6 @@ public class UserDTO extends DTO {
     @Size(max = 255)
     private String password;
 
-    @Size(max = 8)
-    private String callingCode;
-
-    @Size(max = 32)
-    private String phoneNumber;
-
     private String status;
 
     private Integer officeId;

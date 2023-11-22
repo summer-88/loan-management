@@ -65,16 +65,6 @@ public class UserEntity extends BaseEntity {
     @Column(name = "password", nullable = false)
     private String password;
 
-    @Size(max = 8)
-    @NotBlank
-    @Column(name = "calling_code", nullable = false)
-    private String callingCode;
-
-    @Size(max = 32)
-    @NotBlank
-    @Column(name = "phone_number", nullable = false)
-    private String phoneNumber;
-
     @NotNull
     @Column(name = "status", nullable = false)
     @Enumerated(EnumType.STRING)

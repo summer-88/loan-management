@@ -30,8 +30,8 @@ public interface UserMapper {
     @Mapping(ignore = true, target = "password")
     UserDTO toDTO(User user);
 
-    @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.organisation.enums.UserStatus.class, userSaveCmd.getStatus()))")
     @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, userSaveCmd.getOfficeId()))")
+    @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.organisation.enums.UserStatus.ACTIVE)")
     User cmdToDomain(UserSaveCmd userSaveCmd);
 
     @IterableMapping(qualifiedByName = "toDTO")

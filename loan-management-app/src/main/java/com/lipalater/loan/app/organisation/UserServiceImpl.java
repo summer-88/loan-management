@@ -14,7 +14,6 @@ import com.lipalater.loan.dto.organization.user.UserListQry;
 import com.lipalater.loan.dto.organization.user.UserSaveCmd;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.infrastracture.organisation.mapper.RoleMapper;
 import com.lipalater.loan.infrastracture.organisation.mapper.UserMapper;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
@@ -33,8 +32,6 @@ public class UserServiceImpl implements UserService {
     private final UserIdNameHandler userIdNameHandler;
 
     private final UserDeleteCmdExe userDeleteCmdExe;
-
-    private final RoleMapper roleMapper;
 
     @Override
     public SingleResponse<UserDTO> findUserByUserName(String userName) {

@@ -1,12 +1,14 @@
 package com.lipalater.loan.dto.organization.user;
 
 import com.lipalater.loan.dto.shared.Command;
-import jakarta.validation.constraints.*;
-import lombok.Getter;
-import lombok.Setter;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import lombok.Data;
 
-@Getter
-@Setter
+@Data
 public class UserSaveCmd extends Command {
 
     private Integer id;
@@ -31,20 +33,9 @@ public class UserSaveCmd extends Command {
     @Size(max = 255)
     private String password;
 
-    @Size(max = 8)
-    @NotBlank
-    private String callingCode;
-
-    @Size(max = 32)
-    @NotBlank
-    private String phoneNumber;
-
     @Min(1)
     @NotNull
     private Integer officeId;
-
-    @NotBlank
-    private String status;
 
     @NotBlank
     private String roleIds;

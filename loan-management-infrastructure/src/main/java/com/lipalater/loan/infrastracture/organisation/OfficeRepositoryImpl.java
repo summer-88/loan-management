@@ -6,10 +6,9 @@ import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
 import com.lipalater.loan.infrastracture.organisation.entity.OfficeEntity;
 import com.lipalater.loan.infrastracture.organisation.mapper.OfficeMapper;
 import com.lipalater.loan.infrastracture.organisation.repository.OfficeJpaRepository;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
-
-import java.util.Optional;
 
 @RequiredArgsConstructor
 @Repository
@@ -21,10 +20,13 @@ public class OfficeRepositoryImpl implements OfficeRepository {
 
     @Override
     public Office save(Office office) {
-        OfficeEntity parentOffice = officeJpaRepository.findById(office.getParentId())
-                .orElseThrow(() -> ExceptionFactory.notFound("Office", office.getParentId()));
+        if (office.getParent() != null && office.getParent().getId() != null) {
+            OfficeEntity officeEntity = officeJpaRepository.findById(office.getParent().getId()).orElseThrow(() -> ExceptionFactory.notFound("Office", office.getParent().getId()));
+            office.setHierarchy(officeEntity.getHierarchy() + 1);
+        } else {
+            office.setHierarchy(1);
+        }
         OfficeEntity entity = officeMapper.toEntity(office);
-        entity.setParent(parentOffice);
         entity = officeJpaRepository.save(entity);
         return officeMapper.toDomain(entity);
     }
@@ -39,5 +41,10 @@ public class OfficeRepositoryImpl implements OfficeRepository {
         officeJpaRepository.deleteById(id);
 
         return id;
+    }
+
+    @Override
+    public Optional<Office> findByName(String name) {
+        return officeJpaRepository.findByNameIgnoreCase(name).map(officeMapper::toDomain);
     }
 }

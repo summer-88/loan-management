@@ -39,7 +39,7 @@ public class UserController {
     @PostMapping(value = "/save")
     @Operation(summary = "saveUser")
     public SingleResponse<Result> saveUser(@RequestBody @Validated UserSaveCmd userSaveCmd){
-        if (userSaveCmd.getId() == null && CharSequenceUtil.isNotBlank(userSaveCmd.getPassword())) {
+        if (CharSequenceUtil.isNotBlank(userSaveCmd.getPassword())) {
             BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
             userSaveCmd.setPassword(encoder.encode(userSaveCmd.getPassword()));
         }
