@@ -1,5 +1,6 @@
 package com.lipalater.loan.app.organisation;
 
+import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.api.UserService;
 import com.lipalater.loan.app.organisation.executor.UserDeleteCmdExe;
 import com.lipalater.loan.app.organisation.executor.UserSaveCmdExe;
@@ -7,7 +8,6 @@ import com.lipalater.loan.app.organisation.executor.query.UserQueryExecutor;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.data.StringResult;
 import com.lipalater.loan.dto.organization.user.UserDTO;
 import com.lipalater.loan.dto.organization.user.UserDetailDTO;
 import com.lipalater.loan.dto.organization.user.UserListQry;
@@ -54,9 +54,8 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public SingleResponse<StringResult> deleteByIds(String ids) {
-        userDeleteCmdExe.execute(ids);
-        return SingleResponse.of(StringResult.builder().resourceIds(ids).build());
+    public SingleResponse<Result> deleteById(Integer id) {
+        return SingleResponse.of(Result.builder().resourceId(userDeleteCmdExe.execute(id)).build());
     }
 
     @Override
@@ -83,6 +82,7 @@ public class UserServiceImpl implements UserService {
         userDetailDTO.getRoles().forEach(r -> {
             r.setCreatedBy(userIdNameHandler.getUserName(Optional.ofNullable(r.getCreatedBy()).map(Integer::parseInt).orElse(null)));
             r.setUpdatedBy(userIdNameHandler.getUserName(Optional.ofNullable(r.getUpdatedBy()).map(Integer::parseInt).orElse(null)));
+            r.setStatus(CharSequenceUtil.upperFirst(r.getStatus().toLowerCase()));
         });
         return userDetailDTO;
     }

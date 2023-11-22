@@ -1,6 +1,6 @@
 package com.lipalater.loan.domain.common.enums;
 
 public enum CommonStatus {
-    NORMAL,
+    ACTIVE,
     INACTIVE
 }

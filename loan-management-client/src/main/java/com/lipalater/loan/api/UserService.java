@@ -1,7 +1,6 @@
 package com.lipalater.loan.api;
 
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.data.StringResult;
 import com.lipalater.loan.dto.organization.user.UserDTO;
 import com.lipalater.loan.dto.organization.user.UserDetailDTO;
 import com.lipalater.loan.dto.organization.user.UserListQry;
@@ -19,7 +18,7 @@ public interface UserService {
 
     SingleResponse<Result> saveUser(UserSaveCmd userAddCmd);
 
-    SingleResponse<StringResult> deleteByIds(String ids);
+    SingleResponse<Result> deleteById(Integer id);
 
     SingleResponse<Result> reset(Integer id, String newPassword);
 

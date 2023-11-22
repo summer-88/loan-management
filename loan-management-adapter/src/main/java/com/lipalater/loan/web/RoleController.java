@@ -12,6 +12,7 @@ import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 @RequestMapping(value = "/role")
@@ -24,7 +25,7 @@ public class RoleController {
 
     @PostMapping(value = "/save")
     @Operation(summary = "saveRoleInfo")
-    public SingleResponse<Result> saveRole(@RequestBody RoleSaveCmd roleSaveCmd){
+    public SingleResponse<Result> saveRole(@RequestBody @Validated RoleSaveCmd roleSaveCmd){
         return organizationRoleService.saveRole(roleSaveCmd);
     }
 

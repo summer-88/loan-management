@@ -25,9 +25,6 @@ public class UserDTO extends DTO {
     @Size(max = 255)
     private String email;
 
-    @Size(max = 255)
-    private String password;
-
     private String status;
 
     private Integer officeId;

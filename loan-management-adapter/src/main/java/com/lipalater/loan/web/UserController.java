@@ -4,7 +4,6 @@ import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.api.UserService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.data.StringResult;
 import com.lipalater.loan.dto.organization.user.UserDTO;
 import com.lipalater.loan.dto.organization.user.UserDetailDTO;
 import com.lipalater.loan.dto.organization.user.UserListQry;
@@ -53,10 +52,10 @@ public class UserController {
         return userService.findUserById(id);
     }
 
-    @DeleteMapping(value = "/deleteByIds")
-    @Operation(summary = "deleteUsers")
-    public SingleResponse<StringResult> deleteByIds(@RequestParam String ids) {
-        return userService.deleteByIds(ids);
+    @DeleteMapping(value = "/deleteById")
+    @Operation(summary = "deleteUser")
+    public SingleResponse<Result> deleteById(@RequestParam Integer id) {
+        return userService.deleteById(id);
     }
 
     @PostMapping(value = "/reset")

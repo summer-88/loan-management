@@ -27,7 +27,6 @@ public interface UserMapper {
     @Mapping(target = "officeId", source = "office.id")
     @Mapping(target = "staffId", source = "staff.id")
     @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(user.getStatus()))")
-    @Mapping(ignore = true, target = "password")
     UserDTO toDTO(User user);
 
     @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, userSaveCmd.getOfficeId()))")
@@ -40,6 +39,5 @@ public interface UserMapper {
     @Mapping(target = "officeId", source = "office.id")
     @Mapping(target = "staffId", source = "staff.id")
     @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(user.getStatus()))")
-    @Mapping(ignore = true, target = "password")
     UserDetailDTO toDetail(User user);
 }

@@ -14,7 +14,6 @@ import org.mapstruct.Named;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
 public abstract class RoleMapper extends BaseMapper<Role, RoleDTO, RoleEntity> {
 
-    @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.common.enums.CommonStatus.class, roleSaveCmd.getStatus()))")
     public abstract Role cmdToDomain(RoleSaveCmd roleSaveCmd);
 
     @Override

@@ -19,9 +19,7 @@ public class Role extends BaseModel implements Entity<Role,Integer>, Serializabl
 
     private String description;
 
-    private Integer sort;
-
-    private CommonStatus status;
+    private CommonStatus status = CommonStatus.ACTIVE;
 
     @Override
     public Integer id() {

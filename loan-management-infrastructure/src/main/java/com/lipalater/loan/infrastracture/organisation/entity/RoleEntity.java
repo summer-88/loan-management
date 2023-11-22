@@ -11,6 +11,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
@@ -38,16 +39,14 @@ public class RoleEntity extends BaseEntity {
     private Integer id;
 
     @Size(max = 255)
-    @NotNull
+    @NotBlank
     @Column(name = "name")
     private String name;
 
     @Size(max = 255)
+    @NotBlank
     @Column(name = "description")
     private String description;
-
-    @Column(name = "sort")
-    private Integer sort;
 
     @NotNull
     @Column(name = "status", nullable = false, length = 32)

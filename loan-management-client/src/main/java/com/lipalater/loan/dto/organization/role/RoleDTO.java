@@ -12,7 +12,5 @@ public class RoleDTO extends DTO {
 
     private String description;
 
-    private Integer sort;
-
     private String status;
 }
