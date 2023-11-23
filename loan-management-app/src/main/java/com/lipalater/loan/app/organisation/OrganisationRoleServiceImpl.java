@@ -7,7 +7,9 @@ import com.lipalater.loan.app.organisation.executor.query.RoleQueryExecutor;
 import com.lipalater.loan.domain.organisation.model.Role;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.role.RoleDTO;
+import com.lipalater.loan.dto.organization.role.RoleDetailDTO;
 import com.lipalater.loan.dto.organization.role.RoleListQry;
+import com.lipalater.loan.dto.organization.role.RolePermissionSaveCmd;
 import com.lipalater.loan.dto.organization.role.RoleSaveCmd;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
@@ -34,8 +36,8 @@ public class OrganisationRoleServiceImpl implements OrganizationRoleService {
     }
 
     @Override
-    public SingleResponse<RoleDTO> detail(Integer id) {
-        return SingleResponse.of(roleMapper.toDTO(roleQueryExecutor.execute(id)));
+    public SingleResponse<RoleDetailDTO> detail(Integer id) {
+        return SingleResponse.of(roleMapper.toDetail(roleQueryExecutor.execute(id)));
     }
 
     @Override
@@ -53,5 +55,10 @@ public class OrganisationRoleServiceImpl implements OrganizationRoleService {
     @Override
     public MultiResponse<RoleDTO> list(RoleListQry roleListQry) {
         return MultiResponse.of(roleMapper.toDTOList(roleQueryExecutor.list(roleListQry)));
+    }
+
+    @Override
+    public SingleResponse<Result> savePermissions(RolePermissionSaveCmd rolePermissionSaveCmd) {
+        return SingleResponse.of(Result.builder().resourceId(roleSaveCmdExe.savePermissions(rolePermissionSaveCmd).getId()).build());
     }
 }

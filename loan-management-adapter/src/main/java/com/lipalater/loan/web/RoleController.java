@@ -4,7 +4,9 @@ import com.lipalater.loan.api.OrganizationRoleService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.role.RoleDTO;
+import com.lipalater.loan.dto.organization.role.RoleDetailDTO;
 import com.lipalater.loan.dto.organization.role.RoleListQry;
+import com.lipalater.loan.dto.organization.role.RolePermissionSaveCmd;
 import com.lipalater.loan.dto.organization.role.RoleQry;
 import com.lipalater.loan.dto.organization.role.RoleSaveCmd;
 import com.lipalater.loan.dto.shared.MultiResponse;
@@ -13,9 +15,15 @@ import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
-@RequestMapping(value = "/role")
+@RequestMapping(value = "/config/access/role")
 @RequiredArgsConstructor
 @RestController
 @ApiVersion("1")
@@ -31,7 +39,7 @@ public class RoleController {
 
     @GetMapping(value = "/detail")
     @Operation(summary = "getRoleDetail")
-    public SingleResponse<RoleDTO> detail(@RequestParam Integer id) {
+    public SingleResponse<RoleDetailDTO> detail(@RequestParam Integer id) {
         return organizationRoleService.detail(id);
     }
 
@@ -51,5 +59,11 @@ public class RoleController {
     @Operation(summary = "getRoleList")
     public MultiResponse<RoleDTO> list(RoleQry roleQry) {
         return organizationRoleService.list(RoleListQry.builder().status(roleQry.getStatus()).build());
+    }
+
+    @PostMapping(value = "/setPermissions")
+    @Operation(summary = "setPermissions")
+    public SingleResponse<Result> setPermissions(@RequestBody @Validated RolePermissionSaveCmd rolePermissionSaveCmd){
+        return organizationRoleService.savePermissions(rolePermissionSaveCmd);
     }
 }

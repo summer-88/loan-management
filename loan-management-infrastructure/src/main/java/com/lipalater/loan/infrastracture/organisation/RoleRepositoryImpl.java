@@ -7,25 +7,27 @@ import com.lipalater.loan.domain.shared.BaseEnum;
 import com.lipalater.loan.dto.organization.role.RoleListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastracture.organisation.entity.RoleEntity;
+import com.lipalater.loan.infrastracture.organisation.mapper.PermissionMapper;
 import com.lipalater.loan.infrastracture.organisation.mapper.RoleMapper;
 import com.lipalater.loan.infrastracture.organisation.repository.RoleJpaRepository;
 import com.lipalater.loan.infrastracture.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 import org.springframework.util.StringUtils;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
-
 @RequiredArgsConstructor
 @Repository
 public class RoleRepositoryImpl implements RoleRepository {
 
     private final RoleMapper roleMapper;
+
+    private final PermissionMapper permssionMapper;
 
     private final RoleJpaRepository roleJpaRepository;
 
@@ -40,7 +42,11 @@ public class RoleRepositoryImpl implements RoleRepository {
 
     @Override
     public Optional<Role> find(Integer id) {
-        return roleJpaRepository.findById(id).map(roleMapper::toDomain);
+        return roleJpaRepository.findById(id).map(r -> {
+            Role role = roleMapper.toDomain(r);
+            role.setPermissions(permssionMapper.toDomainList(r.getPermissions()));
+            return role;
+        });
     }
 
     @Override

@@ -1,9 +1,18 @@
 package com.lipalater.loan.infrastracture.organisation.entity;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -22,18 +31,40 @@ public class PermissionEntity {
     @Column(name = "id")
     private Integer id;
 
-    @Column(name = "grouping")
-    private String grouping;
-
     @Column(name = "code")
     private String code;
 
-    @Column(name = "entity_name")
-    private String entityName;
+    @Size(max = 255)
+    @NotNull
+    @Column(name = "name", nullable = false)
+    private String name;
 
-    @Column(name = "action_name")
-    private String actionName;
+    @Size(max = 32)
+    @NotNull
+    @Column(name = "type", nullable = false, length = 32)
+    private String type;
 
-    @Column(name = "selected")
-    private Boolean selected;
+    @Size(max = 255)
+    @Column(name = "url")
+    private String url;
+
+    @Column(name = "sort")
+    private Integer sort;
+
+    @NotNull
+    @Column(name = "level", nullable = false)
+    private Integer level;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "parent_id")
+    @ToString.Exclude
+    private PermissionEntity parent;
+
+    @OneToMany(mappedBy = "parent", cascade = CascadeType.ALL)
+    @ToString.Exclude
+    private List<PermissionEntity> children;
+
+    @ManyToMany(mappedBy = "permissions")
+    @ToString.Exclude
+    private List<RoleEntity> roles;
 }

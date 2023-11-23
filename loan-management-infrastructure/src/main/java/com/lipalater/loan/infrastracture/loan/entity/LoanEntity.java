@@ -10,16 +10,13 @@ import com.lipalater.loan.domain.loan.enums.LoanStatus;
 import com.lipalater.loan.domain.loan.enums.LoanType;
 import com.lipalater.loan.domain.loan.enums.TransactionProcessingStrategyId;
 import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -27,9 +24,6 @@ import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -191,11 +185,11 @@ public class LoanEntity extends BaseEntity {
   @Column(name = "disbursement_date")
   private LocalDate disbursementDate;
 
-  @ToString.Exclude
-  @OneToMany(mappedBy = "loan_id", cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
-  private List<LoanChargeEntity> loanChargeList;
-
-  @OneToMany(mappedBy = "loanEntity", orphanRemoval = true)
-  private Set<LoanChargeEntity> loanChargeEntities = new LinkedHashSet<>();
+//  @ToString.Exclude
+//  @OneToMany(mappedBy = "loan_id", cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
+//  private List<LoanChargeEntity> loanChargeList;
+//
+//  @OneToMany(mappedBy = "loanEntity", orphanRemoval = true)
+//  private Set<LoanChargeEntity> loanChargeEntities = new LinkedHashSet<>();
 
 }

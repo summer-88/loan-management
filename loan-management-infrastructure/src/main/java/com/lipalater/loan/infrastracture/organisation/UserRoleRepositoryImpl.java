@@ -38,7 +38,7 @@ public class UserRoleRepositoryImpl implements UserRoleRepository {
     }
 
     @Override
-    public List<UserRole> saveAll(List<UserRole> userRoles) {
+    public List<UserRole> saveRoles(List<UserRole> userRoles) {
         return userRoleMapper.toDomainList(userRoleJpaRepository.saveAll(userRoleMapper.toEntityList(userRoles)));
     }
 

@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface UserRoleRepository extends BaseRepository<UserRole,Integer> {
 
-    List<UserRole> saveAll(List<UserRole> userRoles);
+    List<UserRole> saveRoles(List<UserRole> userRoles);
 
     void deleteByUserId(Integer userId);
 

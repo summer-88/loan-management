@@ -5,6 +5,7 @@ import com.lipalater.loan.domain.common.model.BaseModel;
 import com.lipalater.loan.domain.shared.Entity;
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.List;
 import lombok.Data;
 
 @Data
@@ -20,6 +21,8 @@ public class Role extends BaseModel implements Entity<Role,Integer>, Serializabl
     private String description;
 
     private CommonStatus status = CommonStatus.ACTIVE;
+
+    private List<Permission> permissions;
 
     @Override
     public Integer id() {

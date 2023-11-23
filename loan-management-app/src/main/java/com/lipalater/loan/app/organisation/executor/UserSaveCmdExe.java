@@ -75,7 +75,7 @@ public class UserSaveCmdExe {
 
         userRoleRepository.deleteByUserId(user.getId());
 
-        userRoleRepository.saveAll(Arrays.asList(userSaveCmd.getRoleIds().split(","))
+        userRoleRepository.saveRoles(Arrays.asList(userSaveCmd.getRoleIds().split(","))
                 .stream().map(r -> UserRole.builder().user(IdToModelHandler.handle(User.class, user.getId())).role(IdToModelHandler.handle(
                     Role.class, Integer.parseInt(r))).build()).toList());
 

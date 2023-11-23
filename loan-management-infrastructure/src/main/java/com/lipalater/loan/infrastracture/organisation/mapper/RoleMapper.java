@@ -3,6 +3,7 @@ package com.lipalater.loan.infrastracture.organisation.mapper;
 import com.lipalater.loan.domain.organisation.model.Role;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.organization.role.RoleDTO;
+import com.lipalater.loan.dto.organization.role.RoleDetailDTO;
 import com.lipalater.loan.dto.organization.role.RoleSaveCmd;
 import com.lipalater.loan.infrastracture.common.mapper.BaseMapper;
 import com.lipalater.loan.infrastracture.organisation.entity.RoleEntity;
@@ -20,4 +21,8 @@ public abstract class RoleMapper extends BaseMapper<Role, RoleDTO, RoleEntity> {
     @Named("toDTO")
     @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(role.getStatus()))")
     public abstract RoleDTO toDTO(Role role);
+
+    @Named("toDetail")
+    @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(role.getStatus()))")
+    public abstract RoleDetailDTO toDetail(Role role);
 }
