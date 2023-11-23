@@ -3,6 +3,7 @@ package com.lipalater.loan.infrastracture.loan.entity;
 import com.lipalater.loan.domain.loan.enums.*;
 import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
@@ -28,30 +29,43 @@ public class LoanEntity extends BaseEntity {
     @Column(name = "id", nullable = false)
     private Integer id;
 
+    @Size(max = 64)
+    @Column(name = "account_no", length = 64)
+    private String accountNo;
+
+    @Size(max = 128)
+    @Column(name = "external_id", length = 128)
+    private String externalId;
+
     @NotNull
-    @Column(name = "loan_type", nullable = false, length = 32)
+    @Column(name = "status")
     @Enumerated(EnumType.STRING)
-    private LoanType loanType;
+    private LoanStatus status;
+
+    @Column(name = "client_id")
+    private Integer clientId;
 
     @NotNull
     @Column(name = "product_id", nullable = false)
     private Integer productId;
 
-    @Column(name = "client_id")
-    private Integer clientId;
+    @NotNull
+    @Column(name = "loan_type", nullable = false, length = 32)
+    @Enumerated(EnumType.STRING)
+    private LoanType loanType;
 
-    @Column(name = "group_id")
-    private Integer groupId;
-
-    @Column(name = "calendar_id")
-    private Integer calendarId;
-
-    @Column(name = "sync_disbursement_with_meeting")
-    private Boolean syncDisbursementWithMeeting;
+    @NotBlank
+    @Size(max = 16)
+    @Column(name = "currency_code", nullable = false, length = 16)
+    private String currencyCode;
 
     @NotNull
     @Column(name = "principal", nullable = false, precision = 16, scale = 6)
     private BigDecimal principal;
+
+    @NotNull
+    @Column(name = "approved_principal", nullable = false, precision = 16, scale = 6)
+    private BigDecimal approvedPrincipal;
 
     @NotNull
     @Column(name = "loan_term_frequency", nullable = false)
@@ -141,14 +155,6 @@ public class LoanEntity extends BaseEntity {
     @Column(name = "link_account_id")
     private Integer linkAccountId;
 
-    @Size(max = 64)
-    @Column(name = "account_no", length = 64)
-    private String accountNo;
-
-    @Size(max = 128)
-    @Column(name = "external_id", length = 128)
-    private String externalId;
-
     @NotNull
     @Column(name = "allow_partial_period_interest_calculation", nullable = false)
     private Boolean allowPartialPeriodInterestCalculation = false;
@@ -157,10 +163,7 @@ public class LoanEntity extends BaseEntity {
     @Column(name = "create_standing_instruction_at_disbursement", nullable = false)
     private Boolean createStandingInstructionAtDisbursement = false;
 
-    @NotNull
-    @Column(name = "status")
-    @Enumerated(EnumType.STRING)
-    private LoanStatus status;
+
 
     @Column(name = "disbursement_date")
     private LocalDate disbursementDate;

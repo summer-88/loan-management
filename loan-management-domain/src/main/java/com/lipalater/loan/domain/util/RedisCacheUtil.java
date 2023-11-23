@@ -1,588 +1,387 @@
 package com.lipalater.loan.domain.util;
 
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.stereotype.Component;
-import org.springframework.util.CollectionUtils;
-
-import java.util.HashSet;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
-import java.util.stream.Collectors;
+import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.stereotype.Component;
 
+/**
+ * Utility class for managing Redis cache operations.
+ */
 @Component
 public class RedisCacheUtil {
 
+    private final RedisTemplate<String, Object> redisTemplate;
 
     /**
-     * 注入redisTemplate bean
+     * Constructor for RedisCacheUtil.
+     * @param redisTemplate the RedisTemplate to be used for Redis operations.
      */
-    @Autowired
-    private RedisTemplate<String, Object> redisTemplate;
-
-    /**
-     * 指定缓存失效时间
-     *
-     * @param key  键
-     * @param time 时间(秒)
-     * @return
-     */
-    public boolean expire(String key, long time) {
-        try {
-            if (time > 0) {
-                redisTemplate.expire(getKey(key), time, TimeUnit.SECONDS);
-            }
-            return true;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
+    public RedisCacheUtil(RedisTemplate<String, Object> redisTemplate) {
+        this.redisTemplate = redisTemplate;
     }
 
     /**
-     * 根据key获取过期时间
-     *
-     * @param key 键 不能为null
-     * @return 时间(秒) 返回0代表为永久有效
+     * Set a key's time to live in seconds.
+     * @param key the key to set.
+     * @param time the time to live in seconds.
+     * @return true if the timeout was set successfully, false otherwise.
      */
-    public long getExpire(String key) {
+    public boolean expire(String key, Long time) {
+      return Boolean.TRUE.equals(redisTemplate.expire(getKey(key), time, TimeUnit.SECONDS));
+    }
+
+    /**
+     * Get the time to live for a key in seconds.
+     * @param key the key to check.
+     * @return the time to live in seconds, or null if the key does not exist or does not have a timeout.
+     */
+    public Long getExpire(String key) {
         return redisTemplate.getExpire(getKey(key), TimeUnit.SECONDS);
     }
 
     /**
-     * 判断key是否存在
-     *
-     * @param key 键
-     * @return true 存在 false不存在
+     * Check if a key exists in Redis.
+     * @param key the key to check.
+     * @return true if the key exists, false otherwise.
      */
     public boolean hasKey(String key) {
-        try {
-            return redisTemplate.hasKey(getKey(key));
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
+        return Boolean.TRUE.equals(redisTemplate.hasKey(getKey(key)));
     }
 
     /**
-     * 删除缓存
-     *
-     * @param key 可以传一个值 或多个
+     * Delete one or more keys from Redis.
+     * @param key the keys to delete.
      */
-    @SuppressWarnings("unchecked")
     public void del(String... key) {
-        if (key != null && key.length > 0) {
-            if (key.length == 1) {
-                redisTemplate.delete(getKey(key[0]));
-            } else {
-                redisTemplate.delete(((List<String>) CollectionUtils.arrayToList(key)).stream().map(t -> getKey(t)).collect(Collectors.toList()));
-            }
-        }
+        redisTemplate.delete(Arrays.stream(key).map(this::getKey).toList());
     }
-    // ============================String(字符串)=============================
+
+    // ============================String=============================
 
     /**
-     * 普通缓存获取
-     *
-     * @param key 键
-     * @return 值
+     * Get the value of a key.
+     * @param key the key to get.
+     * @return the value of the key, or null if the key does not exist.
      */
     public <T> T get(String key) {
         return key == null ? null : (T) redisTemplate.opsForValue().get(getKey(key));
     }
 
     /**
-     * 普通缓存放入
-     *
-     * @param key   键
-     * @param value 值
-     * @return true成功 false失败
+     * Set the value of a key.
+     * @param key the key to set.
+     * @param value the value to set.
      */
-    public boolean set(String key, Object value) {
-        try {
-            redisTemplate.opsForValue().set(getKey(key), value);
-            return true;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
+    public void set(String key, Object value) {
+        redisTemplate.opsForValue().set(getKey(key), value);
     }
 
     /**
-     * 普通缓存放入并设置时间
-     *
-     * @param key   键
-     * @param value 值
-     * @param time  时间(秒) time要大于0 如果time小于等于0 将设置无限期
-     * @return true成功 false 失败
+     * Set the value and expiration of a key.
+     * @param key the key to set.
+     * @param value the value to set.
+     * @param time the time to live in seconds.
      */
-    public boolean set(String key, Object value, long time) {
-        try {
-            if (time > 0) {
-                redisTemplate.opsForValue().set(getKey(key), value, time, TimeUnit.SECONDS);
-            } else {
-                set(getKey(key), value);
-            }
-            return true;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
+    public void set(String key, Object value, Long time) {
+        redisTemplate.opsForValue().set(getKey(key), value, time, TimeUnit.SECONDS);
     }
 
     /**
-     * 递增
-     *
-     * @param key   键
-     * @param delta 要增加几(大于0)
-     * @return
+     * Increment the integer value of a key by a certain amount.
+     * @param key the key to increment.
+     * @param delta the amount to increment by.
+     * @return the new value of the key.
      */
-    public long incr(String key, long delta) {
-        if (delta < 0) {
-            throw new RuntimeException("递增因子必须大于0");
-        }
+    public Long increment(String key, Long delta) {
         return redisTemplate.opsForValue().increment(getKey(key), delta);
     }
 
-    /**
-     * 递减
-     *
-     * @param key   键
-     * @param delta 要减少几(小于0)
-     * @return
-     */
-    public long decr(String key, long delta) {
-        if (delta < 0) {
-            throw new RuntimeException("递减因子必须大于0");
-        }
-        return redisTemplate.opsForValue().increment(getKey(key), -delta);
-    }
-    // ================================Hash(哈希)=================================
+    // ================================Hash=================================
 
     /**
-     * HashGet
-     *
-     * @param key  键 不能为null
-     * @param item 项 不能为null
-     * @return 值
+     * Get the value of a hash field.
+     * @param key the key of the hash.
+     * @param item the field to get.
+     * @return the value of the field, or null if the field does not exist.
      */
     public Object hget(String key, String item) {
         return redisTemplate.opsForHash().get(getKey(key), item);
     }
 
     /**
-     * 获取hashKey对应的所有键值
-     *
-     * @param key 键
-     * @return 对应的多个键值
+     * Get all the fields and values in a hash.
+     * @param key the key of the hash.
+     * @return a map of fields and their values.
      */
     public Map<Object, Object> hmget(String key) {
         return redisTemplate.opsForHash().entries(getKey(key));
     }
 
     /**
-     * HashSet
-     *
-     * @param key 键
-     * @param map 对应多个键值
-     * @return true 成功 false 失败
+     * Set multiple hash fields to multiple values.
+     * @param key the key of the hash.
+     * @param map the fields and values to set.
      */
-    public boolean hmset(String key, Map<String, Object> map) {
-        try {
-            redisTemplate.opsForHash().putAll(getKey(key), map);
-            return true;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
+    public void hmset(String key, Map<String, Object> map) {
+        redisTemplate.opsForHash().putAll(getKey(key), map);
     }
 
     /**
-     * HashSet 并设置时间
-     *
-     * @param key  键
-     * @param map  对应多个键值
-     * @param time 时间(秒)
-     * @return true成功 false失败
+     * Set multiple hash fields to multiple values and set the expiration of the key.
+     * @param key the key of the hash.
+     * @param map the fields and values to set.
+     * @param time the time to live in seconds.
+     * @return true if the timeout was set successfully, false otherwise.
      */
-    public boolean hmset(String key, Map<String, Object> map, long time) {
-        try {
-            redisTemplate.opsForHash().putAll(getKey(key), map);
-            if (time > 0) {
-                expire(getKey(key), time);
-            }
-            return true;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
+    public boolean hmset(String key, Map<String, Object> map, Long time) {
+        this.hmset(key, map);
+        return this.expire(key, time);
     }
 
     /**
-     * 向一张hash表中放入数据,如果不存在将创建
-     *
-     * @param key   键
-     * @param item  项
-     * @param value 值
-     * @return true 成功 false失败
+     * Set the value of a hash field.
+     * @param key the key of the hash.
+     * @param item the field to set.
+     * @param value the value to set.
      */
-    public boolean hset(String key, String item, Object value) {
-        try {
-            redisTemplate.opsForHash().put(getKey(key), item, value);
-            return true;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
+    public void hset(String key, String item, Object value) {
+        redisTemplate.opsForHash().put(getKey(key), item, value);
     }
 
     /**
-     * 向一张hash表中放入数据,如果不存在将创建
-     *
-     * @param key   键
-     * @param item  项
-     * @param value 值
-     * @param time  时间(秒) 注意:如果已存在的hash表有时间,这里将会替换原有的时间
-     * @return true 成功 false失败
+     * Set the value of a hash field and the expiration of the key.
+     * @param key the key of the hash.
+     * @param item the field to set.
+     * @param value the value to set.
+     * @param time the time to live in seconds.
+     * @return true if the timeout was set successfully, false otherwise.
      */
-    public boolean hset(String key, String item, Object value, long time) {
-        try {
-            redisTemplate.opsForHash().put(getKey(key), item, value);
-            if (time > 0) {
-                expire(getKey(key), time);
-            }
-            return true;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
+    public boolean hset(String key, String item, Object value, Long time) {
+        this.hset(key, item, value);
+        return this.expire(key, time);
     }
 
     /**
-     * 删除hash表中的值
-     *
-     * @param key  键 不能为null
-     * @param item 项 可以使多个 不能为null
+     * Delete one or more hash fields.
+     * @param key the key of the hash.
+     * @param item the fields to delete.
      */
     public void hdel(String key, Object... item) {
         redisTemplate.opsForHash().delete(getKey(key), item);
     }
 
     /**
-     * 判断hash表中是否有该项的值
-     *
-     * @param key  键 不能为null
-     * @param item 项 不能为null
-     * @return true 存在 false不存在
+     * Check if a hash field exists.
+     * @param key the key of the hash.
+     * @param item the field to check.
+     * @return true if the field exists, false otherwise.
      */
     public boolean hHasKey(String key, String item) {
         return redisTemplate.opsForHash().hasKey(getKey(key), item);
     }
 
     /**
-     * hash递增 如果不存在,就会创建一个 并把新增后的值返回
-     *
-     * @param key  键
-     * @param item 项
-     * @param by   要增加几(大于0)
-     * @return
+     * Increment the integer value of a hash field by a certain amount.
+     * @param key the key of the hash.
+     * @param item the field to increment.
+     * @param by the amount to increment by.
+     * @return the new value of the field.
      */
     public double hincr(String key, String item, double by) {
         return redisTemplate.opsForHash().increment(getKey(key), item, by);
     }
 
     /**
-     * hash递减
-     *
-     * @param key  键
-     * @param item 项
-     * @param by   要减少记(小于0)
-     * @return
+     * Decrement the integer value of a hash field by a certain amount.
+     * @param key the key of the hash.
+     * @param item the field to decrement.
+     * @param by the amount to decrement by.
+     * @return the new value of the field.
      */
     public double hdecr(String key, String item, double by) {
         return redisTemplate.opsForHash().increment(getKey(key), item, -by);
     }
-    // ============================Set(集合)=============================
+
+    // ============================Set=============================
 
     /**
-     * 根据key获取Set中的所有值
-     *
-     * @param key 键
-     * @return
+     * Get all the members in a set.
+     * @param key the key of the set.
+     * @return a set of all the members in the set.
      */
     public Set<Object> sGet(String key) {
-        try {
-            return redisTemplate.opsForSet().members(getKey(key));
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
+        return redisTemplate.opsForSet().members(getKey(key));
     }
 
     /**
-     * 根据value从一个set中查询,是否存在
-     *
-     * @param key   键
-     * @param value 值
-     * @return true 存在 false不存在
+     * Check if a member is in a set.
+     * @param key the key of the set.
+     * @param value the member to check.
+     * @return true if the member is in the set, false otherwise.
      */
     public boolean sHasKey(String key, Object value) {
-        try {
-            return redisTemplate.opsForSet().isMember(getKey(key), value);
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
+        return Boolean.TRUE.equals(redisTemplate.opsForSet().isMember(getKey(key), value));
     }
 
     /**
-     * 将数据放入set缓存
-     *
-     * @param key    键
-     * @param values 值 可以是多个
-     * @return 成功个数
+     * Add one or more members to a set.
+     * @param key the key of the set.
+     * @param values the members to add.
+     * @return the number of members that were added to the set, not including all the members already present in the set.
      */
-    public long sSet(String key, Object... values) {
-        try {
-            return redisTemplate.opsForSet().add(getKey(key), values);
-        } catch (Exception e) {
-            e.printStackTrace();
-            return 0;
-        }
+    public Long sSet(String key, Object... values) {
+        return redisTemplate.opsForSet().add(getKey(key), values);
     }
 
     /**
-     * 将set数据放入缓存
-     *
-     * @param key    键
-     * @param time   时间(秒)
-     * @param values 值 可以是多个
-     * @return 成功个数
+     * Add one or more members to a set and set the expiration of the key.
+     * @param key the key of the set.
+     * @param time the time to live in seconds.
+     * @param values the members to add.
+     * @return the number of members that were added to the set, not including all the members already present in the set.
      */
-    public long sSetAndTime(String key, long time, Object... values) {
-        try {
-            Long count = redisTemplate.opsForSet().add(getKey(key), values);
-            if (time > 0) {
-                expire(getKey(key), time);
-            }
-            return count;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return 0;
-        }
+    public Long sSetAndTime(String key, Long time, Object... values) {
+        Long count = this.sSet(key, values);
+        this.expire(key, time);
+        return count;
     }
 
     /**
-     * 获取set缓存的长度
-     *
-     * @param key 键
-     * @return
+     * Get the number of members in a set.
+     * @param key the key of the set.
+     * @return the number of members in the set.
      */
-    public long sGetSetSize(String key) {
-        try {
-            return redisTemplate.opsForSet().size(getKey(key));
-        } catch (Exception e) {
-            e.printStackTrace();
-            return 0;
-        }
+    public Long sGetSetSize(String key) {
+        return redisTemplate.opsForSet().size(getKey(key));
     }
 
     /**
-     * 移除值为value的
-     *
-     * @param key    键
-     * @param values 值 可以是多个
-     * @return 移除的个数
+     * Remove one or more members from a set.
+     * @param key the key of the set.
+     * @param values the members to remove.
+     * @return the number of members that were removed from the set.
      */
-    public long setRemove(String key, Object... values) {
-        try {
-            Long count = redisTemplate.opsForSet().remove(getKey(key), values);
-            return count;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return 0;
-        }
+    public Long setRemove(String key, Object... values) {
+        return redisTemplate.opsForSet().remove(getKey(key), values);
     }
-    // ===============================List(列表)=================================
+
+    // ===============================List=================================
 
     /**
-     * 获取list缓存的内容
-     *
-     * @param key   键
-     * @param start 开始
-     * @param end   结束 0 到 -1代表所有值
-     * @return
+     * Get a range of elements from a list.
+     * @param key the key of the list.
+     * @param start the start index.
+     * @param end the end index.
+     * @return a list of elements in the specified range.
      */
-    public List<Object> lGet(String key, long start, long end) {
-        try {
-            return redisTemplate.opsForList().range(getKey(key), start, end);
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
+    public List<Object> lGet(String key, Long start, Long end) {
+        return redisTemplate.opsForList().range(getKey(key), start, end);
     }
 
     /**
-     * 获取list缓存的长度
-     *
-     * @param key 键
-     * @return
+     * Get the length of a list.
+     * @param key the key of the list.
+     * @return the length of the list.
      */
-    public long lGetListSize(String key) {
-        try {
-            return redisTemplate.opsForList().size(getKey(key));
-        } catch (Exception e) {
-            e.printStackTrace();
-            return 0;
-        }
+    public Long lGetListSize(String key) {
+        return redisTemplate.opsForList().size(getKey(key));
     }
 
     /**
-     * 通过索引 获取list中的值
-     *
-     * @param key   键
-     * @param index 索引 index>=0时， 0 表头，1 第二个元素，依次类推；index<0时，-1，表尾，-2倒数第二个元素，依次类推
-     * @return
+     * Get an element from a list by its index.
+     * @param key the key of the list.
+     * @param index the index of the element.
+     * @return the element at the specified index, or null if the index is out of range.
      */
-    public Object lGetIndex(String key, long index) {
-        try {
-            return redisTemplate.opsForList().index(getKey(key), index);
-        } catch (Exception e) {
-            e.printStackTrace();
-            return null;
-        }
+    public Object lGetIndex(String key, Long index) {
+        return redisTemplate.opsForList().index(getKey(key), index);
     }
 
     /**
-     * 将list放入缓存
-     *
-     * @param key   键
-     * @param value 值
-     * @return
+     * Append an element to a list.
+     * @param key the key of the list.
+     * @param value the element to append.
+     * @return the new length of the list.
      */
-    public boolean lSet(String key, Object value) {
-        try {
-            redisTemplate.opsForList().rightPush(getKey(key), value);
-            return true;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
+    public Long lSet(String key, Object value) {
+        return redisTemplate.opsForList().rightPush(getKey(key), value);
     }
 
     /**
-     * 将list放入缓存
-     *
-     * @param key   键
-     * @param value 值
-     * @param time  时间(秒)
-     * @return
+     * Append an element to a list and set the expiration of the key.
+     * @param key the key of the list.
+     * @param value the element to append.
+     * @param time the time to live in seconds.
+     * @return the new length of the list.
      */
-    public boolean lSet(String key, Object value, long time) {
-        try {
-            redisTemplate.opsForList().rightPush(getKey(key), value);
-            if (time > 0) {
-                expire(getKey(key), time);
-            }
-            return true;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
+    public Long lSet(String key, Object value, Long time) {
+        Long count = this.lSet(key, value, time);
+        this.expire(key, time);
+        return count;
     }
 
     /**
-     * 将list放入缓存
-     *
-     * @param key   键
-     * @param value 值
-     * @return
+     * Append multiple elements to a list.
+     * @param key the key of the list.
+     * @param value the elements to append.
+     * @return the new length of the list.
      */
-    public boolean lSet(String key, List<Object> value) {
-        try {
-            redisTemplate.opsForList().rightPushAll(getKey(key), value);
-            return true;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
+    public Long lSet(String key, List<Object> value) {
+        return redisTemplate.opsForList().rightPushAll(getKey(key), value);
     }
 
     /**
-     * 将list放入缓存
-     *
-     * @param key   键
-     * @param value 值
-     * @param time  时间(秒)
-     * @return
+     * Append multiple elements to a list and set the expiration of the key.
+     * @param key the key of the list.
+     * @param value the elements to append.
+     * @param time the time to live in seconds.
+     * @return the new length of the list.
      */
-    public boolean lSet(String key, List<Object> value, long time) {
-        try {
-            redisTemplate.opsForList().rightPushAll(getKey(key), value);
-            if (time > 0) {
-                expire(getKey(key), time);
-            }
-            return true;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
+    public Long lSet(String key, List<Object> value, Long time) {
+        Long count = this.lSet(key, value);
+        this.expire(key, time);
+        return count;
     }
 
     /**
-     * 根据索引修改list中的某条数据
-     *
-     * @param key   键
-     * @param index 索引
-     * @param value 值
-     * @return
+     * Set the value of an element in a list by its index.
+     * @param key the key of the list.
+     * @param index the index of the element.
+     * @param value the new value.
      */
-    public boolean lUpdateIndex(String key, long index, Object value) {
-        try {
-            redisTemplate.opsForList().set(getKey(key), index, value);
-            return true;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        }
+    public void lUpdateIndex(String key, Long index, Object value) {
+        redisTemplate.opsForList().set(getKey(key), index, value);
     }
 
     /**
-     * 移除N个值为value
-     *
-     * @param key   键
-     * @param count 移除多少个
-     * @param value 值
-     * @return 移除的个数
+     * Remove elements from a list.
+     * @param key the key of the list.
+     * @param count the number of elements to remove.
+     * @param value the element to remove.
+     * @return the number of elements removed.
      */
-    public long lRemove(String key, long count, Object value) {
-        try {
-            Long remove = redisTemplate.opsForList().remove(getKey(key), count, value);
-            return remove;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return 0;
-        }
+    public Long lRemove(String key, Long count, Object value) {
+        return redisTemplate.opsForList().remove(getKey(key), count, value);
     }
 
     /**
-     * 根据正则表达式获取key列表
-     *
-     * @param patternKey 正则表达式
-     * @return 匹配key列表
+     * Get all the keys matching a pattern.
+     * @param patternKey the pattern to match.
+     * @return a set of keys matching the pattern.
      */
     public Set<String> keys(String patternKey) {
-        try {
-            Set<String> keys = redisTemplate.keys(patternKey);
-            return keys;
-        } catch (Exception e) {
-            e.printStackTrace();
-            return new HashSet<>();
-        }
+        return redisTemplate.keys(patternKey);
     }
 
+    /**
+     * Get the actual key to be used for Redis operations.
+     * @param key the original key.
+     * @return the actual key.
+     */
     private String getKey(String key) {
         // TODO 要考虑多租户
         return String.format("%s", key);

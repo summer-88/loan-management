@@ -1,38 +1,23 @@
 package com.lipalater.loan.domain.util;
 
-import cn.hutool.core.text.CharSequenceUtil;
+import com.lipalater.loan.domain.common.constant.CacheName;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Component;
 
+@Slf4j
 @Component
 @RequiredArgsConstructor
 public class UserIdNameHandler {
 
-    private final RedisCacheUtil redisCacheUtil;
+  private final UserRepository userRepository;
 
-    private final UserRepository userRepository;
-
-    public String getUserName(Integer userId) {
-        if (userId == null) {
-            return null;
-        }
-
-        String userName = redisCacheUtil.get(RedisKey.LOGIN + userId);
-
-        if (CharSequenceUtil.isBlank(userName)) {
-            User user = userRepository.find(userId).orElse(null);
-
-            if (user != null) {
-                redisCacheUtil.set(RedisKey.LOGIN + userId, user.getUserName());
-
-                return user.getUserName();
-            }
-
-            return "";
-        } else {
-            return userName;
-        }
-    }
+  @Cacheable(value = CacheName.USER, key = "T(com.lipalater.loan.domain.common.constant.CacheKey).LOGIN + #userId", sync = true)
+  public String getUserName(Integer userId) {
+    log.info("Fetching user name for user id {} from DB", userId);
+    return userRepository.find(userId).map(User::getUserName).orElse(null);
+  }
 }
