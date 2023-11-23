@@ -10,7 +10,7 @@ import com.lipalater.loan.dto.loan.LoanProductDTO;
 import com.lipalater.loan.dto.loan.LoanProductSaveCmd;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.infrastracture.loan.mapper.ProductMapper;
+import com.lipalater.loan.infrastracture.loan.mapper.LoanProductMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -22,7 +22,7 @@ public class LoanProductServiceImpl implements LoanProductService {
 
     private final LoanProductQueryExecutor loanProductQueryExecutor;
 
-    private final ProductMapper productMapper;
+    private final LoanProductMapper loanProductMapper;
 
     @Override
     public SingleResponse<Result> saveLoanProduct(LoanProductSaveCmd loanProductSaveCmd) {
@@ -31,7 +31,7 @@ public class LoanProductServiceImpl implements LoanProductService {
 
     @Override
     public SingleResponse<LoanProductDTO> detail(Integer id) {
-        return SingleResponse.of(productMapper.toDTO(loanProductQueryExecutor.execute(id)));
+        return SingleResponse.of(loanProductMapper.toDTO(loanProductQueryExecutor.execute(id)));
     }
 
     @Override
@@ -42,6 +42,6 @@ public class LoanProductServiceImpl implements LoanProductService {
     @Override
     public PageResponse<LoanProductDTO> page(LoanProductListQry loanProductListQry) {
         PageResponse<Product> pageResponse = loanProductQueryExecutor.page(loanProductListQry);
-        return PageResponse.of(productMapper.toDTOList(pageResponse.getData()), pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
+        return PageResponse.of(loanProductMapper.toDTOList(pageResponse.getData()), pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
     }
 }

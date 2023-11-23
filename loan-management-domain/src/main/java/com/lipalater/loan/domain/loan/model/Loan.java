@@ -1,17 +1,28 @@
 package com.lipalater.loan.domain.loan.model;
 
 import com.lipalater.loan.domain.common.model.BaseModel;
-import com.lipalater.loan.domain.loan.enums.*;
+import com.lipalater.loan.domain.loan.enums.AmortizationType;
+import com.lipalater.loan.domain.loan.enums.FrequencyDayOfWeekType;
+import com.lipalater.loan.domain.loan.enums.FrequencyNthDayType;
+import com.lipalater.loan.domain.loan.enums.FrequencyType;
+import com.lipalater.loan.domain.loan.enums.InterestCalculationPeriodType;
+import com.lipalater.loan.domain.loan.enums.InterestType;
+import com.lipalater.loan.domain.loan.enums.LoanStatus;
+import com.lipalater.loan.domain.loan.enums.LoanType;
+import com.lipalater.loan.domain.loan.enums.TransactionProcessingStrategyId;
 import com.lipalater.loan.domain.shared.Entity;
-import lombok.Data;
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
+@EqualsAndHashCode(callSuper = true)
 public class Loan extends BaseModel implements Entity<Loan,Integer>, Serializable {
 
     @Serial

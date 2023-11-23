@@ -5,14 +5,14 @@ import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.loan.LoanProductDTO;
 import com.lipalater.loan.dto.loan.LoanProductSaveCmd;
 import com.lipalater.loan.infrastracture.common.mapper.BaseMapper;
-import com.lipalater.loan.infrastracture.loan.entity.ProductEntity;
+import com.lipalater.loan.infrastracture.loan.entity.LoanProductEntity;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants;
 import org.mapstruct.Named;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
-public abstract class ProductMapper extends BaseMapper<Product, LoanProductDTO, ProductEntity> {
+public abstract class LoanProductMapper extends BaseMapper<Product, LoanProductDTO, LoanProductEntity> {
     @Mapping(target = "frequencyType" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.loan.enums.FrequencyType.class, loanProductSaveCmd.getFrequencyType()))")
     @Mapping(target = "interestRateFrequencyType" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.loan.enums.FrequencyType.class, loanProductSaveCmd.getInterestRateFrequencyType()))")
     @Mapping(target = "interestType" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.loan.enums.InterestType.class, loanProductSaveCmd.getInterestType()))")
