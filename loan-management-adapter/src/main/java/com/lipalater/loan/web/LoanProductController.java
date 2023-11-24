@@ -20,15 +20,15 @@ public class LoanProductController {
 
     private final LoanProductService loanProductService;
 
-    @PostMapping(value = "/save")
+    @PostMapping(value = "")
     @Operation(summary = "saveProductInfo")
     public SingleResponse<Result> saveProduct(@RequestBody LoanProductSaveCmd loanProductSaveCmd){
         return loanProductService.saveLoanProduct(loanProductSaveCmd);
     }
 
-    @GetMapping(value = "/detail")
+    @GetMapping(value = "/{id}")
     @Operation(summary = "getProductDetail")
-    public SingleResponse<LoanProductDTO> detail(@RequestParam Integer id) {
+    public SingleResponse<LoanProductDTO> detail(@PathVariable Integer id) {
         return loanProductService.detail(id);
     }
 
@@ -38,7 +38,7 @@ public class LoanProductController {
         return loanProductService.changeStatus(id, status);
     }
 
-    @GetMapping(value = "/page")
+    @GetMapping(value = "")
     @Operation(summary = "getProductPage")
     public PageResponse<LoanProductDTO> page(LoanProductListQry loanProductListQry) {
         return loanProductService.page(loanProductListQry);

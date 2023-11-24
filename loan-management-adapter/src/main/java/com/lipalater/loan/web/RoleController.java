@@ -17,10 +17,10 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RequestMapping(value = "/config/access/role")
@@ -31,25 +31,25 @@ public class RoleController {
 
     private final OrganizationRoleService organizationRoleService;
 
-    @PostMapping(value = "/save")
+    @PostMapping(value = "")
     @Operation(summary = "saveRoleInfo")
     public SingleResponse<Result> saveRole(@RequestBody @Validated RoleSaveCmd roleSaveCmd){
         return organizationRoleService.saveRole(roleSaveCmd);
     }
 
-    @GetMapping(value = "/detail")
+    @GetMapping(value = "/{id}")
     @Operation(summary = "getRoleDetail")
-    public SingleResponse<RoleDetailDTO> detail(@RequestParam Integer id) {
+    public SingleResponse<RoleDetailDTO> detail(@PathVariable Integer id) {
         return organizationRoleService.detail(id);
     }
 
-    @DeleteMapping(value = "/delete")
+    @DeleteMapping(value = "/{id}")
     @Operation(summary = "deleteRole")
-    public SingleResponse<Result> delete(@RequestParam Integer id) {
+    public SingleResponse<Result> delete(@PathVariable Integer id) {
         return organizationRoleService.delete(id);
     }
 
-    @GetMapping(value = "/page")
+    @GetMapping(value = "")
     @Operation(summary = "getRolePage")
     public PageResponse<RoleDTO> page(RoleListQry roleListQry) {
         return organizationRoleService.page(roleListQry);

@@ -84,8 +84,6 @@ public class WebSecurityConfig {
                       .requestMatchers("/favicon.ico").permitAll()
                       // All other interfaces must have Authority information, which is set by default to "ROLE_USER" in the UserDetailsImpl object after successful login.
                       //.requestMatchers("/**").hasAnyAuthority("ROLE_USER")
-                      .requestMatchers("/api/person").hasAuthority("ROLE_USER")
-                      .requestMatchers("/api/admin").hasAuthority("ROLE_ADMIN")
                       // Allow arbitrary requests to be accessed by logged in users without checking Authority
                       .anyRequest().authenticated())
               .addFilterBefore(corsFilter, UsernamePasswordAuthenticationFilter.class)

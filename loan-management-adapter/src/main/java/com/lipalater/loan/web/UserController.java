@@ -17,10 +17,10 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 @RequestMapping(value = "/config/access/user")
@@ -34,7 +34,7 @@ public class UserController {
     @Value("${user.default-password}")
     private String defaultPassword;
 
-    @PostMapping(value = "/save")
+    @PostMapping(value = "")
     @Operation(summary = "saveUser")
     public SingleResponse<Result> saveUser(@RequestBody @Validated UserSaveCmd userSaveCmd){
         if (CharSequenceUtil.isNotBlank(userSaveCmd.getPassword())) {
@@ -45,15 +45,15 @@ public class UserController {
         return userService.saveUser(userSaveCmd);
     }
 
-    @GetMapping(value = "/detail")
+    @GetMapping(value = "/{id}")
     @Operation(summary = "getUserDetail")
-    public SingleResponse<UserDetailDTO> detail(@RequestParam Integer id) {
+    public SingleResponse<UserDetailDTO> detail(@PathVariable Integer id) {
         return userService.findUserById(id);
     }
 
-    @DeleteMapping(value = "/deleteById")
+    @DeleteMapping(value = "/{id}")
     @Operation(summary = "deleteUser")
-    public SingleResponse<Result> deleteById(@RequestParam Integer id) {
+    public SingleResponse<Result> deleteById(@PathVariable Integer id) {
         return userService.deleteById(id);
     }
 
@@ -64,7 +64,7 @@ public class UserController {
         return userService.reset(idCmd.getId(), encoder.encode(defaultPassword));
     }
 
-    @GetMapping(value = "/page")
+    @GetMapping(value = "")
     @Operation(summary = "getUserPage")
     public PageResponse<UserDetailDTO> page(UserListQry userListQry) {
         return userService.page(userListQry);

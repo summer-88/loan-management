@@ -21,7 +21,7 @@ public class OfficeController {
 
   private final OfficeService officeService;
 
-  @PostMapping(value = "/save")
+  @PostMapping(value = "")
   @Operation(summary = "saveOffice")
   public SingleResponse<Result> saveOffice(@RequestBody @Validated OfficeSaveCmd officeSaveCmd){
     return officeService.saveOffice(officeSaveCmd);

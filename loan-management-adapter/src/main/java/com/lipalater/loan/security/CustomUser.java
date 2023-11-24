@@ -12,7 +12,6 @@ import lombok.Getter;
 import lombok.ToString;
 import org.springframework.security.core.CredentialsContainer;
 import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 @Getter
@@ -76,8 +75,8 @@ public class CustomUser implements UserDetails, CredentialsContainer {
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         List<GrantedAuthority> grantedAuthorities = new ArrayList<>(1);
-        SimpleGrantedAuthority simpleGrantedAuthority = new SimpleGrantedAuthority("all");
-        grantedAuthorities.add(simpleGrantedAuthority);
+//        SimpleGrantedAuthority simpleGrantedAuthority = new SimpleGrantedAuthority("all");
+//        grantedAuthorities.add(simpleGrantedAuthority);
         return grantedAuthorities;
     }
 
