@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@RequestMapping(value = "/config/access/permission")
+@RequestMapping(value = "/permission")
 @RequiredArgsConstructor
 @RestController
 @ApiVersion("1")
@@ -18,9 +18,9 @@ public class PermissionController {
 
   private final PermissionService permissionService;
 
-  @GetMapping(value = "/all")
+  @GetMapping(value = "/")
   @Operation(summary = "findAll")
-  public MultiResponse<PermissionDTO> all() {
+  public MultiResponse<PermissionDTO> findAll() {
     return permissionService.findAll();
   }
 }

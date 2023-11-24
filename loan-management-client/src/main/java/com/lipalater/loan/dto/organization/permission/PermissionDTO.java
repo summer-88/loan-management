@@ -2,7 +2,6 @@ package com.lipalater.loan.dto.organization.permission;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.util.List;
 import lombok.Data;
 
 @Data
@@ -12,8 +11,6 @@ public class PermissionDTO implements Serializable {
 
     private Integer id;
 
-    private Integer parentId;
-
     private String code;
 
     private String name;
@@ -21,10 +18,4 @@ public class PermissionDTO implements Serializable {
     private String type;
 
     private String url;
-
-    private Integer sort;
-
-    private Integer level;
-
-    private List<PermissionDTO> children;
 }

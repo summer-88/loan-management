@@ -19,11 +19,12 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@RequestMapping(value = "/config/access/user")
+@RequestMapping(value = "/user")
 @RequiredArgsConstructor
 @RestController
 @ApiVersion("1")
@@ -35,8 +36,17 @@ public class UserController {
     private String defaultPassword;
 
     @PostMapping(value = "")
-    @Operation(summary = "saveUser")
-    public SingleResponse<Result> saveUser(@RequestBody @Validated UserSaveCmd userSaveCmd){
+    @Operation(summary = "addUser")
+    public SingleResponse<Result> addUser(@RequestBody @Validated UserSaveCmd userSaveCmd){
+        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+        userSaveCmd.setPassword(encoder.encode(userSaveCmd.getPassword()));
+
+        return userService.saveUser(userSaveCmd);
+    }
+
+    @PutMapping(value = "")
+    @Operation(summary = "editUser")
+    public SingleResponse<Result> editUser(@RequestBody @Validated UserSaveCmd userSaveCmd){
         if (CharSequenceUtil.isNotBlank(userSaveCmd.getPassword())) {
             BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
             userSaveCmd.setPassword(encoder.encode(userSaveCmd.getPassword()));

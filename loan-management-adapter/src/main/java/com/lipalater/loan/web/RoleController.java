@@ -19,11 +19,12 @@ import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@RequestMapping(value = "/config/access/role")
+@RequestMapping(value = "/role")
 @RequiredArgsConstructor
 @RestController
 @ApiVersion("1")
@@ -31,9 +32,21 @@ public class RoleController {
 
     private final OrganizationRoleService organizationRoleService;
 
+    @GetMapping(value = "/list")
+    @Operation(summary = "getRoleList")
+    public MultiResponse<RoleDTO> list(RoleQry roleQry) {
+        return organizationRoleService.list(RoleListQry.builder().status(roleQry.getStatus()).build());
+    }
+
     @PostMapping(value = "")
-    @Operation(summary = "saveRoleInfo")
-    public SingleResponse<Result> saveRole(@RequestBody @Validated RoleSaveCmd roleSaveCmd){
+    @Operation(summary = "addRole")
+    public SingleResponse<Result> addRole(@RequestBody @Validated RoleSaveCmd roleSaveCmd){
+        return organizationRoleService.saveRole(roleSaveCmd);
+    }
+
+    @PutMapping(value = "")
+    @Operation(summary = "editRole")
+    public SingleResponse<Result> editRole(@RequestBody @Validated RoleSaveCmd roleSaveCmd){
         return organizationRoleService.saveRole(roleSaveCmd);
     }
 
@@ -53,12 +66,6 @@ public class RoleController {
     @Operation(summary = "getRolePage")
     public PageResponse<RoleDTO> page(RoleListQry roleListQry) {
         return organizationRoleService.page(roleListQry);
-    }
-
-    @GetMapping(value = "/list")
-    @Operation(summary = "getRoleList")
-    public MultiResponse<RoleDTO> list(RoleQry roleQry) {
-        return organizationRoleService.list(RoleListQry.builder().status(roleQry.getStatus()).build());
     }
 
     @PostMapping(value = "/setPermissions")

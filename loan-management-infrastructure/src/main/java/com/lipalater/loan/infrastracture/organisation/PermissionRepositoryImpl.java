@@ -20,7 +20,7 @@ public class PermissionRepositoryImpl implements PermissionRepository {
 
   @Override
   public List<Permission> findAll() {
-    return permissionMapper.toDomainList(permissionJpaRepository.findByParentIdIsNull());
+    return permissionMapper.toDomainList(permissionJpaRepository.findAll());
   }
 
   @Override
