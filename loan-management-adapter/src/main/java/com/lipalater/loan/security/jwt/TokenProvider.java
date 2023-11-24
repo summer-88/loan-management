@@ -74,12 +74,17 @@ public class TokenProvider implements InitializingBean {
       validity = new Date(now + this.tokenValidityInMilliseconds);
     }
 
-    return Jwts.builder()
-        .subject(authentication.getName())
-        .claim(AUTHORITIES_KEY, authorities)
-        .signWith(key, Jwts.SIG.HS512)
-        .expiration(validity)
-        .compact();
+    Object object = authentication.getPrincipal();
+    if (object instanceof CustomUser customUser) {
+      return Jwts.builder()
+          .subject(customUser.getEmail())
+          .claim(AUTHORITIES_KEY, authorities)
+          .signWith(key, Jwts.SIG.HS512)
+          .expiration(validity)
+          .compact();
+    } else {
+      throw new BizException("wrong principal type");
+    }
   }
 
   public Authentication getAuthentication(String token) {
@@ -89,7 +94,7 @@ public class TokenProvider implements InitializingBean {
         .parseSignedClaims(token)
         .getPayload();
 
-    User user = userRepository.findByUserName(claims.getSubject())
+    User user = userRepository.findByEmail(claims.getSubject())
         .orElseThrow(() -> new BizException("user does not exist"));
     Assert.isTrue(user.getStatus().equals(UserStatus.ACTIVE), "user status is not active");
 
@@ -128,6 +133,7 @@ public class TokenProvider implements InitializingBean {
       log.info("JWT token compact of handler are invalid.");
       log.trace("JWT token compact of handler are invalid trace:", e);
     }
+
     return false;
   }
 }

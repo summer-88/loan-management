@@ -73,8 +73,7 @@ public class CustomUser implements UserDetails, CredentialsContainer {
    */
   @Override
   public Collection<? extends GrantedAuthority> getAuthorities() {
-    List<GrantedAuthority> grantedAuthorities = new ArrayList<>(1);
-    return grantedAuthorities;
+    return new ArrayList<>(1);
   }
 
   /**
