@@ -1,9 +1,11 @@
 package com.lipalater.loan.config;
 
+import com.lipalater.loan.domain.organisation.repository.PermissionRepository;
 import com.lipalater.loan.security.JwtAccessDeniedHandler;
 import com.lipalater.loan.security.JwtAuthenticationEntryPoint;
 import com.lipalater.loan.security.jwt.JWTFilter;
 import com.lipalater.loan.security.jwt.TokenProvider;
+import jakarta.annotation.Resource;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -30,7 +32,8 @@ public class WebSecurityConfig {
    private final CorsFilter corsFilter;
    private final JwtAuthenticationEntryPoint authenticationErrorHandler;
    private final JwtAccessDeniedHandler jwtAccessDeniedHandler;
-
+   @Resource
+   private PermissionRepository permissionRepository;
 
    public WebSecurityConfig(
       TokenProvider tokenProvider,
@@ -45,7 +48,6 @@ public class WebSecurityConfig {
    }
 
    // Configure BCrypt password encoder =====================================================================
-
    @Bean
    public PasswordEncoder passwordEncoder() {
       return new BCryptPasswordEncoder();
@@ -70,22 +72,27 @@ public class WebSecurityConfig {
                       .accessDeniedHandler(jwtAccessDeniedHandler))
               // The front-end and back-end separation is stateless, no need for session anymore, just disable it.
               .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-              .authorizeHttpRequests(authorizeHttpRequests -> authorizeHttpRequests
-                      // Allow all OPTIONS requests
-                      .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                      // Allow direct access to authorised login interfaces
-                      .requestMatchers(HttpMethod.POST, "/v1/authenticate").permitAll()
-                      // Allow anonymous access to SpringMVC's default error address
-                      .requestMatchers("/error").permitAll()
-                      .requestMatchers("/v3/api-docs/**").permitAll()
-                      .requestMatchers("/swagger-ui/**").permitAll()
-                      .requestMatchers("/doc.html").permitAll()
-                      .requestMatchers("/webjars/**").permitAll()
-                      .requestMatchers("/favicon.ico").permitAll()
-                      // All other interfaces must have Authority information, which is set by default to "ROLE_USER" in the UserDetailsImpl object after successful login.
-                      //.requestMatchers("/**").hasAnyAuthority("ROLE_USER")
-                      // Allow arbitrary requests to be accessed by logged in users without checking Authority
-                      .anyRequest().authenticated())
+              .authorizeHttpRequests(authorizeHttpRequests -> {
+                 authorizeHttpRequests
+                     // Allow all OPTIONS requests
+                     .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                     // Allow direct access to authorised login interfaces
+                     .requestMatchers(HttpMethod.POST, "/v1/authenticate").permitAll()
+                     // Allow anonymous access to SpringMVC's default error address
+                     .requestMatchers("/error").permitAll()
+                     .requestMatchers("/v3/api-docs/**").permitAll()
+                     .requestMatchers("/swagger-ui/**").permitAll()
+                     .requestMatchers("/doc.html").permitAll()
+                     .requestMatchers("/webjars/**").permitAll()
+                     .requestMatchers("/favicon.ico").permitAll();
+
+                 permissionRepository.findAll().forEach(permission -> {
+                    authorizeHttpRequests.requestMatchers(HttpMethod.valueOf(permission.getType()), permission.getUrl()).hasAuthority("ROLE_" + permission.getCode());
+                 });
+
+                 // Allow arbitrary requests to be accessed by logged in users without checking Authority
+                 authorizeHttpRequests.anyRequest().authenticated();
+              })
               .addFilterBefore(corsFilter, UsernamePasswordAuthenticationFilter.class)
               .addFilterBefore(new JWTFilter(tokenProvider), UsernamePasswordAuthenticationFilter.class);
 

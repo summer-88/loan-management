@@ -3,6 +3,8 @@ package com.lipalater.loan.infrastracture.organisation.entity;
 import com.lipalater.loan.domain.common.enums.HttpType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -40,9 +42,9 @@ public class PermissionEntity {
     @Column(name = "name", nullable = false)
     private String name;
 
-    @Size(max = 32)
     @NotNull
     @Column(name = "type", nullable = false, length = 32)
+    @Enumerated(EnumType.STRING)
     private HttpType type;
 
     @Size(max = 255)

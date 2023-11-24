@@ -58,7 +58,6 @@ public class CustomUser implements UserDetails, CredentialsContainer {
         this.enabled = user.isEnabled();
     }
 
-
     /**
      *
      */
@@ -75,8 +74,6 @@ public class CustomUser implements UserDetails, CredentialsContainer {
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         List<GrantedAuthority> grantedAuthorities = new ArrayList<>(1);
-//        SimpleGrantedAuthority simpleGrantedAuthority = new SimpleGrantedAuthority("all");
-//        grantedAuthorities.add(simpleGrantedAuthority);
         return grantedAuthorities;
     }
 

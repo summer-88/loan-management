@@ -3,14 +3,25 @@ package com.lipalater.loan.security.jwt;
 
 import com.lipalater.loan.config.JWTProperties;
 import com.lipalater.loan.domain.exception.Assert;
+import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.organisation.enums.UserStatus;
 import com.lipalater.loan.domain.organisation.model.User;
+import com.lipalater.loan.domain.organisation.repository.PermissionRepository;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
 import com.lipalater.loan.security.CustomUser;
-import io.jsonwebtoken.*;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.ExpiredJwtException;
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.MalformedJwtException;
+import io.jsonwebtoken.UnsupportedJwtException;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
 import jakarta.annotation.Resource;
+import java.util.Collection;
+import java.util.Date;
+import java.util.Set;
+import java.util.stream.Collectors;
+import javax.crypto.SecretKey;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -18,12 +29,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Component;
-
-import javax.crypto.SecretKey;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Date;
-import java.util.stream.Collectors;
 
 @Slf4j
 @Component
@@ -39,6 +44,9 @@ public class TokenProvider implements InitializingBean {
 
     @Resource
     private UserRepository userRepository;
+
+    @Resource
+    private PermissionRepository permissionRepository;
 
     public TokenProvider(JWTProperties jwtProperties) {
         this.base64Secret = jwtProperties.getBase64Secret();
@@ -79,22 +87,27 @@ public class TokenProvider implements InitializingBean {
                 .build()
                 .parseSignedClaims(token)
                 .getPayload();
+        
+        User user = userRepository.findByUserName(claims.getSubject()).orElseThrow(() -> new BizException("user does not exist"));
+        Assert.isTrue(user.getStatus().equals(UserStatus.ACTIVE), "user status is not active");
+
+        Set<String> codeSet;
+        if (user.getUserName().equals("admin")) {
+            codeSet = permissionRepository.findAll().stream().map(p -> "ROLE_" + p.getCode())
+                .collect(Collectors.toSet());
+        } else {
+            codeSet = user.getRoles().stream().flatMap(role -> role.getPermissions().stream())
+                .map(p -> "ROLE_" + p.getCode())
+                .collect(Collectors.toSet());
+        }
 
         Collection<? extends GrantedAuthority> authorities =
-                Arrays.stream(claims.get(AUTHORITIES_KEY).toString().split(","))
-                        .map(SimpleGrantedAuthority::new)
-                        .toList();
-
-        User user = userRepository.findByUserName(claims.getSubject()).orElse(null);
-        Assert.isTrue(user != null, "User does not exist now");
-        Assert.isTrue(user.getStatus().equals(UserStatus.ACTIVE), "User status is not active");
-
+            codeSet.stream().map(SimpleGrantedAuthority::new).toList();
 
         CustomUser principal = new CustomUser(user);
 
         return new UsernamePasswordAuthenticationToken(principal, token, authorities);
     }
-
 
     public boolean validateToken(String authToken) {
         try {
