@@ -24,8 +24,9 @@ public class OfficeSaveCmdExe {
     if (officeSaveCmd.getId() == null) {
       dataValidator = DataValidator
           .forData(officeSaveCmd)
-          .addValidator(office -> officeRepository.findByName(office.getName()).isEmpty() ? Either.left(
-              Boolean.TRUE) : Either.right("Name already exists"))
+          .addValidator(
+              office -> officeRepository.findByName(office.getName()).isEmpty() ? Either.left(
+                  Boolean.TRUE) : Either.right("Name already exists"))
       ;
     } else {
       dataValidator = DataValidator

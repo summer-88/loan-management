@@ -7,10 +7,10 @@ import lombok.Data;
 @Data
 public class LoanListByStatusQry extends PageQuery {
 
-    @NotBlank
-    private String stateName;
+  @NotBlank
+  private String stateName;
 
-    private Integer officeId;
+  private Integer officeId;
 
-    private Integer loanOfficerId;
+  private Integer loanOfficerId;
 }

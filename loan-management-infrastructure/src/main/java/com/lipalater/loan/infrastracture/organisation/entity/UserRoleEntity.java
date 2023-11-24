@@ -24,21 +24,21 @@ import org.hibernate.annotations.DynamicUpdate;
 @Table(name = "org_user_role")
 public class UserRoleEntity implements Serializable {
 
-    @Serial
-    private static final long serialVersionUID = -5485323989410023220L;
+  @Serial
+  private static final long serialVersionUID = -5485323989410023220L;
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    private Integer id;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "id", nullable = false)
+  private Integer id;
 
-    @ManyToOne
-    @JoinColumn(name = "user_id")
-    @ToString.Exclude
-    private UserEntity user;
+  @ManyToOne
+  @JoinColumn(name = "user_id")
+  @ToString.Exclude
+  private UserEntity user;
 
-    @ManyToOne
-    @JoinColumn(name = "role_id")
-    @ToString.Exclude
-    private RoleEntity role;
+  @ManyToOne
+  @JoinColumn(name = "role_id")
+  @ToString.Exclude
+  private RoleEntity role;
 }

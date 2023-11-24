@@ -16,40 +16,41 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 @Slf4j
 public class GlobalExceptionHandler {
 
-    @ExceptionHandler({BizException.class})
-    public Response handleBizException(BizException e) {
-        log.error("biz error:", e);
-        return Response.buildFailure(e.getErrCode(), e.getMessage());
+  @ExceptionHandler({BizException.class})
+  public Response handleBizException(BizException e) {
+    log.error("biz error:", e);
+    return Response.buildFailure(e.getErrCode(), e.getMessage());
+  }
+
+  @ExceptionHandler({NotFoundException.class})
+  public Response handleNotFoundException(NotFoundException e) {
+    log.error("no found error:", e);
+    return Response.buildFailure(e.getErrCode(), e.getMessage());
+  }
+
+  @ExceptionHandler(value = {MethodArgumentNotValidException.class, BindException.class})
+  public Response onParamException(Exception e) {
+    log.error("param error:", e);
+
+    BindingResult bindingResult = null;
+    if (e instanceof MethodArgumentNotValidException mavException) {
+      bindingResult = mavException.getBindingResult();
+    } else if (e instanceof BindException bindException) {
+      bindingResult = bindException.getBindingResult();
+    }
+    StringBuilder sb = new StringBuilder("Parameter verification failure:");
+    for (FieldError fieldError : bindingResult.getFieldErrors()) {
+      sb.append(fieldError.getField()).append("：").append(fieldError.getDefaultMessage())
+          .append(", ");
     }
 
-    @ExceptionHandler({NotFoundException.class})
-    public Response handleNotFoundException(NotFoundException e) {
-        log.error("no found error:", e);
-        return Response.buildFailure(e.getErrCode(), e.getMessage());
-    }
+    log.error(sb.toString());
+    return Response.buildFailure(HttpStatus.BAD_REQUEST.toString(), sb.toString());
+  }
 
-    @ExceptionHandler(value= {MethodArgumentNotValidException.class, BindException.class})
-    public Response onParamException(Exception e) {
-        log.error("param error:", e);
-
-        BindingResult bindingResult = null;
-        if (e instanceof MethodArgumentNotValidException mavException) {
-            bindingResult = mavException.getBindingResult();
-        } else if (e instanceof BindException bindException) {
-            bindingResult = bindException.getBindingResult();
-        }
-        StringBuilder sb = new StringBuilder("Parameter verification failure:");
-        for (FieldError fieldError : bindingResult.getFieldErrors()) {
-            sb.append(fieldError.getField()).append("：").append(fieldError.getDefaultMessage()).append(", ");
-        }
-
-        log.error(sb.toString());
-        return Response.buildFailure(HttpStatus.BAD_REQUEST.toString(), sb.toString());
-    }
-
-    @ExceptionHandler({Exception.class})
-    public Response handleException(Exception e) {
-        log.error("internal error:", e);
-        return Response.buildFailure(HttpStatus.INTERNAL_SERVER_ERROR.toString(), "Internal Exception");
-    }
+  @ExceptionHandler({Exception.class})
+  public Response handleException(Exception e) {
+    log.error("internal error:", e);
+    return Response.buildFailure(HttpStatus.INTERNAL_SERVER_ERROR.toString(), "Internal Exception");
+  }
 }

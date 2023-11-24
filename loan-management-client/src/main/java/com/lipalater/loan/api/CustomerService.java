@@ -10,9 +10,9 @@ import com.lipalater.loan.dto.shared.SingleResponse;
 
 public interface CustomerService {
 
-    Response addCustomer(CustomerCreate customerCreate);
+  Response addCustomer(CustomerCreate customerCreate);
 
-    SingleResponse<CustomerDTO> detail(Integer id);
+  SingleResponse<CustomerDTO> detail(Integer id);
 
-    MultiResponse<CustomerDTO> listByName(CustomerListByNameQry customerListByNameQry);
+  MultiResponse<CustomerDTO> listByName(CustomerListByNameQry customerListByNameQry);
 }

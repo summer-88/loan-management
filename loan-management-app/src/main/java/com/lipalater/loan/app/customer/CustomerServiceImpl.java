@@ -19,26 +19,23 @@ import org.springframework.stereotype.Service;
 @Service
 public class CustomerServiceImpl implements CustomerService {
 
-    private final CustomerAddCmdExe customerAddCmdExe;
-    private final CustomerQueryExecutor customerQueryExecutor;
-    private final CustomerListQueryExecutor customerListQueryExecutor;
+  private final CustomerAddCmdExe customerAddCmdExe;
+  private final CustomerQueryExecutor customerQueryExecutor;
+  private final CustomerListQueryExecutor customerListQueryExecutor;
 
-    public Response addCustomer(CustomerCreate customerCreate) {
+  public Response addCustomer(CustomerCreate customerCreate) {
 
+    return null;
+  }
 
+  @Override
+  public SingleResponse<CustomerDTO> detail(Integer id) {
+    return customerQueryExecutor.execute(id);
+  }
 
-
-        return null;
-    }
-
-    @Override
-    public SingleResponse<CustomerDTO> detail(Integer id) {
-        return customerQueryExecutor.execute(id);
-    }
-
-    @Override
-    public MultiResponse<CustomerDTO> listByName(CustomerListByNameQry customerListByNameQry) {
-        return customerListQueryExecutor.execute(customerListByNameQry);
-    }
+  @Override
+  public MultiResponse<CustomerDTO> listByName(CustomerListByNameQry customerListByNameQry) {
+    return customerListQueryExecutor.execute(customerListByNameQry);
+  }
 
 }

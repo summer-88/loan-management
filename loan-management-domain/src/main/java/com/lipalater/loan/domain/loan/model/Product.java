@@ -1,198 +1,209 @@
 package com.lipalater.loan.domain.loan.model;
 
 import com.lipalater.loan.domain.common.model.BaseModel;
-import com.lipalater.loan.domain.loan.enums.*;
+import com.lipalater.loan.domain.loan.enums.AccountingRule;
+import com.lipalater.loan.domain.loan.enums.AmortizationType;
+import com.lipalater.loan.domain.loan.enums.DaysInMonthType;
+import com.lipalater.loan.domain.loan.enums.DaysInYearType;
+import com.lipalater.loan.domain.loan.enums.FrequencyType;
+import com.lipalater.loan.domain.loan.enums.InterestCalculationPeriodType;
+import com.lipalater.loan.domain.loan.enums.InterestRecalculationCompoundingMethod;
+import com.lipalater.loan.domain.loan.enums.InterestType;
+import com.lipalater.loan.domain.loan.enums.PreClosureInterestCalculationStrategy;
+import com.lipalater.loan.domain.loan.enums.ProductStatus;
+import com.lipalater.loan.domain.loan.enums.RecalculationRestFrequencyType;
+import com.lipalater.loan.domain.loan.enums.RescheduleStrategyMethod;
+import com.lipalater.loan.domain.loan.enums.TransactionProcessingStrategyId;
 import com.lipalater.loan.domain.shared.Entity;
-import lombok.Data;
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import lombok.Data;
 
 @Data
-public class Product extends BaseModel implements Entity<Product,Integer>, Serializable {
+public class Product extends BaseModel implements Entity<Product, Integer>, Serializable {
 
-    @Serial
-    private static final long serialVersionUID = 4783819234935444886L;
+  @Serial
+  private static final long serialVersionUID = 4783819234935444886L;
 
-    private Integer id;
+  private Integer id;
 
-    private String name;
+  private String name;
 
-    private String shortName;
+  private String shortName;
 
-    private String description;
+  private String description;
 
-    private Integer productGroupId;
+  private Integer productGroupId;
 
-    private Integer fundId;
+  private Integer fundId;
 
-    private String currencyCode;
+  private String currencyCode;
 
-    private Integer digitsAfterDecimal;
+  private Integer digitsAfterDecimal;
 
-    private Integer inMultiplesOf;
+  private Integer inMultiplesOf;
 
-    private Integer installmentAmountInMultiplesOf;
+  private Integer installmentAmountInMultiplesOf;
 
-    private BigDecimal principal;
+  private BigDecimal principal;
 
-    private BigDecimal minPrincipal;
+  private BigDecimal minPrincipal;
 
-    private BigDecimal maxPrincipal;
+  private BigDecimal maxPrincipal;
 
-    private Integer numberOfRepayments;
+  private Integer numberOfRepayments;
 
-    private Integer minNumberOfRepayments;
+  private Integer minNumberOfRepayments;
 
-    private Integer maxNumberOfRepayments;
+  private Integer maxNumberOfRepayments;
 
-    private Integer repaymentEvery;
+  private Integer repaymentEvery;
 
-    private FrequencyType frequencyType;
+  private FrequencyType frequencyType;
 
-    private Boolean isLinkedToFloatingInterestRates;
+  private Boolean isLinkedToFloatingInterestRates;
 
-    private BigDecimal interestRatePerPeriod;
+  private BigDecimal interestRatePerPeriod;
 
-    private BigDecimal minInterestRatePerPeriod;
+  private BigDecimal minInterestRatePerPeriod;
 
-    private BigDecimal maxInterestRatePerPeriod;
+  private BigDecimal maxInterestRatePerPeriod;
 
-    private FrequencyType interestRateFrequencyType;
+  private FrequencyType interestRateFrequencyType;
 
-    private Integer floatingRatesId;
+  private Integer floatingRatesId;
 
-    private BigDecimal interestRateDifferential;
+  private BigDecimal interestRateDifferential;
 
-    private BigDecimal minDifferentialLendingRate;
+  private BigDecimal minDifferentialLendingRate;
 
-    private BigDecimal maxDifferentialLendingRate;
+  private BigDecimal maxDifferentialLendingRate;
 
-    private BigDecimal defaultDifferentialLendingRate;
+  private BigDecimal defaultDifferentialLendingRate;
 
-    private Boolean isFloatingInterestRateCalculationAllowed;
+  private Boolean isFloatingInterestRateCalculationAllowed;
 
-    private Integer repayPrincipalEvery;
+  private Integer repayPrincipalEvery;
 
-    private Integer repayInterestEvery;
+  private Integer repayInterestEvery;
 
-    private Integer firstRepaymentOffsetPeriod;
+  private Integer firstRepaymentOffsetPeriod;
 
-    private Boolean allowVariableInstallments;
+  private Boolean allowVariableInstallments;
 
-    private Integer minimumGap;
+  private Integer minimumGap;
 
-    private Integer maximumGap;
+  private Integer maximumGap;
 
-    private Integer graceOnPrincipalPayment;
+  private Integer graceOnPrincipalPayment;
 
-    private Integer graceOnInterestPayment;
+  private Integer graceOnInterestPayment;
 
-    private Integer graceOnInterestCharged;
+  private Integer graceOnInterestCharged;
 
-    private Boolean graceOnPrincipalAndInterestPayment;
+  private Boolean graceOnPrincipalAndInterestPayment;
 
-    private Boolean graceOnArrearsAgeing;
+  private Boolean graceOnArrearsAgeing;
 
-    private Boolean canUseForTopUp;
+  private Boolean canUseForTopUp;
 
-    private InterestType interestType;
+  private InterestType interestType;
 
-    private Boolean isInterestRecalculationEnabled;
+  private Boolean isInterestRecalculationEnabled;
 
-    private Boolean allowPartialPeriodInterestCalculation;
+  private Boolean allowPartialPeriodInterestCalculation;
 
-    private Boolean recalculateInterestOnArrears;
+  private Boolean recalculateInterestOnArrears;
 
-    private InterestRecalculationCompoundingMethod interestRecalculationCompoundingMethod;
+  private InterestRecalculationCompoundingMethod interestRecalculationCompoundingMethod;
 
-    private RescheduleStrategyMethod rescheduleStrategyMethod;
+  private RescheduleStrategyMethod rescheduleStrategyMethod;
 
-    private RecalculationRestFrequencyType recalculationRestFrequencyType;
+  private RecalculationRestFrequencyType recalculationRestFrequencyType;
 
-    private PreClosureInterestCalculationStrategy preClosureInterestCalculationStrategy;
+  private PreClosureInterestCalculationStrategy preClosureInterestCalculationStrategy;
 
-    private Boolean inDuplum;
+  private Boolean inDuplum;
 
-    private AmortizationType amortizationType;
+  private AmortizationType amortizationType;
 
-    private InterestCalculationPeriodType interestCalculationPeriodType;
+  private InterestCalculationPeriodType interestCalculationPeriodType;
 
-    private DaysInYearType daysInYearType;
+  private DaysInYearType daysInYearType;
 
-    private DaysInMonthType daysInMonthType;
+  private DaysInMonthType daysInMonthType;
 
-    private TransactionProcessingStrategyId transactionProcessingStrategyId;
+  private TransactionProcessingStrategyId transactionProcessingStrategyId;
 
-    private Boolean includeInBorrowerCycle;
+  private Boolean includeInBorrowerCycle;
 
-    private BigDecimal mandatoryGuarantee;
+  private BigDecimal mandatoryGuarantee;
 
-    private BigDecimal minimumGuaranteeFromOwnFunds;
+  private BigDecimal minimumGuaranteeFromOwnFunds;
 
-    private BigDecimal minimumGuaranteeFromGuarantor;
+  private BigDecimal minimumGuaranteeFromGuarantor;
 
-    private Boolean splitInterestAmongGuarantors;
+  private Boolean splitInterestAmongGuarantors;
 
-    private Boolean canAutoAllocateOverpayments;
+  private Boolean canAutoAllocateOverpayments;
 
-    private Boolean autoDisburse;
+  private Boolean autoDisburse;
 
-    private Integer paymentTypeId;
+  private Integer paymentTypeId;
 
-    private String checkNumber;
+  private String checkNumber;
 
-    private String receiptNumber;
+  private String receiptNumber;
 
-    private Integer restrictSavingsProductId;
+  private Integer restrictSavingsProductId;
 
-    private Boolean requiresLinkedSavingsAccount;
+  private Boolean requiresLinkedSavingsAccount;
 
-    private Boolean requiresMandatorySavings;
+  private Boolean requiresMandatorySavings;
 
-    private String mandatorySavingsMethod;
+  private String mandatorySavingsMethod;
 
-    private BigDecimal mandatorySavingsPercentage;
+  private BigDecimal mandatorySavingsPercentage;
 
-    private AccountingRule accountingRule;
+  private AccountingRule accountingRule;
 
-    private Integer fundSourceAccountId;
+  private Integer fundSourceAccountId;
 
-    private Integer loanPortfolioAccountId;
+  private Integer loanPortfolioAccountId;
 
-    private Integer transfersInSuspenseAccountId;
+  private Integer transfersInSuspenseAccountId;
 
-    private Integer interestOnLoanAccountId;
+  private Integer interestOnLoanAccountId;
 
-    private Integer incomeFromFeeAccountId;
+  private Integer incomeFromFeeAccountId;
 
-    private Integer incomeFromPenaltyAccountId;
+  private Integer incomeFromPenaltyAccountId;
 
-    private Integer incomeFromRecoveryAccountId;
+  private Integer incomeFromRecoveryAccountId;
 
-    private Integer writeOffAccountId;
+  private Integer writeOffAccountId;
 
-    private Integer overpaymentLiabilityAccountId;
+  private Integer overpaymentLiabilityAccountId;
 
-    private Integer receivableInterestAccountId;
+  private Integer receivableInterestAccountId;
 
-    private Integer receivableFeeAccountId;
+  private Integer receivableFeeAccountId;
 
-    private Integer receivablePenaltyAccountId;
+  private Integer receivablePenaltyAccountId;
 
-    private Integer interestWriteOffAccountId;
+  private Integer interestWriteOffAccountId;
 
-    private Integer feeWriteOffAccountId;
+  private Integer feeWriteOffAccountId;
 
-    private Integer penaltyWriteOffAccountId;
+  private Integer penaltyWriteOffAccountId;
 
-    private Integer suspendedInterestIncomeAccountId;
+  private Integer suspendedInterestIncomeAccountId;
 
-    private ProductStatus status;
+  private ProductStatus status;
 
-    @Override
-    public Integer id() {
-        return id;
-    }
+  @Override
+  public Integer id() {
+    return id;
+  }
 }

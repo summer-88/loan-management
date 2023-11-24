@@ -8,38 +8,39 @@ package com.lipalater.loan.domain.exception;
  */
 public class ExceptionFactory {
 
-    private ExceptionFactory() {
-        throw new IllegalStateException("Utility class");
-    }
+  private ExceptionFactory() {
+    throw new IllegalStateException("Utility class");
+  }
 
-    public static NotFoundException notFound(String domain, Object id) {
-        return new NotFoundException(String.format("%s with id %s not found", domain, id));
-    }
-    public static BizException bizException(String errorMessage) {
-        return new BizException(errorMessage);
-    }
+  public static NotFoundException notFound(String domain, Object id) {
+    return new NotFoundException(String.format("%s with id %s not found", domain, id));
+  }
 
-    public static BizException bizException(String errorCode, String errorMessage) {
-        return new BizException(errorCode, errorMessage);
-    }
+  public static BizException bizException(String errorMessage) {
+    return new BizException(errorMessage);
+  }
 
-    public static SysException sysException(String errorMessage) {
-        return new SysException(errorMessage);
-    }
+  public static BizException bizException(String errorCode, String errorMessage) {
+    return new BizException(errorCode, errorMessage);
+  }
 
-    public static SysException sysException(String errorCode, String errorMessage) {
-        return new SysException(errorCode, errorMessage);
-    }
+  public static SysException sysException(String errorMessage) {
+    return new SysException(errorMessage);
+  }
 
-    public static SysException sysException(String errorMessage, Throwable e) {
-        return new SysException(errorMessage, e);
-    }
+  public static SysException sysException(String errorCode, String errorMessage) {
+    return new SysException(errorCode, errorMessage);
+  }
 
-    public static SysException sysException(String errorCode, String errorMessage, Throwable e) {
-        return new SysException(errorCode, errorMessage, e);
-    }
+  public static SysException sysException(String errorMessage, Throwable e) {
+    return new SysException(errorMessage, e);
+  }
 
-    public static void throwSysException(String errorMessage) {
-        throw new SysException(errorMessage);
-    }
+  public static SysException sysException(String errorCode, String errorMessage, Throwable e) {
+    return new SysException(errorCode, errorMessage, e);
+  }
+
+  public static void throwSysException(String errorMessage) {
+    throw new SysException(errorMessage);
+  }
 }

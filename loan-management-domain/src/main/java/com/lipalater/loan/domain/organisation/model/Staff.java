@@ -3,45 +3,46 @@ package com.lipalater.loan.domain.organisation.model;
 import com.lipalater.loan.domain.common.model.BaseModel;
 import com.lipalater.loan.domain.shared.Entity;
 import jakarta.validation.constraints.Size;
-import lombok.Data;
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
+import lombok.Data;
 
 @Data
 public class Staff extends BaseModel implements Entity<Staff, Integer>, Serializable {
-    @Serial
-    private static final long serialVersionUID = 8028060970914332724L;
 
-    private Integer id;
+  @Serial
+  private static final long serialVersionUID = 8028060970914332724L;
 
-    private Integer officeId;
+  private Integer id;
 
-    private Integer userId;
+  private Integer officeId;
 
-    @Size(max = 255)
-    private String firstName;
+  private Integer userId;
 
-    @Size(max = 255)
-    private String lastName;
+  @Size(max = 255)
+  private String firstName;
 
-    @Size(max = 255)
-    private String displayName;
+  @Size(max = 255)
+  private String lastName;
 
-    @Size(max = 255)
-    private String phoneNumber;
+  @Size(max = 255)
+  private String displayName;
 
-    @Size(max = 255)
-    private String externalId;
+  @Size(max = 255)
+  private String phoneNumber;
 
-    private Boolean isLoanOfficer;
+  @Size(max = 255)
+  private String externalId;
 
-    private Boolean isActive;
+  private Boolean isLoanOfficer;
 
-    private LocalDate joiningDate;
-    @Override
-    public Integer id() {
-        return id;
-    }
+  private Boolean isActive;
+
+  private LocalDate joiningDate;
+
+  @Override
+  public Integer id() {
+    return id;
+  }
 }

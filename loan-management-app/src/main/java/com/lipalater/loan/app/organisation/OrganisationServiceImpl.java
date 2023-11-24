@@ -10,8 +10,9 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 @Service
 public class OrganisationServiceImpl implements OrganisationService {
-    @Override
-    public SingleResponse<Result> createOffice(CreateOffice createOffice) {
-        return null;
-    }
+
+  @Override
+  public SingleResponse<Result> createOffice(CreateOffice createOffice) {
+    return null;
+  }
 }

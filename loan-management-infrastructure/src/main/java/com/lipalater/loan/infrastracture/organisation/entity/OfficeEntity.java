@@ -28,31 +28,32 @@ import org.hibernate.annotations.DynamicUpdate;
 @Entity
 @Table(name = "org_office")
 public class OfficeEntity extends BaseEntity {
-    @Serial
-    private static final long serialVersionUID = -3529908063928558125L;
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    private Integer id;
+  @Serial
+  private static final long serialVersionUID = -3529908063928558125L;
 
-    @Size(max = 255)
-    @NotBlank
-    @Column(name = "name", nullable = false)
-    private String name;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "id", nullable = false)
+  private Integer id;
 
-    @Size(max = 255)
-    @Column(name = "name_decorated")
-    private String nameDecorated;
+  @Size(max = 255)
+  @NotBlank
+  @Column(name = "name", nullable = false)
+  private String name;
 
-    @Column(name = "opening_date")
-    private LocalDate openingDate;
+  @Size(max = 255)
+  @Column(name = "name_decorated")
+  private String nameDecorated;
 
-    @Column(name = "hierarchy")
-    private Integer hierarchy;
+  @Column(name = "opening_date")
+  private LocalDate openingDate;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "parent_id")
-    @ToString.Exclude
-    private OfficeEntity parent;
+  @Column(name = "hierarchy")
+  private Integer hierarchy;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "parent_id")
+  @ToString.Exclude
+  private OfficeEntity parent;
 }

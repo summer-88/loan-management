@@ -2,36 +2,36 @@ package com.lipalater.loan.domain.organisation.model;
 
 import com.lipalater.loan.domain.common.model.BaseModel;
 import com.lipalater.loan.domain.shared.Entity;
-import lombok.Data;
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
+import lombok.Data;
 
 @Data
-public class Office extends BaseModel implements Entity<Office,Integer>,Serializable {
-    @Serial
-    private static final long serialVersionUID = -1406732384782892638L;
+public class Office extends BaseModel implements Entity<Office, Integer>, Serializable {
 
-    private Integer id;
+  @Serial
+  private static final long serialVersionUID = -1406732384782892638L;
 
-    private String name;
+  private Integer id;
 
-    private String nameDecorated;
+  private String name;
 
-    private LocalDate openingDate;
+  private String nameDecorated;
 
-    private Integer hierarchy;
+  private LocalDate openingDate;
 
-    private Office parent;
+  private Integer hierarchy;
 
-    @Override
-    public Integer id() {
-        return id;
-    }
+  private Office parent;
 
-    public boolean isActivated() {
-        return openingDate.isBefore(LocalDate.now());
-    }
+  @Override
+  public Integer id() {
+    return id;
+  }
+
+  public boolean isActivated() {
+    return openingDate.isBefore(LocalDate.now());
+  }
 
 }

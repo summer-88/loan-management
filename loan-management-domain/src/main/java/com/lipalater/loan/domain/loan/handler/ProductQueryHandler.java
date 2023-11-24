@@ -6,7 +6,7 @@ import com.lipalater.loan.dto.shared.PageResponse;
 
 public interface ProductQueryHandler {
 
-    Product findById(Integer id);
+  Product findById(Integer id);
 
-    PageResponse<Product> findAll(LoanProductListQry loanProductListQry);
+  PageResponse<Product> findAll(LoanProductListQry loanProductListQry);
 }

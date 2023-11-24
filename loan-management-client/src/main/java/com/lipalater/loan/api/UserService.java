@@ -10,17 +10,17 @@ import com.lipalater.loan.dto.shared.SingleResponse;
 
 public interface UserService {
 
-    SingleResponse<UserDTO> findUserByUserName(String userName);
+  SingleResponse<UserDTO> findUserByUserName(String userName);
 
-    SingleResponse<UserDTO> findUserByEmail(String email);
+  SingleResponse<UserDTO> findUserByEmail(String email);
 
-    SingleResponse<UserDetailDTO> findUserById(Integer id);
+  SingleResponse<UserDetailDTO> findUserById(Integer id);
 
-    SingleResponse<Result> saveUser(UserSaveCmd userAddCmd);
+  SingleResponse<Result> saveUser(UserSaveCmd userAddCmd);
 
-    SingleResponse<Result> deleteById(Integer id);
+  SingleResponse<Result> deleteById(Integer id);
 
-    SingleResponse<Result> reset(Integer id, String newPassword);
+  SingleResponse<Result> reset(Integer id, String newPassword);
 
-    PageResponse<UserDetailDTO> page(UserListQry userListQry);
+  PageResponse<UserDetailDTO> page(UserListQry userListQry);
 }

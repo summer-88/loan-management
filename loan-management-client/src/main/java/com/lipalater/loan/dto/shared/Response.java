@@ -1,11 +1,10 @@
 package com.lipalater.loan.dto.shared;
 
+import java.io.Serial;
+import java.io.Serializable;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
-
-import java.io.Serial;
-import java.io.Serializable;
 
 /**
  * Response to caller
@@ -16,38 +15,39 @@ import java.io.Serializable;
 @Setter
 @ToString
 public class Response implements Serializable {
-    @Serial
-    private static final long serialVersionUID = 5149188420294403500L;
 
-    private boolean success;
+  @Serial
+  private static final long serialVersionUID = 5149188420294403500L;
 
-    private String errCode;
+  private boolean success;
 
-    private String errMessage;
+  private String errCode;
 
-    protected Response() {
-    }
+  private String errMessage;
 
-    protected Response(boolean success, String errCode, String errMessage) {
-        this.errCode = errCode;
-        this.errMessage = errMessage;
-        this.success = success;
-    }
+  protected Response() {
+  }
 
-    public static Response buildSuccess() {
-        return new Response(false, null, null);
-    }
+  protected Response(boolean success, String errCode, String errMessage) {
+    this.errCode = errCode;
+    this.errMessage = errMessage;
+    this.success = success;
+  }
 
-    public static Response buildFailure(String errCode, String errMessage) {
-        return new Response(false, errCode, errMessage);
-    }
+  public static Response buildSuccess() {
+    return new Response(false, null, null);
+  }
 
-    public static Response unauthorized(String message){
-        return new Response(false, "401", message);
-    }
+  public static Response buildFailure(String errCode, String errMessage) {
+    return new Response(false, errCode, errMessage);
+  }
 
-    public static Response forbidden(String message){
-        return new Response(false, "403", message);
-    }
+  public static Response unauthorized(String message) {
+    return new Response(false, "401", message);
+  }
+
+  public static Response forbidden(String message) {
+    return new Response(false, "403", message);
+  }
 
 }

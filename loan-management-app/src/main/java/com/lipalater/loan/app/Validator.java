@@ -4,6 +4,6 @@ import io.vavr.control.Either;
 
 public interface Validator<T> {
 
-    Either<Boolean,String> validate(T data);
+  Either<Boolean, String> validate(T data);
 
 }

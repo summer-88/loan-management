@@ -10,12 +10,12 @@ import org.springframework.stereotype.Component;
 @Component
 public class RoleDeleteCmdExe {
 
-    private final RoleRepository roleRepository;
+  private final RoleRepository roleRepository;
 
-    private final UserRoleRepository userRoleRepository;
+  private final UserRoleRepository userRoleRepository;
 
-    public Integer execute(Integer id) {
-        Assert.isTrue(!userRoleRepository.existsByRoleId(id), "Role is in use");
-        return roleRepository.delete(id);
-    }
+  public Integer execute(Integer id) {
+    Assert.isTrue(!userRoleRepository.existsByRoleId(id), "Role is in use");
+    return roleRepository.delete(id);
+  }
 }

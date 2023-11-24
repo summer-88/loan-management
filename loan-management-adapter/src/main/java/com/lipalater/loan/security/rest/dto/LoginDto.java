@@ -13,14 +13,14 @@ import lombok.Setter;
 @Setter
 public class LoginDto {
 
-   @NotBlank
-   @Size(min = 1, max = 50)
-   private String username;
+  @NotBlank
+  @Size(min = 1, max = 50)
+  private String username;
 
-   @NotBlank
-   @Size(min = 4, max = 100)
-   private String password;
+  @NotBlank
+  @Size(min = 4, max = 100)
+  private String password;
 
-   private boolean rememberMe;
+  private boolean rememberMe;
 
 }

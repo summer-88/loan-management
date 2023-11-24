@@ -8,6 +8,6 @@ import lombok.Setter;
 @Setter
 public class IdCmd extends Command {
 
-    @NotNull
-    private Integer id;
+  @NotNull
+  private Integer id;
 }

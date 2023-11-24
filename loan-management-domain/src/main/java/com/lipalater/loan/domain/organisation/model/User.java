@@ -11,46 +11,46 @@ import java.util.List;
 import lombok.Data;
 
 @Data
-public class User extends BaseModel implements Entity<User,Integer>, Serializable {
+public class User extends BaseModel implements Entity<User, Integer>, Serializable {
 
-    @Serial
-    private static final long serialVersionUID = -6360940800952823445L;
+  @Serial
+  private static final long serialVersionUID = -6360940800952823445L;
 
-    private Integer id;
+  private Integer id;
 
-    @Size(max = 255)
-    private String userName;
+  @Size(max = 255)
+  private String userName;
 
-    @Size(max = 255)
-    private String firstName;
+  @Size(max = 255)
+  private String firstName;
 
-    @Size(max = 255)
-    private String lastName;
+  @Size(max = 255)
+  private String lastName;
 
-    @Size(max = 255)
-    private String email;
+  @Size(max = 255)
+  private String email;
 
-    @Size(max = 255)
-    private String password;
+  @Size(max = 255)
+  private String password;
 
-    private UserStatus status;
+  private UserStatus status;
 
-    private Office office;
+  private Office office;
 
-    private Staff staff;
+  private Staff staff;
 
-    private List<Role> roles;
+  private List<Role> roles;
 
-    @Override
-    public Integer id() {
-        return id;
-    }
+  @Override
+  public Integer id() {
+    return id;
+  }
 
-    public boolean isEnabled() {
-        return status.equals(UserStatus.ACTIVE);
-    }
+  public boolean isEnabled() {
+    return status.equals(UserStatus.ACTIVE);
+  }
 
-    public boolean isAccountNonLocked(){
-        return !status.equals(UserStatus.LOCKED);
-    }
+  public boolean isAccountNonLocked() {
+    return !status.equals(UserStatus.LOCKED);
+  }
 }

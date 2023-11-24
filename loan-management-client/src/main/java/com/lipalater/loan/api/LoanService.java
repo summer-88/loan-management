@@ -6,5 +6,5 @@ import com.lipalater.loan.dto.shared.MultiResponse;
 
 public interface LoanService {
 
-    MultiResponse<LoanDTO> listByStatus(LoanListByStatusQry loanListByStatusQry);
+  MultiResponse<LoanDTO> listByStatus(LoanListByStatusQry loanListByStatusQry);
 }

@@ -18,30 +18,35 @@ import org.springframework.stereotype.Service;
 @Service
 public class LoanProductServiceImpl implements LoanProductService {
 
-    private final LoanProductSaveCmdExe loanProductSaveCmdExe;
+  private final LoanProductSaveCmdExe loanProductSaveCmdExe;
 
-    private final LoanProductQueryExecutor loanProductQueryExecutor;
+  private final LoanProductQueryExecutor loanProductQueryExecutor;
 
-    private final LoanProductMapper loanProductMapper;
+  private final LoanProductMapper loanProductMapper;
 
-    @Override
-    public SingleResponse<Result> saveLoanProduct(LoanProductSaveCmd loanProductSaveCmd) {
-        return SingleResponse.of(Result.builder().resourceId(loanProductSaveCmdExe.execute(loanProductSaveCmd).getId()).build());
-    }
+  @Override
+  public SingleResponse<Result> saveLoanProduct(LoanProductSaveCmd loanProductSaveCmd) {
+    return SingleResponse.of(
+        Result.builder().resourceId(loanProductSaveCmdExe.execute(loanProductSaveCmd).getId())
+            .build());
+  }
 
-    @Override
-    public SingleResponse<LoanProductDTO> detail(Integer id) {
-        return SingleResponse.of(loanProductMapper.toDTO(loanProductQueryExecutor.execute(id)));
-    }
+  @Override
+  public SingleResponse<LoanProductDTO> detail(Integer id) {
+    return SingleResponse.of(loanProductMapper.toDTO(loanProductQueryExecutor.execute(id)));
+  }
 
-    @Override
-    public SingleResponse<Result> changeStatus(Integer id, String status) {
-        return SingleResponse.of(Result.builder().resourceId(loanProductSaveCmdExe.executeStatus(id, status).getId()).build());
-    }
+  @Override
+  public SingleResponse<Result> changeStatus(Integer id, String status) {
+    return SingleResponse.of(
+        Result.builder().resourceId(loanProductSaveCmdExe.executeStatus(id, status).getId())
+            .build());
+  }
 
-    @Override
-    public PageResponse<LoanProductDTO> page(LoanProductListQry loanProductListQry) {
-        PageResponse<Product> pageResponse = loanProductQueryExecutor.page(loanProductListQry);
-        return PageResponse.of(loanProductMapper.toDTOList(pageResponse.getData()), pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
-    }
+  @Override
+  public PageResponse<LoanProductDTO> page(LoanProductListQry loanProductListQry) {
+    PageResponse<Product> pageResponse = loanProductQueryExecutor.page(loanProductListQry);
+    return PageResponse.of(loanProductMapper.toDTOList(pageResponse.getData()),
+        pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
+  }
 }

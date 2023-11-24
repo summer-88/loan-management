@@ -12,15 +12,15 @@ import org.springframework.stereotype.Service;
 @Service
 public class ProductQueryHandlerImpl implements ProductQueryHandler {
 
-    private final ProductRepository productRepository;
+  private final ProductRepository productRepository;
 
-    @Override
-    public Product findById(Integer id) {
-        return productRepository.find(id).orElse(null);
-    }
+  @Override
+  public Product findById(Integer id) {
+    return productRepository.find(id).orElse(null);
+  }
 
-    @Override
-    public PageResponse<Product> findAll(LoanProductListQry loanProductListQry) {
-        return productRepository.findAll(loanProductListQry);
-    }
+  @Override
+  public PageResponse<Product> findAll(LoanProductListQry loanProductListQry) {
+    return productRepository.findAll(loanProductListQry);
+  }
 }

@@ -1,49 +1,49 @@
 <configuration>
-    <include resource="org/springframework/boot/logging/logback/defaults.xml" />
+  <appender class="ch.qos.logback.core.rolling.RollingFileAppender"
+    name="APPLICATION">
+    <!-- Define the path to the log output -->
+    <encoder>
+      <pattern>${FILE_LOG_PATTERN}</pattern>
+    </encoder>
+    <file>${LOG_FILE}</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+      <fileNamePattern>${LOG_FILE}.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+      <maxFileSize>50MB</maxFileSize>
+      <maxHistory>7</maxHistory>
+      <totalSizeCap>20GB</totalSizeCap>
+    </rollingPolicy>
+  </appender>
 
-    <!-- Define parameters that can be used later with ${APP_NAME} -->
-    <property name="APP_NAME" value="loan-management" />
-    <property name="LOG_PATH" value="${user.home}/${APP_NAME}/logs" />
-    <property name="LOG_FILE" value="${LOG_PATH}/application.log" />
+  <!-- Define parameters that can be used later with ${APP_NAME} -->
+  <appender class="ch.qos.logback.core.ConsoleAppender" name="CONSOLE">
+    <encoder>
+      <charset>utf8</charset>
+      <pattern>${CONSOLE_LOG_PATTERN}</pattern>
+    </encoder>
+  </appender>
+  <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+  <logger level="DEBUG" name="com.lipalater.loan"/>
 
-    <appender name="APPLICATION"
-        class="ch.qos.logback.core.rolling.RollingFileAppender">
-        <!-- Define the path to the log output -->
-        <file>${LOG_FILE}</file>
-        <encoder>
-            <pattern>${FILE_LOG_PATTERN}</pattern>
-        </encoder>
-        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
-            <fileNamePattern>${LOG_FILE}.%d{yyyy-MM-dd}.%i.log</fileNamePattern>
-            <maxHistory>7</maxHistory>
-            <maxFileSize>50MB</maxFileSize>
-            <totalSizeCap>20GB</totalSizeCap>
-        </rollingPolicy>
-    </appender>
+  <logger additivity="false" level="TRACE" name="com.apache.ibatis">
+    <appender-ref ref="CONSOLE"/>
+  </logger>
 
-    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
-        <encoder>
-            <pattern>${CONSOLE_LOG_PATTERN}</pattern>
-            <charset>utf8</charset>
-        </encoder>
-    </appender>
+  <property name="LOG_PATH" value="${user.home}/${APP_NAME}/logs"/>
 
-    <!-- rootLogger is the default logger -->
-    <root level="INFO">
-        <!-- Defines two appenders to which the log will be written -->
-        <appender-ref ref="CONSOLE" />
-        <appender-ref ref="APPLICATION" />
-    </root>
+  <!-- rootLogger is the default logger -->
+  <property name="LOG_FILE" value="${LOG_PATH}/application.log"/>
 
-    <!-- Application Log -->
-    <!-- This logger does not specify an appender, it inherits those defined in the root node -->
-    <logger name="com.lipalater.loan" level="DEBUG"/>
+  <!-- Application Log -->
+  <!-- This logger does not specify an appender, it inherits those defined in the root node -->
+  <property name="APP_NAME" value="loan-management"/>
 
-    <!-- Database Logs -->
-    <!-- Since this logger automatically inherits the root's appender, there is already a stdout appender in the root, and the stdout appender is introduced on its own side -->
-    <!-- If you don't set additivity="false" , it will cause a log to be output twice in the console -->
-    <!-- additivity indicates whether to use the rootLogger's appender for output -->
-    <logger name="com.apache.ibatis" level="TRACE" additivity="false">
-        <appender-ref ref="CONSOLE"/>
-    </logger>
+  <!-- Database Logs -->
+  <!-- Since this logger automatically inherits the root's appender, there is already a stdout appender in the root, and the stdout appender is introduced on its own side -->
+  <!-- If you don't set additivity="false" , it will cause a log to be output twice in the console -->
+  <!-- additivity indicates whether to use the rootLogger's appender for output -->
+  <root level="INFO">
+    <!-- Defines two appenders to which the log will be written -->
+    <appender-ref ref="CONSOLE"/>
+    <appender-ref ref="APPLICATION"/>
+  </root>
 </configuration>

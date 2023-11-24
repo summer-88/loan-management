@@ -8,7 +8,7 @@ import lombok.Data;
 @Builder
 public class RoleListQry extends PageQuery {
 
-    private String roleName;
+  private String roleName;
 
-    private String status;
+  private String status;
 }

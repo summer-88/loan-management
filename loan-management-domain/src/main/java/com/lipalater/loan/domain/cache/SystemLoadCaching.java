@@ -21,9 +21,6 @@ public class SystemLoadCaching implements CommandLineRunner {
   public void run(String... args) throws Exception {
     log.debug("====================Loading System Cache====================");
 
-
-
-
     log.debug("====================System Cache Loaded====================");
   }
 }

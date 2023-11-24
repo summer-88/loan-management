@@ -6,6 +6,6 @@ import com.lipalater.loan.dto.shared.SingleResponse;
 
 public interface OrganisationService {
 
-    SingleResponse<Result> createOffice(CreateOffice createOffice);
+  SingleResponse<Result> createOffice(CreateOffice createOffice);
 
 }

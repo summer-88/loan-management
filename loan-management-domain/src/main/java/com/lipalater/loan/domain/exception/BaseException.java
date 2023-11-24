@@ -1,8 +1,7 @@
 package com.lipalater.loan.domain.exception;
 
-import lombok.Getter;
-
 import java.io.Serial;
+import lombok.Getter;
 
 /**
  * Base Exception is the parent of all exceptions
@@ -12,19 +11,19 @@ import java.io.Serial;
 @Getter
 public abstract class BaseException extends RuntimeException {
 
-    @Serial
-    private static final long serialVersionUID = 5319618367824063398L;
+  @Serial
+  private static final long serialVersionUID = 5319618367824063398L;
 
-    private final String errCode;
+  private final String errCode;
 
-    BaseException(String errCode, String errMessage) {
-        super(errMessage);
-        this.errCode = errCode;
-    }
+  BaseException(String errCode, String errMessage) {
+    super(errMessage);
+    this.errCode = errCode;
+  }
 
-    BaseException(String errCode, String errMessage, Throwable e) {
-        super(errMessage, e);
-        this.errCode = errCode;
-    }
+  BaseException(String errCode, String errMessage, Throwable e) {
+    super(errMessage, e);
+    this.errCode = errCode;
+  }
 
 }

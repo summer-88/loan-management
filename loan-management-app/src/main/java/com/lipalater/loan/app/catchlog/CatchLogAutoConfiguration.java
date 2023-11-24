@@ -15,11 +15,11 @@ import org.springframework.context.annotation.EnableAspectJAutoProxy;
 @EnableAspectJAutoProxy
 public class CatchLogAutoConfiguration {
 
-    @Bean
-    @ConditionalOnMissingBean(CatchLogAspect.class)
-    public CatchLogAspect catchLogAspect() {
-        return new CatchLogAspect();
-    }
+  @Bean
+  @ConditionalOnMissingBean(CatchLogAspect.class)
+  public CatchLogAspect catchLogAspect() {
+    return new CatchLogAspect();
+  }
 
 
 }

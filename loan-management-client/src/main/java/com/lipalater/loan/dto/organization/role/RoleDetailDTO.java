@@ -6,5 +6,6 @@ import lombok.Data;
 
 @Data
 public class RoleDetailDTO extends RoleDTO {
-    private List<PermissionDTO> permissions;
+
+  private List<PermissionDTO> permissions;
 }

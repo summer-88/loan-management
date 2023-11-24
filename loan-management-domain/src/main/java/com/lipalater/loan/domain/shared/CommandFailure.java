@@ -1,10 +1,10 @@
 package com.lipalater.loan.domain.shared;
 
-import lombok.AllArgsConstructor;
-
 import java.util.Set;
+import lombok.AllArgsConstructor;
 
 @AllArgsConstructor
 public class CommandFailure {
-    public final Set<String> codes;
+
+  public final Set<String> codes;
 }

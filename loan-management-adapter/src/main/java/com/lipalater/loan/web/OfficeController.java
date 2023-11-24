@@ -23,7 +23,7 @@ public class OfficeController {
 
   @PostMapping(value = "")
   @Operation(summary = "saveOffice")
-  public SingleResponse<Result> saveOffice(@RequestBody @Validated OfficeSaveCmd officeSaveCmd){
+  public SingleResponse<Result> saveOffice(@RequestBody @Validated OfficeSaveCmd officeSaveCmd) {
     return officeService.saveOffice(officeSaveCmd);
   }
 }

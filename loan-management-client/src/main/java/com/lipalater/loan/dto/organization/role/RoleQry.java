@@ -5,5 +5,5 @@ import lombok.Data;
 @Data
 public class RoleQry {
 
-    private String status;
+  private String status;
 }

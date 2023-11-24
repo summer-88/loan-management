@@ -7,8 +7,10 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
 class UserServiceTest {
+
   @Resource
   private UserIdNameHandler userIdNameHandler;
+
   @Test
   void cacheTest() {
     String userName = userIdNameHandler.getUserName(1);

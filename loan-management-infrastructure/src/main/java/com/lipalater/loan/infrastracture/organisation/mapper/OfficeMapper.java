@@ -12,6 +12,6 @@ import org.mapstruct.MappingConstants;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public abstract class OfficeMapper extends BaseMapper<Office, OfficeDTO, OfficeEntity> {
 
-    @Mapping(target = "parent", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, officeSaveCmd.getParentId()))")
-    public abstract Office cmdToDomain(OfficeSaveCmd officeSaveCmd);
+  @Mapping(target = "parent", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, officeSaveCmd.getParentId()))")
+  public abstract Office cmdToDomain(OfficeSaveCmd officeSaveCmd);
 }

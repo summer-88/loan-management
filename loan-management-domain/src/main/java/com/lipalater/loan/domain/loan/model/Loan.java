@@ -23,89 +23,89 @@ import lombok.Setter;
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = true)
-public class Loan extends BaseModel implements Entity<Loan,Integer>, Serializable {
+public class Loan extends BaseModel implements Entity<Loan, Integer>, Serializable {
 
-    @Serial
-    private static final long serialVersionUID = -8878026289977890517L;
+  @Serial
+  private static final long serialVersionUID = -8878026289977890517L;
 
-    private Integer id;
+  private Integer id;
 
-    private LoanType loanType;
+  private LoanType loanType;
 
-    private Integer productId;
+  private Integer productId;
 
-    private Integer clientId;
+  private Integer clientId;
 
-    private Integer groupId;
+  private Integer groupId;
 
-    private Integer calendarId;
+  private Integer calendarId;
 
-    private Boolean syncDisbursementWithMeeting;
+  private Boolean syncDisbursementWithMeeting;
 
-    private BigDecimal principal;
+  private BigDecimal principal;
 
-    private Integer loanTermFrequency;
+  private Integer loanTermFrequency;
 
-    private FrequencyType loanTermFrequencyType;
+  private FrequencyType loanTermFrequencyType;
 
-    private Integer numberOfRepayments;
+  private Integer numberOfRepayments;
 
-    private Integer repaymentEvery;
+  private Integer repaymentEvery;
 
-    private FrequencyType repaymentFrequencyType;
+  private FrequencyType repaymentFrequencyType;
 
-    private FrequencyNthDayType repaymentFrequencyNthDayType;
+  private FrequencyNthDayType repaymentFrequencyNthDayType;
 
-    private FrequencyDayOfWeekType repaymentFrequencyDayOfWeekType;
+  private FrequencyDayOfWeekType repaymentFrequencyDayOfWeekType;
 
-    private InterestType interestType;
+  private InterestType interestType;
 
-    private InterestCalculationPeriodType interestCalculationPeriodType;
+  private InterestCalculationPeriodType interestCalculationPeriodType;
 
-    private AmortizationType amortizationType;
+  private AmortizationType amortizationType;
 
-    private TransactionProcessingStrategyId transactionProcessingStrategyId;
+  private TransactionProcessingStrategyId transactionProcessingStrategyId;
 
-    private LocalDate expectedDisbursementDate;
+  private LocalDate expectedDisbursementDate;
 
-    private LocalDate submittedOnDate;
+  private LocalDate submittedOnDate;
 
-    private String submittedOnNote;
+  private String submittedOnNote;
 
-    private LocalDate repaymentsStartingFromDate;
+  private LocalDate repaymentsStartingFromDate;
 
-    private Integer graceOnPrincipalPayment;
+  private Integer graceOnPrincipalPayment;
 
-    private Integer graceOnInterestPayment;
+  private Integer graceOnInterestPayment;
 
-    private Integer graceOnInterestCharged;
+  private Integer graceOnInterestCharged;
 
-    private Integer fundId;
+  private Integer fundId;
 
-    private Integer officeId;
+  private Integer officeId;
 
-    private Integer loanOfficerId;
+  private Integer loanOfficerId;
 
-    private Integer loanPurposeId;
+  private Integer loanPurposeId;
 
-    private Integer linkAccountId;
+  private Integer linkAccountId;
 
-    private String accountNo;
+  private String accountNo;
 
-    private String externalId;
+  private String externalId;
 
-    private Boolean allowPartialPeriodInterestCalculation = false;
+  private Boolean allowPartialPeriodInterestCalculation = false;
 
-    private Boolean createStandingInstructionAtDisbursement = false;
+  private Boolean createStandingInstructionAtDisbursement = false;
 
-    private LoanStatus status;
+  private LoanStatus status;
 
-    private LocalDate disbursementDate;
+  private LocalDate disbursementDate;
 
-    private List<LoanCharge> loanChargeList;
+  private List<LoanCharge> loanChargeList;
 
-    @Override
-    public Integer id() {
-        return id;
-    }
+  @Override
+  public Integer id() {
+    return id;
+  }
 }

@@ -4,6 +4,6 @@ import java.util.concurrent.CompletableFuture;
 
 public interface CommandValidation<C extends Command> {
 
-    CompletableFuture<C> acceptOrReject(C command);
+  CompletableFuture<C> acceptOrReject(C command);
 
 }

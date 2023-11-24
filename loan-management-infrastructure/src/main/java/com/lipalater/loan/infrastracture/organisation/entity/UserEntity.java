@@ -31,62 +31,63 @@ import lombok.ToString;
 @Entity
 @Table(name = "org_user")
 public class UserEntity extends BaseEntity {
-    @Serial
-    private static final long serialVersionUID = -6259487041749772104L;
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    private Integer id;
+  @Serial
+  private static final long serialVersionUID = -6259487041749772104L;
 
-    @Size(max = 255)
-    @NotBlank
-    @Column(name = "user_name", nullable = false)
-    private String userName;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "id", nullable = false)
+  private Integer id;
 
-    @Size(max = 255)
-    @NotBlank
-    @Column(name = "first_name", nullable = false)
-    private String firstName;
+  @Size(max = 255)
+  @NotBlank
+  @Column(name = "user_name", nullable = false)
+  private String userName;
 
-    @Size(max = 255)
-    @NotBlank
-    @Column(name = "last_name", nullable = false)
-    private String lastName;
+  @Size(max = 255)
+  @NotBlank
+  @Column(name = "first_name", nullable = false)
+  private String firstName;
 
-    @Size(max = 255)
-    @Email
-    @NotBlank
-    @Column(name = "email", nullable = false)
-    private String email;
+  @Size(max = 255)
+  @NotBlank
+  @Column(name = "last_name", nullable = false)
+  private String lastName;
 
-    @Size(max = 255)
-    @NotBlank
-    @Column(name = "password", nullable = false)
-    private String password;
+  @Size(max = 255)
+  @Email
+  @NotBlank
+  @Column(name = "email", nullable = false)
+  private String email;
 
-    @NotNull
-    @Column(name = "status", nullable = false)
-    @Enumerated(EnumType.STRING)
-    private UserStatus status;
+  @Size(max = 255)
+  @NotBlank
+  @Column(name = "password", nullable = false)
+  private String password;
 
-    @NotNull
-    @ManyToOne(fetch = FetchType.EAGER, optional = false)
-    @JoinColumn(name = "office_id", nullable = false)
-    @ToString.Exclude
-    private OfficeEntity office;
+  @NotNull
+  @Column(name = "status", nullable = false)
+  @Enumerated(EnumType.STRING)
+  private UserStatus status;
 
-    @ManyToOne(fetch = FetchType.EAGER)
-    @JoinColumn(name = "staff_id")
-    @ToString.Exclude
-    private StaffEntity staff;
+  @NotNull
+  @ManyToOne(fetch = FetchType.EAGER, optional = false)
+  @JoinColumn(name = "office_id", nullable = false)
+  @ToString.Exclude
+  private OfficeEntity office;
 
-    @ManyToMany
-    @JoinTable(
-        name = "org_user_role",
-        joinColumns = @JoinColumn(name = "user_id"),
-        inverseJoinColumns = @JoinColumn(name = "role_id")
-    )
-    @ToString.Exclude
-    private List<RoleEntity> roles;
+  @ManyToOne(fetch = FetchType.EAGER)
+  @JoinColumn(name = "staff_id")
+  @ToString.Exclude
+  private StaffEntity staff;
+
+  @ManyToMany
+  @JoinTable(
+      name = "org_user_role",
+      joinColumns = @JoinColumn(name = "user_id"),
+      inverseJoinColumns = @JoinColumn(name = "role_id")
+  )
+  @ToString.Exclude
+  private List<RoleEntity> roles;
 }

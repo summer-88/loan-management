@@ -10,17 +10,17 @@ import org.springframework.transaction.annotation.Transactional;
 @Component
 public class UserDeleteCmdExe {
 
-    private final UserRepository userRepository;
+  private final UserRepository userRepository;
 
-    private final UserRoleRepository userRoleRepository;
+  private final UserRoleRepository userRoleRepository;
 
-    @Transactional(rollbackFor = Exception.class)
-    public Integer execute(Integer id) {
+  @Transactional(rollbackFor = Exception.class)
+  public Integer execute(Integer id) {
 
-        // TODO check user with roles
+    // TODO check user with roles
 
-        userRepository.delete(id);
-        userRoleRepository.deleteByUserId(id);
-        return id;
-    }
+    userRepository.delete(id);
+    userRoleRepository.deleteByUserId(id);
+    return id;
+  }
 }

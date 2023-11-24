@@ -15,14 +15,14 @@ import org.mapstruct.Named;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
 public abstract class RoleMapper extends BaseMapper<Role, RoleDTO, RoleEntity> {
 
-    public abstract Role cmdToDomain(RoleSaveCmd roleSaveCmd);
+  public abstract Role cmdToDomain(RoleSaveCmd roleSaveCmd);
 
-    @Override
-    @Named("toDTO")
-    @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(role.getStatus()))")
-    public abstract RoleDTO toDTO(Role role);
+  @Override
+  @Named("toDTO")
+  @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(role.getStatus()))")
+  public abstract RoleDTO toDTO(Role role);
 
-    @Named("toDetail")
-    @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(role.getStatus()))")
-    public abstract RoleDetailDTO toDetail(Role role);
+  @Named("toDetail")
+  @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(role.getStatus()))")
+  public abstract RoleDetailDTO toDetail(Role role);
 }

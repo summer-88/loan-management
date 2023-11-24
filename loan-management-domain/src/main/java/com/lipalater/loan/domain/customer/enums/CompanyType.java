@@ -6,8 +6,8 @@ package com.lipalater.loan.domain.customer.enums;
  * @author Tony Xia
  */
 public enum CompanyType {
-    POTENTIAL,
-    INTENTIONAL,
-    IMPORTANT,
-    VIP;
+  POTENTIAL,
+  INTENTIONAL,
+  IMPORTANT,
+  VIP;
 }

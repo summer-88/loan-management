@@ -1,4 +1,3 @@
-
 package com.lipalater.loan.app.customer.executor;
 
 
@@ -7,10 +6,10 @@ import org.springframework.stereotype.Component;
 
 
 @Component
-public class CustomerAddCmdExe{
+public class CustomerAddCmdExe {
 
-    public Response execute() {
-        return Response.buildSuccess();
-    }
+  public Response execute() {
+    return Response.buildSuccess();
+  }
 
 }

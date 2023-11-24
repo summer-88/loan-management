@@ -23,70 +23,79 @@ import org.springframework.transaction.annotation.Transactional;
 @RequiredArgsConstructor
 @Component
 public class UserSaveCmdExe {
-    private final UserRepository userRepository;
-    private final UserRoleRepository userRoleRepository;
-    private final OfficeRepository officeRepository;
-    private final UserMapper userMapper;
 
-    @Transactional(rollbackFor = Exception.class)
-    public User execute(UserSaveCmd userSaveCmd) {
-        DataValidator dataValidator;
+  private final UserRepository userRepository;
+  private final UserRoleRepository userRoleRepository;
+  private final OfficeRepository officeRepository;
+  private final UserMapper userMapper;
 
-        if (userSaveCmd.getId() == null) {
-            dataValidator = DataValidator
-                    .forData(userSaveCmd)
-                    .addValidator(user -> CharSequenceUtil.isNotBlank(user.getPassword()) ? Either.left(Boolean.TRUE) : Either.right("Password is required"))
-                    .addValidator(user -> userRepository.findByEmail(user.getEmail()).isEmpty() ? Either.left(Boolean.TRUE) : Either.right("Email already exists"))
-                    .addValidator(user -> userRepository.findByUserName(user.getUserName()).isEmpty() ? Either.left(Boolean.TRUE) : Either.right("User name already exists"))
-                    .addValidator(user -> officeRepository.find(user.getOfficeId()).isPresent() ? Either.left(Boolean.TRUE) : Either.right("Office does not exist"))
-                    ;
-        } else {
-            dataValidator =  DataValidator
-                    .forData(userSaveCmd)
-                    .addValidator(u -> {
-                        User user = userRepository.find(u.getId()).orElse(null);
+  @Transactional(rollbackFor = Exception.class)
+  public User execute(UserSaveCmd userSaveCmd) {
+    DataValidator dataValidator;
 
-                        if (user == null) {
-                            return Either.right("User does not exist");
-                        }
+    if (userSaveCmd.getId() == null) {
+      dataValidator = DataValidator
+          .forData(userSaveCmd)
+          .addValidator(
+              user -> CharSequenceUtil.isNotBlank(user.getPassword()) ? Either.left(Boolean.TRUE)
+                  : Either.right("Password is required"))
+          .addValidator(user -> userRepository.findByEmail(user.getEmail()).isEmpty() ? Either.left(
+              Boolean.TRUE) : Either.right("Email already exists"))
+          .addValidator(
+              user -> userRepository.findByUserName(user.getUserName()).isEmpty() ? Either.left(
+                  Boolean.TRUE) : Either.right("User name already exists"))
+          .addValidator(user -> officeRepository.find(user.getOfficeId()).isPresent() ? Either.left(
+              Boolean.TRUE) : Either.right("Office does not exist"))
+      ;
+    } else {
+      dataValidator = DataValidator
+          .forData(userSaveCmd)
+          .addValidator(u -> {
+            User user = userRepository.find(u.getId()).orElse(null);
 
-                        if (!u.getUserName().equalsIgnoreCase(user.getUserName())) {
-                            User userExist = userRepository.findByUserName(u.getUserName()).orElse(null);
-                            if (userExist != null) {
-                                return Either.right("User name already exists");
-                            }
-                        }
+            if (user == null) {
+              return Either.right("User does not exist");
+            }
 
-                        if (!u.getEmail().equalsIgnoreCase(user.getEmail())) {
-                            User userExist = userRepository.findByEmail(u.getEmail()).orElse(null);
-                            if (userExist != null) {
-                                return Either.right("User email already exists");
-                            }
-                        }
+            if (!u.getUserName().equalsIgnoreCase(user.getUserName())) {
+              User userExist = userRepository.findByUserName(u.getUserName()).orElse(null);
+              if (userExist != null) {
+                return Either.right("User name already exists");
+              }
+            }
 
-                        return Either.left(Boolean.TRUE);
-                    })
-                    ;
-        }
+            if (!u.getEmail().equalsIgnoreCase(user.getEmail())) {
+              User userExist = userRepository.findByEmail(u.getEmail()).orElse(null);
+              if (userExist != null) {
+                return Either.right("User email already exists");
+              }
+            }
 
-        Assert.isTrue(dataValidator.validateData(), dataValidator.getErrorMessage());
+            return Either.left(Boolean.TRUE);
+          })
+      ;
+    }
 
-        User user = userRepository.save(userMapper.cmdToDomain(userSaveCmd));
+    Assert.isTrue(dataValidator.validateData(), dataValidator.getErrorMessage());
 
-        userRoleRepository.deleteByUserId(user.getId());
+    User user = userRepository.save(userMapper.cmdToDomain(userSaveCmd));
 
-        userRoleRepository.saveRoles(Arrays.asList(userSaveCmd.getRoleIds().split(","))
-                .stream().map(r -> UserRole.builder().user(IdToModelHandler.handle(User.class, user.getId())).role(IdToModelHandler.handle(
+    userRoleRepository.deleteByUserId(user.getId());
+
+    userRoleRepository.saveRoles(Arrays.asList(userSaveCmd.getRoleIds().split(","))
+        .stream().map(
+            r -> UserRole.builder().user(IdToModelHandler.handle(User.class, user.getId()))
+                .role(IdToModelHandler.handle(
                     Role.class, Integer.parseInt(r))).build()).toList());
 
-        return user;
-    }
+    return user;
+  }
 
-    public User resetExecute(Integer id, String newPassword) {
-        User user = userRepository.find(id).orElse(null);
-        Assert.isTrue(user != null, "User does not exist");
+  public User resetExecute(Integer id, String newPassword) {
+    User user = userRepository.find(id).orElse(null);
+    Assert.isTrue(user != null, "User does not exist");
 
-        user.setPassword(newPassword);
-        return userRepository.save(user);
-    }
+    user.setPassword(newPassword);
+    return userRepository.save(user);
+  }
 }

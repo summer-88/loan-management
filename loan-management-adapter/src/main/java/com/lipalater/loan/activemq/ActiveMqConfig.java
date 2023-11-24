@@ -30,8 +30,10 @@ public class ActiveMqConfig {
 
   @Bean("activeMQConnectionFactory")
   public ActiveMQConnectionFactory connectionFactory() {
-    ActiveMQConnectionFactory factory = new ActiveMQConnectionFactory(userName, password, brokerUrl);
-    List<String> trustedPackages = Lists.newArrayList("org.apache.activemq", "java.lang", "com.fasterxml.jackson", "cn.hutool", "com.lipalater.loan");
+    ActiveMQConnectionFactory factory = new ActiveMQConnectionFactory(userName, password,
+        brokerUrl);
+    List<String> trustedPackages = Lists.newArrayList("org.apache.activemq", "java.lang",
+        "com.fasterxml.jackson", "cn.hutool", "com.lipalater.loan");
     factory.setTrustedPackages(trustedPackages);
     // 禁用对所有包的信任
     factory.setTrustAllPackages(false);
@@ -60,7 +62,8 @@ public class ActiveMqConfig {
   }
 
   @Bean("queueListener")
-  public JmsListenerContainerFactory<DefaultMessageListenerContainer> queueJmsListenerContainerFactory(@Qualifier("activeMQConnectionFactory") ActiveMQConnectionFactory connectionFactory) {
+  public JmsListenerContainerFactory<DefaultMessageListenerContainer> queueJmsListenerContainerFactory(
+      @Qualifier("activeMQConnectionFactory") ActiveMQConnectionFactory connectionFactory) {
     DefaultJmsListenerContainerFactory factory = new DefaultJmsListenerContainerFactory();
     factory.setConnectionFactory(connectionFactory);
     factory.setPubSubDomain(false);//点到点queue
@@ -71,7 +74,8 @@ public class ActiveMqConfig {
   }
 
   @Bean("topicListener")
-  public JmsListenerContainerFactory<DefaultMessageListenerContainer> jmsListenerContainerTopic(@Qualifier("activeMQConnectionFactory") ActiveMQConnectionFactory connectionFactory) {
+  public JmsListenerContainerFactory<DefaultMessageListenerContainer> jmsListenerContainerTopic(
+      @Qualifier("activeMQConnectionFactory") ActiveMQConnectionFactory connectionFactory) {
     //设置为发布订阅模式, 默认情况下使用生产消费者方式
     DefaultJmsListenerContainerFactory factory = new DefaultJmsListenerContainerFactory();
 

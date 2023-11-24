@@ -16,6 +16,7 @@ import org.springframework.stereotype.Component;
 @Component
 @Slf4j
 public class ActiveMqSendUtil {
+
   @Resource
   private JmsMessagingTemplate jmsMessagingTemplate;
 
@@ -26,7 +27,8 @@ public class ActiveMqSendUtil {
     try {
       Queue queue = new ActiveMQQueue(mqQueueEnum.name());
       jmsMessagingTemplate.convertAndSend(queue, message);
-      log.info("sendQueue message success: {} , queue:{}", objectMapper.writeValueAsString(message), mqQueueEnum.name());
+      log.info("sendQueue message success: {} , queue:{}", objectMapper.writeValueAsString(message),
+          mqQueueEnum.name());
     } catch (Exception e) {
       log.error("sendQueue error", e);
     }
@@ -38,7 +40,8 @@ public class ActiveMqSendUtil {
       Map<String, Object> headers = Maps.newHashMap();
       headers.put(ScheduledMessage.AMQ_SCHEDULED_DELAY, deploySeconds * 1000);
       jmsMessagingTemplate.convertAndSend(queue, message, headers);
-      log.info("sendDelayQueue message success: {} ,deploySeconds :{} , queue:{}", objectMapper.writeValueAsString(message), deploySeconds, mqQueueEnum.name());
+      log.info("sendDelayQueue message success: {} ,deploySeconds :{} , queue:{}",
+          objectMapper.writeValueAsString(message), deploySeconds, mqQueueEnum.name());
     } catch (Exception e) {
       log.error("sendDelayQueue error", e);
     }
@@ -48,7 +51,8 @@ public class ActiveMqSendUtil {
     try {
       Topic topic = new ActiveMQTopic(mqTopicEnum.name());
       jmsMessagingTemplate.convertAndSend(topic, message);
-      log.info("sendTopic message success: {} , queue:{}", objectMapper.writeValueAsString(message), mqTopicEnum.name());
+      log.info("sendTopic message success: {} , queue:{}", objectMapper.writeValueAsString(message),
+          mqTopicEnum.name());
     } catch (Exception e) {
       log.error("sendTopic error", e);
     }
@@ -60,7 +64,8 @@ public class ActiveMqSendUtil {
       Map<String, Object> headers = Maps.newHashMap();
       headers.put(ScheduledMessage.AMQ_SCHEDULED_DELAY, deploySeconds * 1000);
       jmsMessagingTemplate.convertAndSend(topic, message, headers);
-      log.info("sendDelayTopic message success: {} ,deploySeconds :{} , queue:{}", objectMapper.writeValueAsString(message), deploySeconds, mqTopicEnum.name());
+      log.info("sendDelayTopic message success: {} ,deploySeconds :{} , queue:{}",
+          objectMapper.writeValueAsString(message), deploySeconds, mqTopicEnum.name());
     } catch (Exception e) {
       log.error("sendDelayTopic error", e);
       e.printStackTrace();

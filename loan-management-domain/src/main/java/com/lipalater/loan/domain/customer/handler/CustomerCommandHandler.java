@@ -4,6 +4,6 @@ import com.lipalater.loan.domain.shared.Command;
 
 public interface CustomerCommandHandler<C extends Command> {
 
-    void execute(C command);
+  void execute(C command);
 
 }

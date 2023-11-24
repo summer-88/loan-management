@@ -11,15 +11,15 @@ import org.mapstruct.Named;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface LoanChargeMapper {
 
-    @Named("toDomain")
-    LoanCharge toDomain(LoanChargeEntity chargeEntity);
+  @Named("toDomain")
+  LoanCharge toDomain(LoanChargeEntity chargeEntity);
 
-    @IterableMapping(qualifiedByName = "toDomain")
-    List<LoanCharge> toDomainList(List<LoanChargeEntity> entities);
+  @IterableMapping(qualifiedByName = "toDomain")
+  List<LoanCharge> toDomainList(List<LoanChargeEntity> entities);
 
-    @Named("toEntity")
-    LoanChargeEntity toEntity(LoanCharge charge);
+  @Named("toEntity")
+  LoanChargeEntity toEntity(LoanCharge charge);
 
-    @IterableMapping(qualifiedByName = "toEntity")
-    List<LoanChargeEntity> toEntityList(List<LoanCharge> chargeList);
+  @IterableMapping(qualifiedByName = "toEntity")
+  List<LoanChargeEntity> toEntityList(List<LoanCharge> chargeList);
 }

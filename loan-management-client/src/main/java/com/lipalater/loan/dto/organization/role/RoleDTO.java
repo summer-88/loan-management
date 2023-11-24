@@ -6,11 +6,11 @@ import lombok.Data;
 @Data
 public class RoleDTO extends DTO {
 
-    private Integer id;
+  private Integer id;
 
-    private String name;
+  private String name;
 
-    private String description;
+  private String description;
 
-    private String status;
+  private String status;
 }

@@ -1,5 +1,4 @@
-package com.lipalater.loan.app.app;
-
+package com.lipalater.loan.app;
 
 public class CustomerConvertorTest {
 

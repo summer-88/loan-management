@@ -1,16 +1,20 @@
 package com.lipalater.loan.infrastracture.accounting.entity;
 
 import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.Size;
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
-
-import java.math.BigDecimal;
-import java.time.LocalDate;
 
 @Getter
 @Setter
@@ -20,70 +24,71 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "journal_entries")
 public class JournalEntryEntity extends BaseEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    private Integer id;
 
-    @Column(name = "office_id")
-    private Integer officeId;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "id", nullable = false)
+  private Integer id;
 
-    @Column(name = "gl_account_id")
-    private Integer glAccountId;
+  @Column(name = "office_id")
+  private Integer officeId;
 
-    @Size(max = 255)
-    @Column(name = "gl_account_code")
-    private String glAccountCode;
+  @Column(name = "gl_account_id")
+  private Integer glAccountId;
 
-    @Size(max = 255)
-    @Column(name = "gl_account_name")
-    private String glAccountName;
+  @Size(max = 255)
+  @Column(name = "gl_account_code")
+  private String glAccountCode;
 
-    @Size(max = 32)
-    @Column(name = "gl_account_type", length = 32)
-    private String glAccountType;
+  @Size(max = 255)
+  @Column(name = "gl_account_name")
+  private String glAccountName;
 
-    @Column(name = "transaction_date")
-    private LocalDate transactionDate;
+  @Size(max = 32)
+  @Column(name = "gl_account_type", length = 32)
+  private String glAccountType;
 
-    @Size(max = 32)
-    @Column(name = "journal_entryt_type", length = 32)
-    private String journalEntrytType;
+  @Column(name = "transaction_date")
+  private LocalDate transactionDate;
 
-    @Column(name = "amount", precision = 16, scale = 6)
-    private BigDecimal amount;
+  @Size(max = 32)
+  @Column(name = "journal_entryt_type", length = 32)
+  private String journalEntrytType;
 
-    @Size(max = 255)
-    @Column(name = "currency")
-    private String currency;
+  @Column(name = "amount", precision = 16, scale = 6)
+  private BigDecimal amount;
 
-    @Size(max = 255)
-    @Column(name = "transaction_id")
-    private String transactionId;
+  @Size(max = 255)
+  @Column(name = "currency")
+  private String currency;
 
-    @Column(name = "manual_entry")
-    private Boolean manualEntry;
+  @Size(max = 255)
+  @Column(name = "transaction_id")
+  private String transactionId;
 
-    @Size(max = 32)
-    @Column(name = "entity_type", length = 32)
-    private String entityType;
+  @Column(name = "manual_entry")
+  private Boolean manualEntry;
 
-    @Column(name = "entity_id")
-    private Integer entityId;
+  @Size(max = 32)
+  @Column(name = "entity_type", length = 32)
+  private String entityType;
 
-    @Column(name = "created_by_user_id")
-    private Integer createdByUserId;
+  @Column(name = "entity_id")
+  private Integer entityId;
 
-    @Column(name = "created_date")
-    private LocalDate createdDate;
+  @Column(name = "created_by_user_id")
+  private Integer createdByUserId;
 
-    @Column(name = "reversed")
-    private Boolean reversed;
+  @Column(name = "created_date")
+  private LocalDate createdDate;
 
-    @Column(name = "is_reconciled")
-    private Boolean isReconciled;
+  @Column(name = "reversed")
+  private Boolean reversed;
 
-    @Column(name = "gl_closure_id")
-    private Integer glClosureId;
+  @Column(name = "is_reconciled")
+  private Boolean isReconciled;
+
+  @Column(name = "gl_closure_id")
+  private Integer glClosureId;
 
 }

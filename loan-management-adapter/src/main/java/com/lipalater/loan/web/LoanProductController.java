@@ -10,7 +10,13 @@ import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 
 @RequestMapping(value = "/loan/product")
 @RequiredArgsConstructor
@@ -18,29 +24,30 @@ import org.springframework.web.bind.annotation.*;
 @ApiVersion("1")
 public class LoanProductController {
 
-    private final LoanProductService loanProductService;
+  private final LoanProductService loanProductService;
 
-    @PostMapping(value = "")
-    @Operation(summary = "saveProductInfo")
-    public SingleResponse<Result> saveProduct(@RequestBody LoanProductSaveCmd loanProductSaveCmd){
-        return loanProductService.saveLoanProduct(loanProductSaveCmd);
-    }
+  @PostMapping(value = "")
+  @Operation(summary = "saveProductInfo")
+  public SingleResponse<Result> saveProduct(@RequestBody LoanProductSaveCmd loanProductSaveCmd) {
+    return loanProductService.saveLoanProduct(loanProductSaveCmd);
+  }
 
-    @GetMapping(value = "/{id}")
-    @Operation(summary = "getProductDetail")
-    public SingleResponse<LoanProductDTO> detail(@PathVariable Integer id) {
-        return loanProductService.detail(id);
-    }
+  @GetMapping(value = "/{id}")
+  @Operation(summary = "getProductDetail")
+  public SingleResponse<LoanProductDTO> detail(@PathVariable Integer id) {
+    return loanProductService.detail(id);
+  }
 
-    @PostMapping(value = "/changeStatus")
-    @Operation(summary = "changeProductStatus")
-    public SingleResponse<Result> changeStatus(@RequestParam Integer id, @RequestParam String status){
-        return loanProductService.changeStatus(id, status);
-    }
+  @PostMapping(value = "/changeStatus")
+  @Operation(summary = "changeProductStatus")
+  public SingleResponse<Result> changeStatus(@RequestParam Integer id,
+      @RequestParam String status) {
+    return loanProductService.changeStatus(id, status);
+  }
 
-    @GetMapping(value = "")
-    @Operation(summary = "getProductPage")
-    public PageResponse<LoanProductDTO> page(LoanProductListQry loanProductListQry) {
-        return loanProductService.page(loanProductListQry);
-    }
+  @GetMapping(value = "")
+  @Operation(summary = "getProductPage")
+  public PageResponse<LoanProductDTO> page(LoanProductListQry loanProductListQry) {
+    return loanProductService.page(loanProductListQry);
+  }
 }

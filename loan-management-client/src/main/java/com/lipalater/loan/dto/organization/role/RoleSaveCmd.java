@@ -7,11 +7,11 @@ import lombok.Data;
 @Data
 public class RoleSaveCmd extends Command {
 
-    private Integer id;
+  private Integer id;
 
-    @NotBlank
-    private String name;
+  @NotBlank
+  private String name;
 
-    @NotBlank
-    private String description;
+  @NotBlank
+  private String description;
 }

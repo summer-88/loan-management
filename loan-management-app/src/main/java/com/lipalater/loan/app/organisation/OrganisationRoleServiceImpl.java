@@ -22,43 +22,47 @@ import org.springframework.stereotype.Service;
 @Service
 public class OrganisationRoleServiceImpl implements OrganizationRoleService {
 
-    private final RoleSaveCmdExe roleSaveCmdExe;
+  private final RoleSaveCmdExe roleSaveCmdExe;
 
-    private final RoleQueryExecutor roleQueryExecutor;
+  private final RoleQueryExecutor roleQueryExecutor;
 
-    private final RoleDeleteCmdExe roleDeleteCmdExe;
+  private final RoleDeleteCmdExe roleDeleteCmdExe;
 
-    private final RoleMapper roleMapper;
+  private final RoleMapper roleMapper;
 
-    @Override
-    public SingleResponse<Result> saveRole(RoleSaveCmd roleSaveCmd) {
-        return SingleResponse.of(Result.builder().resourceId(roleSaveCmdExe.execute(roleSaveCmd).getId()).build());
-    }
+  @Override
+  public SingleResponse<Result> saveRole(RoleSaveCmd roleSaveCmd) {
+    return SingleResponse.of(
+        Result.builder().resourceId(roleSaveCmdExe.execute(roleSaveCmd).getId()).build());
+  }
 
-    @Override
-    public SingleResponse<RoleDetailDTO> detail(Integer id) {
-        return SingleResponse.of(roleMapper.toDetail(roleQueryExecutor.execute(id)));
-    }
+  @Override
+  public SingleResponse<RoleDetailDTO> detail(Integer id) {
+    return SingleResponse.of(roleMapper.toDetail(roleQueryExecutor.execute(id)));
+  }
 
-    @Override
-    public SingleResponse<Result> delete(Integer id) {
-        return SingleResponse.of(Result.builder().resourceId(roleDeleteCmdExe.execute(id)).build());
-    }
+  @Override
+  public SingleResponse<Result> delete(Integer id) {
+    return SingleResponse.of(Result.builder().resourceId(roleDeleteCmdExe.execute(id)).build());
+  }
 
-    @Override
-    public PageResponse<RoleDTO> page(RoleListQry roleListQry) {
-        PageResponse<Role> pageResponse = roleQueryExecutor.page(roleListQry);
+  @Override
+  public PageResponse<RoleDTO> page(RoleListQry roleListQry) {
+    PageResponse<Role> pageResponse = roleQueryExecutor.page(roleListQry);
 
-        return PageResponse.of(roleMapper.toDTOList(pageResponse.getData()), pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
-    }
+    return PageResponse.of(roleMapper.toDTOList(pageResponse.getData()),
+        pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
+  }
 
-    @Override
-    public MultiResponse<RoleDTO> list(RoleListQry roleListQry) {
-        return MultiResponse.of(roleMapper.toDTOList(roleQueryExecutor.list(roleListQry)));
-    }
+  @Override
+  public MultiResponse<RoleDTO> list(RoleListQry roleListQry) {
+    return MultiResponse.of(roleMapper.toDTOList(roleQueryExecutor.list(roleListQry)));
+  }
 
-    @Override
-    public SingleResponse<Result> savePermissions(RolePermissionSaveCmd rolePermissionSaveCmd) {
-        return SingleResponse.of(Result.builder().resourceId(roleSaveCmdExe.savePermissions(rolePermissionSaveCmd).getId()).build());
-    }
+  @Override
+  public SingleResponse<Result> savePermissions(RolePermissionSaveCmd rolePermissionSaveCmd) {
+    return SingleResponse.of(
+        Result.builder().resourceId(roleSaveCmdExe.savePermissions(rolePermissionSaveCmd).getId())
+            .build());
+  }
 }

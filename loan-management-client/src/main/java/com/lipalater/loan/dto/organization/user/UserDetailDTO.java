@@ -7,5 +7,5 @@ import lombok.Data;
 @Data
 public class UserDetailDTO extends UserDTO {
 
-    private List<RoleDTO> roles;
+  private List<RoleDTO> roles;
 }

@@ -30,47 +30,48 @@ import org.springframework.web.bind.annotation.RestController;
 @ApiVersion("1")
 public class RoleController {
 
-    private final OrganizationRoleService organizationRoleService;
+  private final OrganizationRoleService organizationRoleService;
 
-    @GetMapping(value = "/list")
-    @Operation(summary = "getRoleList")
-    public MultiResponse<RoleDTO> list(RoleQry roleQry) {
-        return organizationRoleService.list(RoleListQry.builder().status(roleQry.getStatus()).build());
-    }
+  @GetMapping(value = "/list")
+  @Operation(summary = "getRoleList")
+  public MultiResponse<RoleDTO> list(RoleQry roleQry) {
+    return organizationRoleService.list(RoleListQry.builder().status(roleQry.getStatus()).build());
+  }
 
-    @PostMapping(value = "")
-    @Operation(summary = "addRole")
-    public SingleResponse<Result> addRole(@RequestBody @Validated RoleSaveCmd roleSaveCmd){
-        return organizationRoleService.saveRole(roleSaveCmd);
-    }
+  @PostMapping(value = "")
+  @Operation(summary = "addRole")
+  public SingleResponse<Result> addRole(@RequestBody @Validated RoleSaveCmd roleSaveCmd) {
+    return organizationRoleService.saveRole(roleSaveCmd);
+  }
 
-    @PutMapping(value = "")
-    @Operation(summary = "editRole")
-    public SingleResponse<Result> editRole(@RequestBody @Validated RoleSaveCmd roleSaveCmd){
-        return organizationRoleService.saveRole(roleSaveCmd);
-    }
+  @PutMapping(value = "")
+  @Operation(summary = "editRole")
+  public SingleResponse<Result> editRole(@RequestBody @Validated RoleSaveCmd roleSaveCmd) {
+    return organizationRoleService.saveRole(roleSaveCmd);
+  }
 
-    @GetMapping(value = "/{id}")
-    @Operation(summary = "getRoleDetail")
-    public SingleResponse<RoleDetailDTO> detail(@PathVariable Integer id) {
-        return organizationRoleService.detail(id);
-    }
+  @GetMapping(value = "/{id}")
+  @Operation(summary = "getRoleDetail")
+  public SingleResponse<RoleDetailDTO> detail(@PathVariable Integer id) {
+    return organizationRoleService.detail(id);
+  }
 
-    @DeleteMapping(value = "/{id}")
-    @Operation(summary = "deleteRole")
-    public SingleResponse<Result> delete(@PathVariable Integer id) {
-        return organizationRoleService.delete(id);
-    }
+  @DeleteMapping(value = "/{id}")
+  @Operation(summary = "deleteRole")
+  public SingleResponse<Result> delete(@PathVariable Integer id) {
+    return organizationRoleService.delete(id);
+  }
 
-    @GetMapping(value = "")
-    @Operation(summary = "getRolePage")
-    public PageResponse<RoleDTO> page(RoleListQry roleListQry) {
-        return organizationRoleService.page(roleListQry);
-    }
+  @GetMapping(value = "")
+  @Operation(summary = "getRolePage")
+  public PageResponse<RoleDTO> page(RoleListQry roleListQry) {
+    return organizationRoleService.page(roleListQry);
+  }
 
-    @PostMapping(value = "/setPermissions")
-    @Operation(summary = "setPermissions")
-    public SingleResponse<Result> setPermissions(@RequestBody @Validated RolePermissionSaveCmd rolePermissionSaveCmd){
-        return organizationRoleService.savePermissions(rolePermissionSaveCmd);
-    }
+  @PostMapping(value = "/setPermissions")
+  @Operation(summary = "setPermissions")
+  public SingleResponse<Result> setPermissions(
+      @RequestBody @Validated RolePermissionSaveCmd rolePermissionSaveCmd) {
+    return organizationRoleService.savePermissions(rolePermissionSaveCmd);
+  }
 }

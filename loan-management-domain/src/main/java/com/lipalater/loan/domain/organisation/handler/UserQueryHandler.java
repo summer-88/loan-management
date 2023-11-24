@@ -6,11 +6,11 @@ import com.lipalater.loan.dto.shared.PageResponse;
 
 public interface UserQueryHandler {
 
-    User findByEmail(String email);
+  User findByEmail(String email);
 
-    User findByUserName(String userName);
+  User findByUserName(String userName);
 
-    User findById(Integer id);
+  User findById(Integer id);
 
-    PageResponse<User> findAll(UserListQry userListQry);
+  PageResponse<User> findAll(UserListQry userListQry);
 }

@@ -19,6 +19,8 @@ public class OfficeServiceImpl implements OfficeService {
 
   @Override
   public SingleResponse<Result> saveOffice(OfficeSaveCmd officeSaveCmd) {
-    return SingleResponse.of(Result.builder().resourceId(officeRepository.save(officeSaveCmdExe.execute(officeSaveCmd)).getId()).build());
+    return SingleResponse.of(Result.builder()
+        .resourceId(officeRepository.save(officeSaveCmdExe.execute(officeSaveCmd)).getId())
+        .build());
   }
 }

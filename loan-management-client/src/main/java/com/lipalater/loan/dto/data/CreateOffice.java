@@ -1,23 +1,23 @@
 package com.lipalater.loan.dto.data;
 
-import lombok.Data;
-
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
+import lombok.Data;
 
 @Data
 public class CreateOffice implements Serializable {
-    @Serial
-    private static final long serialVersionUID = 8112993032707305441L;
 
-    private String name;
+  @Serial
+  private static final long serialVersionUID = 8112993032707305441L;
 
-    private String nameDecorated;
+  private String name;
 
-    private LocalDate openingDate;
+  private String nameDecorated;
 
-    private String externalId;
+  private LocalDate openingDate;
 
-    private Integer parentId;
+  private String externalId;
+
+  private Integer parentId;
 }

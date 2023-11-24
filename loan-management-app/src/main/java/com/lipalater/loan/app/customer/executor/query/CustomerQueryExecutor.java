@@ -13,12 +13,12 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class CustomerQueryExecutor {
 
-    private final CustomerQueryHandler customerQueryHandler;
+  private final CustomerQueryHandler customerQueryHandler;
 
-    private final CustomerMapper customerMapper;
+  private final CustomerMapper customerMapper;
 
-    public SingleResponse<CustomerDTO> execute(Integer id) {
-        Customer customer = customerQueryHandler.getById(id);
-        return SingleResponse.of(customerMapper.toDTO(customer));
-    }
+  public SingleResponse<CustomerDTO> execute(Integer id) {
+    Customer customer = customerQueryHandler.getById(id);
+    return SingleResponse.of(customerMapper.toDTO(customer));
+  }
 }

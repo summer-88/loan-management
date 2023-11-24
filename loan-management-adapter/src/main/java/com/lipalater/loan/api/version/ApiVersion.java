@@ -12,9 +12,9 @@ import java.lang.annotation.Target;
 @Retention(RetentionPolicy.RUNTIME)
 public @interface ApiVersion {
 
-    /**
-     * version
-     */
-    String value();
+  /**
+   * version
+   */
+  String value();
 
 }

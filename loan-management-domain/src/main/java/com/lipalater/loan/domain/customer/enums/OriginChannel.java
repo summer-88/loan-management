@@ -6,11 +6,11 @@ package com.lipalater.loan.domain.customer.enums;
  * @author Tony Xia
  */
 public enum OriginChannel {
-    WEB,
-    ANDROID,
-    IOS,
-    POS,
-    THIRD,
-    OTHER,
-    ;
+  WEB,
+  ANDROID,
+  IOS,
+  POS,
+  THIRD,
+  OTHER,
+  ;
 }

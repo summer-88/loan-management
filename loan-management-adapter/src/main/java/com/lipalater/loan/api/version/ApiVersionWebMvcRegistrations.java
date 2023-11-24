@@ -8,11 +8,11 @@ import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandl
 @AllArgsConstructor
 public class ApiVersionWebMvcRegistrations implements WebMvcRegistrations {
 
-    private final ApiVersionProperties apiVersionProperties;
+  private final ApiVersionProperties apiVersionProperties;
 
-    @Override
-    public RequestMappingHandlerMapping getRequestMappingHandlerMapping() {
-        return new VersionedRequestMappingHandlerMapping(apiVersionProperties);
-    }
+  @Override
+  public RequestMappingHandlerMapping getRequestMappingHandlerMapping() {
+    return new VersionedRequestMappingHandlerMapping(apiVersionProperties);
+  }
 
 }

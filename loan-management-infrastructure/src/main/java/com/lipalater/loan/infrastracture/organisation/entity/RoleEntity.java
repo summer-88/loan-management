@@ -33,39 +33,40 @@ import org.hibernate.annotations.DynamicUpdate;
 @Entity
 @Table(name = "org_role")
 public class RoleEntity extends BaseEntity {
-    @Serial
-    private static final long serialVersionUID = 4452414197148965634L;
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    private Integer id;
+  @Serial
+  private static final long serialVersionUID = 4452414197148965634L;
 
-    @Size(max = 255)
-    @NotBlank
-    @Column(name = "name")
-    private String name;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "id", nullable = false)
+  private Integer id;
 
-    @Size(max = 255)
-    @NotBlank
-    @Column(name = "description")
-    private String description;
+  @Size(max = 255)
+  @NotBlank
+  @Column(name = "name")
+  private String name;
 
-    @NotNull
-    @Column(name = "status", nullable = false, length = 32)
-    @Enumerated(EnumType.STRING)
-    private CommonStatus status;
+  @Size(max = 255)
+  @NotBlank
+  @Column(name = "description")
+  private String description;
 
-    @ManyToMany(mappedBy = "roles")
-    @ToString.Exclude
-    private List<UserEntity> users;
+  @NotNull
+  @Column(name = "status", nullable = false, length = 32)
+  @Enumerated(EnumType.STRING)
+  private CommonStatus status;
 
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(
-        name = "org_role_permission",
-        joinColumns = @JoinColumn(name = "role_id"),
-        inverseJoinColumns = @JoinColumn(name = "permission_id")
-    )
-    @ToString.Exclude
-    private List<PermissionEntity> permissions;
+  @ManyToMany(mappedBy = "roles")
+  @ToString.Exclude
+  private List<UserEntity> users;
+
+  @ManyToMany(fetch = FetchType.LAZY)
+  @JoinTable(
+      name = "org_role_permission",
+      joinColumns = @JoinColumn(name = "role_id"),
+      inverseJoinColumns = @JoinColumn(name = "permission_id")
+  )
+  @ToString.Exclude
+  private List<PermissionEntity> permissions;
 }

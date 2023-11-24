@@ -11,13 +11,13 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class LoanProductQueryExecutor {
 
-    private final ProductQueryHandler productQueryHandler;
+  private final ProductQueryHandler productQueryHandler;
 
-    public Product execute(Integer id) {
-        return productQueryHandler.findById(id);
-    }
+  public Product execute(Integer id) {
+    return productQueryHandler.findById(id);
+  }
 
-    public PageResponse<Product> page(LoanProductListQry loanProductListQry) {
-        return productQueryHandler.findAll(loanProductListQry);
-    }
+  public PageResponse<Product> page(LoanProductListQry loanProductListQry) {
+    return productQueryHandler.findAll(loanProductListQry);
+  }
 }

@@ -22,8 +22,10 @@ public class BeanConfig {
         .serializationInclusion(JsonInclude.Include.NON_NULL)
         .build();
   }
+
   @Bean
-  public MappingJackson2HttpMessageConverter mappingJackson2HttpMessageConverter(ObjectMapper objectMapper) {
+  public MappingJackson2HttpMessageConverter mappingJackson2HttpMessageConverter(
+      ObjectMapper objectMapper) {
     MappingJackson2HttpMessageConverter converter = new MappingJackson2HttpMessageConverter();
     converter.setObjectMapper(objectMapper);
     return converter;

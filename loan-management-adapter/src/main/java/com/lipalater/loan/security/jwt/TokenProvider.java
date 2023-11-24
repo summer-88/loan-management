@@ -34,98 +34,100 @@ import org.springframework.stereotype.Component;
 @Component
 public class TokenProvider implements InitializingBean {
 
-    private static final String AUTHORITIES_KEY = "auth";
+  private static final String AUTHORITIES_KEY = "auth";
 
-    private final String base64Secret;
-    private final long tokenValidityInMilliseconds;
-    private final long tokenValidityInMillisecondsForRememberMe;
+  private final String base64Secret;
+  private final long tokenValidityInMilliseconds;
+  private final long tokenValidityInMillisecondsForRememberMe;
 
-    private SecretKey key;
+  private SecretKey key;
 
-    @Resource
-    private UserRepository userRepository;
+  @Resource
+  private UserRepository userRepository;
 
-    @Resource
-    private PermissionRepository permissionRepository;
+  @Resource
+  private PermissionRepository permissionRepository;
 
-    public TokenProvider(JWTProperties jwtProperties) {
-        this.base64Secret = jwtProperties.getBase64Secret();
-        this.tokenValidityInMilliseconds = jwtProperties.getTokenValidityInSeconds() * 1000;
-        this.tokenValidityInMillisecondsForRememberMe = jwtProperties.getTokenValidityInSecondsForRememberMe() * 1000;
+  public TokenProvider(JWTProperties jwtProperties) {
+    this.base64Secret = jwtProperties.getBase64Secret();
+    this.tokenValidityInMilliseconds = jwtProperties.getTokenValidityInSeconds() * 1000;
+    this.tokenValidityInMillisecondsForRememberMe =
+        jwtProperties.getTokenValidityInSecondsForRememberMe() * 1000;
+  }
+
+  @Override
+  public void afterPropertiesSet() {
+    byte[] keyBytes = Decoders.BASE64.decode(base64Secret);
+    this.key = Keys.hmacShaKeyFor(keyBytes);
+  }
+
+  public String createToken(Authentication authentication, boolean rememberMe) {
+    String authorities = authentication.getAuthorities().stream()
+        .map(GrantedAuthority::getAuthority)
+        .collect(Collectors.joining(","));
+
+    long now = (new Date()).getTime();
+    Date validity;
+    if (rememberMe) {
+      validity = new Date(now + this.tokenValidityInMillisecondsForRememberMe);
+    } else {
+      validity = new Date(now + this.tokenValidityInMilliseconds);
     }
 
-    @Override
-    public void afterPropertiesSet() {
-        byte[] keyBytes = Decoders.BASE64.decode(base64Secret);
-        this.key = Keys.hmacShaKeyFor(keyBytes);
+    return Jwts.builder()
+        .subject(authentication.getName())
+        .claim(AUTHORITIES_KEY, authorities)
+        .signWith(key, Jwts.SIG.HS512)
+        .expiration(validity)
+        .compact();
+  }
+
+  public Authentication getAuthentication(String token) {
+    Claims claims = Jwts.parser()
+        .verifyWith(key)
+        .build()
+        .parseSignedClaims(token)
+        .getPayload();
+
+    User user = userRepository.findByUserName(claims.getSubject())
+        .orElseThrow(() -> new BizException("user does not exist"));
+    Assert.isTrue(user.getStatus().equals(UserStatus.ACTIVE), "user status is not active");
+
+    Set<String> codeSet;
+    if (user.getUserName().equals("admin")) {
+      codeSet = permissionRepository.findAll().stream().map(p -> "ROLE_" + p.getCode())
+          .collect(Collectors.toSet());
+    } else {
+      codeSet = user.getRoles().stream().flatMap(role -> role.getPermissions().stream())
+          .map(p -> "ROLE_" + p.getCode())
+          .collect(Collectors.toSet());
     }
 
-    public String createToken(Authentication authentication, boolean rememberMe) {
-        String authorities = authentication.getAuthorities().stream()
-                .map(GrantedAuthority::getAuthority)
-                .collect(Collectors.joining(","));
+    Collection<? extends GrantedAuthority> authorities =
+        codeSet.stream().map(SimpleGrantedAuthority::new).toList();
 
-        long now = (new Date()).getTime();
-        Date validity;
-        if (rememberMe) {
-            validity = new Date(now + this.tokenValidityInMillisecondsForRememberMe);
-        } else {
-            validity = new Date(now + this.tokenValidityInMilliseconds);
-        }
+    CustomUser principal = new CustomUser(user);
 
-        return Jwts.builder()
-                .subject(authentication.getName())
-                .claim(AUTHORITIES_KEY, authorities)
-                .signWith(key, Jwts.SIG.HS512)
-                .expiration(validity)
-                .compact();
+    return new UsernamePasswordAuthenticationToken(principal, token, authorities);
+  }
+
+  public boolean validateToken(String authToken) {
+    try {
+      Jwts.parser().verifyWith(key).build().parseSignedClaims(authToken);
+      return true;
+    } catch (io.jsonwebtoken.security.SecurityException | MalformedJwtException e) {
+      log.info("Invalid JWT signature.");
+      log.trace("Invalid JWT signature trace:", e);
+    } catch (ExpiredJwtException e) {
+      log.info("Expired JWT token.");
+      log.trace("Expired JWT token trace:", e);
+    } catch (UnsupportedJwtException e) {
+      log.info("Unsupported JWT token.");
+      log.trace("Unsupported JWT token trace:", e);
+    } catch (IllegalArgumentException e) {
+      log.info("JWT token compact of handler are invalid.");
+      log.trace("JWT token compact of handler are invalid trace:", e);
     }
-
-    public Authentication getAuthentication(String token) {
-        Claims claims = Jwts.parser()
-                .verifyWith(key)
-                .build()
-                .parseSignedClaims(token)
-                .getPayload();
-        
-        User user = userRepository.findByUserName(claims.getSubject()).orElseThrow(() -> new BizException("user does not exist"));
-        Assert.isTrue(user.getStatus().equals(UserStatus.ACTIVE), "user status is not active");
-
-        Set<String> codeSet;
-        if (user.getUserName().equals("admin")) {
-            codeSet = permissionRepository.findAll().stream().map(p -> "ROLE_" + p.getCode())
-                .collect(Collectors.toSet());
-        } else {
-            codeSet = user.getRoles().stream().flatMap(role -> role.getPermissions().stream())
-                .map(p -> "ROLE_" + p.getCode())
-                .collect(Collectors.toSet());
-        }
-
-        Collection<? extends GrantedAuthority> authorities =
-            codeSet.stream().map(SimpleGrantedAuthority::new).toList();
-
-        CustomUser principal = new CustomUser(user);
-
-        return new UsernamePasswordAuthenticationToken(principal, token, authorities);
-    }
-
-    public boolean validateToken(String authToken) {
-        try {
-            Jwts.parser().verifyWith(key).build().parseSignedClaims(authToken);
-            return true;
-        } catch (io.jsonwebtoken.security.SecurityException | MalformedJwtException e) {
-            log.info("Invalid JWT signature.");
-            log.trace("Invalid JWT signature trace:", e);
-        } catch (ExpiredJwtException e) {
-            log.info("Expired JWT token.");
-            log.trace("Expired JWT token trace:", e);
-        } catch (UnsupportedJwtException e) {
-            log.info("Unsupported JWT token.");
-            log.trace("Unsupported JWT token trace:", e);
-        } catch (IllegalArgumentException e) {
-            log.info("JWT token compact of handler are invalid.");
-            log.trace("JWT token compact of handler are invalid trace:", e);
-        }
-        return false;
-    }
+    return false;
+  }
 }

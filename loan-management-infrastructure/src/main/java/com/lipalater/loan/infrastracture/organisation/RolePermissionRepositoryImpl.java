@@ -20,7 +20,8 @@ public class RolePermissionRepositoryImpl implements RolePermissionRepository {
 
   @Override
   public List<RolePermission> saveAll(List<RolePermission> rolePermissions) {
-    return rolePermissionMapper.toDomainList(rolePermissionJpaRepository.saveAll(rolePermissionMapper.toEntityList(rolePermissions)));
+    return rolePermissionMapper.toDomainList(
+        rolePermissionJpaRepository.saveAll(rolePermissionMapper.toEntityList(rolePermissions)));
   }
 
   @Override

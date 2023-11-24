@@ -6,18 +6,18 @@ import lombok.Data;
 @Data
 public class LoanListQry extends PageQuery {
 
-    private Integer officeId;
+  private Integer officeId;
 
-    private String externalId;
+  private String externalId;
 
-    private Integer groupId;
+  private Integer groupId;
 
-    private String accountNo;
+  private String accountNo;
 
-    private String disbursementFromDate;
+  private String disbursementFromDate;
 
-    private String disbursementToDate;
+  private String disbursementToDate;
 
-    private Long modifiedSinceTimestamp;
+  private Long modifiedSinceTimestamp;
 
 }

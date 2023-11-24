@@ -15,31 +15,31 @@ import org.mapstruct.Named;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface UserMapper {
 
-    @Named("toDomain")
-    User toDomain(UserEntity userEntity);
+  @Named("toDomain")
+  User toDomain(UserEntity userEntity);
 
-    @IterableMapping(qualifiedByName = "toDomain")
-    List<User> toDomainList(List<UserEntity> entities);
+  @IterableMapping(qualifiedByName = "toDomain")
+  List<User> toDomainList(List<UserEntity> entities);
 
-    UserEntity toEntity(User user);
+  UserEntity toEntity(User user);
 
-    @Named("toDTO")
-    @Mapping(target = "staffId", source = "staff.id")
-    @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(user.getStatus()))")
-    UserDTO toDTO(User user);
+  @Named("toDTO")
+  @Mapping(target = "staffId", source = "staff.id")
+  @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(user.getStatus()))")
+  UserDTO toDTO(User user);
 
-    @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, userSaveCmd.getOfficeId()))")
-    @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.organisation.enums.UserStatus.ACTIVE)")
-    User cmdToDomain(UserSaveCmd userSaveCmd);
+  @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, userSaveCmd.getOfficeId()))")
+  @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.organisation.enums.UserStatus.ACTIVE)")
+  User cmdToDomain(UserSaveCmd userSaveCmd);
 
-    @IterableMapping(qualifiedByName = "toDTO")
-    List<UserDTO> toDTOList(List<User> userList);
+  @IterableMapping(qualifiedByName = "toDTO")
+  List<UserDTO> toDTOList(List<User> userList);
 
-    @Named("toDetail")
-    @Mapping(target = "staffId", source = "staff.id")
-    @Mapping(target = "status" , expression ="java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(user.getStatus()))")
-    UserDetailDTO toDetail(User user);
+  @Named("toDetail")
+  @Mapping(target = "staffId", source = "staff.id")
+  @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(user.getStatus()))")
+  UserDetailDTO toDetail(User user);
 
-    @IterableMapping(qualifiedByName = "toDetail")
-    List<UserDetailDTO> toDetailList(List<User> userList);
+  @IterableMapping(qualifiedByName = "toDetail")
+  List<UserDetailDTO> toDetailList(List<User> userList);
 }

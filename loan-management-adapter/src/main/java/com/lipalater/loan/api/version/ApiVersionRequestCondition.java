@@ -9,44 +9,45 @@ import org.springframework.web.servlet.mvc.condition.RequestCondition;
 @Getter
 public class ApiVersionRequestCondition implements RequestCondition<ApiVersionRequestCondition> {
 
-    private final String apiVersion;
-    private final ApiVersionProperties apiVersionProperties;
+  private final String apiVersion;
+  private final ApiVersionProperties apiVersionProperties;
 
-    public ApiVersionRequestCondition(@NonNull String apiVersion, @NonNull ApiVersionProperties apiVersionProperties) {
-        this.apiVersion = apiVersion.trim();
-        this.apiVersionProperties = apiVersionProperties;
-    }
+  public ApiVersionRequestCondition(@NonNull String apiVersion,
+      @NonNull ApiVersionProperties apiVersionProperties) {
+    this.apiVersion = apiVersion.trim();
+    this.apiVersionProperties = apiVersionProperties;
+  }
 
-    @Override
-    @NonNull
-    public ApiVersionRequestCondition combine(ApiVersionRequestCondition other) {
-        // method annotation first
-        return new ApiVersionRequestCondition(other.getApiVersion(), other.getApiVersionProperties());
-    }
+  @Override
+  @NonNull
+  public ApiVersionRequestCondition combine(ApiVersionRequestCondition other) {
+    // method annotation first
+    return new ApiVersionRequestCondition(other.getApiVersion(), other.getApiVersionProperties());
+  }
 
-    @Override
-    public int compareTo(ApiVersionRequestCondition other,@NonNull HttpServletRequest request) {
-        return other.getApiVersion().compareTo(getApiVersion());
-    }
+  @Override
+  public int compareTo(ApiVersionRequestCondition other, @NonNull HttpServletRequest request) {
+    return other.getApiVersion().compareTo(getApiVersion());
+  }
 
-    @Override
-    public ApiVersionRequestCondition getMatchingCondition(@NonNull HttpServletRequest request) {
-        ApiVersionProperties.Type type = apiVersionProperties.getType();
-        String version;
-        version = switch (type) {
-            case HEADER -> request.getHeader(apiVersionProperties.getHeader());
-            case PARAM -> request.getParameter(apiVersionProperties.getParam());
-            case URI -> null;
-        };
-        boolean match = version != null && !version.isEmpty() && version.trim().equals(apiVersion);
-        if (match) {
-            return this;
-        }
-        return null;
+  @Override
+  public ApiVersionRequestCondition getMatchingCondition(@NonNull HttpServletRequest request) {
+    ApiVersionProperties.Type type = apiVersionProperties.getType();
+    String version;
+    version = switch (type) {
+      case HEADER -> request.getHeader(apiVersionProperties.getHeader());
+      case PARAM -> request.getParameter(apiVersionProperties.getParam());
+      case URI -> null;
+    };
+    boolean match = version != null && !version.isEmpty() && version.trim().equals(apiVersion);
+    if (match) {
+      return this;
     }
+    return null;
+  }
 
-    @Override
-    public String toString() {
-        return "@ApiVersion(" + apiVersion + ")";
-    }
+  @Override
+  public String toString() {
+    return "@ApiVersion(" + apiVersion + ")";
+  }
 }

@@ -11,15 +11,16 @@ import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 
 public interface OrganizationRoleService {
-    SingleResponse<Result> saveRole(RoleSaveCmd roleSaveCmd);
 
-    SingleResponse<RoleDetailDTO> detail(Integer id);
+  SingleResponse<Result> saveRole(RoleSaveCmd roleSaveCmd);
 
-    SingleResponse<Result> delete(Integer id);
+  SingleResponse<RoleDetailDTO> detail(Integer id);
 
-    PageResponse<RoleDTO> page(RoleListQry roleListQry);
+  SingleResponse<Result> delete(Integer id);
 
-    MultiResponse<RoleDTO> list(RoleListQry roleListQry);
+  PageResponse<RoleDTO> page(RoleListQry roleListQry);
 
-    SingleResponse<Result> savePermissions(RolePermissionSaveCmd rolePermissionSaveCmd);
+  MultiResponse<RoleDTO> list(RoleListQry roleListQry);
+
+  SingleResponse<Result> savePermissions(RolePermissionSaveCmd rolePermissionSaveCmd);
 }

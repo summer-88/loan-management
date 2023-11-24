@@ -1,186 +1,185 @@
 package com.lipalater.loan.dto.loan;
 
 import com.lipalater.loan.dto.shared.DTO;
-import lombok.Data;
-
 import java.math.BigDecimal;
+import lombok.Data;
 
 @Data
 public class LoanProductDTO extends DTO {
 
-    private Integer id;
+  private Integer id;
 
-    private String name;
+  private String name;
 
-    private String shortName;
+  private String shortName;
 
-    private String description;
+  private String description;
 
-    private Integer productGroupId;
+  private Integer productGroupId;
 
-    private Integer fundId;
+  private Integer fundId;
 
-    private String currencyCode;
+  private String currencyCode;
 
-    private Integer digitsAfterDecimal;
+  private Integer digitsAfterDecimal;
 
-    private Integer inMultiplesOf;
+  private Integer inMultiplesOf;
 
-    private Integer installmentAmountInMultiplesOf;
+  private Integer installmentAmountInMultiplesOf;
 
-    private BigDecimal principal;
+  private BigDecimal principal;
 
-    private BigDecimal minPrincipal;
+  private BigDecimal minPrincipal;
 
-    private BigDecimal maxPrincipal;
+  private BigDecimal maxPrincipal;
 
-    private Integer numberOfRepayments;
+  private Integer numberOfRepayments;
 
-    private Integer minNumberOfRepayments;
+  private Integer minNumberOfRepayments;
 
-    private Integer maxNumberOfRepayments;
+  private Integer maxNumberOfRepayments;
 
-    private Integer repaymentEvery;
+  private Integer repaymentEvery;
 
-    private String frequencyType;
+  private String frequencyType;
 
-    private Boolean isLinkedToFloatingInterestRates;
+  private Boolean isLinkedToFloatingInterestRates;
 
-    private BigDecimal interestRatePerPeriod;
+  private BigDecimal interestRatePerPeriod;
 
-    private BigDecimal minInterestRatePerPeriod;
+  private BigDecimal minInterestRatePerPeriod;
 
-    private BigDecimal maxInterestRatePerPeriod;
+  private BigDecimal maxInterestRatePerPeriod;
 
-    private String interestRateFrequencyType;
+  private String interestRateFrequencyType;
 
-    private Integer floatingRatesId;
+  private Integer floatingRatesId;
 
-    private BigDecimal interestRateDifferential;
+  private BigDecimal interestRateDifferential;
 
-    private BigDecimal minDifferentialLendingRate;
+  private BigDecimal minDifferentialLendingRate;
 
-    private BigDecimal maxDifferentialLendingRate;
+  private BigDecimal maxDifferentialLendingRate;
 
-    private BigDecimal defaultDifferentialLendingRate;
+  private BigDecimal defaultDifferentialLendingRate;
 
-    private Boolean isFloatingInterestRateCalculationAllowed;
+  private Boolean isFloatingInterestRateCalculationAllowed;
 
-    private Integer repayPrincipalEvery;
+  private Integer repayPrincipalEvery;
 
-    private Integer repayInterestEvery;
+  private Integer repayInterestEvery;
 
-    private Integer firstRepaymentOffsetPeriod;
+  private Integer firstRepaymentOffsetPeriod;
 
-    private Boolean allowVariableInstallments;
+  private Boolean allowVariableInstallments;
 
-    private Integer minimumGap;
+  private Integer minimumGap;
 
-    private Integer maximumGap;
+  private Integer maximumGap;
 
-    private Integer graceOnPrincipalPayment;
+  private Integer graceOnPrincipalPayment;
 
-    private Integer graceOnInterestPayment;
+  private Integer graceOnInterestPayment;
 
-    private Integer graceOnInterestCharged;
+  private Integer graceOnInterestCharged;
 
-    private Boolean graceOnPrincipalAndInterestPayment;
+  private Boolean graceOnPrincipalAndInterestPayment;
 
-    private Boolean graceOnArrearsAgeing;
+  private Boolean graceOnArrearsAgeing;
 
-    private Boolean canUseForTopUp;
+  private Boolean canUseForTopUp;
 
-    private String interestType;
+  private String interestType;
 
-    private Boolean isInterestRecalculationEnabled;
+  private Boolean isInterestRecalculationEnabled;
 
-    private Boolean allowPartialPeriodInterestCalculation;
+  private Boolean allowPartialPeriodInterestCalculation;
 
-    private Boolean recalculateInterestOnArrears;
+  private Boolean recalculateInterestOnArrears;
 
-    private String interestRecalculationCompoundingMethod;
+  private String interestRecalculationCompoundingMethod;
 
-    private String rescheduleStrategyMethod;
+  private String rescheduleStrategyMethod;
 
-    private String recalculationRestFrequencyType;
+  private String recalculationRestFrequencyType;
 
-    private String preClosureInterestCalculationStrategy;
+  private String preClosureInterestCalculationStrategy;
 
-    private Boolean inDuplum;
+  private Boolean inDuplum;
 
-    private String amortizationType;
+  private String amortizationType;
 
-    private String interestCalculationPeriodType;
+  private String interestCalculationPeriodType;
 
-    private String daysInYearType;
+  private String daysInYearType;
 
-    private String daysInMonthType;
+  private String daysInMonthType;
 
-    private String transactionProcessingStrategyId;
+  private String transactionProcessingStrategyId;
 
-    private Boolean includeInBorrowerCycle;
+  private Boolean includeInBorrowerCycle;
 
-    private BigDecimal mandatoryGuarantee;
+  private BigDecimal mandatoryGuarantee;
 
-    private BigDecimal minimumGuaranteeFromOwnFunds;
+  private BigDecimal minimumGuaranteeFromOwnFunds;
 
-    private BigDecimal minimumGuaranteeFromGuarantor;
+  private BigDecimal minimumGuaranteeFromGuarantor;
 
-    private Boolean splitInterestAmongGuarantors;
+  private Boolean splitInterestAmongGuarantors;
 
-    private Boolean canAutoAllocateOverpayments;
+  private Boolean canAutoAllocateOverpayments;
 
-    private Boolean autoDisburse;
+  private Boolean autoDisburse;
 
-    private Integer paymentTypeId;
+  private Integer paymentTypeId;
 
-    private String checkNumber;
+  private String checkNumber;
 
-    private String receiptNumber;
+  private String receiptNumber;
 
-    private Integer restrictSavingsProductId;
+  private Integer restrictSavingsProductId;
 
-    private Boolean requiresLinkedSavingsAccount;
+  private Boolean requiresLinkedSavingsAccount;
 
-    private Boolean requiresMandatorySavings;
+  private Boolean requiresMandatorySavings;
 
-    private String mandatorySavingsMethod;
+  private String mandatorySavingsMethod;
 
-    private BigDecimal mandatorySavingsPercentage;
+  private BigDecimal mandatorySavingsPercentage;
 
-    private String accountingRule;
+  private String accountingRule;
 
-    private Integer fundSourceAccountId;
+  private Integer fundSourceAccountId;
 
-    private Integer loanPortfolioAccountId;
+  private Integer loanPortfolioAccountId;
 
-    private Integer transfersInSuspenseAccountId;
+  private Integer transfersInSuspenseAccountId;
 
-    private Integer interestOnLoanAccountId;
+  private Integer interestOnLoanAccountId;
 
-    private Integer incomeFromFeeAccountId;
+  private Integer incomeFromFeeAccountId;
 
-    private Integer incomeFromPenaltyAccountId;
+  private Integer incomeFromPenaltyAccountId;
 
-    private Integer incomeFromRecoveryAccountId;
+  private Integer incomeFromRecoveryAccountId;
 
-    private Integer writeOffAccountId;
+  private Integer writeOffAccountId;
 
-    private Integer overpaymentLiabilityAccountId;
+  private Integer overpaymentLiabilityAccountId;
 
-    private Integer receivableInterestAccountId;
+  private Integer receivableInterestAccountId;
 
-    private Integer receivableFeeAccountId;
+  private Integer receivableFeeAccountId;
 
-    private Integer receivablePenaltyAccountId;
+  private Integer receivablePenaltyAccountId;
 
-    private Integer interestWriteOffAccountId;
+  private Integer interestWriteOffAccountId;
 
-    private Integer feeWriteOffAccountId;
+  private Integer feeWriteOffAccountId;
 
-    private Integer penaltyWriteOffAccountId;
+  private Integer penaltyWriteOffAccountId;
 
-    private Integer suspendedInterestIncomeAccountId;
+  private Integer suspendedInterestIncomeAccountId;
 
-    private String status;
+  private String status;
 }

@@ -12,9 +12,10 @@ import org.springframework.context.annotation.Configuration;
 @EnableConfigurationProperties(ApiVersionProperties.class)
 public class ApiVersionAutoConfiguration {
 
-    @Bean
-    @ConditionalOnMissingBean
-    public ApiVersionWebMvcRegistrations apiVersionWebMvcRegistrations(ApiVersionProperties apiVersionProperties) {
-        return new ApiVersionWebMvcRegistrations(apiVersionProperties);
-    }
+  @Bean
+  @ConditionalOnMissingBean
+  public ApiVersionWebMvcRegistrations apiVersionWebMvcRegistrations(
+      ApiVersionProperties apiVersionProperties) {
+    return new ApiVersionWebMvcRegistrations(apiVersionProperties);
+  }
 }

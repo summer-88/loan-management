@@ -10,5 +10,6 @@ import lombok.ToString;
 @Setter
 @ToString
 public class CustomerAddCommand implements Command {
-    private Customer customer;
+
+  private Customer customer;
 }

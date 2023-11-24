@@ -23,67 +23,78 @@ import org.springframework.stereotype.Service;
 @Service
 public class UserServiceImpl implements UserService {
 
-    private final UserQueryExecutor userQueryExecutor;
+  private final UserQueryExecutor userQueryExecutor;
 
-    private final UserSaveCmdExe userSaveCmdExe;
+  private final UserSaveCmdExe userSaveCmdExe;
 
-    private final UserMapper userMapper;
+  private final UserMapper userMapper;
 
-    private final UserIdNameHandler userIdNameHandler;
+  private final UserIdNameHandler userIdNameHandler;
 
-    private final UserDeleteCmdExe userDeleteCmdExe;
+  private final UserDeleteCmdExe userDeleteCmdExe;
 
-    @Override
-    public SingleResponse<UserDTO> findUserByUserName(String userName) {
-        return SingleResponse.of(setName(userMapper.toDTO(userQueryExecutor.getUserByUserName(userName))));
-    }
+  @Override
+  public SingleResponse<UserDTO> findUserByUserName(String userName) {
+    return SingleResponse.of(
+        setName(userMapper.toDTO(userQueryExecutor.getUserByUserName(userName))));
+  }
 
-    @Override
-    public SingleResponse<UserDTO> findUserByEmail(String email) {
-        return SingleResponse.of(setName(userMapper.toDTO(userQueryExecutor.getUserByEmail(email))));
-    }
+  @Override
+  public SingleResponse<UserDTO> findUserByEmail(String email) {
+    return SingleResponse.of(setName(userMapper.toDTO(userQueryExecutor.getUserByEmail(email))));
+  }
 
-    @Override
-    public SingleResponse<UserDetailDTO> findUserById(Integer id) {
-        return SingleResponse.of(setName(userMapper.toDetail(userQueryExecutor.getUserById(id))));
-    }
+  @Override
+  public SingleResponse<UserDetailDTO> findUserById(Integer id) {
+    return SingleResponse.of(setName(userMapper.toDetail(userQueryExecutor.getUserById(id))));
+  }
 
-    @Override
-    public SingleResponse<Result> saveUser(UserSaveCmd userSaveCmd) {
-        return SingleResponse.of(Result.builder().resourceId(userSaveCmdExe.execute(userSaveCmd).getId()).build());
-    }
+  @Override
+  public SingleResponse<Result> saveUser(UserSaveCmd userSaveCmd) {
+    return SingleResponse.of(
+        Result.builder().resourceId(userSaveCmdExe.execute(userSaveCmd).getId()).build());
+  }
 
-    @Override
-    public SingleResponse<Result> deleteById(Integer id) {
-        return SingleResponse.of(Result.builder().resourceId(userDeleteCmdExe.execute(id)).build());
-    }
+  @Override
+  public SingleResponse<Result> deleteById(Integer id) {
+    return SingleResponse.of(Result.builder().resourceId(userDeleteCmdExe.execute(id)).build());
+  }
 
-    @Override
-    public SingleResponse<Result> reset(Integer id, String newPassword) {
-        return SingleResponse.of(Result.builder().resourceId(userSaveCmdExe.resetExecute(id, newPassword).getId()).build());
-    }
+  @Override
+  public SingleResponse<Result> reset(Integer id, String newPassword) {
+    return SingleResponse.of(
+        Result.builder().resourceId(userSaveCmdExe.resetExecute(id, newPassword).getId()).build());
+  }
 
-    @Override
-    public PageResponse<UserDetailDTO> page(UserListQry userListQry) {
-        PageResponse<User> pageResponse = userQueryExecutor.page(userListQry);
-        return PageResponse.of(userMapper.toDetailList(pageResponse.getData()).stream().map(this::setName).toList(), pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
-    }
+  @Override
+  public PageResponse<UserDetailDTO> page(UserListQry userListQry) {
+    PageResponse<User> pageResponse = userQueryExecutor.page(userListQry);
+    return PageResponse.of(
+        userMapper.toDetailList(pageResponse.getData()).stream().map(this::setName).toList(),
+        pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
+  }
 
-    // 由于循环依赖，不能在UserMapper中注入UserIdNameHandler，所以在这里处理
-    private UserDTO setName(UserDTO userDTO) {
-        userDTO.setCreatedBy(userIdNameHandler.getUserName(Optional.ofNullable(userDTO.getCreatedBy()).map(Integer::parseInt).orElse(null)));
-        userDTO.setUpdatedBy(userIdNameHandler.getUserName(Optional.ofNullable(userDTO.getUpdatedBy()).map(Integer::parseInt).orElse(null)));
-        return userDTO;
-    }
+  // 由于循环依赖，不能在UserMapper中注入UserIdNameHandler，所以在这里处理
+  private UserDTO setName(UserDTO userDTO) {
+    userDTO.setCreatedBy(userIdNameHandler.getUserName(
+        Optional.ofNullable(userDTO.getCreatedBy()).map(Integer::parseInt).orElse(null)));
+    userDTO.setUpdatedBy(userIdNameHandler.getUserName(
+        Optional.ofNullable(userDTO.getUpdatedBy()).map(Integer::parseInt).orElse(null)));
+    return userDTO;
+  }
 
-    private UserDetailDTO setName(UserDetailDTO userDetailDTO) {
-        userDetailDTO.setCreatedBy(userIdNameHandler.getUserName(Optional.ofNullable(userDetailDTO.getCreatedBy()).map(Integer::parseInt).orElse(null)));
-        userDetailDTO.setUpdatedBy(userIdNameHandler.getUserName(Optional.ofNullable(userDetailDTO.getUpdatedBy()).map(Integer::parseInt).orElse(null)));
-        userDetailDTO.getRoles().forEach(r -> {
-            r.setCreatedBy(userIdNameHandler.getUserName(Optional.ofNullable(r.getCreatedBy()).map(Integer::parseInt).orElse(null)));
-            r.setUpdatedBy(userIdNameHandler.getUserName(Optional.ofNullable(r.getUpdatedBy()).map(Integer::parseInt).orElse(null)));
-            r.setStatus(CharSequenceUtil.upperFirst(r.getStatus().toLowerCase()));
-        });
-        return userDetailDTO;
-    }
+  private UserDetailDTO setName(UserDetailDTO userDetailDTO) {
+    userDetailDTO.setCreatedBy(userIdNameHandler.getUserName(
+        Optional.ofNullable(userDetailDTO.getCreatedBy()).map(Integer::parseInt).orElse(null)));
+    userDetailDTO.setUpdatedBy(userIdNameHandler.getUserName(
+        Optional.ofNullable(userDetailDTO.getUpdatedBy()).map(Integer::parseInt).orElse(null)));
+    userDetailDTO.getRoles().forEach(r -> {
+      r.setCreatedBy(userIdNameHandler.getUserName(
+          Optional.ofNullable(r.getCreatedBy()).map(Integer::parseInt).orElse(null)));
+      r.setUpdatedBy(userIdNameHandler.getUserName(
+          Optional.ofNullable(r.getUpdatedBy()).map(Integer::parseInt).orElse(null)));
+      r.setStatus(CharSequenceUtil.upperFirst(r.getStatus().toLowerCase()));
+    });
+    return userDetailDTO;
+  }
 }

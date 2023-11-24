@@ -19,58 +19,58 @@ import org.springframework.transaction.annotation.Transactional;
 @Component
 public class RoleSaveCmdExe {
 
-    private final RoleRepository roleRepository;
+  private final RoleRepository roleRepository;
 
-    private final RolePermissionRepository rolePermissionRepository;
+  private final RolePermissionRepository rolePermissionRepository;
 
-    private final RoleMapper roleMapper;
+  private final RoleMapper roleMapper;
 
-    public Role execute(RoleSaveCmd roleSaveCmd) {
-        DataValidator dataValidator = DataValidator
-                .forData(roleSaveCmd)
-                .addValidator(p -> {
-                    if (p.getId() != null) {
-                        Role role = roleRepository.find(p.getId()).orElse(null);
-                        if (role == null) {
-                            return Either.right("Role does not exist");
-                        }
+  public Role execute(RoleSaveCmd roleSaveCmd) {
+    DataValidator dataValidator = DataValidator
+        .forData(roleSaveCmd)
+        .addValidator(p -> {
+          if (p.getId() != null) {
+            Role role = roleRepository.find(p.getId()).orElse(null);
+            if (role == null) {
+              return Either.right("Role does not exist");
+            }
 
-                        if (!p.getName().equalsIgnoreCase(role.getName())) {
-                            Role roleExist = roleRepository.findByNameIgnoreCase(p.getName());
-                            if (roleExist != null) {
-                                return Either.right("Role name already exists");
-                            }
-                        }
-                    } else {
-                        Role role = roleRepository.findByNameIgnoreCase(p.getName());
-                        if (role != null){
-                            return Either.right("Role name already exists");
-                        }
-                    }
+            if (!p.getName().equalsIgnoreCase(role.getName())) {
+              Role roleExist = roleRepository.findByNameIgnoreCase(p.getName());
+              if (roleExist != null) {
+                return Either.right("Role name already exists");
+              }
+            }
+          } else {
+            Role role = roleRepository.findByNameIgnoreCase(p.getName());
+            if (role != null) {
+              return Either.right("Role name already exists");
+            }
+          }
 
-                    return Either.left(Boolean.TRUE);
-                })
-                ;
+          return Either.left(Boolean.TRUE);
+        });
 
-        Assert.isTrue(dataValidator.validateData(), dataValidator.getErrorMessage());
+    Assert.isTrue(dataValidator.validateData(), dataValidator.getErrorMessage());
 
-        return roleRepository.save(roleMapper.cmdToDomain(roleSaveCmd));
-    }
+    return roleRepository.save(roleMapper.cmdToDomain(roleSaveCmd));
+  }
 
-    @Transactional(rollbackFor = Exception.class)
-    public Role savePermissions(RolePermissionSaveCmd rolePermissionSaveCmd) {
-        Role role = roleRepository.find(rolePermissionSaveCmd.getRoldId()).orElse(null);
-        Assert.notNull(role, "Role does not exist");
+  @Transactional(rollbackFor = Exception.class)
+  public Role savePermissions(RolePermissionSaveCmd rolePermissionSaveCmd) {
+    Role role = roleRepository.find(rolePermissionSaveCmd.getRoldId()).orElse(null);
+    Assert.notNull(role, "Role does not exist");
 
-        rolePermissionRepository.deleteByRoleId(rolePermissionSaveCmd.getRoldId());
+    rolePermissionRepository.deleteByRoleId(rolePermissionSaveCmd.getRoldId());
 
-        rolePermissionRepository.saveAll(Arrays.asList(rolePermissionSaveCmd.getPermissionIds().split(","))
+    rolePermissionRepository.saveAll(
+        Arrays.asList(rolePermissionSaveCmd.getPermissionIds().split(","))
             .stream().map(permissionId -> RolePermission.builder()
                 .roleId(rolePermissionSaveCmd.getRoldId())
                 .permissionId(Integer.parseInt(permissionId))
                 .build()
             ).toList());
 
-        return role;
-    }
+    return role;
+  }
 }

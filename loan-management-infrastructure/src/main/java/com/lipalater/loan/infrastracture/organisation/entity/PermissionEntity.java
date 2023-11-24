@@ -28,31 +28,32 @@ import org.hibernate.annotations.DynamicUpdate;
 @Entity
 @Table(name = "org_permission")
 public class PermissionEntity {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id", nullable = false)
-    private Integer id;
 
-    @Column(name = "code")
-    @NotBlank
-    private String code;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Column(name = "id", nullable = false)
+  private Integer id;
 
-    @Size(max = 255)
-    @NotBlank
-    @Column(name = "name", nullable = false)
-    private String name;
+  @Column(name = "code")
+  @NotBlank
+  private String code;
 
-    @NotNull
-    @Column(name = "type", nullable = false, length = 32)
-    @Enumerated(EnumType.STRING)
-    private HttpType type;
+  @Size(max = 255)
+  @NotBlank
+  @Column(name = "name", nullable = false)
+  private String name;
 
-    @Size(max = 255)
-    @NotBlank
-    @Column(name = "url")
-    private String url;
+  @NotNull
+  @Column(name = "type", nullable = false, length = 32)
+  @Enumerated(EnumType.STRING)
+  private HttpType type;
 
-    @ManyToMany(mappedBy = "permissions")
-    @ToString.Exclude
-    private List<RoleEntity> roles;
+  @Size(max = 255)
+  @NotBlank
+  @Column(name = "url")
+  private String url;
+
+  @ManyToMany(mappedBy = "permissions")
+  @ToString.Exclude
+  private List<RoleEntity> roles;
 }

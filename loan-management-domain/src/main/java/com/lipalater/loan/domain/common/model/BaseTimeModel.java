@@ -1,15 +1,14 @@
 package com.lipalater.loan.domain.common.model;
 
-import lombok.Data;
-
 import java.time.Instant;
+import lombok.Data;
 
 @Data
 public class BaseTimeModel {
 
-    private Instant createdAt;
+  private Instant createdAt;
 
-    private Instant updatedAt;
+  private Instant updatedAt;
 
-    private Integer id;
+  private Integer id;
 }

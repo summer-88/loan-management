@@ -7,5 +7,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface ChargeProductJpaRepository extends JpaRepository<ChargeProductEntity, Integer> {
 
-    Page<ChargeProductEntity> findByName(String name, Pageable pageable);
+  Page<ChargeProductEntity> findByName(String name, Pageable pageable);
 }

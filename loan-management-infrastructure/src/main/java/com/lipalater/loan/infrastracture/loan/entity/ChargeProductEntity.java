@@ -33,7 +33,7 @@ public class ChargeProductEntity extends BaseEntity {
 
   @Serial
   private static final long serialVersionUID = 5744048395274163515L;
-    
+
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   @Column(name = "id", nullable = false)

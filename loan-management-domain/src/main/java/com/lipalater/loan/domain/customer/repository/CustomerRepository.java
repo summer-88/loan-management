@@ -7,5 +7,5 @@ import com.lipalater.loan.dto.shared.PageResponse;
 
 public interface CustomerRepository extends BaseRepository<Customer, Integer> {
 
-    PageResponse<Customer> page(PageQuery pageQuery);
+  PageResponse<Customer> page(PageQuery pageQuery);
 }

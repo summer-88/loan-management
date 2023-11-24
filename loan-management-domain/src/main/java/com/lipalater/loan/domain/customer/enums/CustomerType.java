@@ -6,7 +6,7 @@ package com.lipalater.loan.domain.customer.enums;
  * @author Tony Xia
  */
 public enum CustomerType {
-    EMPLOYED,
-    SELF_EMPLOYED,
-    ;
+  EMPLOYED,
+  SELF_EMPLOYED,
+  ;
 }

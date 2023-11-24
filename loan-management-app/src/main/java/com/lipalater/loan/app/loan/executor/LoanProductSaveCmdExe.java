@@ -15,48 +15,47 @@ import org.springframework.stereotype.Component;
 @Component
 public class LoanProductSaveCmdExe {
 
-    private final ProductRepository productRepository;
+  private final ProductRepository productRepository;
 
-    private final LoanProductMapper loanProductMapper;
+  private final LoanProductMapper loanProductMapper;
 
-    public Product execute(LoanProductSaveCmd loanProductSaveCmd) {
-        DataValidator dataValidator = DataValidator
-                .forData(loanProductSaveCmd)
-                .addValidator(p -> {
-                    if (p.getId() != null) {
-                        if (!p.getStatus().equalsIgnoreCase(ProductStatus.DRAFT.toString())) {
-                            return Either.right("Product status error");
-                        }
+  public Product execute(LoanProductSaveCmd loanProductSaveCmd) {
+    DataValidator dataValidator = DataValidator
+        .forData(loanProductSaveCmd)
+        .addValidator(p -> {
+          if (p.getId() != null) {
+            if (!p.getStatus().equalsIgnoreCase(ProductStatus.DRAFT.toString())) {
+              return Either.right("Product status error");
+            }
 
-                        Product product = productRepository.find(p.getId()).orElse(null);
+            Product product = productRepository.find(p.getId()).orElse(null);
 
-                        if (!product.getStatus().equals(ProductStatus.DRAFT)) {
-                            return Either.right("Only draft status can be edited");
-                        }
-                    }
+            if (!product.getStatus().equals(ProductStatus.DRAFT)) {
+              return Either.right("Only draft status can be edited");
+            }
+          }
 
-                    return Either.left(Boolean.TRUE);
-                })
-                ;
+          return Either.left(Boolean.TRUE);
+        });
 
-        Assert.isTrue(dataValidator.validateData(), dataValidator.getErrorMessage());
+    Assert.isTrue(dataValidator.validateData(), dataValidator.getErrorMessage());
 
-        return productRepository.save(loanProductMapper.cmdToDomain(loanProductSaveCmd));
-    }
+    return productRepository.save(loanProductMapper.cmdToDomain(loanProductSaveCmd));
+  }
 
-    public Product executeStatus(Integer id, String status) {
-        DataValidator dataValidator = DataValidator
-                .forData(id)
-                .addValidator(i -> {
-                    Product product = productRepository.find(i).orElse(null);
+  public Product executeStatus(Integer id, String status) {
+    DataValidator dataValidator = DataValidator
+        .forData(id)
+        .addValidator(i -> {
+          Product product = productRepository.find(i).orElse(null);
 
-                    // TODO 校验有激活的贷款的对应商品不能下线
+          // TODO 校验有激活的贷款的对应商品不能下线
 
-                    return Either.left(Boolean.TRUE);
-                });
+          return Either.left(Boolean.TRUE);
+        });
 
-        Assert.isTrue(dataValidator.validateData(), dataValidator.getErrorMessage());
+    Assert.isTrue(dataValidator.validateData(), dataValidator.getErrorMessage());
 
-        return productRepository.changeStatus(id, status);
-    }
+    return productRepository.changeStatus(id, status);
+  }
 }

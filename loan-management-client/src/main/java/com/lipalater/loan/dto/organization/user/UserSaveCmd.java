@@ -11,32 +11,32 @@ import lombok.Data;
 @Data
 public class UserSaveCmd extends Command {
 
-    private Integer id;
+  private Integer id;
 
-    @Size(max = 255)
-    @NotBlank
-    private String userName;
+  @Size(max = 255)
+  @NotBlank
+  private String userName;
 
-    @Size(max = 255)
-    @NotBlank
-    private String firstName;
+  @Size(max = 255)
+  @NotBlank
+  private String firstName;
 
-    @Size(max = 255)
-    @NotBlank
-    private String lastName;
+  @Size(max = 255)
+  @NotBlank
+  private String lastName;
 
-    @Size(max = 255)
-    @Email
-    @NotBlank
-    private String email;
+  @Size(max = 255)
+  @Email
+  @NotBlank
+  private String email;
 
-    @Size(max = 255)
-    private String password;
+  @Size(max = 255)
+  private String password;
 
-    @Min(1)
-    @NotNull
-    private Integer officeId;
+  @Min(1)
+  @NotNull
+  private Integer officeId;
 
-    @NotBlank
-    private String roleIds;
+  @NotBlank
+  private String roleIds;
 }

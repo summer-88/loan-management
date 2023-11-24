@@ -6,16 +6,17 @@ import lombok.Data;
 
 @Data
 public class PermissionDTO implements Serializable {
-    @Serial
-    private static final long serialVersionUID = -3559854639294070326L;
 
-    private Integer id;
+  @Serial
+  private static final long serialVersionUID = -3559854639294070326L;
 
-    private String code;
+  private Integer id;
 
-    private String name;
+  private String code;
 
-    private String type;
+  private String name;
 
-    private String url;
+  private String type;
+
+  private String url;
 }

@@ -13,21 +13,21 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class UserQueryExecutor {
 
-    private final UserQueryHandler userQueryHandler;
+  private final UserQueryHandler userQueryHandler;
 
-    public User getUserByEmail(String email) {
-        return userQueryHandler.findByEmail(email);
-    }
+  public User getUserByEmail(String email) {
+    return userQueryHandler.findByEmail(email);
+  }
 
-    public User getUserByUserName(String userName) {
-        return userQueryHandler.findByUserName(userName);
-    }
+  public User getUserByUserName(String userName) {
+    return userQueryHandler.findByUserName(userName);
+  }
 
-    public User getUserById(Integer id) {
-        return userQueryHandler.findById(id);
-    }
+  public User getUserById(Integer id) {
+    return userQueryHandler.findById(id);
+  }
 
-    public PageResponse<User> page(UserListQry userListQry) {
-        return userQueryHandler.findAll(userListQry);
-    }
+  public PageResponse<User> page(UserListQry userListQry) {
+    return userQueryHandler.findAll(userListQry);
+  }
 }

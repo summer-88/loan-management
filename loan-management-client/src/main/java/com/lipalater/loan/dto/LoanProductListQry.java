@@ -6,15 +6,15 @@ import lombok.Data;
 @Data
 public class LoanProductListQry extends PageQuery {
 
-    private String productName;
+  private String productName;
 
-    private Integer productGroupId;
+  private Integer productGroupId;
 
-    private String interestType;
+  private String interestType;
 
-    private String amorizationMethod;
+  private String amorizationMethod;
 
-    private String repaymentFrequencyType;
+  private String repaymentFrequencyType;
 
-    private String interestRateFrequencyType;
+  private String interestRateFrequencyType;
 }

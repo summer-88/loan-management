@@ -7,41 +7,40 @@ import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastracture.customer.entity.CustomerEntity;
 import com.lipalater.loan.infrastracture.customer.mapper.CustomerMapper;
 import com.lipalater.loan.infrastracture.customer.repository.CustomerJpaRepository;
+import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
-
-import java.util.Optional;
 
 
 @RequiredArgsConstructor
 @Repository
 public class CustomerRepositoryImpl implements CustomerRepository {
 
-    private final CustomerJpaRepository customerJpaRepository;
+  private final CustomerJpaRepository customerJpaRepository;
 
-    private final CustomerMapper customerMapper;
+  private final CustomerMapper customerMapper;
 
-    @Override
-    public Customer save(Customer customer) {
-        CustomerEntity entity = customerMapper.toEntity(customer);
-        entity = customerJpaRepository.save(entity);
-        return customerMapper.toDomain(entity);
-    }
+  @Override
+  public Customer save(Customer customer) {
+    CustomerEntity entity = customerMapper.toEntity(customer);
+    entity = customerJpaRepository.save(entity);
+    return customerMapper.toDomain(entity);
+  }
 
-    @Override
-    public Optional<Customer> find(Integer id){
-      return customerJpaRepository.findById(id).map(customerMapper::toDomain);
-    }
+  @Override
+  public Optional<Customer> find(Integer id) {
+    return customerJpaRepository.findById(id).map(customerMapper::toDomain);
+  }
 
-    @Override
-    public Integer delete(Integer id) {
-        customerJpaRepository.deleteById(id);
+  @Override
+  public Integer delete(Integer id) {
+    customerJpaRepository.deleteById(id);
 
-        return id;
-    }
+    return id;
+  }
 
-    @Override
-    public PageResponse<Customer> page(PageQuery pageQuery) {
-        return null;
-    }
+  @Override
+  public PageResponse<Customer> page(PageQuery pageQuery) {
+    return null;
+  }
 }

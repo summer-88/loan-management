@@ -25,65 +25,68 @@ import org.springframework.util.StringUtils;
 @Repository
 public class RoleRepositoryImpl implements RoleRepository {
 
-    private final RoleMapper roleMapper;
+  private final RoleMapper roleMapper;
 
-    private final PermissionMapper permssionMapper;
+  private final PermissionMapper permssionMapper;
 
-    private final RoleJpaRepository roleJpaRepository;
+  private final RoleJpaRepository roleJpaRepository;
 
-    private final PageUtils pageUtils;
+  private final PageUtils pageUtils;
 
-    @Override
-    public Role save(Role role) {
-        RoleEntity entity = roleMapper.toEntity(role);
-        entity = roleJpaRepository.save(entity);
-        return roleMapper.toDomain(entity);
-    }
+  @Override
+  public Role save(Role role) {
+    RoleEntity entity = roleMapper.toEntity(role);
+    entity = roleJpaRepository.save(entity);
+    return roleMapper.toDomain(entity);
+  }
 
-    @Override
-    public Optional<Role> find(Integer id) {
-        return roleJpaRepository.findById(id).map(r -> {
-            Role role = roleMapper.toDomain(r);
-            role.setPermissions(permssionMapper.toDomainList(r.getPermissions()));
-            return role;
-        });
-    }
+  @Override
+  public Optional<Role> find(Integer id) {
+    return roleJpaRepository.findById(id).map(r -> {
+      Role role = roleMapper.toDomain(r);
+      role.setPermissions(permssionMapper.toDomainList(r.getPermissions()));
+      return role;
+    });
+  }
 
-    @Override
-    public Integer delete(Integer id) {
-        roleJpaRepository.deleteById(id);
-        return id;
-    }
+  @Override
+  public Integer delete(Integer id) {
+    roleJpaRepository.deleteById(id);
+    return id;
+  }
 
-    @Override
-    public Role findByNameIgnoreCase(String name) {
-        return roleJpaRepository.findByNameIgnoreCase(name).map(roleMapper::toDomain).orElse(null);
-    }
+  @Override
+  public Role findByNameIgnoreCase(String name) {
+    return roleJpaRepository.findByNameIgnoreCase(name).map(roleMapper::toDomain).orElse(null);
+  }
 
-    @Override
-    public PageResponse<Role> findAll(RoleListQry roleListQry) {
-        Page<RoleEntity> page = roleJpaRepository.findAll(getConditionSpecification(roleListQry), pageUtils.getPageRequest(roleListQry));
-        return pageUtils.getPageResponse(page, roleMapper.toDomainList(page.getContent()));
-    }
+  @Override
+  public PageResponse<Role> findAll(RoleListQry roleListQry) {
+    Page<RoleEntity> page = roleJpaRepository.findAll(getConditionSpecification(roleListQry),
+        pageUtils.getPageRequest(roleListQry));
+    return pageUtils.getPageResponse(page, roleMapper.toDomainList(page.getContent()));
+  }
 
-    @Override
-    public List<Role> findList(RoleListQry roleListQry) {
-        return roleMapper.toDomainList(roleJpaRepository.findAll(getConditionSpecification(roleListQry)));
-    }
+  @Override
+  public List<Role> findList(RoleListQry roleListQry) {
+    return roleMapper.toDomainList(
+        roleJpaRepository.findAll(getConditionSpecification(roleListQry)));
+  }
 
-    private Specification<RoleEntity> getConditionSpecification(RoleListQry roleListQry) {
-        return (root, query, cb) -> {
-            List<Predicate> predicates = new ArrayList<>();
+  private Specification<RoleEntity> getConditionSpecification(RoleListQry roleListQry) {
+    return (root, query, cb) -> {
+      List<Predicate> predicates = new ArrayList<>();
 
-            if (StringUtils.hasText(roleListQry.getRoleName())) {
-                predicates.add(cb.equal(root.get("name"), roleListQry.getRoleName()));
-            }
+      if (StringUtils.hasText(roleListQry.getRoleName())) {
+        predicates.add(cb.equal(root.get("name"), roleListQry.getRoleName()));
+      }
 
-            if (StringUtils.hasText(roleListQry.getStatus())) {
-                predicates.add(cb.equal(root.get("status"), BaseEnum.getEnumFromString(CommonStatus.class, roleListQry.getStatus())));
-            }
+      if (StringUtils.hasText(roleListQry.getStatus())) {
+        predicates.add(cb.equal(root.get("status"),
+            BaseEnum.getEnumFromString(CommonStatus.class, roleListQry.getStatus())));
+      }
 
-            return cb.and(predicates.toArray(new Predicate[0]));
-        };
-    }
+      return cb.and(predicates.toArray(new Predicate[0]));
+    };
+  }
 }

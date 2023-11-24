@@ -6,11 +6,11 @@ import com.lipalater.loan.dto.organization.role.RoleListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import java.util.List;
 
-public interface RoleRepository extends BaseRepository<Role,Integer> {
+public interface RoleRepository extends BaseRepository<Role, Integer> {
 
-    Role findByNameIgnoreCase(String name);
+  Role findByNameIgnoreCase(String name);
 
-    PageResponse<Role> findAll(RoleListQry roleListQry);
+  PageResponse<Role> findAll(RoleListQry roleListQry);
 
-    List<Role> findList(RoleListQry roleListQry);
+  List<Role> findList(RoleListQry roleListQry);
 }
