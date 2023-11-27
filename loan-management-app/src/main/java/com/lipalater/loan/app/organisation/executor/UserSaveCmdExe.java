@@ -2,6 +2,7 @@ package com.lipalater.loan.app.organisation.executor;
 
 import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.app.DataValidator;
+import com.lipalater.loan.domain.common.cache.CacheUser;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.organisation.model.Role;
 import com.lipalater.loan.domain.organisation.model.User;
@@ -28,6 +29,7 @@ public class UserSaveCmdExe {
   private final UserRoleRepository userRoleRepository;
   private final OfficeRepository officeRepository;
   private final UserMapper userMapper;
+  private final CacheUser cacheUser;
 
   @Transactional(rollbackFor = Exception.class)
   public User execute(UserSaveCmd userSaveCmd) {
@@ -87,6 +89,8 @@ public class UserSaveCmdExe {
             r -> UserRole.builder().user(IdToModelHandler.handle(User.class, user.getId()))
                 .role(IdToModelHandler.handle(
                     Role.class, Integer.parseInt(r))).build()).toList());
+
+    cacheUser.evictCache(user.getEmail());
 
     return user;
   }

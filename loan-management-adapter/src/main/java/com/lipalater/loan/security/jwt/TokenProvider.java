@@ -2,6 +2,7 @@ package com.lipalater.loan.security.jwt;
 
 
 import com.lipalater.loan.config.JWTProperties;
+import com.lipalater.loan.domain.common.cache.CacheUser;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.organisation.enums.UserStatus;
@@ -44,6 +45,9 @@ public class TokenProvider implements InitializingBean {
 
   @Resource
   private UserRepository userRepository;
+
+  @Resource
+  private CacheUser cacheUser;
 
   @Resource
   private PermissionRepository permissionRepository;
@@ -94,8 +98,8 @@ public class TokenProvider implements InitializingBean {
         .parseSignedClaims(token)
         .getPayload();
 
-    User user = userRepository.findByEmail(claims.getSubject())
-        .orElseThrow(() -> new BizException("user does not exist"));
+    User user = cacheUser.getUser(claims.getSubject());
+    Assert.isTrue(user != null, "user does not exist");
     Assert.isTrue(user.getStatus().equals(UserStatus.ACTIVE), "user status is not active");
 
     Set<String> codeSet;

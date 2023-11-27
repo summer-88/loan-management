@@ -29,9 +29,4 @@ public class Office extends BaseModel implements Entity<Office, Integer>, Serial
   public Integer id() {
     return id;
   }
-
-  public boolean isActivated() {
-    return openingDate.isBefore(LocalDate.now());
-  }
-
 }
