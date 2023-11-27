@@ -1,12 +1,12 @@
 package com.lipalater.loan.web;
 
 import com.lipalater.loan.api.version.ApiVersion;
-import com.lipalater.loan.dto.shared.Response;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.security.jwt.JWTFilter;
 import com.lipalater.loan.security.jwt.TokenProvider;
 import com.lipalater.loan.security.rest.dto.LoginDto;
 import com.lipalater.loan.vo.LoginVo;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -40,8 +40,9 @@ public class AuthenticationRestController {
   }
 
   @ApiVersion("1")
+  @ApiResponse(responseCode = "200", description = "OK")
   @PostMapping("/authenticate")
-  public ResponseEntity<Response> authorize(@RequestBody LoginDto loginDto) {
+  public ResponseEntity<SingleResponse<LoginVo>> authorize(@RequestBody LoginDto loginDto) {
 
     UsernamePasswordAuthenticationToken authenticationToken =
         UsernamePasswordAuthenticationToken.unauthenticated(loginDto.getUsername(),
@@ -53,19 +54,19 @@ public class AuthenticationRestController {
     } catch (AuthenticationException e) {
       return switch (e) {
         case UsernameNotFoundException usernameNotFoundException ->
-            new ResponseEntity<>(Response.unauthorized(usernameNotFoundException.getMessage()),
+            new ResponseEntity<>(SingleResponse.unAuthorized(usernameNotFoundException.getMessage()),
                 HttpStatus.UNAUTHORIZED);
         case BadCredentialsException badCredentialsException ->
-            new ResponseEntity<>(Response.unauthorized(badCredentialsException.getMessage()),
+            new ResponseEntity<>(SingleResponse.unAuthorized(badCredentialsException.getMessage()),
                 HttpStatus.UNAUTHORIZED);
         case LockedException lockedException ->
-            new ResponseEntity<>(Response.unauthorized(lockedException.getMessage()),
+            new ResponseEntity<>(SingleResponse.unAuthorized(lockedException.getMessage()),
                 HttpStatus.UNAUTHORIZED);
         case DisabledException disabledException ->
-            new ResponseEntity<>(Response.unauthorized(disabledException.getMessage()),
+            new ResponseEntity<>(SingleResponse.unAuthorized(disabledException.getMessage()),
                 HttpStatus.UNAUTHORIZED);
         default ->
-            new ResponseEntity<>(Response.unauthorized(e.getMessage()), HttpStatus.UNAUTHORIZED);
+            new ResponseEntity<>(SingleResponse.unAuthorized(e.getMessage()), HttpStatus.UNAUTHORIZED);
       };
     }
     SecurityContextHolder.getContext().setAuthentication(authentication);

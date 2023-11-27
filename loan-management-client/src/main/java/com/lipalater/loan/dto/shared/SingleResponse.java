@@ -30,7 +30,9 @@ public class SingleResponse<T extends Serializable> extends Response {
       String errMessage) {
     return new SingleResponse<>(false, errCode, errMessage, null);
   }
-
+  public static <T extends Serializable> SingleResponse<T> unAuthorized(String message) {
+    return new SingleResponse<>(false, "401", message,null);
+  }
   public static <T extends Serializable> SingleResponse<T> of(T data) {
     return new SingleResponse<>(true, null, null, data);
   }
