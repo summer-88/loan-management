@@ -1,5 +1,6 @@
 package com.lipalater.loan.security;
 
+import com.lipalater.loan.domain.common.cache.CacheUser;
 import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
@@ -22,14 +23,16 @@ public class UserModelDetailsService implements UserDetailsService {
 
  private final UserRepository userRepository;
 
+ private final CacheUser cacheUser;
+
  @Override
  @Transactional
  public UserDetails loadUserByUsername(final String login) throws UsernameNotFoundException {
   log.debug("Authenticating user '{}'", login);
   User user;
   if (new EmailValidator().isValid(login, null)) {
-     user = userRepository.findByEmail(login)
-             .orElseThrow(() -> new UsernameNotFoundException("User with email " + login + " was not found in the database"));
+    cacheUser.evictCacheByEmail(login);
+    user = cacheUser.getUserByEmail(login);
   }else {
      if (login.equals("admin")) {
         user = userRepository.findByUserName(login)

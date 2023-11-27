@@ -90,7 +90,7 @@ public class UserSaveCmdExe {
                 .role(IdToModelHandler.handle(
                     Role.class, Integer.parseInt(r))).build()).toList());
 
-    cacheUser.evictCache(user.getEmail());
+    cacheUser.evictCacheByEmail(user.getEmail());
 
     return user;
   }

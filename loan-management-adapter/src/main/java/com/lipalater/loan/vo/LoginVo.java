@@ -16,4 +16,5 @@ public class LoginVo implements Serializable {
 
   private String token;
 
+  private String permissionCodes;
 }

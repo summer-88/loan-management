@@ -35,8 +35,6 @@ import org.springframework.stereotype.Component;
 @Component
 public class TokenProvider implements InitializingBean {
 
-  private static final String AUTHORITIES_KEY = "auth";
-
   private final String base64Secret;
   private final long tokenValidityInMilliseconds;
   private final long tokenValidityInMillisecondsForRememberMe;
@@ -66,10 +64,6 @@ public class TokenProvider implements InitializingBean {
   }
 
   public String createToken(Authentication authentication, boolean rememberMe) {
-    String authorities = authentication.getAuthorities().stream()
-        .map(GrantedAuthority::getAuthority)
-        .collect(Collectors.joining(","));
-
     long now = (new Date()).getTime();
     Date validity;
     if (rememberMe) {
@@ -82,7 +76,6 @@ public class TokenProvider implements InitializingBean {
     if (object instanceof CustomUser customUser) {
       return Jwts.builder()
           .subject(customUser.getEmail())
-          .claim(AUTHORITIES_KEY, authorities)
           .signWith(key, Jwts.SIG.HS512)
           .expiration(validity)
           .compact();
@@ -98,7 +91,7 @@ public class TokenProvider implements InitializingBean {
         .parseSignedClaims(token)
         .getPayload();
 
-    User user = cacheUser.getUser(claims.getSubject());
+    User user = cacheUser.getUserByEmail(claims.getSubject());
     Assert.isTrue(user != null, "user does not exist");
     Assert.isTrue(user.getStatus().equals(UserStatus.ACTIVE), "user status is not active");
 
