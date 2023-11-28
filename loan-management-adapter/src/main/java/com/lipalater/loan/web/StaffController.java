@@ -1,0 +1,53 @@
+package com.lipalater.loan.web;
+
+import com.lipalater.loan.api.StaffService;
+import com.lipalater.loan.api.version.ApiVersion;
+import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.organization.staff.StaffDTO;
+import com.lipalater.loan.dto.organization.staff.StaffListQry;
+import com.lipalater.loan.dto.organization.staff.StaffSaveCmd;
+import com.lipalater.loan.dto.shared.PageResponse;
+import com.lipalater.loan.dto.shared.SingleResponse;
+import io.swagger.v3.oas.annotations.Operation;
+import lombok.RequiredArgsConstructor;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RequestMapping(value = "/staff")
+@RequiredArgsConstructor
+@RestController
+@ApiVersion("1")
+public class StaffController {
+
+  private final StaffService staffService;
+
+  @PostMapping(value = "")
+  @Operation(summary = "addStaff")
+  public SingleResponse<Result> addStaff(@RequestBody @Validated StaffSaveCmd staffSaveCmd) {
+    return staffService.saveStaff(staffSaveCmd);
+  }
+
+  @PutMapping(value = "")
+  @Operation(summary = "editStaff")
+  public SingleResponse<Result> editUser(@RequestBody @Validated StaffSaveCmd staffSaveCmd) {
+    return staffService.saveStaff(staffSaveCmd);
+  }
+
+  @GetMapping(value = "/{id}")
+  @Operation(summary = "getStaffDetail")
+  public SingleResponse<StaffDTO> detail(@PathVariable Integer id) {
+    return staffService.findById(id);
+  }
+
+  @GetMapping(value = "")
+  @Operation(summary = "getStaffPage")
+  public PageResponse<StaffDTO> page(StaffListQry staffListQry) {
+    return staffService.page(staffListQry);
+  }
+}

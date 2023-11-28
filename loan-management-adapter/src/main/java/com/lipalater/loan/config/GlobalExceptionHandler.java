@@ -3,6 +3,7 @@ package com.lipalater.loan.config;
 import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.dto.shared.Response;
+import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.validation.BindException;
@@ -28,6 +29,19 @@ public class GlobalExceptionHandler {
     return Response.buildFailure(e.getErrCode(), e.getMessage());
   }
 
+  @ExceptionHandler({ConstraintViolationException.class})
+  public Response handleConstraintViolationException(ConstraintViolationException e) {
+    log.error("constraint violation error:", e);
+
+    StringBuilder sb = new StringBuilder("constraint violation failure:");
+    e.getConstraintViolations().forEach( c ->
+      sb.append(c.getPropertyPath()).append("：").append(c.getMessage())
+          .append(", ")
+    );
+
+    return Response.buildFailure(HttpStatus.BAD_REQUEST.toString(), sb.toString());
+  }
+
   @ExceptionHandler(value = {MethodArgumentNotValidException.class, BindException.class})
   public Response onParamException(Exception e) {
     log.error("param error:", e);
@@ -44,7 +58,6 @@ public class GlobalExceptionHandler {
           .append(", ");
     }
 
-    log.error(sb.toString());
     return Response.buildFailure(HttpStatus.BAD_REQUEST.toString(), sb.toString());
   }
 

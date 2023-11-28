@@ -79,6 +79,7 @@ public class UserSaveCmdExe {
     }
 
     Assert.isTrue(dataValidator.validateData(), dataValidator.getErrorMessage());
+    Assert.isTrue(!userSaveCmd.getUserName().equals("admin"), "you can not add or edit user named admin");
 
     User user = userRepository.save(userMapper.cmdToDomain(userSaveCmd));
 
