@@ -12,6 +12,7 @@ import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configuration.WebSecurityCustomizer;
 import org.springframework.security.config.annotation.web.configurers.CsrfConfigurer;
 import org.springframework.security.config.annotation.web.configurers.FormLoginConfigurer;
 import org.springframework.security.config.annotation.web.configurers.HttpBasicConfigurer;
@@ -56,6 +57,17 @@ public class WebSecurityConfig {
   // Configure paths and requests that should be ignored by Spring Security ================================
 
   @Bean
+  public WebSecurityCustomizer webSecurityCustomizer() {
+    return web -> web.ignoring()
+        // Spring Security should completely ignore URLs starting with /resources/
+        .requestMatchers("/v3/api-docs/**")
+        .requestMatchers("/swagger-ui/**")
+        .requestMatchers("/doc.html")
+        .requestMatchers("/webjars/**")
+        .requestMatchers("/favicon.ico");
+  }
+
+  @Bean
   public SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
     http
         // Disable basic plaintext authentication
@@ -79,20 +91,13 @@ public class WebSecurityConfig {
               .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
               // Allow direct access to authorised login interfaces
               .requestMatchers(HttpMethod.POST, "/v1/authenticate").permitAll()
-              // Allow anonymous access to SpringMVC's default error address
-              .requestMatchers("/error").permitAll()
-              .requestMatchers("/v3/api-docs/**").permitAll()
-              .requestMatchers("/swagger-ui/**").permitAll()
-              .requestMatchers("/doc.html").permitAll()
-              .requestMatchers("/webjars/**").permitAll()
-              .requestMatchers("/favicon.ico").permitAll();
+              // Allow anonymous access to the SpringMVC default error address
+              .requestMatchers("/error").permitAll();
 
-          permissionRepository.findAll().forEach(permission -> {
-            authorizeHttpRequests.requestMatchers(HttpMethod.valueOf(permission.getType()),
-                permission.getUrl()).hasAuthority("ROLE_" + permission.getCode());
-          });
+          permissionRepository.findAll().forEach(permission -> authorizeHttpRequests.requestMatchers(HttpMethod.valueOf(permission.getType()),
+              permission.getUrl()).hasAuthority("ROLE_" + permission.getCode()));
 
-          // Allow arbitrary requests to be accessed by logged in users without checking Authority
+          // Allow arbitrary requests to be accessed by logged-in users without checking Authority
           authorizeHttpRequests.anyRequest().authenticated();
         })
         .addFilterBefore(corsFilter, UsernamePasswordAuthenticationFilter.class)
