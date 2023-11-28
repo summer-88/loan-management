@@ -2,7 +2,9 @@ package com.lipalater.loan.web;
 
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.domain.common.cache.CacheUser;
+import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.infrastracture.organisation.mapper.UserMapper;
 import com.lipalater.loan.security.jwt.JWTFilter;
 import com.lipalater.loan.security.jwt.TokenProvider;
 import com.lipalater.loan.security.rest.dto.LoginDto;
@@ -38,6 +40,9 @@ public class AuthenticationRestController {
 
   @Resource
   private CacheUser cacheUser;
+
+  @Resource
+  private UserMapper userMapper;
 
   public AuthenticationRestController(TokenProvider tokenProvider,
       AuthenticationManagerBuilder authenticationManagerBuilder) {
@@ -82,11 +87,11 @@ public class AuthenticationRestController {
     HttpHeaders httpHeaders = new HttpHeaders();
     httpHeaders.add(JWTFilter.AUTHORIZATION_HEADER, JWTFilter.BEARER + jwt);
 
-    String permissionCodes = cacheUser.getUserByEmail(loginDto.getUsername()).getRoles().stream().flatMap(role -> role.getPermissions().stream())
+    User user = cacheUser.getUserByEmail(loginDto.getUsername());
+    String permissionCodes = user.getRoles().stream().flatMap(role -> role.getPermissions().stream())
         .map(p -> p.getCode()).distinct()
         .collect(Collectors.joining(","));
 
-    return new ResponseEntity<>(SingleResponse.of(new LoginVo(jwt, permissionCodes)), httpHeaders, HttpStatus.OK);
+    return new ResponseEntity<>(SingleResponse.of(new LoginVo(userMapper.toDTO(user), jwt, permissionCodes)), httpHeaders, HttpStatus.OK);
   }
-
 }

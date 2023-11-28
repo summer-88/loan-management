@@ -1,5 +1,6 @@
 package com.lipalater.loan.vo;
 
+import com.lipalater.loan.dto.organization.user.UserDTO;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;
@@ -13,6 +14,8 @@ public class LoginVo implements Serializable {
 
   @Serial
   private static final long serialVersionUID = 7812250865153811956L;
+
+  private UserDTO user;
 
   private String token;
 
