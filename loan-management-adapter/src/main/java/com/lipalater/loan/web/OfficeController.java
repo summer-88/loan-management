@@ -6,6 +6,7 @@ import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.office.OfficeDTO;
 import com.lipalater.loan.dto.organization.office.OfficeListQry;
 import com.lipalater.loan.dto.organization.office.OfficeSaveCmd;
+import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.dto.shared.Update;
@@ -51,5 +52,11 @@ public class OfficeController {
   @Operation(summary = "getOfficePage")
   public PageResponse<OfficeDTO> getOfficePage(OfficeListQry officeListQry) {
     return officeService.page(officeListQry);
+  }
+
+  @GetMapping(value = "/list")
+  @Operation(summary = "getOfficeList")
+  public MultiResponse<OfficeDTO> getOfficeList() {
+    return officeService.list();
   }
 }

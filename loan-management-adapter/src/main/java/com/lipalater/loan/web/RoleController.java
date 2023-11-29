@@ -1,6 +1,6 @@
 package com.lipalater.loan.web;
 
-import com.lipalater.loan.api.OrganizationRoleService;
+import com.lipalater.loan.api.RoleService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.role.RoleDTO;
@@ -31,48 +31,48 @@ import org.springframework.web.bind.annotation.RestController;
 @ApiVersion("1")
 public class RoleController {
 
-  private final OrganizationRoleService organizationRoleService;
+  private final RoleService roleService;
 
   @GetMapping(value = "/list")
   @Operation(summary = "getRoleList")
   public MultiResponse<RoleDTO> getRoleList(RoleQry roleQry) {
-    return organizationRoleService.list(RoleListQry.builder().status(roleQry.getStatus()).build());
+    return roleService.list(RoleListQry.builder().status(roleQry.getStatus()).build());
   }
 
   @PostMapping(value = "")
   @Operation(summary = "addRole")
   public SingleResponse<Result> addRole(@RequestBody @Validated RoleSaveCmd roleSaveCmd) {
-    return organizationRoleService.saveRole(roleSaveCmd);
+    return roleService.saveRole(roleSaveCmd);
   }
 
   @PutMapping(value = "")
   @Operation(summary = "editRole")
   public SingleResponse<Result> editRole(@RequestBody @Validated({Update.class}) RoleSaveCmd roleSaveCmd) {
-    return organizationRoleService.saveRole(roleSaveCmd);
+    return roleService.saveRole(roleSaveCmd);
   }
 
   @GetMapping(value = "/{id}")
   @Operation(summary = "getRoleDetail")
   public SingleResponse<RoleDetailDTO> getRoleDetail(@PathVariable Integer id) {
-    return organizationRoleService.detail(id);
+    return roleService.detail(id);
   }
 
   @DeleteMapping(value = "/{id}")
   @Operation(summary = "deleteRole")
   public SingleResponse<Result> deleteRole(@PathVariable Integer id) {
-    return organizationRoleService.delete(id);
+    return roleService.delete(id);
   }
 
   @GetMapping(value = "")
   @Operation(summary = "getRolePage")
   public PageResponse<RoleDTO> getRolePage(RoleListQry roleListQry) {
-    return organizationRoleService.page(roleListQry);
+    return roleService.page(roleListQry);
   }
 
   @PostMapping(value = "/setPermissions")
   @Operation(summary = "setPermissions")
   public SingleResponse<Result> setPermissions(
       @RequestBody @Validated RolePermissionSaveCmd rolePermissionSaveCmd) {
-    return organizationRoleService.savePermissions(rolePermissionSaveCmd);
+    return roleService.savePermissions(rolePermissionSaveCmd);
   }
 }

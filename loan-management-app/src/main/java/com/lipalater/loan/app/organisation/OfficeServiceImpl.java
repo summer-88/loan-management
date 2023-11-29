@@ -8,6 +8,7 @@ import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.office.OfficeDTO;
 import com.lipalater.loan.dto.organization.office.OfficeListQry;
 import com.lipalater.loan.dto.organization.office.OfficeSaveCmd;
+import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastracture.organisation.mapper.OfficeMapper;
@@ -41,5 +42,10 @@ public class OfficeServiceImpl implements OfficeService {
     PageResponse<Office> pageResponse = officeQueryExecutor.page(officeListQry);
     return PageResponse.of(officeMapper.toDTOList(pageResponse.getData()),
         pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
+  }
+
+  @Override
+  public MultiResponse<OfficeDTO> list() {
+    return MultiResponse.of(officeMapper.toDTOList(officeQueryExecutor.list()));
   }
 }

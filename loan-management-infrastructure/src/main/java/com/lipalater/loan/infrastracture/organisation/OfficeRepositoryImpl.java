@@ -67,6 +67,11 @@ public class OfficeRepositoryImpl implements OfficeRepository {
     return pageUtils.getPageResponse(page, officeMapper.toDomainList(page.getContent()));
   }
 
+  @Override
+  public List<Office> findList() {
+    return officeMapper.toDomainList(officeJpaRepository.findAll());
+  }
+
   private Specification<OfficeEntity> getConditionSpecification(OfficeListQry officeListQry) {
     return (root, query, cb) -> {
       List<Predicate> predicates = new ArrayList<>();

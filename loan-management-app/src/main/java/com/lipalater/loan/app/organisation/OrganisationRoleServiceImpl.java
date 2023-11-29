@@ -1,6 +1,6 @@
 package com.lipalater.loan.app.organisation;
 
-import com.lipalater.loan.api.OrganizationRoleService;
+import com.lipalater.loan.api.RoleService;
 import com.lipalater.loan.app.organisation.executor.RoleDeleteCmdExe;
 import com.lipalater.loan.app.organisation.executor.RoleSaveCmdExe;
 import com.lipalater.loan.app.organisation.executor.query.RoleQueryExecutor;
@@ -20,7 +20,7 @@ import org.springframework.stereotype.Service;
 
 @RequiredArgsConstructor
 @Service
-public class OrganisationRoleServiceImpl implements OrganizationRoleService {
+public class OrganisationRoleServiceImpl implements RoleService {
 
   private final RoleSaveCmdExe roleSaveCmdExe;
 

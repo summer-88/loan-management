@@ -10,7 +10,7 @@ import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 
-public interface OrganizationRoleService {
+public interface RoleService {
 
   SingleResponse<Result> saveRole(RoleSaveCmd roleSaveCmd);
 
