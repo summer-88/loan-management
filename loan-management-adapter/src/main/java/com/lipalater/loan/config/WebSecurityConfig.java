@@ -24,7 +24,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
-import org.springframework.web.filter.CorsFilter;
 
 @Configuration
 @EnableWebSecurity
@@ -32,7 +31,6 @@ import org.springframework.web.filter.CorsFilter;
 public class WebSecurityConfig {
 
   private final TokenProvider tokenProvider;
-  private final CorsFilter corsFilter;
   private final JwtAuthenticationEntryPoint authenticationErrorHandler;
   private final JwtAccessDeniedHandler jwtAccessDeniedHandler;
   @Resource
@@ -40,12 +38,10 @@ public class WebSecurityConfig {
 
   public WebSecurityConfig(
       TokenProvider tokenProvider,
-      CorsFilter corsFilter,
       JwtAuthenticationEntryPoint authenticationErrorHandler,
       JwtAccessDeniedHandler jwtAccessDeniedHandler
   ) {
     this.tokenProvider = tokenProvider;
-    this.corsFilter = corsFilter;
     this.authenticationErrorHandler = authenticationErrorHandler;
     this.jwtAccessDeniedHandler = jwtAccessDeniedHandler;
   }
@@ -109,7 +105,6 @@ public class WebSecurityConfig {
           // Allow arbitrary requests to be accessed by logged-in users without checking Authority
           authorizeHttpRequests.anyRequest().authenticated();
         })
-        .addFilterBefore(corsFilter, UsernamePasswordAuthenticationFilter.class)
         .addFilterBefore(new JWTFilter(tokenProvider), UsernamePasswordAuthenticationFilter.class);
 
     return http.build();
