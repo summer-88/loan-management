@@ -1,12 +1,10 @@
 package com.lipalater.loan.app.organisation.executor;
 
-import com.lipalater.loan.app.DataValidator;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
 import com.lipalater.loan.dto.organization.office.OfficeSaveCmd;
 import com.lipalater.loan.infrastracture.organisation.mapper.OfficeMapper;
-import io.vavr.control.Either;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -19,38 +17,14 @@ public class OfficeSaveCmdExe {
   private final OfficeMapper officeMapper;
 
   public Office execute(OfficeSaveCmd officeSaveCmd) {
-    DataValidator dataValidator;
+    Office office = officeRepository.findByNameIgnoreCase(officeSaveCmd.getName());
 
     if (officeSaveCmd.getId() == null) {
-      dataValidator = DataValidator
-          .forData(officeSaveCmd)
-          .addValidator(
-              office -> officeRepository.findByName(office.getName()).isEmpty() ? Either.left(
-                  Boolean.TRUE) : Either.right("Name already exists"))
-      ;
+      Assert.isTrue(office == null, "Office already exists");
     } else {
-      dataValidator = DataValidator
-          .forData(officeSaveCmd)
-          .addValidator(o -> {
-            Office office = officeRepository.find(o.getId()).orElse(null);
-
-            if (office == null) {
-              return Either.right("Office does not exist");
-            }
-
-            if (!o.getName().equalsIgnoreCase(office.getName())) {
-              Office officeExist = officeRepository.findByName(o.getName()).orElse(null);
-              if (officeExist != null) {
-                return Either.right("Office name already exists");
-              }
-            }
-
-            return Either.left(Boolean.TRUE);
-          })
-      ;
+      Assert.isTrue(office == null || office.getId().equals(officeSaveCmd.getId()),
+          "Office already exists");
     }
-
-    Assert.isTrue(dataValidator.validateData(), dataValidator.getErrorMessage());
 
     return officeRepository.save(officeMapper.cmdToDomain(officeSaveCmd));
   }

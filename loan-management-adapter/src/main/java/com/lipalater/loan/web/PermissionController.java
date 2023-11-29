@@ -19,8 +19,8 @@ public class PermissionController {
   private final PermissionService permissionService;
 
   @GetMapping(value = "/")
-  @Operation(summary = "findAll")
-  public MultiResponse<PermissionDTO> findAll() {
+  @Operation(summary = "findAllPermissions")
+  public MultiResponse<PermissionDTO> findAllPermissions() {
     return permissionService.findAll();
   }
 }

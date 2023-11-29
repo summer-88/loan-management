@@ -58,26 +58,26 @@ public class UserController {
 
   @GetMapping(value = "/{id}")
   @Operation(summary = "getUserDetail")
-  public SingleResponse<UserDetailDTO> detail(@PathVariable Integer id) {
+  public SingleResponse<UserDetailDTO> getUserDetail(@PathVariable Integer id) {
     return userService.findUserById(id);
   }
 
   @DeleteMapping(value = "/{id}")
   @Operation(summary = "deleteUser")
-  public SingleResponse<Result> deleteById(@PathVariable Integer id) {
+  public SingleResponse<Result> deleteUser(@PathVariable Integer id) {
     return userService.deleteById(id);
   }
 
   @PostMapping(value = "/reset")
   @Operation(summary = "resetPassword")
-  public SingleResponse<Result> reset(@RequestBody @Validated IdCmd idCmd) {
+  public SingleResponse<Result> resetPassword(@RequestBody @Validated IdCmd idCmd) {
     BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
     return userService.reset(idCmd.getId(), encoder.encode(defaultPassword));
   }
 
   @GetMapping(value = "")
   @Operation(summary = "getUserPage")
-  public PageResponse<UserDetailDTO> page(UserListQry userListQry) {
+  public PageResponse<UserDetailDTO> getUserPage(UserListQry userListQry) {
     return userService.page(userListQry);
   }
 }

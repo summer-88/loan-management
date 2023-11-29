@@ -11,6 +11,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.time.LocalDate;
@@ -46,7 +47,8 @@ public class OfficeEntity extends BaseEntity {
   @Column(name = "name_decorated")
   private String nameDecorated;
 
-  @Column(name = "opening_date")
+  @NotNull
+  @Column(name = "opening_date", nullable = false)
   private LocalDate openingDate;
 
   @Column(name = "hierarchy")

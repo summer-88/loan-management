@@ -95,7 +95,7 @@ public class UserServiceImpl implements UserService {
       userDTO.getStaff().getOffice().setUpdatedBy(userIdNameHandler.getUserName(
           Optional.ofNullable(userDTO.getStaff().getOffice().getUpdatedBy()).map(Integer::parseInt).orElse(null)));
     }
-    
+
     return userDTO;
   }
 

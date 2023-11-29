@@ -35,7 +35,7 @@ public class RoleController {
 
   @GetMapping(value = "/list")
   @Operation(summary = "getRoleList")
-  public MultiResponse<RoleDTO> list(RoleQry roleQry) {
+  public MultiResponse<RoleDTO> getRoleList(RoleQry roleQry) {
     return organizationRoleService.list(RoleListQry.builder().status(roleQry.getStatus()).build());
   }
 
@@ -53,19 +53,19 @@ public class RoleController {
 
   @GetMapping(value = "/{id}")
   @Operation(summary = "getRoleDetail")
-  public SingleResponse<RoleDetailDTO> detail(@PathVariable Integer id) {
+  public SingleResponse<RoleDetailDTO> getRoleDetail(@PathVariable Integer id) {
     return organizationRoleService.detail(id);
   }
 
   @DeleteMapping(value = "/{id}")
   @Operation(summary = "deleteRole")
-  public SingleResponse<Result> delete(@PathVariable Integer id) {
+  public SingleResponse<Result> deleteRole(@PathVariable Integer id) {
     return organizationRoleService.delete(id);
   }
 
   @GetMapping(value = "")
   @Operation(summary = "getRolePage")
-  public PageResponse<RoleDTO> page(RoleListQry roleListQry) {
+  public PageResponse<RoleDTO> getRolePage(RoleListQry roleListQry) {
     return organizationRoleService.page(roleListQry);
   }
 

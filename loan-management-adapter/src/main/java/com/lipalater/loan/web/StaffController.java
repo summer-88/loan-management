@@ -42,13 +42,13 @@ public class StaffController {
 
   @GetMapping(value = "/{id}")
   @Operation(summary = "getStaffDetail")
-  public SingleResponse<StaffDTO> detail(@PathVariable Integer id) {
+  public SingleResponse<StaffDTO> getStaffDetail(@PathVariable Integer id) {
     return staffService.findById(id);
   }
 
   @GetMapping(value = "")
   @Operation(summary = "getStaffPage")
-  public PageResponse<StaffDTO> page(StaffListQry staffListQry) {
+  public PageResponse<StaffDTO> getStaffPage(StaffListQry staffListQry) {
     return staffService.page(staffListQry);
   }
 }

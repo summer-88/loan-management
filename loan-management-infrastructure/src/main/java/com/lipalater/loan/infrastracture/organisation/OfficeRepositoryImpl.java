@@ -3,12 +3,21 @@ package com.lipalater.loan.infrastracture.organisation;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
+import com.lipalater.loan.dto.organization.office.OfficeListQry;
+import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastracture.organisation.entity.OfficeEntity;
 import com.lipalater.loan.infrastracture.organisation.mapper.OfficeMapper;
 import com.lipalater.loan.infrastracture.organisation.repository.OfficeJpaRepository;
+import com.lipalater.loan.infrastracture.util.PageUtils;
+import jakarta.persistence.criteria.Predicate;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
+import org.springframework.util.StringUtils;
 
 @RequiredArgsConstructor
 @Repository
@@ -17,6 +26,8 @@ public class OfficeRepositoryImpl implements OfficeRepository {
   private final OfficeJpaRepository officeJpaRepository;
 
   private final OfficeMapper officeMapper;
+
+  private final PageUtils pageUtils;
 
   @Override
   public Office save(Office office) {
@@ -45,7 +56,31 @@ public class OfficeRepositoryImpl implements OfficeRepository {
   }
 
   @Override
-  public Optional<Office> findByName(String name) {
-    return officeJpaRepository.findByNameIgnoreCase(name).map(officeMapper::toDomain);
+  public Office findByNameIgnoreCase(String name) {
+    return officeJpaRepository.findByNameIgnoreCase(name).map(officeMapper::toDomain).orElse(null);
+  }
+
+  @Override
+  public PageResponse<Office> findAll(OfficeListQry officeListQry) {
+    Page<OfficeEntity> page = officeJpaRepository.findAll(getConditionSpecification(officeListQry),
+        pageUtils.getPageRequest(officeListQry));
+    return pageUtils.getPageResponse(page, officeMapper.toDomainList(page.getContent()));
+  }
+
+  private Specification<OfficeEntity> getConditionSpecification(OfficeListQry officeListQry) {
+    return (root, query, cb) -> {
+      List<Predicate> predicates = new ArrayList<>();
+
+      if (officeListQry.getParentId() != null) {
+        predicates.add(cb.equal(root.get("parentId"), officeListQry.getParentId()));
+      }
+
+      if (StringUtils.hasText(officeListQry.getName())) {
+        predicates.add(cb.like(root.get("name"),
+            "%" + officeListQry.getName() + "%"));
+      }
+
+      return cb.and(predicates.toArray(new Predicate[0]));
+    };
   }
 }

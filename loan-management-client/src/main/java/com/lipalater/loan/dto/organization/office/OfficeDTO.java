@@ -1,7 +1,6 @@
 package com.lipalater.loan.dto.organization.office;
 
 import com.lipalater.loan.dto.shared.DTO;
-import java.time.LocalDate;
 import lombok.Data;
 
 @Data
@@ -13,9 +12,9 @@ public class OfficeDTO extends DTO {
 
   private String nameDecorated;
 
-  private LocalDate openingDate;
+  private String openingDate;
 
   private Integer hierarchy;
 
-  private Integer parentId;
+  private OfficeDTO parent;
 }
