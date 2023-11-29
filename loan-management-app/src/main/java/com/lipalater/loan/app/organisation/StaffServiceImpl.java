@@ -1,6 +1,6 @@
 package com.lipalater.loan.app.organisation;
 
-import com.lipalater.loan.api.StaffService;
+import com.lipalater.loan.api.organization.StaffService;
 import com.lipalater.loan.app.organisation.executor.StaffSaveCmdExe;
 import com.lipalater.loan.app.organisation.executor.query.StaffQueryExecutor;
 import com.lipalater.loan.domain.organisation.model.Staff;

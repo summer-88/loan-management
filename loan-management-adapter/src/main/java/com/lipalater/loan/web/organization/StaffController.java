@@ -1,6 +1,6 @@
-package com.lipalater.loan.web;
+package com.lipalater.loan.web.organization;
 
-import com.lipalater.loan.api.StaffService;
+import com.lipalater.loan.api.organization.StaffService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.staff.StaffDTO;

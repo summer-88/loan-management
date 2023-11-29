@@ -1,6 +1,6 @@
 package com.lipalater.loan.app.organisation;
 
-import com.lipalater.loan.api.RoleService;
+import com.lipalater.loan.api.organization.RoleService;
 import com.lipalater.loan.app.organisation.executor.RoleDeleteCmdExe;
 import com.lipalater.loan.app.organisation.executor.RoleSaveCmdExe;
 import com.lipalater.loan.app.organisation.executor.query.RoleQueryExecutor;

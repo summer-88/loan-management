@@ -1,4 +1,4 @@
-package com.lipalater.loan.api;
+package com.lipalater.loan.api.organization;
 
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.staff.StaffDTO;

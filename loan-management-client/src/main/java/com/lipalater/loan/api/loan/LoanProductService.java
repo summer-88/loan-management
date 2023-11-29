@@ -1,4 +1,4 @@
-package com.lipalater.loan.api;
+package com.lipalater.loan.api.loan;
 
 import com.lipalater.loan.dto.LoanProductListQry;
 import com.lipalater.loan.dto.data.Result;

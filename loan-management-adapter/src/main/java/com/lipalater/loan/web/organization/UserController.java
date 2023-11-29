@@ -1,7 +1,7 @@
-package com.lipalater.loan.web;
+package com.lipalater.loan.web.organization;
 
 import cn.hutool.core.text.CharSequenceUtil;
-import com.lipalater.loan.api.UserService;
+import com.lipalater.loan.api.organization.UserService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.user.UserDetailDTO;

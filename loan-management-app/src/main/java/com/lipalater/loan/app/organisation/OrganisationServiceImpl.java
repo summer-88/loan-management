@@ -1,6 +1,6 @@
 package com.lipalater.loan.app.organisation;
 
-import com.lipalater.loan.api.OrganisationService;
+import com.lipalater.loan.api.organization.OrganisationService;
 import com.lipalater.loan.dto.data.CreateOffice;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.SingleResponse;

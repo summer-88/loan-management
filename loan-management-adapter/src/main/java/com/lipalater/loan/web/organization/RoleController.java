@@ -1,6 +1,6 @@
-package com.lipalater.loan.web;
+package com.lipalater.loan.web.organization;
 
-import com.lipalater.loan.api.RoleService;
+import com.lipalater.loan.api.organization.RoleService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.role.RoleDTO;

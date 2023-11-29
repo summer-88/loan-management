@@ -1,6 +1,6 @@
 package com.lipalater.loan.app.organisation;
 
-import com.lipalater.loan.api.PermissionService;
+import com.lipalater.loan.api.organization.PermissionService;
 import com.lipalater.loan.app.organisation.executor.query.PermissionQueryExecutor;
 import com.lipalater.loan.dto.organization.permission.PermissionDTO;
 import com.lipalater.loan.dto.shared.MultiResponse;

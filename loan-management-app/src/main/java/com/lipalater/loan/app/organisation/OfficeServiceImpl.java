@@ -1,6 +1,6 @@
 package com.lipalater.loan.app.organisation;
 
-import com.lipalater.loan.api.OfficeService;
+import com.lipalater.loan.api.organization.OfficeService;
 import com.lipalater.loan.app.organisation.executor.OfficeSaveCmdExe;
 import com.lipalater.loan.app.organisation.executor.query.OfficeQueryExecutor;
 import com.lipalater.loan.domain.organisation.model.Office;

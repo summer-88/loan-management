@@ -1,7 +1,7 @@
 package com.lipalater.loan.app.organisation;
 
 import cn.hutool.core.text.CharSequenceUtil;
-import com.lipalater.loan.api.UserService;
+import com.lipalater.loan.api.organization.UserService;
 import com.lipalater.loan.app.organisation.executor.UserDeleteCmdExe;
 import com.lipalater.loan.app.organisation.executor.UserSaveCmdExe;
 import com.lipalater.loan.app.organisation.executor.query.UserQueryExecutor;

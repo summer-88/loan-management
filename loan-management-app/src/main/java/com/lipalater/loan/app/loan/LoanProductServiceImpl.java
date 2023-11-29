@@ -1,6 +1,6 @@
 package com.lipalater.loan.app.loan;
 
-import com.lipalater.loan.api.LoanProductService;
+import com.lipalater.loan.api.loan.LoanProductService;
 import com.lipalater.loan.app.loan.executor.LoanProductQueryExecutor;
 import com.lipalater.loan.app.loan.executor.LoanProductSaveCmdExe;
 import com.lipalater.loan.domain.loan.model.Product;

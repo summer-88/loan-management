@@ -1,6 +1,6 @@
-package com.lipalater.loan.web;
+package com.lipalater.loan.web.loan;
 
-import com.lipalater.loan.api.LoanProductService;
+import com.lipalater.loan.api.loan.LoanProductService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.LoanProductListQry;
 import com.lipalater.loan.dto.data.Result;

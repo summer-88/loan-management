@@ -1,6 +1,6 @@
-package com.lipalater.loan.web;
+package com.lipalater.loan.web.organization;
 
-import com.lipalater.loan.api.PermissionService;
+import com.lipalater.loan.api.organization.PermissionService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.organization.permission.PermissionDTO;
 import com.lipalater.loan.dto.shared.MultiResponse;
