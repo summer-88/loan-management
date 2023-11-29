@@ -6,6 +6,7 @@ import com.lipalater.loan.security.JwtAuthenticationEntryPoint;
 import com.lipalater.loan.security.jwt.JWTFilter;
 import com.lipalater.loan.security.jwt.TokenProvider;
 import jakarta.annotation.Resource;
+import java.util.Arrays;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -75,10 +76,9 @@ public class WebSecurityConfig {
         .httpBasic(HttpBasicConfigurer::disable)
         .cors(c -> c.configurationSource(request -> {
           CorsConfiguration cors = new CorsConfiguration();
-          cors.setAllowCredentials(true);
-          cors.addAllowedOrigin("*"); // e.g. http://domain1.com
-          cors.addAllowedHeader("*");
-          cors.addAllowedMethod("*");
+          cors.setAllowedOrigins(Arrays.asList("*"));
+          cors.setAllowedMethods(Arrays.asList("GET","POST","PUT","DELETE","OPTIONS"));
+          cors.setAllowedHeaders(Arrays.asList("*"));
           return cors;
         }))
         // Separate front-end and back-end architecture without csrf protection
