@@ -46,7 +46,7 @@ public class UserServiceImpl implements UserService {
 
   @Override
   public SingleResponse<UserDetailDTO> findUserById(Integer id) {
-    return SingleResponse.of(setName(userMapper.toDetail(userQueryExecutor.getUserById(id))));
+    return SingleResponse.of(setDetailName(userMapper.toDetail(userQueryExecutor.getUserById(id))));
   }
 
   @Override
@@ -70,7 +70,7 @@ public class UserServiceImpl implements UserService {
   public PageResponse<UserDetailDTO> page(UserListQry userListQry) {
     PageResponse<User> pageResponse = userQueryExecutor.page(userListQry);
     return PageResponse.of(
-        userMapper.toDetailList(pageResponse.getData()).stream().map(this::setName).toList(),
+        userMapper.toDetailList(pageResponse.getData()).stream().map(this::setDetailName).toList(),
         pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
   }
 
@@ -80,14 +80,27 @@ public class UserServiceImpl implements UserService {
         Optional.ofNullable(userDTO.getCreatedBy()).map(Integer::parseInt).orElse(null)));
     userDTO.setUpdatedBy(userIdNameHandler.getUserName(
         Optional.ofNullable(userDTO.getUpdatedBy()).map(Integer::parseInt).orElse(null)));
+    userDTO.getOffice().setCreatedBy(userIdNameHandler.getUserName(
+        Optional.ofNullable(userDTO.getOffice().getCreatedBy()).map(Integer::parseInt).orElse(null)));
+    userDTO.getOffice().setUpdatedBy(userIdNameHandler.getUserName(
+        Optional.ofNullable(userDTO.getOffice().getUpdatedBy()).map(Integer::parseInt).orElse(null)));
+
+    if (userDTO.getStaff() != null) {
+      userDTO.getStaff().setCreatedBy(userIdNameHandler.getUserName(
+          Optional.ofNullable(userDTO.getStaff().getCreatedBy()).map(Integer::parseInt).orElse(null)));
+      userDTO.getStaff().setUpdatedBy(userIdNameHandler.getUserName(
+          Optional.ofNullable(userDTO.getStaff().getUpdatedBy()).map(Integer::parseInt).orElse(null)));
+      userDTO.getStaff().getOffice().setCreatedBy(userIdNameHandler.getUserName(
+          Optional.ofNullable(userDTO.getStaff().getOffice().getCreatedBy()).map(Integer::parseInt).orElse(null)));
+      userDTO.getStaff().getOffice().setUpdatedBy(userIdNameHandler.getUserName(
+          Optional.ofNullable(userDTO.getStaff().getOffice().getUpdatedBy()).map(Integer::parseInt).orElse(null)));
+    }
+    
     return userDTO;
   }
 
-  private UserDetailDTO setName(UserDetailDTO userDetailDTO) {
-    userDetailDTO.setCreatedBy(userIdNameHandler.getUserName(
-        Optional.ofNullable(userDetailDTO.getCreatedBy()).map(Integer::parseInt).orElse(null)));
-    userDetailDTO.setUpdatedBy(userIdNameHandler.getUserName(
-        Optional.ofNullable(userDetailDTO.getUpdatedBy()).map(Integer::parseInt).orElse(null)));
+  private UserDetailDTO setDetailName(UserDetailDTO userDetailDTO) {
+    setName(userDetailDTO);
     userDetailDTO.getRoles().forEach(r -> {
       r.setCreatedBy(userIdNameHandler.getUserName(
           Optional.ofNullable(r.getCreatedBy()).map(Integer::parseInt).orElse(null)));
@@ -95,6 +108,7 @@ public class UserServiceImpl implements UserService {
           Optional.ofNullable(r.getUpdatedBy()).map(Integer::parseInt).orElse(null)));
       r.setStatus(CharSequenceUtil.upperFirst(r.getStatus().toLowerCase()));
     });
+
     return userDetailDTO;
   }
 }

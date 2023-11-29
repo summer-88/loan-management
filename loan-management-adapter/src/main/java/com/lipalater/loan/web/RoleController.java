@@ -12,6 +12,7 @@ import com.lipalater.loan.dto.organization.role.RoleSaveCmd;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
@@ -46,7 +47,7 @@ public class RoleController {
 
   @PutMapping(value = "")
   @Operation(summary = "editRole")
-  public SingleResponse<Result> editRole(@RequestBody @Validated RoleSaveCmd roleSaveCmd) {
+  public SingleResponse<Result> editRole(@RequestBody @Validated({Update.class}) RoleSaveCmd roleSaveCmd) {
     return organizationRoleService.saveRole(roleSaveCmd);
   }
 

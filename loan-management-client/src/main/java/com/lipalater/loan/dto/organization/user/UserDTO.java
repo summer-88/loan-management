@@ -1,6 +1,7 @@
 package com.lipalater.loan.dto.organization.user;
 
 import com.lipalater.loan.dto.organization.office.OfficeDTO;
+import com.lipalater.loan.dto.organization.staff.StaffDTO;
 import com.lipalater.loan.dto.shared.DTO;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
@@ -30,5 +31,5 @@ public class UserDTO extends DTO {
 
   private OfficeDTO office;
 
-  private Integer staffId;
+  private StaffDTO staff;
 }

@@ -8,6 +8,7 @@ import com.lipalater.loan.dto.organization.staff.StaffListQry;
 import com.lipalater.loan.dto.organization.staff.StaffSaveCmd;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
@@ -35,7 +36,7 @@ public class StaffController {
 
   @PutMapping(value = "")
   @Operation(summary = "editStaff")
-  public SingleResponse<Result> editUser(@RequestBody @Validated StaffSaveCmd staffSaveCmd) {
+  public SingleResponse<Result> editUser(@RequestBody @Validated({Update.class}) StaffSaveCmd staffSaveCmd) {
     return staffService.saveStaff(staffSaveCmd);
   }
 

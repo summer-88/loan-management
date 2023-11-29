@@ -1,6 +1,7 @@
 package com.lipalater.loan.dto.organization.user;
 
 import com.lipalater.loan.dto.shared.Command;
+import com.lipalater.loan.dto.shared.Update;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -11,6 +12,7 @@ import lombok.Data;
 @Data
 public class UserSaveCmd extends Command {
 
+  @NotNull(groups = Update.class)
   private Integer id;
 
   @Size(max = 255)
@@ -36,6 +38,9 @@ public class UserSaveCmd extends Command {
   @Min(1)
   @NotNull
   private Integer officeId;
+
+  @Min(1)
+  private Integer staffId;
 
   @NotBlank
   private String roleIds;

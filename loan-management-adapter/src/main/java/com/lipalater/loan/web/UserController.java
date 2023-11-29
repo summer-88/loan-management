@@ -10,6 +10,7 @@ import com.lipalater.loan.dto.organization.user.UserSaveCmd;
 import com.lipalater.loan.dto.shared.IdCmd;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
@@ -46,7 +47,7 @@ public class UserController {
 
   @PutMapping(value = "")
   @Operation(summary = "editUser")
-  public SingleResponse<Result> editUser(@RequestBody @Validated UserSaveCmd userSaveCmd) {
+  public SingleResponse<Result> editUser(@RequestBody @Validated({Update.class}) UserSaveCmd userSaveCmd) {
     if (CharSequenceUtil.isNotBlank(userSaveCmd.getPassword())) {
       BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
       userSaveCmd.setPassword(encoder.encode(userSaveCmd.getPassword()));
