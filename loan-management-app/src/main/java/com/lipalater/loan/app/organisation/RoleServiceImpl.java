@@ -20,7 +20,7 @@ import org.springframework.stereotype.Service;
 
 @RequiredArgsConstructor
 @Service
-public class OrganisationRoleServiceImpl implements RoleService {
+public class RoleServiceImpl implements RoleService {
 
   private final RoleSaveCmdExe roleSaveCmdExe;
 

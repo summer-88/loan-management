@@ -1,19 +1,16 @@
 package com.lipalater.loan.app.organisation.executor;
 
-import cn.hutool.core.text.CharSequenceUtil;
-import com.lipalater.loan.app.DataValidator;
 import com.lipalater.loan.domain.common.cache.CacheUser;
 import com.lipalater.loan.domain.exception.Assert;
+import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.organisation.model.Role;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.model.UserRole;
-import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
 import com.lipalater.loan.domain.organisation.repository.UserRoleRepository;
 import com.lipalater.loan.domain.shared.IdToModelHandler;
 import com.lipalater.loan.dto.organization.user.UserSaveCmd;
 import com.lipalater.loan.infrastracture.organisation.mapper.UserMapper;
-import io.vavr.control.Either;
 import java.util.Arrays;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -27,59 +24,25 @@ public class UserSaveCmdExe {
 
   private final UserRepository userRepository;
   private final UserRoleRepository userRoleRepository;
-  private final OfficeRepository officeRepository;
   private final UserMapper userMapper;
   private final CacheUser cacheUser;
 
   @Transactional(rollbackFor = Exception.class)
   public User execute(UserSaveCmd userSaveCmd) {
-    DataValidator dataValidator;
+    Assert.isTrue(!userSaveCmd.getUserName().equals("admin"), "you can not add or edit user named admin");
+
+    User userByName = userRepository.findByUserName(userSaveCmd.getUserName()).orElse(null);
+    User userByEmail = userRepository.findByEmail(userSaveCmd.getEmail()).orElse(null);
 
     if (userSaveCmd.getId() == null) {
-      dataValidator = DataValidator
-          .forData(userSaveCmd)
-          .addValidator(
-              user -> CharSequenceUtil.isNotBlank(user.getPassword()) ? Either.left(Boolean.TRUE)
-                  : Either.right("Password is required"))
-          .addValidator(user -> userRepository.findByEmail(user.getEmail()).isEmpty() ? Either.left(
-              Boolean.TRUE) : Either.right("Email already exists"))
-          .addValidator(
-              user -> userRepository.findByUserName(user.getUserName()).isEmpty() ? Either.left(
-                  Boolean.TRUE) : Either.right("User name already exists"))
-          .addValidator(user -> officeRepository.find(user.getOfficeId()).isPresent() ? Either.left(
-              Boolean.TRUE) : Either.right("Office does not exist"))
-      ;
+      Assert.isTrue(userByName == null, "User name already exists");
+      Assert.isTrue(userByEmail == null, "User email already exists");
     } else {
-      dataValidator = DataValidator
-          .forData(userSaveCmd)
-          .addValidator(u -> {
-            User user = userRepository.find(u.getId()).orElse(null);
-
-            if (user == null) {
-              return Either.right("User does not exist");
-            }
-
-            if (!u.getUserName().equalsIgnoreCase(user.getUserName())) {
-              User userExist = userRepository.findByUserName(u.getUserName()).orElse(null);
-              if (userExist != null) {
-                return Either.right("User name already exists");
-              }
-            }
-
-            if (!u.getEmail().equalsIgnoreCase(user.getEmail())) {
-              User userExist = userRepository.findByEmail(u.getEmail()).orElse(null);
-              if (userExist != null) {
-                return Either.right("User email already exists");
-              }
-            }
-
-            return Either.left(Boolean.TRUE);
-          })
-      ;
+      Assert.isTrue(userByName == null || userByName.getId().equals(userSaveCmd.getId()),
+          "User name already exists");
+      Assert.isTrue(userByEmail == null || userByEmail.getId().equals(userSaveCmd.getId()),
+          "User email already exists");
     }
-
-    Assert.isTrue(dataValidator.validateData(), dataValidator.getErrorMessage());
-    Assert.isTrue(!userSaveCmd.getUserName().equals("admin"), "you can not add or edit user named admin");
 
     User user = userRepository.save(userMapper.cmdToDomain(userSaveCmd));
 
@@ -97,9 +60,7 @@ public class UserSaveCmdExe {
   }
 
   public User resetExecute(Integer id, String newPassword) {
-    User user = userRepository.find(id).orElse(null);
-    Assert.isTrue(user != null, "User does not exist");
-
+    User user = userRepository.find(id).orElseThrow(() -> new BizException("User does not exist"));
     user.setPassword(newPassword);
     return userRepository.save(user);
   }
