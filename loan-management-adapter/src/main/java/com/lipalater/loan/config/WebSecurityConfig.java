@@ -22,6 +22,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.filter.CorsFilter;
 
 @Configuration
@@ -72,6 +73,14 @@ public class WebSecurityConfig {
     http
         // Disable basic plaintext authentication
         .httpBasic(HttpBasicConfigurer::disable)
+        .cors(c -> c.configurationSource(request -> {
+          CorsConfiguration cors = new CorsConfiguration();
+          cors.setAllowCredentials(true);
+          cors.addAllowedOrigin("*"); // e.g. http://domain1.com
+          cors.addAllowedHeader("*");
+          cors.addAllowedMethod("*");
+          return cors;
+        }))
         // Separate front-end and back-end architecture without csrf protection
         .csrf(CsrfConfigurer::disable)
         // Disable default login page
