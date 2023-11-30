@@ -21,7 +21,7 @@ public abstract class PageQuery extends Query {
 
   private int pageSize = DEFAULT_PAGE_SIZE;
 
-  private int pageNumber = 0;
+  private int pageIndex = 0;
 
   private String orderBy;
 
@@ -29,12 +29,12 @@ public abstract class PageQuery extends Query {
 
   private List<OrderObject> orderObjectList = new ArrayList<>();
 
-  public int getPageNumber() {
-    return Math.max(pageNumber, 0);
+  public int getPageIndex() {
+    return Math.max(pageIndex - 1, 0);
   }
 
-  public PageQuery setPageNumber(int pageNumber) {
-    this.pageNumber = pageNumber;
+  public PageQuery setPageIndex(int pageIndex) {
+    this.pageIndex = pageIndex;
     return this;
   }
 
@@ -72,7 +72,7 @@ public abstract class PageQuery extends Query {
   }
 
   public int getOffset() {
-    return getPageNumber() * getPageSize();
+    return getPageIndex() * getPageSize();
   }
 
   public String getOrderBy() {
@@ -121,5 +121,4 @@ public abstract class PageQuery extends Query {
       this.orderDirection = orderDirection;
     }
   }
-
 }

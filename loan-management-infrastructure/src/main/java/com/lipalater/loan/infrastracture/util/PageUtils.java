@@ -24,10 +24,10 @@ public class PageUtils {
             new Sort.Order(Sort.Direction.fromString(o.getOrderDirection()), o.getOrderBy()));
       });
 
-      pageRequest = PageRequest.of(pageQuery.getPageNumber(), pageQuery.getPageSize(),
+      pageRequest = PageRequest.of(pageQuery.getPageIndex(), pageQuery.getPageSize(),
           Sort.by(sortList));
     } else {
-      pageRequest = PageRequest.of(pageQuery.getPageNumber(), pageQuery.getPageSize());
+      pageRequest = PageRequest.of(pageQuery.getPageIndex(), pageQuery.getPageSize());
     }
 
     return pageRequest;
