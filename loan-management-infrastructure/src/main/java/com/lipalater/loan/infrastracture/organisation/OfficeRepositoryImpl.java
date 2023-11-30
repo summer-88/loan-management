@@ -31,9 +31,9 @@ public class OfficeRepositoryImpl implements OfficeRepository {
 
   @Override
   public Office save(Office office) {
-    if (office.getParent() != null && office.getParent().getId() != null) {
-      OfficeEntity officeEntity = officeJpaRepository.findById(office.getParent().getId())
-          .orElseThrow(() -> ExceptionFactory.notFound("Office", office.getParent().getId()));
+    if (office.getParentId() != null) {
+      OfficeEntity officeEntity = officeJpaRepository.findById(office.getParentId())
+          .orElseThrow(() -> ExceptionFactory.notFound("Office", office.getParentId()));
       office.setHierarchy(officeEntity.getHierarchy() + 1);
     } else {
       office.setHierarchy(1);

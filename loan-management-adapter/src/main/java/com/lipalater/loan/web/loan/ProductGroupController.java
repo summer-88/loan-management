@@ -1,0 +1,47 @@
+package com.lipalater.loan.web.loan;
+
+import com.lipalater.loan.api.loan.ProductGroupService;
+import com.lipalater.loan.api.version.ApiVersion;
+import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.loan.ProductGroupDTO;
+import com.lipalater.loan.dto.loan.ProductGroupSaveCmd;
+import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.dto.shared.Update;
+import io.swagger.v3.oas.annotations.Operation;
+import lombok.RequiredArgsConstructor;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RequestMapping(value = "/productgroup")
+@RequiredArgsConstructor
+@RestController
+@ApiVersion("1")
+public class ProductGroupController {
+
+  private final ProductGroupService productGroupService;
+
+  @PostMapping(value = "")
+  @Operation(summary = "saveProductGroup")
+  public SingleResponse<Result> saveProductGroup(@RequestBody @Validated ProductGroupSaveCmd productGroupSaveCmd) {
+    return productGroupService.saveProductGroup(productGroupSaveCmd);
+  }
+
+  @PutMapping(value = "")
+  @Operation(summary = "editProductGroup")
+  public SingleResponse<Result> editProductGroup(@RequestBody @Validated({
+      Update.class}) ProductGroupSaveCmd productGroupSaveCmd) {
+    return productGroupService.saveProductGroup(productGroupSaveCmd);
+  }
+
+  @GetMapping(value = "/{id}")
+  @Operation(summary = "getProductGroupDetail")
+  public SingleResponse<ProductGroupDTO> getProductGroupDetail(@PathVariable Integer id) {
+    return productGroupService.findProductGroupById(id);
+  }
+}

@@ -23,7 +23,9 @@ public class Office extends BaseModel implements Entity<Office, Integer>, Serial
 
   private Integer hierarchy;
 
-  private Office parent;
+  private Integer parentId;
+
+  private String parentName;
 
   @Override
   public Integer id() {

@@ -16,5 +16,7 @@ public class OfficeDTO extends DTO {
 
   private Integer hierarchy;
 
-  private OfficeDTO parent;
+  private Integer parentId;
+
+  private String parentName;
 }
