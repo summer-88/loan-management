@@ -4,6 +4,7 @@ import com.lipalater.loan.domain.organisation.handler.StaffQueryHandler;
 import com.lipalater.loan.domain.organisation.model.Staff;
 import com.lipalater.loan.dto.organization.staff.StaffListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -19,5 +20,9 @@ public class StaffQueryExecutor {
 
   public PageResponse<Staff> page(StaffListQry staffListQry) {
     return staffQueryHandler.findAll(staffListQry);
+  }
+
+  public List<Staff> findByOfficeId(Integer officeId) {
+    return staffQueryHandler.findByOfficeId(officeId);
   }
 }

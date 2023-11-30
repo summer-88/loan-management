@@ -8,6 +8,7 @@ import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.staff.StaffDTO;
 import com.lipalater.loan.dto.organization.staff.StaffListQry;
 import com.lipalater.loan.dto.organization.staff.StaffSaveCmd;
+import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastracture.organisation.mapper.StaffMapper;
@@ -41,5 +42,10 @@ public class StaffServiceImpl implements StaffService {
 
     return PageResponse.of(staffMapper.toDTOList(pageResponse.getData()),
         pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
+  }
+
+  @Override
+  public MultiResponse<StaffDTO> getOfficeStaffList(Integer officeId) {
+    return MultiResponse.of(staffMapper.toDTOList(staffQueryExecutor.findByOfficeId(officeId)));
   }
 }

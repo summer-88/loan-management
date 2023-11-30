@@ -63,6 +63,11 @@ public class StaffRepositoryImpl implements StaffRepository {
     return pageUtils.getPageResponse(page, staffMapper.toDomainList(page.getContent()));
   }
 
+  @Override
+  public List<Staff> findByOfficeId(Integer officeId) {
+    return staffMapper.toDomainList(staffJpaRepository.findByOfficeId(officeId));
+  }
+
   private Specification<StaffEntity> getConditionSpecification(StaffListQry staffListQry) {
     return (root, query, cb) -> {
       List<Predicate> predicates = new ArrayList<>();

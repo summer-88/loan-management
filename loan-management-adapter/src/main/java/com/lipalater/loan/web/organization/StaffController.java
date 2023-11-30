@@ -6,6 +6,7 @@ import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.staff.StaffDTO;
 import com.lipalater.loan.dto.organization.staff.StaffListQry;
 import com.lipalater.loan.dto.organization.staff.StaffSaveCmd;
+import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.dto.shared.Update;
@@ -50,5 +51,11 @@ public class StaffController {
   @Operation(summary = "getStaffPage")
   public PageResponse<StaffDTO> getStaffPage(StaffListQry staffListQry) {
     return staffService.page(staffListQry);
+  }
+
+  @GetMapping(value = "/office/{officeId}")
+  @Operation(summary = "getOfficeStaffList")
+  public MultiResponse<StaffDTO> getOfficeStaffList(@PathVariable Integer officeId) {
+    return staffService.getOfficeStaffList(officeId);
   }
 }
