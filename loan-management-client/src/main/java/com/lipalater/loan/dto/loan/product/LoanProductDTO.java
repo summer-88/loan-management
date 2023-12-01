@@ -1,15 +1,11 @@
-package com.lipalater.loan.dto.loan;
+package com.lipalater.loan.dto.loan.product;
 
-import java.io.Serial;
-import java.io.Serializable;
+import com.lipalater.loan.dto.shared.DTO;
 import java.math.BigDecimal;
 import lombok.Data;
 
 @Data
-public class LoanProductSaveCmd implements Serializable {
-
-  @Serial
-  private static final long serialVersionUID = -6690582213599349595L;
+public class LoanProductDTO extends DTO {
 
   private Integer id;
 

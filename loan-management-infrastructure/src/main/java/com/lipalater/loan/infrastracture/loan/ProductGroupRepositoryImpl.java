@@ -1,11 +1,16 @@
 package com.lipalater.loan.infrastracture.loan;
 
+import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
+import com.lipalater.loan.domain.loan.enums.GroupType;
 import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.loan.repository.ProductGroupRepository;
+import com.lipalater.loan.domain.shared.BaseEnum;
+import com.lipalater.loan.dto.loan.group.ProductGroupListQry;
 import com.lipalater.loan.infrastracture.loan.entity.ProductGroupEntity;
 import com.lipalater.loan.infrastracture.loan.mapper.ProductGroupMapper;
 import com.lipalater.loan.infrastracture.loan.repository.ProductGroupJpaRepository;
+import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -39,11 +44,29 @@ public class ProductGroupRepositoryImpl implements ProductGroupRepository {
 
   @Override
   public Integer delete(Integer id) {
-    return null;
+     productGroupJpaRepository.deleteById(id);
+     return id;
   }
 
   @Override
   public ProductGroup findByNameIgnoreCase(String name) {
     return productGroupJpaRepository.findByNameIgnoreCase(name).map(productGroupMapper::toDomain).orElse(null);
+  }
+
+  @Override
+  public List<ProductGroup> findList(ProductGroupListQry productGroupListQry) {
+    return Optional.ofNullable(productGroupListQry)
+        .filter(qry -> !CharSequenceUtil.isBlank(qry.getType()))
+        .map(qry -> productGroupJpaRepository.findByParentIdIsNullAndType(
+            BaseEnum.getEnumFromString(GroupType.class, qry.getType())))
+        .orElseGet(productGroupJpaRepository::findByParentIdIsNull)
+        .stream()
+        .map(productGroupMapper::toDomain)
+        .toList();
+  }
+
+  @Override
+  public boolean existsByParentId(Integer parentId) {
+    return productGroupJpaRepository.existsByParentId(parentId);
   }
 }

@@ -3,7 +3,7 @@ package com.lipalater.loan.app.loan.executor;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.loan.repository.ProductGroupRepository;
-import com.lipalater.loan.dto.loan.ProductGroupSaveCmd;
+import com.lipalater.loan.dto.loan.group.ProductGroupSaveCmd;
 import com.lipalater.loan.infrastracture.loan.mapper.ProductGroupMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

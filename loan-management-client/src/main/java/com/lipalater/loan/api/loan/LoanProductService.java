@@ -2,8 +2,8 @@ package com.lipalater.loan.api.loan;
 
 import com.lipalater.loan.dto.LoanProductListQry;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.loan.LoanProductDTO;
-import com.lipalater.loan.dto.loan.LoanProductSaveCmd;
+import com.lipalater.loan.dto.loan.product.LoanProductDTO;
+import com.lipalater.loan.dto.loan.product.LoanProductSaveCmd;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 

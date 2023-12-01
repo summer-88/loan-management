@@ -3,13 +3,16 @@ package com.lipalater.loan.web.loan;
 import com.lipalater.loan.api.loan.ProductGroupService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.loan.ProductGroupDTO;
-import com.lipalater.loan.dto.loan.ProductGroupSaveCmd;
+import com.lipalater.loan.dto.loan.group.ProductGroupDTO;
+import com.lipalater.loan.dto.loan.group.ProductGroupListQry;
+import com.lipalater.loan.dto.loan.group.ProductGroupSaveCmd;
+import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.Operation;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -43,5 +46,17 @@ public class ProductGroupController {
   @Operation(summary = "getProductGroupDetail")
   public SingleResponse<ProductGroupDTO> getProductGroupDetail(@PathVariable Integer id) {
     return productGroupService.findProductGroupById(id);
+  }
+
+  @GetMapping(value = "/list")
+  @Operation(summary = "getProductGroupList")
+  public MultiResponse<ProductGroupDTO> getProductGroupList(ProductGroupListQry productGroupListQry) {
+    return productGroupService.list(productGroupListQry);
+  }
+
+  @DeleteMapping(value = "/{id}")
+  @Operation(summary = "deleteProductGroup")
+  public SingleResponse<Result> deleteProductGroup(@PathVariable Integer id) {
+    return productGroupService.delete(id);
   }
 }

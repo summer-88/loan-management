@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.loan;
+package com.lipalater.loan.dto.loan.info;
 
 import com.lipalater.loan.dto.shared.DTO;
 import lombok.Data;

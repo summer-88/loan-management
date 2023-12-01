@@ -2,8 +2,8 @@ package com.lipalater.loan.infrastracture.loan.mapper;
 
 import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
-import com.lipalater.loan.dto.loan.ProductGroupDTO;
-import com.lipalater.loan.dto.loan.ProductGroupSaveCmd;
+import com.lipalater.loan.dto.loan.group.ProductGroupDTO;
+import com.lipalater.loan.dto.loan.group.ProductGroupSaveCmd;
 import com.lipalater.loan.infrastracture.common.mapper.BaseMapper;
 import com.lipalater.loan.infrastracture.loan.entity.ProductGroupEntity;
 import org.mapstruct.Mapper;

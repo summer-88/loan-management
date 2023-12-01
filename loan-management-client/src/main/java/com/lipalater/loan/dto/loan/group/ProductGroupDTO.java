@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.loan;
+package com.lipalater.loan.dto.loan.group;
 
 import com.lipalater.loan.dto.shared.DTO;
 import java.util.List;

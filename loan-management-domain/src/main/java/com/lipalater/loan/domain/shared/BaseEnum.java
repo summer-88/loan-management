@@ -1,13 +1,17 @@
 package com.lipalater.loan.domain.shared;
 
-import cn.hutool.core.util.StrUtil;
+import cn.hutool.core.text.CharSequenceUtil;
+import com.lipalater.loan.domain.exception.BizException;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
 public class BaseEnum {
 
+  private BaseEnum(){
+  }
+
   public static <T extends Enum<T>> T getEnumFromString(Class<T> enumClass, String value) {
-    if (StrUtil.isBlank(value)) {
+    if (CharSequenceUtil.isBlank(value)) {
       return null;
     }
 
@@ -16,7 +20,7 @@ public class BaseEnum {
     return Arrays.stream(enumClass.getEnumConstants())
         .filter(e -> e.name().equalsIgnoreCase(enumValue))
         .findFirst()
-        .orElseThrow(() -> new IllegalArgumentException(
+        .orElseThrow(() -> new BizException(
             "Invalid value: " + value + " for " + enumClass.getName()));
   }
 
@@ -26,6 +30,6 @@ public class BaseEnum {
     }
 
     return Arrays.asList(t.toString().toLowerCase().split("_")).stream()
-        .map(s -> StrUtil.upperFirst(s)).collect(Collectors.joining(" "));
+        .map(CharSequenceUtil::upperFirst).collect(Collectors.joining(" "));
   }
 }

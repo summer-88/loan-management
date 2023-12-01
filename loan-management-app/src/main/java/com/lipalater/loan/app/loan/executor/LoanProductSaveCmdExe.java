@@ -5,7 +5,7 @@ import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.loan.enums.ProductStatus;
 import com.lipalater.loan.domain.loan.model.Product;
 import com.lipalater.loan.domain.loan.repository.ProductRepository;
-import com.lipalater.loan.dto.loan.LoanProductSaveCmd;
+import com.lipalater.loan.dto.loan.product.LoanProductSaveCmd;
 import com.lipalater.loan.infrastracture.loan.mapper.LoanProductMapper;
 import io.vavr.control.Either;
 import lombok.RequiredArgsConstructor;
