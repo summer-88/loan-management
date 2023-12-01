@@ -2,7 +2,7 @@ package com.lipalater.loan.app.loan.executor;
 
 import com.lipalater.loan.domain.loan.handler.ProductQueryHandler;
 import com.lipalater.loan.domain.loan.model.Product;
-import com.lipalater.loan.dto.LoanProductListQry;
+import com.lipalater.loan.dto.loan.product.LoanProductListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

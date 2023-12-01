@@ -4,7 +4,7 @@ import com.lipalater.loan.api.loan.LoanProductService;
 import com.lipalater.loan.app.loan.executor.LoanProductQueryExecutor;
 import com.lipalater.loan.app.loan.executor.LoanProductSaveCmdExe;
 import com.lipalater.loan.domain.loan.model.Product;
-import com.lipalater.loan.dto.LoanProductListQry;
+import com.lipalater.loan.dto.loan.product.LoanProductListQry;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.product.LoanProductDTO;
 import com.lipalater.loan.dto.loan.product.LoanProductSaveCmd;

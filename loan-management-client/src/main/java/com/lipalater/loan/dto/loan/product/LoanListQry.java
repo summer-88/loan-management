@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto;
+package com.lipalater.loan.dto.loan.product;
 
 import com.lipalater.loan.dto.shared.PageQuery;
 import lombok.Data;

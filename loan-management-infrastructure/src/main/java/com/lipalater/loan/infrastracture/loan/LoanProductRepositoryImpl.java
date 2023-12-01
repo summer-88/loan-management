@@ -8,7 +8,7 @@ import com.lipalater.loan.domain.loan.enums.ProductStatus;
 import com.lipalater.loan.domain.loan.model.Product;
 import com.lipalater.loan.domain.loan.repository.ProductRepository;
 import com.lipalater.loan.domain.shared.BaseEnum;
-import com.lipalater.loan.dto.LoanProductListQry;
+import com.lipalater.loan.dto.loan.product.LoanProductListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastracture.loan.entity.LoanProductEntity;
 import com.lipalater.loan.infrastracture.loan.mapper.LoanProductMapper;
