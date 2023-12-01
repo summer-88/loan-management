@@ -8,6 +8,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Size;
+import java.io.Serial;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import lombok.Getter;
@@ -24,6 +25,9 @@ import org.hibernate.annotations.DynamicUpdate;
 @Entity
 @Table(name = "journal_entries")
 public class JournalEntryEntity extends BaseEntity {
+
+  @Serial
+  private static final long serialVersionUID = -7793417087973587201L;
 
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -52,8 +56,8 @@ public class JournalEntryEntity extends BaseEntity {
   private LocalDate transactionDate;
 
   @Size(max = 32)
-  @Column(name = "journal_entryt_type", length = 32)
-  private String journalEntrytType;
+  @Column(name = "journal_entry_type", length = 32)
+  private String journalEntryType;
 
   @Column(name = "amount", precision = 16, scale = 6)
   private BigDecimal amount;

@@ -54,7 +54,6 @@
       <artifactId>mapstruct</artifactId>
       <groupId>org.mapstruct</groupId>
     </dependency>
-    <!-- 测试包 -->
     <dependency>
       <artifactId>spring-boot-starter-test</artifactId>
       <exclusions>

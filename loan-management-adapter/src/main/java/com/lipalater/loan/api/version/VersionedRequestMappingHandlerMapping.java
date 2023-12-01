@@ -3,7 +3,6 @@ package com.lipalater.loan.api.version;
 import java.lang.reflect.AnnotatedElement;
 import java.lang.reflect.Method;
 import lombok.AllArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.core.annotation.AnnotationUtils;
 import org.springframework.lang.NonNull;
@@ -13,7 +12,6 @@ import org.springframework.web.servlet.mvc.condition.RequestCondition;
 import org.springframework.web.servlet.mvc.method.RequestMappingInfo;
 import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping;
 
-@Slf4j
 @AllArgsConstructor
 public class VersionedRequestMappingHandlerMapping extends RequestMappingHandlerMapping {
 
