@@ -64,8 +64,11 @@ public class LoanEntity extends BaseEntity {
   private Integer clientId;
 
   @NotNull
-  @Column(name = "product_id", nullable = false)
-  private Integer productId;
+  @Column(name = "loan_product_id", nullable = false)
+  private Integer loanProductId;
+
+  @Column(name = "fund_id")
+  private Integer fundId;
 
   @NotNull
   @Column(name = "loan_type", nullable = false, length = 32)
@@ -158,9 +161,6 @@ public class LoanEntity extends BaseEntity {
   @Column(name = "grace_on_interest_charged")
   private Integer graceOnInterestCharged;
 
-  @Column(name = "fund_id")
-  private Integer fundId;
-
   @Column(name = "office_id")
   private Integer officeId;
 
@@ -184,12 +184,5 @@ public class LoanEntity extends BaseEntity {
 
   @Column(name = "disbursement_date")
   private LocalDate disbursementDate;
-
-//  @ToString.Exclude
-//  @OneToMany(mappedBy = "loan_id", cascade = CascadeType.PERSIST, fetch = FetchType.EAGER)
-//  private List<LoanChargeEntity> loanChargeList;
-//
-//  @OneToMany(mappedBy = "loanEntity", orphanRemoval = true)
-//  private Set<LoanChargeEntity> loanChargeEntities = new LinkedHashSet<>();
 
 }

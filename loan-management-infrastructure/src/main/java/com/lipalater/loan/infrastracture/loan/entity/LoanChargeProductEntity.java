@@ -1,12 +1,14 @@
 package com.lipalater.loan.infrastracture.loan.entity;
 
 import com.lipalater.loan.domain.loan.enums.ChargeAppliesTo;
-import com.lipalater.loan.domain.loan.enums.ChargeOption;
+import com.lipalater.loan.domain.loan.enums.ChargeCalculationType;
 import com.lipalater.loan.domain.loan.enums.ChargePaymentMode;
-import com.lipalater.loan.domain.loan.enums.ChargeType;
+import com.lipalater.loan.domain.loan.enums.ChargeTimeType;
 import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -28,8 +30,8 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Entity
-@Table(name = "loan_product_charge")
-public class ChargeProductEntity extends BaseEntity {
+@Table(name = "loan_charge_product")
+public class LoanChargeProductEntity extends BaseEntity {
 
   @Serial
   private static final long serialVersionUID = 5744048395274163515L;
@@ -44,25 +46,17 @@ public class ChargeProductEntity extends BaseEntity {
   @Column(name = "name", nullable = false)
   private String name;
 
-  @Size(max = 255)
-  @Column(name = "charge_applies_to")
-  private ChargeAppliesTo chargeAppliesTo;
-
-  @Size(max = 128)
-  @Column(name = "charge_type", length = 128)
-  private ChargeType chargeType;
+  @NotNull
+  @Column(name = "active", nullable = false)
+  private Boolean active;
 
   @NotNull
-  @Column(name = "amount", nullable = false, precision = 16, scale = 2)
-  private BigDecimal amount;
+  @Column(name = "penalty", nullable = false)
+  private Boolean penalty;
 
-  @Size(max = 64)
-  @Column(name = "charge_payment_mode", length = 64)
-  private ChargePaymentMode chargePaymentMode;
-
-  @Size(max = 64)
-  @Column(name = "charge_option", length = 64)
-  private ChargeOption chargeOption;
+  @NotNull
+  @Column(name = "allowed_override", nullable = false)
+  private Boolean allowedOverride;
 
   @Size(max = 16)
   @NotBlank
@@ -70,20 +64,26 @@ public class ChargeProductEntity extends BaseEntity {
   private String currencyCode;
 
   @NotNull
-  @Column(name = "is_penalty", nullable = false)
-  private Boolean isPenalty;
+  @Column(name = "amount", nullable = false, precision = 16, scale = 6)
+  private BigDecimal amount;
 
-  @NotNull
-  @Column(name = "is_active", nullable = false)
-  private Boolean isActive;
+  @Size(max = 64)
+  @Enumerated(EnumType.STRING)
+  @Column(name = "charge_time_type", length = 64)
+  private ChargeTimeType chargeTimeType;
 
-  @NotNull
-  @Column(name = "allowed_to_override", nullable = false)
-  private Boolean allowedToOverride;
+  @Size(max = 64)
+  @Enumerated(EnumType.STRING)
+  @Column(name = "charge_applies_to", length = 64)
+  private ChargeAppliesTo chargeAppliesTo;
 
-  @Column(name = "min_cap", precision = 16, scale = 2)
-  private BigDecimal minCap;
+  @Size(max = 64)
+  @Enumerated(EnumType.STRING)
+  @Column(name = "charge_calculation_type", length = 64)
+  private ChargeCalculationType chargeCalculationType;
 
-  @Column(name = "max_cap", precision = 16, scale = 2)
-  private BigDecimal maxCap;
+  @Size(max = 64)
+  @Enumerated(EnumType.STRING)
+  @Column(name = "charge_payment_mode", length = 64)
+  private ChargePaymentMode chargePaymentMode;
 }

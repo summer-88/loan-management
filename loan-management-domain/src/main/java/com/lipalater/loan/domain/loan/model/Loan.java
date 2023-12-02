@@ -15,7 +15,6 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.List;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -30,11 +29,17 @@ public class Loan extends BaseModel implements Entity<Loan, Integer>, Serializab
 
   private Integer id;
 
-  private LoanType loanType;
+  private String accountNo;
 
-  private Integer productId;
+  private LoanStatus status;
 
   private Integer clientId;
+
+  private LoanType loanType;
+
+  private Integer loanProductId;
+
+  private Integer fundId;
 
   private Integer groupId;
 
@@ -80,8 +85,6 @@ public class Loan extends BaseModel implements Entity<Loan, Integer>, Serializab
 
   private Integer graceOnInterestCharged;
 
-  private Integer fundId;
-
   private Integer officeId;
 
   private Integer loanOfficerId;
@@ -90,19 +93,13 @@ public class Loan extends BaseModel implements Entity<Loan, Integer>, Serializab
 
   private Integer linkAccountId;
 
-  private String accountNo;
-
   private String externalId;
 
   private Boolean allowPartialPeriodInterestCalculation = false;
 
   private Boolean createStandingInstructionAtDisbursement = false;
 
-  private LoanStatus status;
-
   private LocalDate disbursementDate;
-
-  private List<LoanCharge> loanChargeList;
 
   @Override
   public Integer id() {

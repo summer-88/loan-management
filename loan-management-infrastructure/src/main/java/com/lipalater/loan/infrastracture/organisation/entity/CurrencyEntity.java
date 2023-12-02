@@ -1,11 +1,8 @@
 package com.lipalater.loan.infrastracture.organisation.entity;
 
-import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
+import com.lipalater.loan.infrastracture.common.entity.AbstractPerishableCustom;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -24,19 +21,14 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "org_currency")
-public class CurrencyEntity extends BaseEntity {
+public class CurrencyEntity extends AbstractPerishableCustom {
 
   @Serial
   private static final long serialVersionUID = 436525989753824721L;
 
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "id", nullable = false)
-  private Integer id;
-
-  @Size(max = 16)
+  @Size(max = 8)
   @NotBlank
-  @Column(name = "code", nullable = false, length = 16)
+  @Column(name = "code", nullable = false, length = 8)
   private String code;
 
   @Size(max = 32)
@@ -47,6 +39,9 @@ public class CurrencyEntity extends BaseEntity {
   @NotNull
   @Column(name = "decimal_places", nullable = false)
   private Integer decimalPlaces;
+  
+  @Column(name = "currency_multiples_of")
+  private Integer inMultiplesOf;
 
   @Size(max = 16)
   @Column(name = "display_symbol", length = 16)

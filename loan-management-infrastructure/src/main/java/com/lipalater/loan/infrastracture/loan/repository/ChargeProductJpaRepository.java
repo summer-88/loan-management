@@ -1,11 +1,11 @@
 package com.lipalater.loan.infrastracture.loan.repository;
 
-import com.lipalater.loan.infrastracture.loan.entity.ChargeProductEntity;
+import com.lipalater.loan.infrastracture.loan.entity.LoanChargeProductEntity;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface ChargeProductJpaRepository extends JpaRepository<ChargeProductEntity, Integer> {
+public interface ChargeProductJpaRepository extends JpaRepository<LoanChargeProductEntity, Integer> {
 
-  Page<ChargeProductEntity> findByName(String name, Pageable pageable);
+  Page<LoanChargeProductEntity> findByName(String name, Pageable pageable);
 }

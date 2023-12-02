@@ -1,7 +1,7 @@
 package com.lipalater.loan.infrastracture.loan.mapper;
 
 import com.lipalater.loan.domain.loan.model.ProductCharge;
-import com.lipalater.loan.infrastracture.loan.entity.ChargeProductEntity;
+import com.lipalater.loan.infrastracture.loan.entity.LoanChargeProductEntity;
 import java.util.List;
 import org.mapstruct.IterableMapping;
 import org.mapstruct.Mapper;
@@ -12,10 +12,10 @@ import org.mapstruct.Named;
 public interface ChargeProductMapper {
 
   @Named("toDomain")
-  ProductCharge toDomain(ChargeProductEntity chargeEntity);
+  ProductCharge toDomain(LoanChargeProductEntity chargeEntity);
 
   @IterableMapping(qualifiedByName = "toDomain")
-  List<ProductCharge> toDomainList(List<ChargeProductEntity> entities);
+  List<ProductCharge> toDomainList(List<LoanChargeProductEntity> entities);
 
-  ChargeProductEntity toEntity(ProductCharge charge);
+  LoanChargeProductEntity toEntity(ProductCharge charge);
 }

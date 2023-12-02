@@ -4,7 +4,7 @@ import com.lipalater.loan.domain.loan.model.ProductCharge;
 import com.lipalater.loan.domain.loan.repository.ProductChargeRepository;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
-import com.lipalater.loan.infrastracture.loan.entity.ChargeProductEntity;
+import com.lipalater.loan.infrastracture.loan.entity.LoanChargeProductEntity;
 import com.lipalater.loan.infrastracture.loan.mapper.ChargeProductMapper;
 import com.lipalater.loan.infrastracture.loan.repository.ChargeProductJpaRepository;
 import com.lipalater.loan.infrastracture.util.PageUtils;
@@ -26,7 +26,7 @@ public class ChargeProductRepositoryImpl implements ProductChargeRepository {
 
   @Override
   public PageResponse<ProductCharge> findByName(String name, PageQuery pageQuery) {
-    Page<ChargeProductEntity> page;
+    Page<LoanChargeProductEntity> page;
 
     if (StringUtils.hasText(name)) {
       page = chargeProductJpaRepository.findAll(pageUtils.getPageRequest(pageQuery));
@@ -39,7 +39,7 @@ public class ChargeProductRepositoryImpl implements ProductChargeRepository {
 
   @Override
   public ProductCharge save(ProductCharge productCharge) {
-    ChargeProductEntity entity = chargeProductMapper.toEntity(productCharge);
+    LoanChargeProductEntity entity = chargeProductMapper.toEntity(productCharge);
     entity = chargeProductJpaRepository.save(entity);
     return chargeProductMapper.toDomain(entity);
   }

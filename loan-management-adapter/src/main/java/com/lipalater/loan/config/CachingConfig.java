@@ -53,13 +53,11 @@ public class CachingConfig {
     objectMapper.setVisibility(PropertyAccessor.ALL, JsonAutoDetect.Visibility.ANY);
     objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
     objectMapper.configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false);
-    // 此项必须配置，否则会报java.lang.ClassCastException: java.util.LinkedHashMap cannot be cast to XXX
-    objectMapper.enableDefaultTyping(ObjectMapper.DefaultTyping.NON_FINAL, JsonTypeInfo.As.PROPERTY);
     objectMapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
     objectMapper.activateDefaultTyping(objectMapper.getPolymorphicTypeValidator(), ObjectMapper.DefaultTyping.EVERYTHING, JsonTypeInfo.As.PROPERTY);
 
     return RedisCacheConfiguration.defaultCacheConfig()
-        .entryTtl(Duration.ofDays(1))
+        .entryTtl(Duration.ofDays(0))
         .disableCachingNullValues()
         .prefixCacheNameWith("loan-management-system:")
         .serializeValuesWith(
