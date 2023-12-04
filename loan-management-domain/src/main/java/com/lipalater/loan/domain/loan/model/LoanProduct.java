@@ -18,15 +18,17 @@ import com.lipalater.loan.domain.shared.Entity;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
-import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+@Setter
+@Getter
+@EqualsAndHashCode(callSuper = true)
 public class LoanProduct extends AuditableModel implements Entity<LoanProduct, Long>, Serializable {
 
   @Serial
   private static final long serialVersionUID = 4783819234935444886L;
-
-  private Long id;
 
   private String name;
 
@@ -204,6 +206,6 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
 
   @Override
   public Long id() {
-    return id;
+    return getId();
   }
 }

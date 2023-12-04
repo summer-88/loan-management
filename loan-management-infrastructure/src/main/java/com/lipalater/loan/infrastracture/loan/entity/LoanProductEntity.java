@@ -16,11 +16,14 @@ import com.lipalater.loan.domain.loan.enums.TransactionProcessingStrategyId;
 import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
@@ -30,6 +33,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.Getter;
@@ -70,11 +74,42 @@ public class LoanProductEntity extends AuditableEntity {
   @JoinColumn(name = "fund_id")
   private FundEntity fund;
 
+  @Embedded
+  private LoanProductRelatedDetail loanProductRelatedDetail;
+
+  @Embedded
+  private LoanProductMinMaxConstraints loanProductMinMaxConstraints;
+
+  @Embedded
+  private LoanProductTrancheDetails loanProductTrancheDetails;
+
+  @Column(name = "loan_transaction_strategy_code", nullable = false)
+  private String transactionProcessingStrategyCode;
+
+  @Column(name = "accounting_rule", length = 32)
+  @Enumerated(EnumType.STRING)
+  private AccountingRule accountingRule;
+
   @Column(name = "include_in_borrower_cycle")
   private Boolean includeInBorrowerCycle;
 
   @Column(name = "use_borrower_cycle")
   private Boolean useBorrowerCycle;
+
+  @Column(name = "start_date")
+  private LocalDate startDate;
+
+  @Column(name = "close_date")
+  private LocalDate closeDate;
+
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true, fetch = FetchType.EAGER)
+  private LoanProductBorrowerCycleVariationsEntity loanProductBorrowerCycleVariations;
+
+
+
+
+
+
 
   @Column(name = "status", length = 32)
   @Enumerated(EnumType.STRING)
@@ -219,9 +254,7 @@ public class LoanProductEntity extends AuditableEntity {
   @Column(name = "requires_linked_savings_account")
   private Boolean requiresLinkedSavingsAccount;
 
-  @Column(name = "accounting_rule", length = 32)
-  @Enumerated(EnumType.STRING)
-  private AccountingRule accountingRule;
+
 
   @Column(name = "can_use_for_top_up")
   private Boolean canUseForTopUp;
@@ -395,6 +428,9 @@ public class LoanProductEntity extends AuditableEntity {
   @Column(name = "mandatory_savings_percentage", precision = 10, scale = 6)
   private BigDecimal mandatorySavingsPercentage;
 
+  @ManyToMany
+  @JoinTable(name = "loan_product_related_charge", joinColumns = @JoinColumn(name = "loan_product_id"), inverseJoinColumns = @JoinColumn(name = "loan_charge_product_id"))
+  private List<LoanChargeProductEntity> charges = new ArrayList<>();
 
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true, fetch = FetchType.EAGER)
   private List<LoanProductPaymentAllocationRuleEntity> paymentAllocationRules = new ArrayList<>();
