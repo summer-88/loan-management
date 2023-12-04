@@ -84,7 +84,7 @@ public class LoanProductRepositoryImpl implements ProductRepository {
   }
 
   @Override
-  public LoanProduct changeStatus(Integer id, String status) {
+  public LoanProduct changeStatus(Long id, String status) {
     LoanProductEntity loanProductEntity = loanProductJpaRepository.findById(id)
         .orElseThrow(() -> ExceptionFactory.notFound("loan product", id));
     loanProductEntity.setStatus(ProductStatus.valueOf(status.toUpperCase()));
@@ -99,12 +99,12 @@ public class LoanProductRepositoryImpl implements ProductRepository {
   }
 
   @Override
-  public Optional<LoanProduct> find(Integer id) {
+  public Optional<LoanProduct> find(Long id) {
     return loanProductJpaRepository.findById(id).map(loanProductMapper::toDomain);
   }
 
   @Override
-  public Integer delete(Integer id) {
+  public Long delete(Long id) {
     throw new UnsupportedOperationException();
   }
 }

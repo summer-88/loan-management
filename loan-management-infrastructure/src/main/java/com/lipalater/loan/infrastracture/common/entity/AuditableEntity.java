@@ -2,8 +2,8 @@ package com.lipalater.loan.infrastracture.common.entity;
 
 import static com.lipalater.loan.infrastracture.common.constant.AuditableFieldsConstants.CREATED_AT_DB_FIELD;
 import static com.lipalater.loan.infrastracture.common.constant.AuditableFieldsConstants.CREATED_BY_DB_FIELD;
-import static com.lipalater.loan.infrastracture.common.constant.AuditableFieldsConstants.LAST_MODIFIED_AT_DB_FIELD;
-import static com.lipalater.loan.infrastracture.common.constant.AuditableFieldsConstants.LAST_MODIFIED_BY_DB_FIELD;
+import static com.lipalater.loan.infrastracture.common.constant.AuditableFieldsConstants.UPDATED_AT_DB_FIELD;
+import static com.lipalater.loan.infrastracture.common.constant.AuditableFieldsConstants.UPDATED_BY_DB_FIELD;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.EntityListeners;
@@ -39,11 +39,11 @@ public class AuditableEntity extends BaseEntity {
   private Instant createdAt;
 
   @LastModifiedBy
-  @Column(name = LAST_MODIFIED_BY_DB_FIELD, nullable = false)
+  @Column(name = UPDATED_BY_DB_FIELD, nullable = false)
   private Long updatedBy;
 
   @LastModifiedDate
-  @Column(name = LAST_MODIFIED_AT_DB_FIELD, nullable = false, columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
+  @Column(name = UPDATED_AT_DB_FIELD, nullable = false, columnDefinition = "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
   private Instant updatedAt;
 
 }
