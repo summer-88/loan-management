@@ -1,11 +1,11 @@
 package com.lipalater.loan.domain.common.model;
 
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
-public class BaseModel extends BaseTimeModel {
+@Setter
+@Getter
+public class BaseModel {
 
-  private Long createdBy;
-
-  private Long updatedBy;
+  private Long id;
 }

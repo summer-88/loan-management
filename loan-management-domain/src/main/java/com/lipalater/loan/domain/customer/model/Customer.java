@@ -1,7 +1,7 @@
 package com.lipalater.loan.domain.customer.model;
 
 
-import com.lipalater.loan.domain.common.model.BaseModel;
+import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.customer.enums.CustomerStatus;
 import com.lipalater.loan.domain.customer.enums.CustomerType;
 import com.lipalater.loan.domain.customer.enums.Gender;
@@ -14,7 +14,7 @@ import lombok.Data;
 
 //Domain Entity can choose to extend the domain model which is used for DTO
 @Data
-public class Customer extends BaseModel implements Entity<Customer, Long>, Serializable {
+public class Customer extends AuditableModel implements Entity<Customer, Long>, Serializable {
 
   @Serial
   private static final long serialVersionUID = 840250984556918009L;

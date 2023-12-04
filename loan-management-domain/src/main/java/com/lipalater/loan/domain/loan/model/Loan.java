@@ -1,6 +1,6 @@
 package com.lipalater.loan.domain.loan.model;
 
-import com.lipalater.loan.domain.common.model.BaseModel;
+import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.loan.enums.AmortizationType;
 import com.lipalater.loan.domain.loan.enums.FrequencyDayOfWeekType;
 import com.lipalater.loan.domain.loan.enums.FrequencyNthDayType;
@@ -22,7 +22,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = true)
-public class Loan extends BaseModel implements Entity<Loan, Long>, Serializable {
+public class Loan extends AuditableModel implements Entity<Loan, Long>, Serializable {
 
   @Serial
   private static final long serialVersionUID = -8878026289977890517L;

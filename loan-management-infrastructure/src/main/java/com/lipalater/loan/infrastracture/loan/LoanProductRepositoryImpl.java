@@ -5,7 +5,7 @@ import com.lipalater.loan.domain.loan.enums.AmortizationType;
 import com.lipalater.loan.domain.loan.enums.FrequencyType;
 import com.lipalater.loan.domain.loan.enums.InterestType;
 import com.lipalater.loan.domain.loan.enums.ProductStatus;
-import com.lipalater.loan.domain.loan.model.Product;
+import com.lipalater.loan.domain.loan.model.LoanProduct;
 import com.lipalater.loan.domain.loan.repository.ProductRepository;
 import com.lipalater.loan.domain.shared.BaseEnum;
 import com.lipalater.loan.dto.loan.product.LoanProductListQry;
@@ -35,7 +35,7 @@ public class LoanProductRepositoryImpl implements ProductRepository {
   private final PageUtils pageUtils;
 
   @Override
-  public PageResponse<Product> findAll(LoanProductListQry loanProductListQry) {
+  public PageResponse<LoanProduct> findAll(LoanProductListQry loanProductListQry) {
     Page<LoanProductEntity> page = loanProductJpaRepository.findAll(
         getConditionSpecification(loanProductListQry),
         pageUtils.getPageRequest(loanProductListQry));
@@ -84,7 +84,7 @@ public class LoanProductRepositoryImpl implements ProductRepository {
   }
 
   @Override
-  public Product changeStatus(Integer id, String status) {
+  public LoanProduct changeStatus(Integer id, String status) {
     LoanProductEntity loanProductEntity = loanProductJpaRepository.findById(id)
         .orElseThrow(() -> ExceptionFactory.notFound("loan product", id));
     loanProductEntity.setStatus(ProductStatus.valueOf(status.toUpperCase()));
@@ -92,14 +92,14 @@ public class LoanProductRepositoryImpl implements ProductRepository {
   }
 
   @Override
-  public Product save(Product product) {
-    LoanProductEntity entity = loanProductMapper.toEntity(product);
+  public LoanProduct save(LoanProduct loanProduct) {
+    LoanProductEntity entity = loanProductMapper.toEntity(loanProduct);
     entity = loanProductJpaRepository.save(entity);
     return loanProductMapper.toDomain(entity);
   }
 
   @Override
-  public Optional<Product> find(Integer id) {
+  public Optional<LoanProduct> find(Integer id) {
     return loanProductJpaRepository.findById(id).map(loanProductMapper::toDomain);
   }
 

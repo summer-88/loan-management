@@ -25,7 +25,7 @@ public class RolePermissionRepositoryImpl implements RolePermissionRepository {
   }
 
   @Override
-  public void deleteByRoleId(Integer roleId) {
+  public void deleteByRoleId(Long roleId) {
     rolePermissionJpaRepository.deleteByRoleId(roleId);
   }
 
@@ -37,12 +37,12 @@ public class RolePermissionRepositoryImpl implements RolePermissionRepository {
   }
 
   @Override
-  public Optional<RolePermission> find(Integer id) {
+  public Optional<RolePermission> find(Long id) {
     return rolePermissionJpaRepository.findById(id).map(rolePermissionMapper::toDomain);
   }
 
   @Override
-  public Integer delete(Integer id) {
+  public Long delete(Long id) {
     rolePermissionJpaRepository.deleteById(id);
     return id;
   }

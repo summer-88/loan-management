@@ -8,5 +8,5 @@ public interface RolePermissionRepository extends BaseRepository<RolePermission,
 
   List<RolePermission> saveAll(List<RolePermission> rolePermissions);
 
-  void deleteByRoleId(Integer roleId);
+  void deleteByRoleId(Long roleId);
 }

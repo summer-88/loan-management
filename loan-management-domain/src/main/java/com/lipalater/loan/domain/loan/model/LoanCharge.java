@@ -1,6 +1,6 @@
 package com.lipalater.loan.domain.loan.model;
 
-import com.lipalater.loan.domain.common.model.BaseModel;
+import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.loan.enums.ChargeCalculationType;
 import com.lipalater.loan.domain.loan.enums.ChargeTimeType;
 import com.lipalater.loan.domain.shared.Entity;
@@ -11,7 +11,7 @@ import java.time.LocalDate;
 import lombok.Data;
 
 @Data
-public class LoanCharge extends BaseModel implements Entity<LoanCharge, Long>, Serializable {
+public class LoanCharge extends AuditableModel implements Entity<LoanCharge, Long>, Serializable {
 
   @Serial
   private static final long serialVersionUID = -7891428079602491392L;

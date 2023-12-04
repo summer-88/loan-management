@@ -3,7 +3,7 @@ package com.lipalater.loan.app.loan;
 import com.lipalater.loan.api.loan.LoanProductService;
 import com.lipalater.loan.app.loan.executor.LoanProductQueryExecutor;
 import com.lipalater.loan.app.loan.executor.LoanProductSaveCmdExe;
-import com.lipalater.loan.domain.loan.model.Product;
+import com.lipalater.loan.domain.loan.model.LoanProduct;
 import com.lipalater.loan.dto.loan.product.LoanProductListQry;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.product.LoanProductDTO;
@@ -45,7 +45,7 @@ public class LoanProductServiceImpl implements LoanProductService {
 
   @Override
   public PageResponse<LoanProductDTO> page(LoanProductListQry loanProductListQry) {
-    PageResponse<Product> pageResponse = loanProductQueryExecutor.page(loanProductListQry);
+    PageResponse<LoanProduct> pageResponse = loanProductQueryExecutor.page(loanProductListQry);
     return PageResponse.of(loanProductMapper.toDTOList(pageResponse.getData()),
         pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
   }

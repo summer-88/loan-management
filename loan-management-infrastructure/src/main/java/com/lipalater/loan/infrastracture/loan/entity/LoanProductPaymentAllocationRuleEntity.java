@@ -26,7 +26,7 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name = "loan_product_payment_allocation_rule", uniqueConstraints = {
-        @UniqueConstraint(columnNames = { "loan_product_id", "transaction_type" }, name = "uq_m_loan_product_payment_allocation_rule") })
+        @UniqueConstraint(columnNames = { "loan_product_id", "transaction_type" }, name = "uq_loan_product_payment_allocation_rule") })
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class LoanProductPaymentAllocationRuleEntity extends AuditableEntity {

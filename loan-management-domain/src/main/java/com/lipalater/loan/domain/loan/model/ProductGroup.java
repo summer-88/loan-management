@@ -1,6 +1,6 @@
 package com.lipalater.loan.domain.loan.model;
 
-import com.lipalater.loan.domain.common.model.BaseModel;
+import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.loan.enums.GroupType;
 import com.lipalater.loan.domain.shared.Entity;
 import java.io.Serial;
@@ -9,7 +9,7 @@ import java.util.List;
 import lombok.Data;
 
 @Data
-public class ProductGroup extends BaseModel implements Entity<ProductGroup, Long>, Serializable {
+public class ProductGroup extends AuditableModel implements Entity<ProductGroup, Long>, Serializable {
 
   @Serial
   private static final long serialVersionUID = 6425715611240065685L;

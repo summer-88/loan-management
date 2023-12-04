@@ -1,6 +1,6 @@
 package com.lipalater.loan.domain.loan.model;
 
-import com.lipalater.loan.domain.common.model.BaseModel;
+import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.loan.enums.ChargeAppliesTo;
 import com.lipalater.loan.domain.loan.enums.ChargeOption;
 import com.lipalater.loan.domain.loan.enums.ChargePaymentMode;
@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 import lombok.Data;
 
 @Data
-public class ProductCharge extends BaseModel implements Entity<ProductCharge, Long>,
+public class ProductCharge extends AuditableModel implements Entity<ProductCharge, Long>,
     Serializable {
 
   @Serial

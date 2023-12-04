@@ -1,6 +1,6 @@
 package com.lipalater.loan.domain.shared;
 
-import com.lipalater.loan.domain.common.model.BaseTimeModel;
+import com.lipalater.loan.domain.common.model.BaseModel;
 import java.lang.reflect.InvocationTargetException;
 import lombok.extern.slf4j.Slf4j;
 
@@ -10,7 +10,7 @@ public class IdToModelHandler {
   private IdToModelHandler() {
   }
 
-  public static <T extends BaseTimeModel> T handle(Class<T> modelClass, Long id) {
+  public static <T extends BaseModel> T handle(Class<T> modelClass, Long id) {
     if (id == null) {
       return null;
     }

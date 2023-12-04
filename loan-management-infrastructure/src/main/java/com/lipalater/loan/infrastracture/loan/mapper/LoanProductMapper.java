@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastracture.loan.mapper;
 
-import com.lipalater.loan.domain.loan.model.Product;
+import com.lipalater.loan.domain.loan.model.LoanProduct;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.loan.product.LoanProductDTO;
 import com.lipalater.loan.dto.loan.product.LoanProductSaveCmd;
@@ -13,7 +13,7 @@ import org.mapstruct.Named;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
 public abstract class LoanProductMapper extends
-    BaseMapper<Product, LoanProductDTO, LoanProductEntity> {
+    BaseMapper<LoanProduct, LoanProductDTO, LoanProductEntity> {
 
   @Mapping(target = "frequencyType", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.loan.enums.FrequencyType.class, loanProductSaveCmd.getFrequencyType()))")
   @Mapping(target = "interestRateFrequencyType", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.loan.enums.FrequencyType.class, loanProductSaveCmd.getInterestRateFrequencyType()))")
@@ -29,7 +29,7 @@ public abstract class LoanProductMapper extends
   @Mapping(target = "transactionProcessingStrategyId", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.loan.enums.TransactionProcessingStrategyId.class, loanProductSaveCmd.getTransactionProcessingStrategyId()))")
   @Mapping(target = "accountingRule", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.loan.enums.AccountingRule.class, loanProductSaveCmd.getAccountingRule()))")
   @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.loan.enums.ProductStatus.class, loanProductSaveCmd.getStatus()))")
-  public abstract Product cmdToDomain(LoanProductSaveCmd loanProductSaveCmd);
+  public abstract LoanProduct cmdToDomain(LoanProductSaveCmd loanProductSaveCmd);
 
   @Override
   @Named("toDTO")
@@ -47,5 +47,5 @@ public abstract class LoanProductMapper extends
   @Mapping(target = "transactionProcessingStrategyId", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(product.getTransactionProcessingStrategyId()))")
   @Mapping(target = "accountingRule", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(product.getAccountingRule()))")
   @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(product.getStatus()))")
-  public abstract LoanProductDTO toDTO(Product product);
+  public abstract LoanProductDTO toDTO(LoanProduct loanProduct);
 }

@@ -1,6 +1,6 @@
 package com.lipalater.loan.domain.loan.model;
 
-import com.lipalater.loan.domain.common.model.BaseModel;
+import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.loan.enums.AccountingRule;
 import com.lipalater.loan.domain.loan.enums.AmortizationType;
 import com.lipalater.loan.domain.loan.enums.DaysInMonthType;
@@ -21,7 +21,7 @@ import java.math.BigDecimal;
 import lombok.Data;
 
 @Data
-public class Product extends BaseModel implements Entity<Product, Long>, Serializable {
+public class LoanProduct extends AuditableModel implements Entity<LoanProduct, Long>, Serializable {
 
   @Serial
   private static final long serialVersionUID = 4783819234935444886L;
