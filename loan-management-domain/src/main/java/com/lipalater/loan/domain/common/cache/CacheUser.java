@@ -1,5 +1,6 @@
 package com.lipalater.loan.domain.common.cache;
 
+import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.domain.common.constant.CacheName;
 import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.organisation.model.User;
@@ -15,8 +16,12 @@ public class CacheUser {
 
   private final UserRepository userRepository;
 
-  @Cacheable(value = CacheName.USER, key = "T(com.lipalater.loan.domain.common.constant.CacheKey).AUTHORIZE + #email", sync = true)
+  @Cacheable(value = CacheName.USER, key = "T(com.lipalater.loan.domain.common.constant.CacheKey).AUTHORIZE + #email", unless = "#result == null")
   public User getUserByEmail(String email) {
+    if (CharSequenceUtil.isBlank(email)) {
+      return null;
+    }
+
     return userRepository.findByEmail(email).orElseThrow(() -> new BizException(
         "User with email " + email + " was not found in the database"));
   }
