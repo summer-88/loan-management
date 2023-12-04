@@ -4,7 +4,6 @@ import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.enums.AmortizationType;
 import com.lipalater.loan.domain.loan.enums.FrequencyType;
 import com.lipalater.loan.domain.loan.enums.InterestType;
-import com.lipalater.loan.domain.loan.enums.ProductStatus;
 import com.lipalater.loan.domain.loan.model.LoanProduct;
 import com.lipalater.loan.domain.loan.repository.ProductRepository;
 import com.lipalater.loan.domain.shared.BaseEnum;
@@ -87,7 +86,6 @@ public class LoanProductRepositoryImpl implements ProductRepository {
   public LoanProduct changeStatus(Long id, String status) {
     LoanProductEntity loanProductEntity = loanProductJpaRepository.findById(id)
         .orElseThrow(() -> ExceptionFactory.notFound("loan product", id));
-    loanProductEntity.setStatus(ProductStatus.valueOf(status.toUpperCase()));
     return loanProductMapper.toDomain(loanProductJpaRepository.save(loanProductEntity));
   }
 
