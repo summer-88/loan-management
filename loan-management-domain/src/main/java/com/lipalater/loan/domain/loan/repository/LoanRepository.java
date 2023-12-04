@@ -6,7 +6,7 @@ import com.lipalater.loan.dto.loan.product.LoanListByStatusQry;
 import com.lipalater.loan.dto.loan.product.LoanListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 
-public interface LoanRepository extends BaseRepository<Loan, Integer> {
+public interface LoanRepository extends BaseRepository<Loan, Long> {
 
   PageResponse<Loan> findByStatus(LoanListByStatusQry loanListByStatusQry);
 

@@ -10,9 +10,9 @@ import com.lipalater.loan.dto.shared.SingleResponse;
 public interface ProductGroupService {
   SingleResponse<Result> saveProductGroup(ProductGroupSaveCmd productGroupSaveCmd);
 
-  SingleResponse<ProductGroupDTO> findProductGroupById(Integer id);
+  SingleResponse<ProductGroupDTO> findProductGroupById(Long id);
 
   MultiResponse<ProductGroupDTO> list(ProductGroupListQry productGroupListQry);
 
-  SingleResponse<Result> delete(Integer id);
+  SingleResponse<Result> delete(Long id);
 }

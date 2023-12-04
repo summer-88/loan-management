@@ -6,7 +6,7 @@ import com.lipalater.loan.dto.organization.user.UserListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import java.util.Optional;
 
-public interface UserRepository extends BaseRepository<User, Integer> {
+public interface UserRepository extends BaseRepository<User, Long> {
 
   Optional<User> findByEmail(String email);
 

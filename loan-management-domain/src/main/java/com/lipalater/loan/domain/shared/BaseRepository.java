@@ -26,5 +26,5 @@ public interface BaseRepository<T extends Entity<T, D>, D extends Serializable> 
    *
    * @param id 查询主键
    */
-  Integer delete(D id);
+  Long delete(D id);
 }

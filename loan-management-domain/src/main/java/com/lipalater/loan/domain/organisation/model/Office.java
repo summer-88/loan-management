@@ -8,12 +8,12 @@ import java.time.LocalDate;
 import lombok.Data;
 
 @Data
-public class Office extends BaseModel implements Entity<Office, Integer>, Serializable {
+public class Office extends BaseModel implements Entity<Office, Long>, Serializable {
 
   @Serial
   private static final long serialVersionUID = -1406732384782892638L;
 
-  private Integer id;
+  private Long id;
 
   private String name;
 
@@ -23,12 +23,12 @@ public class Office extends BaseModel implements Entity<Office, Integer>, Serial
 
   private Integer hierarchy;
 
-  private Integer parentId;
+  private Long parentId;
 
   private String parentName;
 
   @Override
-  public Integer id() {
+  public Long id() {
     return id;
   }
 }

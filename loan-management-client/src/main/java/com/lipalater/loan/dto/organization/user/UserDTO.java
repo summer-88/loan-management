@@ -13,8 +13,6 @@ public class UserDTO extends DTO {
   @Serial
   private static final long serialVersionUID = 21825305344997797L;
 
-  private Integer id;
-
   @Size(max = 255)
   private String userName;
 

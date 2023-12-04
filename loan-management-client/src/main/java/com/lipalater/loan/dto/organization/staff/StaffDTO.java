@@ -7,8 +7,6 @@ import lombok.Data;
 @Data
 public class StaffDTO extends DTO {
 
-  private Integer id;
-
   private String firstName;
 
   private String lastName;

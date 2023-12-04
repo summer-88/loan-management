@@ -7,9 +7,9 @@ import java.util.List;
 
 public interface StaffQueryHandler {
 
-  Staff findById(Integer id);
+  Staff findById(Long id);
 
   PageResponse<Staff> findAll(StaffListQry staffListQry);
 
-  List<Staff> findByOfficeId(Integer officeId);
+  List<Staff> findByOfficeId(Long officeId);
 }

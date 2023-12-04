@@ -7,17 +7,15 @@ import lombok.Data;
 @Data
 public class LoanProductDTO extends DTO {
 
-  private Integer id;
-
   private String name;
 
   private String shortName;
 
   private String description;
 
-  private Integer productGroupId;
+  private Long productGroupId;
 
-  private Integer fundId;
+  private Long fundId;
 
   private String currencyCode;
 

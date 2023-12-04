@@ -12,13 +12,13 @@ import java.math.BigDecimal;
 import lombok.Data;
 
 @Data
-public class ProductCharge extends BaseModel implements Entity<ProductCharge, Integer>,
+public class ProductCharge extends BaseModel implements Entity<ProductCharge, Long>,
     Serializable {
 
   @Serial
   private static final long serialVersionUID = 7708423126448211711L;
 
-  private Integer id;
+  private Long id;
 
   private String name;
 
@@ -45,7 +45,7 @@ public class ProductCharge extends BaseModel implements Entity<ProductCharge, In
   private BigDecimal maxCap;
 
   @Override
-  public Integer id() {
+  public Long id() {
     return id;
   }
 }

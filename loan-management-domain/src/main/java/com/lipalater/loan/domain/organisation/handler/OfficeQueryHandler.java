@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface OfficeQueryHandler {
 
-  Office findById(Integer id);
+  Office findById(Long id);
 
   PageResponse<Office> findAll(OfficeListQry officeListQry);
 

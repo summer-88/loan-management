@@ -11,7 +11,7 @@ import lombok.Data;
 public class ProductGroupSaveCmd extends Command {
 
   @NotNull(groups = Update.class)
-  private Integer id;
+  private Long id;
 
   @NotBlank
   @Schema(allowableValues = {"Loan", "Savings"})

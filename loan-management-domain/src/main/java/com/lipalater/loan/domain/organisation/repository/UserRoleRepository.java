@@ -4,11 +4,11 @@ import com.lipalater.loan.domain.organisation.model.UserRole;
 import com.lipalater.loan.domain.shared.BaseRepository;
 import java.util.List;
 
-public interface UserRoleRepository extends BaseRepository<UserRole, Integer> {
+public interface UserRoleRepository extends BaseRepository<UserRole, Long> {
 
   List<UserRole> saveRoles(List<UserRole> userRoles);
 
-  void deleteByUserId(Integer userId);
+  void deleteByUserId(Long userId);
 
-  boolean existsByRoleId(Integer roleId);
+  boolean existsByRoleId(Long roleId);
 }

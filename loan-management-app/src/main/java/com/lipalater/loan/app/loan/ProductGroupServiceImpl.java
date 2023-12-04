@@ -34,7 +34,7 @@ public class ProductGroupServiceImpl implements ProductGroupService {
   }
 
   @Override
-  public SingleResponse<ProductGroupDTO> findProductGroupById(Integer id) {
+  public SingleResponse<ProductGroupDTO> findProductGroupById(Long id) {
     return SingleResponse.of(productGroupMapper.toDTO(productGroupQueryExecutor.execute(id)));
   }
 
@@ -44,7 +44,7 @@ public class ProductGroupServiceImpl implements ProductGroupService {
   }
 
   @Override
-  public SingleResponse<Result> delete(Integer id) {
+  public SingleResponse<Result> delete(Long id) {
     return SingleResponse.of(Result.builder().resourceId(productGroupDeleteCmdExe.execute(id)).build());
   }
 }

@@ -14,7 +14,7 @@ public class OfficeQueryExecutor {
 
   private final OfficeQueryHandler officeQueryHandler;
 
-  public Office execute(Integer id) {
+  public Office execute(Long id) {
     return officeQueryHandler.findById(id);
   }
 

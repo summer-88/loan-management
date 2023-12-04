@@ -11,16 +11,16 @@ import java.time.LocalDate;
 import lombok.Data;
 
 @Data
-public class LoanCharge extends BaseModel implements Entity<LoanCharge, Integer>, Serializable {
+public class LoanCharge extends BaseModel implements Entity<LoanCharge, Long>, Serializable {
 
   @Serial
   private static final long serialVersionUID = -7891428079602491392L;
 
-  private Integer id;
+  private Long id;
 
-  private Integer loanId;
+  private Long loanId;
 
-  private Integer chargeId;
+  private Long chargeId;
 
   private BigDecimal amount;
 
@@ -31,7 +31,7 @@ public class LoanCharge extends BaseModel implements Entity<LoanCharge, Integer>
   private LocalDate dueDate;
 
   @Override
-  public Integer id() {
+  public Long id() {
     return null;
   }
 }

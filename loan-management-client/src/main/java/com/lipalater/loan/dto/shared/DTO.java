@@ -15,6 +15,8 @@ public abstract class DTO implements Serializable {
   @Serial
   private static final long serialVersionUID = 4480859987917236469L;
 
+  private Long id;
+
   private Instant createdAt;
 
   private Instant updatedAt;
@@ -61,5 +63,13 @@ public abstract class DTO implements Serializable {
 
   public void setUpdatedBy() {
     this.updatedBy = updatedBy;
+  }
+
+  public void setId(Long id) {
+    this.id = id;
+  }
+
+  public Long getId() {
+    return this.id;
   }
 }

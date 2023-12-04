@@ -25,7 +25,7 @@ public class UserQueryHandlerImpl implements UserQueryHandler {
   }
 
   @Override
-  public User findById(Integer id) {
+  public User findById(Long id) {
     return userRepository.find(id).orElse(null);
   }
 

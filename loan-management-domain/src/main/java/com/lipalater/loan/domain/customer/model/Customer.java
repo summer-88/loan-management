@@ -14,15 +14,13 @@ import lombok.Data;
 
 //Domain Entity can choose to extend the domain model which is used for DTO
 @Data
-public class Customer extends BaseModel implements Entity<Customer, Integer>, Serializable {
+public class Customer extends BaseModel implements Entity<Customer, Long>, Serializable {
 
   @Serial
   private static final long serialVersionUID = 840250984556918009L;
 
-  /**
-   * id
-   */
-  private Integer id;
+  private Long id;
+  
   /**
    * accountNo
    */
@@ -97,7 +95,7 @@ public class Customer extends BaseModel implements Entity<Customer, Integer>, Se
   private OriginChannel originChannel;
 
   @Override
-  public Integer id() {
+  public Long id() {
     return id;
   }
 

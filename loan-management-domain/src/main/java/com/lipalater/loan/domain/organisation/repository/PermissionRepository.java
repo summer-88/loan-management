@@ -4,7 +4,7 @@ import com.lipalater.loan.domain.organisation.model.Permission;
 import com.lipalater.loan.domain.shared.BaseRepository;
 import java.util.List;
 
-public interface PermissionRepository extends BaseRepository<Permission, Integer> {
+public interface PermissionRepository extends BaseRepository<Permission, Long> {
 
   List<Permission> findAll();
 }

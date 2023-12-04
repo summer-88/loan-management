@@ -52,14 +52,14 @@ public class UserSaveCmdExe {
         .stream().map(
             r -> UserRole.builder().user(IdToModelHandler.handle(User.class, user.getId()))
                 .role(IdToModelHandler.handle(
-                    Role.class, Integer.parseInt(r))).build()).toList());
+                    Role.class, Long.parseLong(r))).build()).toList());
 
     cacheUser.evictCacheByEmail(user.getEmail());
 
     return user;
   }
 
-  public User resetExecute(Integer id, String newPassword) {
+  public User resetExecute(Long id, String newPassword) {
     User user = userRepository.find(id).orElseThrow(() -> new BizException("User does not exist"));
     user.setPassword(newPassword);
     return userRepository.save(user);

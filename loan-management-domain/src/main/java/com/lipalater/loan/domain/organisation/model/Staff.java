@@ -9,12 +9,12 @@ import java.time.LocalDate;
 import lombok.Data;
 
 @Data
-public class Staff extends BaseModel implements Entity<Staff, Integer>, Serializable {
+public class Staff extends BaseModel implements Entity<Staff, Long>, Serializable {
 
   @Serial
   private static final long serialVersionUID = 8028060970914332724L;
 
-  private Integer id;
+  private Long id;
 
   private String firstName;
 
@@ -31,7 +31,7 @@ public class Staff extends BaseModel implements Entity<Staff, Integer>, Serializ
   private CommonStatus status = CommonStatus.ACTIVE;
 
   @Override
-  public Integer id() {
+  public Long id() {
     return id;
   }
 }

@@ -43,7 +43,7 @@ public class LoanProductSaveCmdExe {
     return productRepository.save(loanProductMapper.cmdToDomain(loanProductSaveCmd));
   }
 
-  public Product executeStatus(Integer id, String status) {
+  public Product executeStatus(Long id, String status) {
     DataValidator dataValidator = DataValidator
         .forData(id)
         .addValidator(i -> {

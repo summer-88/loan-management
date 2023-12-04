@@ -44,7 +44,7 @@ public class OfficeController {
 
   @GetMapping(value = "/{id}")
   @Operation(summary = "getOfficeDetail")
-  public SingleResponse<OfficeDTO> getOfficeDetail(@PathVariable Integer id) {
+  public SingleResponse<OfficeDTO> getOfficeDetail(@PathVariable Long id) {
     return officeService.findOfficeById(id);
   }
 

@@ -15,7 +15,7 @@ public class ProductQueryHandlerImpl implements ProductQueryHandler {
   private final ProductRepository productRepository;
 
   @Override
-  public Product findById(Integer id) {
+  public Product findById(Long id) {
     return productRepository.find(id).orElse(null);
   }
 

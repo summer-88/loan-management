@@ -11,9 +11,9 @@ public interface LoanProductService {
 
   SingleResponse<Result> saveLoanProduct(LoanProductSaveCmd loanProductSaveCmd);
 
-  SingleResponse<LoanProductDTO> detail(Integer id);
+  SingleResponse<LoanProductDTO> detail(Long id);
 
-  SingleResponse<Result> changeStatus(Integer id, String status);
+  SingleResponse<Result> changeStatus(Long id, String status);
 
   PageResponse<LoanProductDTO> page(LoanProductListQry loanProductListQry);
 }

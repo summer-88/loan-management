@@ -8,19 +8,19 @@ import lombok.Data;
 
 @Data
 @Builder
-public class UserRole implements Entity<UserRole, Integer>, Serializable {
+public class UserRole implements Entity<UserRole, Long>, Serializable {
 
   @Serial
   private static final long serialVersionUID = -2176217320514450458L;
 
-  private Integer id;
+  private Long id;
 
   private User user;
 
   private Role role;
 
   @Override
-  public Integer id() {
+  public Long id() {
     return id;
   }
 }

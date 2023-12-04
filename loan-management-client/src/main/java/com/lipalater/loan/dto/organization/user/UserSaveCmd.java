@@ -13,7 +13,7 @@ import lombok.Data;
 public class UserSaveCmd extends Command {
 
   @NotNull(groups = Update.class)
-  private Integer id;
+  private Long id;
 
   @Size(max = 255)
   @NotBlank
@@ -37,10 +37,10 @@ public class UserSaveCmd extends Command {
 
   @Min(1)
   @NotNull
-  private Integer officeId;
+  private Long officeId;
 
   @Min(1)
-  private Integer staffId;
+  private Long staffId;
 
   @NotBlank
   private String roleIds;

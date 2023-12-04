@@ -23,7 +23,7 @@ public class UserQueryExecutor {
     return userQueryHandler.findByUserName(userName);
   }
 
-  public User getUserById(Integer id) {
+  public User getUserById(Long id) {
     return userQueryHandler.findById(id);
   }
 

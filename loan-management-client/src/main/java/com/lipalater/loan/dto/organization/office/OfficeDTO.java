@@ -6,8 +6,6 @@ import lombok.Data;
 @Data
 public class OfficeDTO extends DTO {
 
-  private Integer id;
-
   private String name;
 
   private String nameDecorated;
@@ -16,7 +14,7 @@ public class OfficeDTO extends DTO {
 
   private Integer hierarchy;
 
-  private Integer parentId;
+  private Long parentId;
 
   private String parentName;
 }

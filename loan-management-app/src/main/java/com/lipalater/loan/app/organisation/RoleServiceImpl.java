@@ -37,12 +37,12 @@ public class RoleServiceImpl implements RoleService {
   }
 
   @Override
-  public SingleResponse<RoleDetailDTO> detail(Integer id) {
+  public SingleResponse<RoleDetailDTO> detail(Long id) {
     return SingleResponse.of(roleMapper.toDetail(roleQueryExecutor.execute(id)));
   }
 
   @Override
-  public SingleResponse<Result> delete(Integer id) {
+  public SingleResponse<Result> delete(Long id) {
     return SingleResponse.of(Result.builder().resourceId(roleDeleteCmdExe.execute(id)).build());
   }
 

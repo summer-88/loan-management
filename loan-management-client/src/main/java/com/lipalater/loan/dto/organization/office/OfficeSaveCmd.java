@@ -10,7 +10,7 @@ import lombok.Data;
 public class OfficeSaveCmd extends Command {
 
   @NotNull(groups = Update.class)
-  private Integer id;
+  private Long id;
 
   @NotBlank
   private String name;

@@ -14,7 +14,7 @@ public class CustomerQueryHandlerImpl implements CustomerQueryHandler {
   private final CustomerRepository customerRepository;
 
   @Override
-  public Customer getById(Integer id) {
+  public Customer getById(Long id) {
     return customerRepository.find(id).orElseThrow(() -> ExceptionFactory.notFound("customer", id));
   }
 

@@ -13,9 +13,9 @@ class UserServiceTest {
 
   @Test
   void cacheTest() {
-    String userName = userIdNameHandler.getUserName(1);
+    String userName = userIdNameHandler.getUserName(1l);
     System.out.println(userName);
-    userName = userIdNameHandler.getUserName(1);
+    userName = userIdNameHandler.getUserName(1l);
     System.out.println(userName);
   }
 }

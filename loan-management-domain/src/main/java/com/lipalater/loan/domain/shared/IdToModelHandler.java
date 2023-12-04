@@ -10,7 +10,7 @@ public class IdToModelHandler {
   private IdToModelHandler() {
   }
 
-  public static <T extends BaseTimeModel> T handle(Class<T> modelClass, Integer id) {
+  public static <T extends BaseTimeModel> T handle(Class<T> modelClass, Long id) {
     if (id == null) {
       return null;
     }

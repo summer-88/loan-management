@@ -9,5 +9,5 @@ import lombok.Setter;
 public class IdCmd extends Command {
 
   @NotNull
-  private Integer id;
+  private Long id;
 }

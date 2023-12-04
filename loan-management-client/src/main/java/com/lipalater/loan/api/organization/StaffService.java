@@ -12,9 +12,9 @@ public interface StaffService {
 
   SingleResponse<Result> saveStaff(StaffSaveCmd staffSaveCmd);
 
-  SingleResponse<StaffDTO> findById(Integer id);
+  SingleResponse<StaffDTO> findById(Long id);
 
   PageResponse<StaffDTO> page(StaffListQry staffListQry);
 
-  MultiResponse<StaffDTO> getOfficeStaffList(Integer officeId);
+  MultiResponse<StaffDTO> getOfficeStaffList(Long officeId);
 }

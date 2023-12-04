@@ -5,12 +5,12 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
-public interface UserJpaRepository extends JpaRepository<UserEntity, Integer>,
+public interface UserJpaRepository extends JpaRepository<UserEntity, Long>,
     JpaSpecificationExecutor<UserEntity> {
 
   Optional<UserEntity> findByEmailIgnoreCase(String email);
 
   Optional<UserEntity> findByUserNameIgnoreCase(String userName);
 
-  Optional<UserEntity> findById(Integer id);
+  Optional<UserEntity> findById(Long id);
 }

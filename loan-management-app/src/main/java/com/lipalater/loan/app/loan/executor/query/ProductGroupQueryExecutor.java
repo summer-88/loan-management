@@ -13,7 +13,7 @@ public class ProductGroupQueryExecutor {
 
   private final ProductGroupQueryHandler productGroupQueryHandler;
 
-  public ProductGroup execute(Integer id) {
+  public ProductGroup execute(Long id) {
     return productGroupQueryHandler.findById(id);
   }
 

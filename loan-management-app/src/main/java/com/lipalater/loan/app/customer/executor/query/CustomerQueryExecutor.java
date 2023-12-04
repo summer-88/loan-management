@@ -17,7 +17,7 @@ public class CustomerQueryExecutor {
 
   private final CustomerMapper customerMapper;
 
-  public SingleResponse<CustomerDTO> execute(Integer id) {
+  public SingleResponse<CustomerDTO> execute(Long id) {
     Customer customer = customerQueryHandler.getById(id);
     return SingleResponse.of(customerMapper.toDTO(customer));
   }

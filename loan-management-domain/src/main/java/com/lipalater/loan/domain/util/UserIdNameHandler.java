@@ -16,7 +16,7 @@ public class UserIdNameHandler {
   private final UserRepository userRepository;
 
   @Cacheable(value = CacheName.USER, key = "T(com.lipalater.loan.domain.common.constant.CacheKey).ID + #userId", sync = true)
-  public String getUserName(Integer userId) {
+  public String getUserName(Long userId) {
     log.info("Fetching user name for user id {} from DB", userId);
     return userRepository.find(userId).map(User::getUserName).orElse(null);
   }

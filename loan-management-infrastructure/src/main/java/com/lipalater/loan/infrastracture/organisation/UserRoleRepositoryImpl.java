@@ -26,12 +26,12 @@ public class UserRoleRepositoryImpl implements UserRoleRepository {
   }
 
   @Override
-  public Optional<UserRole> find(Integer id) {
+  public Optional<UserRole> find(Long id) {
     return userRoleJpaRepository.findById(id).map(userRoleMapper::toDomain);
   }
 
   @Override
-  public Integer delete(Integer id) {
+  public Long delete(Long id) {
     userRoleJpaRepository.deleteById(id);
     return id;
   }
@@ -43,12 +43,12 @@ public class UserRoleRepositoryImpl implements UserRoleRepository {
   }
 
   @Override
-  public void deleteByUserId(Integer userId) {
+  public void deleteByUserId(Long userId) {
     userRoleJpaRepository.deleteByUserId(userId);
   }
 
   @Override
-  public boolean existsByRoleId(Integer roleId) {
+  public boolean existsByRoleId(Long roleId) {
     return userRoleJpaRepository.existsByRoleId(roleId);
   }
 }

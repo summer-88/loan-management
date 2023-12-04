@@ -22,12 +22,12 @@ import lombok.Setter;
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = true)
-public class Loan extends BaseModel implements Entity<Loan, Integer>, Serializable {
+public class Loan extends BaseModel implements Entity<Loan, Long>, Serializable {
 
   @Serial
   private static final long serialVersionUID = -8878026289977890517L;
 
-  private Integer id;
+  private Long id;
 
   private String accountNo;
 
@@ -102,7 +102,7 @@ public class Loan extends BaseModel implements Entity<Loan, Integer>, Serializab
   private LocalDate disbursementDate;
 
   @Override
-  public Integer id() {
+  public Long id() {
     return id;
   }
 }

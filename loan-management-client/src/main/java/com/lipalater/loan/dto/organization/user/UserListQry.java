@@ -6,7 +6,7 @@ import lombok.Data;
 @Data
 public class UserListQry extends PageQuery {
 
-  private Integer officeId;
+  private Long officeId;
 
   private String fullName;
 

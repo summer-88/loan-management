@@ -11,7 +11,7 @@ public class ProductGroupDeleteCmdExe {
 
   private final ProductGroupRepository productGroupRepository;
 
-  public Integer execute(Integer id) {
+  public Long execute(Long id) {
     Assert.isTrue(!productGroupRepository.existsByParentId(id), "Please delete the children first");
     return productGroupRepository.delete(id);
   }

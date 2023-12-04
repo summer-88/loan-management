@@ -12,7 +12,7 @@ public interface OfficeService {
 
   SingleResponse<Result> saveOffice(OfficeSaveCmd officeSaveCmd);
 
-  SingleResponse<OfficeDTO> findOfficeById(Integer id);
+  SingleResponse<OfficeDTO> findOfficeById(Long id);
 
   PageResponse<OfficeDTO> page(OfficeListQry officeListQry);
 

@@ -32,12 +32,12 @@ public class LoanProductServiceImpl implements LoanProductService {
   }
 
   @Override
-  public SingleResponse<LoanProductDTO> detail(Integer id) {
+  public SingleResponse<LoanProductDTO> detail(Long id) {
     return SingleResponse.of(loanProductMapper.toDTO(loanProductQueryExecutor.execute(id)));
   }
 
   @Override
-  public SingleResponse<Result> changeStatus(Integer id, String status) {
+  public SingleResponse<Result> changeStatus(Long id, String status) {
     return SingleResponse.of(
         Result.builder().resourceId(loanProductSaveCmdExe.executeStatus(id, status).getId())
             .build());

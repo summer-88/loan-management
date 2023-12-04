@@ -45,7 +45,7 @@ public class UserServiceImpl implements UserService {
   }
 
   @Override
-  public SingleResponse<UserDetailDTO> findUserById(Integer id) {
+  public SingleResponse<UserDetailDTO> findUserById(Long id) {
     return SingleResponse.of(setDetailName(userMapper.toDetail(userQueryExecutor.getUserById(id))));
   }
 
@@ -56,12 +56,12 @@ public class UserServiceImpl implements UserService {
   }
 
   @Override
-  public SingleResponse<Result> deleteById(Integer id) {
+  public SingleResponse<Result> deleteById(Long id) {
     return SingleResponse.of(Result.builder().resourceId(userDeleteCmdExe.execute(id)).build());
   }
 
   @Override
-  public SingleResponse<Result> reset(Integer id, String newPassword) {
+  public SingleResponse<Result> reset(Long id, String newPassword) {
     return SingleResponse.of(
         Result.builder().resourceId(userSaveCmdExe.resetExecute(id, newPassword).getId()).build());
   }
@@ -77,23 +77,23 @@ public class UserServiceImpl implements UserService {
   // 由于循环依赖，不能在UserMapper中注入UserIdNameHandler，所以在这里处理
   private UserDTO setName(UserDTO userDTO) {
     userDTO.setCreatedBy(userIdNameHandler.getUserName(
-        Optional.ofNullable(userDTO.getCreatedBy()).map(Integer::parseInt).orElse(null)));
+        Optional.ofNullable(userDTO.getCreatedBy()).map(Long::parseLong).orElse(null)));
     userDTO.setUpdatedBy(userIdNameHandler.getUserName(
-        Optional.ofNullable(userDTO.getUpdatedBy()).map(Integer::parseInt).orElse(null)));
+        Optional.ofNullable(userDTO.getUpdatedBy()).map(Long::parseLong).orElse(null)));
     userDTO.getOffice().setCreatedBy(userIdNameHandler.getUserName(
-        Optional.ofNullable(userDTO.getOffice().getCreatedBy()).map(Integer::parseInt).orElse(null)));
+        Optional.ofNullable(userDTO.getOffice().getCreatedBy()).map(Long::parseLong).orElse(null)));
     userDTO.getOffice().setUpdatedBy(userIdNameHandler.getUserName(
-        Optional.ofNullable(userDTO.getOffice().getUpdatedBy()).map(Integer::parseInt).orElse(null)));
+        Optional.ofNullable(userDTO.getOffice().getUpdatedBy()).map(Long::parseLong).orElse(null)));
 
     if (userDTO.getStaff() != null) {
       userDTO.getStaff().setCreatedBy(userIdNameHandler.getUserName(
-          Optional.ofNullable(userDTO.getStaff().getCreatedBy()).map(Integer::parseInt).orElse(null)));
+          Optional.ofNullable(userDTO.getStaff().getCreatedBy()).map(Long::parseLong).orElse(null)));
       userDTO.getStaff().setUpdatedBy(userIdNameHandler.getUserName(
-          Optional.ofNullable(userDTO.getStaff().getUpdatedBy()).map(Integer::parseInt).orElse(null)));
+          Optional.ofNullable(userDTO.getStaff().getUpdatedBy()).map(Long::parseLong).orElse(null)));
       userDTO.getStaff().getOffice().setCreatedBy(userIdNameHandler.getUserName(
-          Optional.ofNullable(userDTO.getStaff().getOffice().getCreatedBy()).map(Integer::parseInt).orElse(null)));
+          Optional.ofNullable(userDTO.getStaff().getOffice().getCreatedBy()).map(Long::parseLong).orElse(null)));
       userDTO.getStaff().getOffice().setUpdatedBy(userIdNameHandler.getUserName(
-          Optional.ofNullable(userDTO.getStaff().getOffice().getUpdatedBy()).map(Integer::parseInt).orElse(null)));
+          Optional.ofNullable(userDTO.getStaff().getOffice().getUpdatedBy()).map(Long::parseLong).orElse(null)));
     }
 
     return userDTO;
@@ -103,9 +103,9 @@ public class UserServiceImpl implements UserService {
     setName(userDetailDTO);
     userDetailDTO.getRoles().forEach(r -> {
       r.setCreatedBy(userIdNameHandler.getUserName(
-          Optional.ofNullable(r.getCreatedBy()).map(Integer::parseInt).orElse(null)));
+          Optional.ofNullable(r.getCreatedBy()).map(Long::parseLong).orElse(null)));
       r.setUpdatedBy(userIdNameHandler.getUserName(
-          Optional.ofNullable(r.getUpdatedBy()).map(Integer::parseInt).orElse(null)));
+          Optional.ofNullable(r.getUpdatedBy()).map(Long::parseLong).orElse(null)));
       r.setStatus(CharSequenceUtil.upperFirst(r.getStatus().toLowerCase()));
     });
 

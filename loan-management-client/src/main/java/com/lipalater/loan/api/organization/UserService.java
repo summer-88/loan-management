@@ -14,13 +14,13 @@ public interface UserService {
 
   SingleResponse<UserDTO> findUserByEmail(String email);
 
-  SingleResponse<UserDetailDTO> findUserById(Integer id);
+  SingleResponse<UserDetailDTO> findUserById(Long id);
 
   SingleResponse<Result> saveUser(UserSaveCmd userAddCmd);
 
-  SingleResponse<Result> deleteById(Integer id);
+  SingleResponse<Result> deleteById(Long id);
 
-  SingleResponse<Result> reset(Integer id, String newPassword);
+  SingleResponse<Result> reset(Long id, String newPassword);
 
   PageResponse<UserDetailDTO> page(UserListQry userListQry);
 }

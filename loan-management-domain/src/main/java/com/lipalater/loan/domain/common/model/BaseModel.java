@@ -5,7 +5,7 @@ import lombok.Data;
 @Data
 public class BaseModel extends BaseTimeModel {
 
-  private Integer createdBy;
+  private Long createdBy;
 
-  private Integer updatedBy;
+  private Long updatedBy;
 }

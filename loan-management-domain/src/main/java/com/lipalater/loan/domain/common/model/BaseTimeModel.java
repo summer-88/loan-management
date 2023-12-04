@@ -10,5 +10,5 @@ public class BaseTimeModel {
 
   private Instant updatedAt;
 
-  private Integer id;
+  private Long id;
 }

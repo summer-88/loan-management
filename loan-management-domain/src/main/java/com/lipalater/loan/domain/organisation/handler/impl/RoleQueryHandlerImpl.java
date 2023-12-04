@@ -16,7 +16,7 @@ public class RoleQueryHandlerImpl implements RoleQueryHandler {
   private final RoleRepository roleRepository;
 
   @Override
-  public Role findById(Integer id) {
+  public Role findById(Long id) {
     return roleRepository.find(id).orElse(null);
   }
 

@@ -10,7 +10,7 @@ public interface UserQueryHandler {
 
   User findByUserName(String userName);
 
-  User findById(Integer id);
+  User findById(Long id);
 
   PageResponse<User> findAll(UserListQry userListQry);
 }

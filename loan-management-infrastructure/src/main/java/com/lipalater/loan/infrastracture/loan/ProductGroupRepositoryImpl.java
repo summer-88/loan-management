@@ -38,12 +38,12 @@ public class ProductGroupRepositoryImpl implements ProductGroupRepository {
   }
 
   @Override
-  public Optional<ProductGroup> find(Integer id) {
+  public Optional<ProductGroup> find(Long id) {
     return productGroupJpaRepository.findById(id).map(productGroupMapper::toDomain);
   }
 
   @Override
-  public Integer delete(Integer id) {
+  public Long delete(Long id) {
      productGroupJpaRepository.deleteById(id);
      return id;
   }
@@ -66,7 +66,7 @@ public class ProductGroupRepositoryImpl implements ProductGroupRepository {
   }
 
   @Override
-  public boolean existsByParentId(Integer parentId) {
+  public boolean existsByParentId(Long parentId) {
     return productGroupJpaRepository.existsByParentId(parentId);
   }
 }

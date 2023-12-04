@@ -43,7 +43,7 @@ public class StaffController {
 
   @GetMapping(value = "/{id}")
   @Operation(summary = "getStaffDetail")
-  public SingleResponse<StaffDTO> getStaffDetail(@PathVariable Integer id) {
+  public SingleResponse<StaffDTO> getStaffDetail(@PathVariable Long id) {
     return staffService.findById(id);
   }
 
@@ -55,7 +55,7 @@ public class StaffController {
 
   @GetMapping(value = "/office/{officeId}")
   @Operation(summary = "getOfficeStaffList")
-  public MultiResponse<StaffDTO> getOfficeStaffList(@PathVariable Integer officeId) {
+  public MultiResponse<StaffDTO> getOfficeStaffList(@PathVariable Long officeId) {
     return staffService.getOfficeStaffList(officeId);
   }
 }

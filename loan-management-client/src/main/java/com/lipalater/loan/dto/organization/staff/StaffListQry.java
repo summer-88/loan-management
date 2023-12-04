@@ -10,7 +10,7 @@ public class StaffListQry extends PageQuery {
 
   private String displayName;
 
-  private Integer officeId;
+  private Long officeId;
 
   private Boolean isLoanOfficer;
 

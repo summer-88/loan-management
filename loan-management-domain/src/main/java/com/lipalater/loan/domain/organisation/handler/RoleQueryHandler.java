@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface RoleQueryHandler {
 
-  Role findById(Integer id);
+  Role findById(Long id);
 
   PageResponse<Role> findAll(RoleListQry roleListQry);
 

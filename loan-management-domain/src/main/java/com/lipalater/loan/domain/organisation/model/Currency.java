@@ -7,12 +7,12 @@ import java.io.Serializable;
 import lombok.Data;
 
 @Data
-public class Currency extends BaseModel implements Entity<Currency, Integer>, Serializable {
+public class Currency extends BaseModel implements Entity<Currency, Long>, Serializable {
 
   @Serial
   private static final long serialVersionUID = 5602395298657265524L;
 
-  private Integer id;
+  private Long id;
 
   private String code;
 
@@ -29,7 +29,7 @@ public class Currency extends BaseModel implements Entity<Currency, Integer>, Se
   private Boolean selected;
 
   @Override
-  public Integer id() {
+  public Long id() {
     return id;
   }
 }

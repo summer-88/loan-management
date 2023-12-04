@@ -6,7 +6,7 @@ import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface ProductGroupJpaRepository extends JpaRepository<ProductGroupEntity, Integer> {
+public interface ProductGroupJpaRepository extends JpaRepository<ProductGroupEntity, Long> {
 
   Optional<ProductGroupEntity> findByNameIgnoreCase(String name);
 
@@ -14,5 +14,5 @@ public interface ProductGroupJpaRepository extends JpaRepository<ProductGroupEnt
 
   List<ProductGroupEntity> findByParentIdIsNullAndType(GroupType type);
 
-  boolean existsByParentId(Integer parentId);
+  boolean existsByParentId(Long parentId);
 }

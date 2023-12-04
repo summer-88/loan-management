@@ -10,10 +10,10 @@ import lombok.Data;
 public class StaffSaveCmd extends Command {
 
   @NotNull(groups = Update.class)
-  private Integer id;
+  private Long id;
 
   @NotNull
-  private Integer officeId;
+  private Long officeId;
 
   @NotBlank
   private String firstName;

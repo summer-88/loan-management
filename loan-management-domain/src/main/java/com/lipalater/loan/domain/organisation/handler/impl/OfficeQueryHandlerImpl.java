@@ -16,7 +16,7 @@ public class OfficeQueryHandlerImpl implements OfficeQueryHandler {
   private final OfficeRepository officeRepository;
 
   @Override
-  public Office findById(Integer id) {
+  public Office findById(Long id) {
     return officeRepository.find(id).orElse(null);
   }
 

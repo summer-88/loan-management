@@ -16,5 +16,5 @@ public class Result implements Serializable {
   @Serial
   private static final long serialVersionUID = 7261164167390706052L;
 
-  private Integer resourceId;
+  private Long resourceId;
 }

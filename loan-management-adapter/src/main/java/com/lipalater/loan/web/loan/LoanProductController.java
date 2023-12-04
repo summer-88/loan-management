@@ -34,13 +34,13 @@ public class LoanProductController {
 
   @GetMapping(value = "/{id}")
   @Operation(summary = "getProductDetail")
-  public SingleResponse<LoanProductDTO> getProductDetail(@PathVariable Integer id) {
+  public SingleResponse<LoanProductDTO> getProductDetail(@PathVariable Long id) {
     return loanProductService.detail(id);
   }
 
   @PostMapping(value = "/changeStatus")
   @Operation(summary = "changeProductStatus")
-  public SingleResponse<Result> changeProductStatus(@RequestParam Integer id,
+  public SingleResponse<Result> changeProductStatus(@RequestParam Long id,
       @RequestParam String status) {
     return loanProductService.changeStatus(id, status);
   }

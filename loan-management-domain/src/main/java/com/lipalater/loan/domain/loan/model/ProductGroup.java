@@ -9,12 +9,12 @@ import java.util.List;
 import lombok.Data;
 
 @Data
-public class ProductGroup extends BaseModel implements Entity<ProductGroup, Integer>, Serializable {
+public class ProductGroup extends BaseModel implements Entity<ProductGroup, Long>, Serializable {
 
   @Serial
   private static final long serialVersionUID = 6425715611240065685L;
 
-  private Integer id;
+  private Long id;
 
   private GroupType type;
 
@@ -22,14 +22,14 @@ public class ProductGroup extends BaseModel implements Entity<ProductGroup, Inte
 
   private Integer hierarchy;
 
-  private Integer parentId;
+  private Long parentId;
 
   private String parentName;
 
   private List<ProductGroup> children;
 
   @Override
-  public Integer id() {
+  public Long id() {
     return id;
   }
 }

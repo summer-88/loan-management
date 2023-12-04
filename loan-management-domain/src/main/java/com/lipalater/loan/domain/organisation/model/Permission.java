@@ -6,12 +6,12 @@ import java.io.Serializable;
 import lombok.Data;
 
 @Data
-public class Permission implements Entity<Permission, Integer>, Serializable {
+public class Permission implements Entity<Permission, Long>, Serializable {
 
   @Serial
   private static final long serialVersionUID = 2924954326205558774L;
 
-  private Integer id;
+  private Long id;
 
   private String code;
 
@@ -22,7 +22,7 @@ public class Permission implements Entity<Permission, Integer>, Serializable {
   private String url;
 
   @Override
-  public Integer id() {
+  public Long id() {
     return id;
   }
 }

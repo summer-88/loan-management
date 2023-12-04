@@ -32,7 +32,7 @@ public class StaffServiceImpl implements StaffService {
   }
 
   @Override
-  public SingleResponse<StaffDTO> findById(Integer id) {
+  public SingleResponse<StaffDTO> findById(Long id) {
     return SingleResponse.of(staffMapper.toDTO(staffQueryExecutor.execute(id)));
   }
 
@@ -45,7 +45,7 @@ public class StaffServiceImpl implements StaffService {
   }
 
   @Override
-  public MultiResponse<StaffDTO> getOfficeStaffList(Integer officeId) {
+  public MultiResponse<StaffDTO> getOfficeStaffList(Long officeId) {
     return MultiResponse.of(staffMapper.toDTOList(staffQueryExecutor.findByOfficeId(officeId)));
   }
 }

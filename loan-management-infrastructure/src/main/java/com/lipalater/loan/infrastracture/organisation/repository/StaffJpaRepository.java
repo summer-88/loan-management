@@ -6,10 +6,10 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
-public interface StaffJpaRepository extends JpaRepository<StaffEntity, Integer>,
+public interface StaffJpaRepository extends JpaRepository<StaffEntity, Long>,
     JpaSpecificationExecutor<StaffEntity> {
   Optional<StaffEntity> findByOfficeIdAndFirstNameIgnoreCaseAndLastNameIgnoreCase(
-      Integer officeId, String firstName, String lastName);
+      Long officeId, String firstName, String lastName);
 
-  List<StaffEntity> findByOfficeId(Integer officeId);
+  List<StaffEntity> findByOfficeId(Long officeId);
 }

@@ -6,7 +6,7 @@ import com.lipalater.loan.dto.organization.role.RoleListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import java.util.List;
 
-public interface RoleRepository extends BaseRepository<Role, Integer> {
+public interface RoleRepository extends BaseRepository<Role, Long> {
 
   Role findByNameIgnoreCase(String name);
 

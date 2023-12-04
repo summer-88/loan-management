@@ -6,11 +6,11 @@ import lombok.Data;
 @Data
 public class LoanListQry extends PageQuery {
 
-  private Integer officeId;
+  private Long officeId;
 
   private String externalId;
 
-  private Integer groupId;
+  private Long groupId;
 
   private String accountNo;
 

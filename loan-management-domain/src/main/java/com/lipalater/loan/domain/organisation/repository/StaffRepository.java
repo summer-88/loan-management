@@ -6,12 +6,12 @@ import com.lipalater.loan.dto.organization.staff.StaffListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import java.util.List;
 
-public interface StaffRepository extends BaseRepository<Staff, Integer> {
+public interface StaffRepository extends BaseRepository<Staff, Long> {
 
   Staff findByOfficeIdAndFirstNameIgnoreCaseAndLastNameIgnoreCase(
-      Integer officeId, String firstName, String lastName);
+      Long officeId, String firstName, String lastName);
 
   PageResponse<Staff> findAll(StaffListQry staffListQry);
 
-  List<Staff> findByOfficeId(Integer officeId);
+  List<Staff> findByOfficeId(Long officeId);
 }

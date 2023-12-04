@@ -21,12 +21,12 @@ import java.math.BigDecimal;
 import lombok.Data;
 
 @Data
-public class Product extends BaseModel implements Entity<Product, Integer>, Serializable {
+public class Product extends BaseModel implements Entity<Product, Long>, Serializable {
 
   @Serial
   private static final long serialVersionUID = 4783819234935444886L;
 
-  private Integer id;
+  private Long id;
 
   private String name;
 
@@ -34,9 +34,9 @@ public class Product extends BaseModel implements Entity<Product, Integer>, Seri
 
   private String description;
 
-  private Integer productGroupId;
+  private Long productGroupId;
 
-  private Integer fundId;
+  private Long fundId;
 
   private String currencyCode;
 
@@ -203,7 +203,7 @@ public class Product extends BaseModel implements Entity<Product, Integer>, Seri
   private ProductStatus status;
 
   @Override
-  public Integer id() {
+  public Long id() {
     return id;
   }
 }

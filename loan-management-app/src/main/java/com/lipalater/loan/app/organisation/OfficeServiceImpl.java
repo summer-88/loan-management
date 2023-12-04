@@ -33,7 +33,7 @@ public class OfficeServiceImpl implements OfficeService {
   }
 
   @Override
-  public SingleResponse<OfficeDTO> findOfficeById(Integer id) {
+  public SingleResponse<OfficeDTO> findOfficeById(Long id) {
     return SingleResponse.of(officeMapper.toDTO(officeQueryExecutor.execute(id)));
   }
 

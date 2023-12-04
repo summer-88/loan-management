@@ -13,7 +13,7 @@ public class LoanProductQueryExecutor {
 
   private final ProductQueryHandler productQueryHandler;
 
-  public Product execute(Integer id) {
+  public Product execute(Long id) {
     return productQueryHandler.findById(id);
   }
 

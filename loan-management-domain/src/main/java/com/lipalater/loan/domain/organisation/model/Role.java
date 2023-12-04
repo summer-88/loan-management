@@ -9,12 +9,12 @@ import java.util.List;
 import lombok.Data;
 
 @Data
-public class Role extends BaseModel implements Entity<Role, Integer>, Serializable {
+public class Role extends BaseModel implements Entity<Role, Long>, Serializable {
 
   @Serial
   private static final long serialVersionUID = 3058250821611008858L;
 
-  private Integer id;
+  private Long id;
 
   private String name;
 
@@ -25,7 +25,7 @@ public class Role extends BaseModel implements Entity<Role, Integer>, Serializab
   private List<Permission> permissions;
 
   @Override
-  public Integer id() {
+  public Long id() {
     return id;
   }
 }

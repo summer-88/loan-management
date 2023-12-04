@@ -4,7 +4,7 @@ import com.lipalater.loan.domain.organisation.model.RolePermission;
 import com.lipalater.loan.domain.shared.BaseRepository;
 import java.util.List;
 
-public interface RolePermissionRepository extends BaseRepository<RolePermission, Integer> {
+public interface RolePermissionRepository extends BaseRepository<RolePermission, Long> {
 
   List<RolePermission> saveAll(List<RolePermission> rolePermissions);
 

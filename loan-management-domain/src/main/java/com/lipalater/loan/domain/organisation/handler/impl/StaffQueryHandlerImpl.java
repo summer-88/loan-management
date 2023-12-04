@@ -16,7 +16,7 @@ public class StaffQueryHandlerImpl implements StaffQueryHandler {
   private final StaffRepository staffRepository;
 
   @Override
-  public Staff findById(Integer id) {
+  public Staff findById(Long id) {
     return staffRepository.find(id).orElse(null);
   }
 
@@ -26,7 +26,7 @@ public class StaffQueryHandlerImpl implements StaffQueryHandler {
   }
 
   @Override
-  public List<Staff> findByOfficeId(Integer officeId) {
+  public List<Staff> findByOfficeId(Long officeId) {
     return staffRepository.findByOfficeId(officeId);
   }
 }

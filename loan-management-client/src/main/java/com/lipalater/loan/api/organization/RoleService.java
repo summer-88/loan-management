@@ -14,9 +14,9 @@ public interface RoleService {
 
   SingleResponse<Result> saveRole(RoleSaveCmd roleSaveCmd);
 
-  SingleResponse<RoleDetailDTO> detail(Integer id);
+  SingleResponse<RoleDetailDTO> detail(Long id);
 
-  SingleResponse<Result> delete(Integer id);
+  SingleResponse<Result> delete(Long id);
 
   PageResponse<RoleDTO> page(RoleListQry roleListQry);
 

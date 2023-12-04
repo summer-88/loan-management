@@ -14,7 +14,7 @@ public class RoleDeleteCmdExe {
 
   private final UserRoleRepository userRoleRepository;
 
-  public Integer execute(Integer id) {
+  public Long execute(Long id) {
     Assert.isTrue(!userRoleRepository.existsByRoleId(id), "Role is in use");
     return roleRepository.delete(id);
   }

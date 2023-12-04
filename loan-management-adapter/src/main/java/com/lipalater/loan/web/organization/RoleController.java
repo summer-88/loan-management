@@ -53,13 +53,13 @@ public class RoleController {
 
   @GetMapping(value = "/{id}")
   @Operation(summary = "getRoleDetail")
-  public SingleResponse<RoleDetailDTO> getRoleDetail(@PathVariable Integer id) {
+  public SingleResponse<RoleDetailDTO> getRoleDetail(@PathVariable Long id) {
     return roleService.detail(id);
   }
 
   @DeleteMapping(value = "/{id}")
   @Operation(summary = "deleteRole")
-  public SingleResponse<Result> deleteRole(@PathVariable Integer id) {
+  public SingleResponse<Result> deleteRole(@PathVariable Long id) {
     return roleService.delete(id);
   }
 

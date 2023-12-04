@@ -33,7 +33,7 @@ public abstract class ProductGroupMapper extends BaseMapper<ProductGroup, Produc
   @Mapping(target = "parent", expression = "java(mapParent(domain.getParentId()))")
   public abstract ProductGroupEntity toEntity(ProductGroup domain);
 
-  protected ProductGroupEntity mapParent(Integer parentId) {
+  protected ProductGroupEntity mapParent(Long parentId) {
     if (parentId != null) {
       ProductGroupEntity parentEntity = new ProductGroupEntity();
       parentEntity.setId(parentId);

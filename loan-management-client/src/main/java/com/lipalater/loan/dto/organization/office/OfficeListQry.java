@@ -9,5 +9,5 @@ import lombok.Data;
 public class OfficeListQry extends PageQuery {
   private String name;
 
-  private Integer parentId;
+  private Long parentId;
 }

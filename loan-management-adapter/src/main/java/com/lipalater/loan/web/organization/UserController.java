@@ -58,13 +58,13 @@ public class UserController {
 
   @GetMapping(value = "/{id}")
   @Operation(summary = "getUserDetail")
-  public SingleResponse<UserDetailDTO> getUserDetail(@PathVariable Integer id) {
+  public SingleResponse<UserDetailDTO> getUserDetail(@PathVariable Long id) {
     return userService.findUserById(id);
   }
 
   @DeleteMapping(value = "/{id}")
   @Operation(summary = "deleteUser")
-  public SingleResponse<Result> deleteUser(@PathVariable Integer id) {
+  public SingleResponse<Result> deleteUser(@PathVariable Long id) {
     return userService.deleteById(id);
   }
 

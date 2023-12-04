@@ -11,7 +11,7 @@ public class LoanProductSaveCmd implements Serializable {
   @Serial
   private static final long serialVersionUID = -6690582213599349595L;
 
-  private Integer id;
+  private Long id;
 
   private String name;
 
@@ -19,9 +19,9 @@ public class LoanProductSaveCmd implements Serializable {
 
   private String description;
 
-  private Integer productGroupId;
+  private Long productGroupId;
 
-  private Integer fundId;
+  private Long fundId;
 
   private String currencyCode;
 

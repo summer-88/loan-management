@@ -14,7 +14,7 @@ public class RoleQueryExecutor {
 
   private final RoleQueryHandler roleQueryHandler;
 
-  public Role execute(Integer id) {
+  public Role execute(Long id) {
     return roleQueryHandler.findById(id);
   }
 

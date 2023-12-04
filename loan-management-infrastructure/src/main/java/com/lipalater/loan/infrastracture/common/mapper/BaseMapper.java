@@ -30,7 +30,7 @@ public abstract class BaseMapper<T extends Entity, D extends DTO, E extends Base
   public abstract List<D> toDTOList(List<T> domains);
 
   @Named("userIdToString")
-  public String userIdToString(Integer id) {
+  public String userIdToString(Long id) {
     return userIdNameHandler.getUserName(id);
   }
 }

@@ -15,7 +15,7 @@ public class ProductGroupQueryHandlerImpl implements ProductGroupQueryHandler {
   private final ProductGroupRepository productGroupRepository;
 
   @Override
-  public ProductGroup findById(Integer id) {
+  public ProductGroup findById(Long id) {
     return productGroupRepository.find(id).orElse(null);
   }
 

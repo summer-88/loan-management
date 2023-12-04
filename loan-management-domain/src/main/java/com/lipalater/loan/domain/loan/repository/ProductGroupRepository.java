@@ -5,10 +5,10 @@ import com.lipalater.loan.domain.shared.BaseRepository;
 import com.lipalater.loan.dto.loan.group.ProductGroupListQry;
 import java.util.List;
 
-public interface ProductGroupRepository extends BaseRepository<ProductGroup, Integer> {
+public interface ProductGroupRepository extends BaseRepository<ProductGroup, Long> {
   ProductGroup findByNameIgnoreCase(String name);
 
   List<ProductGroup> findList(ProductGroupListQry productGroupListQry);
 
-  boolean existsByParentId(Integer parentId);
+  boolean existsByParentId(Long parentId);
 }

@@ -38,19 +38,19 @@ public class StaffRepositoryImpl implements StaffRepository {
   }
 
   @Override
-  public Optional<Staff> find(Integer id) {
+  public Optional<Staff> find(Long id) {
     return staffJpaRepository.findById(id).map(staffMapper::toDomain);
   }
 
   @Override
-  public Integer delete(Integer id) {
+  public Long delete(Long id) {
     staffJpaRepository.deleteById(id);
 
     return id;
   }
 
   @Override
-  public Staff findByOfficeIdAndFirstNameIgnoreCaseAndLastNameIgnoreCase(Integer officeId,
+  public Staff findByOfficeIdAndFirstNameIgnoreCaseAndLastNameIgnoreCase(Long officeId,
       String firstName, String lastName) {
     return staffJpaRepository.findByOfficeIdAndFirstNameIgnoreCaseAndLastNameIgnoreCase(officeId,
         firstName, lastName).map(staffMapper::toDomain).orElse(null);
@@ -64,7 +64,7 @@ public class StaffRepositoryImpl implements StaffRepository {
   }
 
   @Override
-  public List<Staff> findByOfficeId(Integer officeId) {
+  public List<Staff> findByOfficeId(Long officeId) {
     return staffMapper.toDomainList(staffJpaRepository.findByOfficeId(officeId));
   }
 

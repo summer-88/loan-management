@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface ProductGroupQueryHandler {
 
-  ProductGroup findById(Integer id);
+  ProductGroup findById(Long id);
 
   List<ProductGroup> findList(ProductGroupListQry productGroupListQry);
 }

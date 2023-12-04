@@ -14,7 +14,7 @@ public class StaffQueryExecutor {
 
   private final StaffQueryHandler staffQueryHandler;
 
-  public Staff execute(Integer id) {
+  public Staff execute(Long id) {
     return staffQueryHandler.findById(id);
   }
 
@@ -22,7 +22,7 @@ public class StaffQueryExecutor {
     return staffQueryHandler.findAll(staffListQry);
   }
 
-  public List<Staff> findByOfficeId(Integer officeId) {
+  public List<Staff> findByOfficeId(Long officeId) {
     return staffQueryHandler.findByOfficeId(officeId);
   }
 }

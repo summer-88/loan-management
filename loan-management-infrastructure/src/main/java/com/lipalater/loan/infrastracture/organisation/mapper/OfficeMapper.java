@@ -26,7 +26,7 @@ public abstract class OfficeMapper extends BaseMapper<Office, OfficeDTO, OfficeE
   @Mapping(target = "parent", expression = "java(mapParent(domain.getParentId()))")
   public abstract OfficeEntity toEntity(Office domain);
 
-  protected OfficeEntity mapParent(Integer parentId) {
+  protected OfficeEntity mapParent(Long parentId) {
     if (parentId != null) {
       OfficeEntity parentEntity = new OfficeEntity();
       parentEntity.setId(parentId);
