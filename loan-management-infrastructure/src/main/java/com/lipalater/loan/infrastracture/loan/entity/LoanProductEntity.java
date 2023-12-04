@@ -35,7 +35,9 @@ import java.io.Serial;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -103,7 +105,7 @@ public class LoanProductEntity extends AuditableEntity {
   private LocalDate closeDate;
 
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true, fetch = FetchType.EAGER)
-  private LoanProductBorrowerCycleVariationsEntity loanProductBorrowerCycleVariations;
+  private Set<LoanProductBorrowerCycleVariationsEntity> borrowerCycleVariations = new HashSet<>();
 
 
 
