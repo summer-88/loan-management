@@ -47,7 +47,7 @@ public class RoleSaveCmdExe {
         Arrays.asList(rolePermissionSaveCmd.getPermissionIds().split(","))
             .stream().map(permissionId -> RolePermission.builder()
                 .roleId(rolePermissionSaveCmd.getRoldId())
-                .permissionId(Integer.parseInt(permissionId))
+                .permissionId(Long.parseLong(permissionId))
                 .build()
             ).toList());
 

@@ -28,12 +28,12 @@ public class CurrencyRepositoryImpl implements CurrencyRepository {
   }
 
   @Override
-  public Optional<Currency> find(Integer id) {
+  public Optional<Currency> find(Long id) {
     throw new UnsupportedOperationException();
   }
 
   @Override
-  public Integer delete(Integer id) {
+  public Long delete(Long id) {
     throw new UnsupportedOperationException();
   }
 }

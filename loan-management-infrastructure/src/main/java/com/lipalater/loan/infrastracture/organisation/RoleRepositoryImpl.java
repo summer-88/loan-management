@@ -41,7 +41,7 @@ public class RoleRepositoryImpl implements RoleRepository {
   }
 
   @Override
-  public Optional<Role> find(Integer id) {
+  public Optional<Role> find(Long id) {
     return roleJpaRepository.findById(id).map(r -> {
       Role role = roleMapper.toDomain(r);
       role.setPermissions(permssionMapper.toDomainList(r.getPermissions()));
@@ -50,7 +50,7 @@ public class RoleRepositoryImpl implements RoleRepository {
   }
 
   @Override
-  public Integer delete(Integer id) {
+  public Long delete(Long id) {
     roleJpaRepository.deleteById(id);
     return id;
   }

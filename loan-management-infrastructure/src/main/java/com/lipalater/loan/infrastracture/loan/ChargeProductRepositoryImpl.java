@@ -45,12 +45,12 @@ public class ChargeProductRepositoryImpl implements ProductChargeRepository {
   }
 
   @Override
-  public Optional<ProductCharge> find(Integer id) {
+  public Optional<ProductCharge> find(Long id) {
     return chargeProductJpaRepository.findById(id).map(chargeProductMapper::toDomain);
   }
 
   @Override
-  public Integer delete(Integer id) {
+  public Long delete(Long id) {
     chargeProductJpaRepository.deleteById(id);
 
     return id;

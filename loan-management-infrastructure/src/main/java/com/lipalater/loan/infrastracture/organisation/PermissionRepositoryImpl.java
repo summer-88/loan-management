@@ -29,12 +29,12 @@ public class PermissionRepositoryImpl implements PermissionRepository {
   }
 
   @Override
-  public Optional<Permission> find(Integer id) {
+  public Optional<Permission> find(Long id) {
     return permissionJpaRepository.findById(id).map(permissionMapper::toDomain);
   }
 
   @Override
-  public Integer delete(Integer id) {
+  public Long delete(Long id) {
     throw new BizException("not support");
   }
 }

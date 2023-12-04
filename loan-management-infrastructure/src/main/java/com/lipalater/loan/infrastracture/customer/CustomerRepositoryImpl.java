@@ -28,12 +28,12 @@ public class CustomerRepositoryImpl implements CustomerRepository {
   }
 
   @Override
-  public Optional<Customer> find(Integer id) {
+  public Optional<Customer> find(Long id) {
     return customerJpaRepository.findById(id).map(customerMapper::toDomain);
   }
 
   @Override
-  public Integer delete(Integer id) {
+  public Long delete(Long id) {
     customerJpaRepository.deleteById(id);
 
     return id;

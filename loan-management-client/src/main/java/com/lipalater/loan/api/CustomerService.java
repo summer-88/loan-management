@@ -12,7 +12,7 @@ public interface CustomerService {
 
   Response addCustomer(CustomerCreate customerCreate);
 
-  SingleResponse<CustomerDTO> detail(Integer id);
+  SingleResponse<CustomerDTO> detail(Long id);
 
   MultiResponse<CustomerDTO> listByName(CustomerListByNameQry customerListByNameQry);
 }

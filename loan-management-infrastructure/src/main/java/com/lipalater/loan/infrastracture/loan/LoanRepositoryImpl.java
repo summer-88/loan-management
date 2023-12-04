@@ -41,12 +41,12 @@ public class LoanRepositoryImpl implements LoanRepository {
   }
 
   @Override
-  public Optional<Loan> find(Integer id) {
+  public Optional<Loan> find(Long id) {
     return loanJpaRepository.findById(id).map(loanMapper::toDomain);
   }
 
   @Override
-  public Integer delete(Integer id) {
+  public Long delete(Long id) {
     throw new UnsupportedOperationException();
   }
 

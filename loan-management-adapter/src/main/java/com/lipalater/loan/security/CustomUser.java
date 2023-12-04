@@ -21,7 +21,7 @@ public class CustomUser implements UserDetails, CredentialsContainer {
   @Serial
   private static final long serialVersionUID = -723138483737966167L;
 
-  private final Integer id;
+  private final Long id;
   @Size(max = 255)
   private final String userName;
   @Size(max = 255)
@@ -30,7 +30,7 @@ public class CustomUser implements UserDetails, CredentialsContainer {
   private final String lastName;
   @Size(max = 255)
   private final String email;
-  private final Integer officeId;
+  private final Long officeId;
   private final String officeName;
   private final boolean accountNonExpired;
   private final boolean accountNonLocked;

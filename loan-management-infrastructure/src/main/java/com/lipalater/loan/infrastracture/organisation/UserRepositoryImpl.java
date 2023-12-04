@@ -47,12 +47,12 @@ public class UserRepositoryImpl implements UserRepository {
 
   @Override
   @Transactional
-  public Optional<User> find(Integer id) {
+  public Optional<User> find(Long id) {
     return userJpaRepository.findById(id).map(userMapper::toDomain);
   }
 
   @Override
-  public Integer delete(Integer id) {
+  public Long delete(Long id) {
     userJpaRepository.deleteById(id);
 
     return id;
@@ -74,7 +74,7 @@ public class UserRepositoryImpl implements UserRepository {
   @Transactional
   public void deleteByIds(String ids) {
     userJpaRepository.deleteAllById(
-        Arrays.asList(ids.split(",")).stream().map(Integer::parseInt).toList());
+        Arrays.asList(ids.split(",")).stream().map(Long::parseLong).toList());
   }
 
   @Override

@@ -29,7 +29,7 @@ public class CustomerServiceImpl implements CustomerService {
   }
 
   @Override
-  public SingleResponse<CustomerDTO> detail(Integer id) {
+  public SingleResponse<CustomerDTO> detail(Long id) {
     return customerQueryExecutor.execute(id);
   }
 

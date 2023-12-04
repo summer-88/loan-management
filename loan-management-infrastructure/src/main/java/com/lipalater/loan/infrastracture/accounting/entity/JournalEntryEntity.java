@@ -72,12 +72,6 @@ public class JournalEntryEntity extends AuditableEntity {
   @Column(name = "entity_id")
   private Integer entityId;
 
-  @Column(name = "created_by_user_id")
-  private Integer createdByUserId;
-
-  @Column(name = "created_date")
-  private LocalDate createdDate;
-
   @Column(name = "reversed")
   private Boolean reversed;
 
@@ -86,5 +80,4 @@ public class JournalEntryEntity extends AuditableEntity {
 
   @Column(name = "gl_closure_id")
   private Integer glClosureId;
-
 }

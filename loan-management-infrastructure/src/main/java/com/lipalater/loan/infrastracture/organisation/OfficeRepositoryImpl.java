@@ -44,12 +44,12 @@ public class OfficeRepositoryImpl implements OfficeRepository {
   }
 
   @Override
-  public Optional<Office> find(Integer officeId) {
+  public Optional<Office> find(Long officeId) {
     return officeJpaRepository.findById(officeId).map(officeMapper::toDomain);
   }
 
   @Override
-  public Integer delete(Integer id) {
+  public Long delete(Long id) {
     officeJpaRepository.deleteById(id);
 
     return id;

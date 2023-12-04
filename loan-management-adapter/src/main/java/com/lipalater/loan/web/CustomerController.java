@@ -31,7 +31,7 @@ public class CustomerController {
   }
 
   @GetMapping(value = "/{id}")
-  public SingleResponse<CustomerDTO> detail(@PathVariable("id") Integer id) {
+  public SingleResponse<CustomerDTO> detail(@PathVariable("id") Long id) {
     return customerService.detail(id);
   }
 

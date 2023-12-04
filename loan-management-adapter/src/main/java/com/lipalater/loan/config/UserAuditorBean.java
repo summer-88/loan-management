@@ -10,11 +10,11 @@ import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 @Configuration
-public class UserAuditorBean implements AuditorAware<Integer> {
+public class UserAuditorBean implements AuditorAware<Long> {
 
   @NonNull
   @Override
-  public Optional<Integer> getCurrentAuditor() {
+  public Optional<Long> getCurrentAuditor() {
     return Optional.ofNullable(SecurityContextHolder.getContext())
         .map(SecurityContext::getAuthentication)
         .filter(Authentication::isAuthenticated)
