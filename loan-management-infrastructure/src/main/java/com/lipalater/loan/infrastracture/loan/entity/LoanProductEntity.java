@@ -13,7 +13,7 @@ import com.lipalater.loan.domain.loan.enums.ProductStatus;
 import com.lipalater.loan.domain.loan.enums.RecalculationRestFrequencyType;
 import com.lipalater.loan.domain.loan.enums.RescheduleStrategyMethod;
 import com.lipalater.loan.domain.loan.enums.TransactionProcessingStrategyId;
-import com.lipalater.loan.infrastracture.common.entity.AbstractAuditableCustom;
+import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -47,7 +47,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @Table(name = "loan_product", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"name"}, name = "unq_name"),
     @UniqueConstraint(columnNames = {"short_name"}, name = "unq_short_name")})
-public class LoanProductEntity extends AbstractAuditableCustom {
+public class LoanProductEntity extends AuditableEntity {
 
   @Serial
   private static final long serialVersionUID = 2129449937549643942L;

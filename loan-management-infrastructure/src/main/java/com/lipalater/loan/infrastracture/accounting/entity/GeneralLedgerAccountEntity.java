@@ -1,11 +1,8 @@
 package com.lipalater.loan.infrastracture.accounting.entity;
 
-import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
+import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Size;
 import lombok.Getter;
@@ -21,12 +18,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "general_ledger_account")
-public class GeneralLedgerAccountEntity extends BaseEntity {
-
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "id", nullable = false)
-  private Integer id;
+public class GeneralLedgerAccountEntity extends AuditableEntity {
 
   @Column(name = "parent_id")
   private Integer parentId;

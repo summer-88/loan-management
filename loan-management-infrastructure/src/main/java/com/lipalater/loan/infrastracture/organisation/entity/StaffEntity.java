@@ -1,20 +1,18 @@
 package com.lipalater.loan.infrastracture.organisation.entity;
 
 import com.lipalater.loan.domain.common.enums.CommonStatus;
-import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
+import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
+import java.io.Serial;
 import java.time.LocalDate;
 import lombok.Getter;
 import lombok.Setter;
@@ -29,12 +27,10 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "org_staff")
-public class StaffEntity extends BaseEntity {
+public class StaffEntity extends AuditableEntity {
 
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "id", nullable = false)
-  private Integer id;
+  @Serial
+  private static final long serialVersionUID = 3184503492203215701L;
 
   @Size(max = 64)
   @Column(name = "first_name")

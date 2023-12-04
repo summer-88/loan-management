@@ -14,7 +14,7 @@
  */
 package com.lipalater.loan.infrastracture.loan.entity;
 
-import com.lipalater.loan.infrastracture.common.entity.AbstractPerishableCustom;
+import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -35,7 +35,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @Table(name = "m_fund", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"name"}, name = "fund_name_org"),
 })
-public class FundEntity extends AbstractPerishableCustom {
+public class FundEntity extends BaseEntity {
 
   @Serial
   private static final long serialVersionUID = 4418566416718529413L;

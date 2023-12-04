@@ -1,11 +1,8 @@
 package com.lipalater.loan.infrastracture.accounting.entity;
 
-import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
+import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
@@ -24,15 +21,10 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "journal_entries")
-public class JournalEntryEntity extends BaseEntity {
+public class JournalEntryEntity extends AuditableEntity {
 
   @Serial
   private static final long serialVersionUID = -7793417087973587201L;
-
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "id", nullable = false)
-  private Integer id;
 
   @Column(name = "office_id")
   private Integer officeId;

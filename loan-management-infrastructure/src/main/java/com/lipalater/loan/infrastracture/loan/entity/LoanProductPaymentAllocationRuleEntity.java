@@ -3,7 +3,7 @@ package com.lipalater.loan.infrastracture.loan.entity;
 import com.lipalater.loan.domain.loan.enums.FutureInstallmentAllocationRule;
 import com.lipalater.loan.domain.loan.enums.PaymentAllocationTransactionType;
 import com.lipalater.loan.domain.loan.enums.PaymentAllocationType;
-import com.lipalater.loan.infrastracture.common.entity.AbstractAuditableCustom;
+import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import com.lipalater.loan.infrastracture.loan.convert.AllocationTypeListConverter;
 import jakarta.persistence.Column;
 import jakarta.persistence.Convert;
@@ -29,7 +29,7 @@ import lombok.Setter;
         @UniqueConstraint(columnNames = { "loan_product_id", "transaction_type" }, name = "uq_m_loan_product_payment_allocation_rule") })
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class LoanProductPaymentAllocationRuleEntity extends AbstractAuditableCustom {
+public class LoanProductPaymentAllocationRuleEntity extends AuditableEntity {
 
     @Serial
     private static final long serialVersionUID = -5258997460754532538L;

@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastracture.organisation.entity;
 
-import com.lipalater.loan.infrastracture.common.entity.AbstractPerishableCustom;
+import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -21,7 +21,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "org_currency")
-public class CurrencyEntity extends AbstractPerishableCustom {
+public class CurrencyEntity extends BaseEntity {
 
   @Serial
   private static final long serialVersionUID = 436525989753824721L;

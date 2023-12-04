@@ -9,14 +9,11 @@ import com.lipalater.loan.domain.loan.enums.InterestType;
 import com.lipalater.loan.domain.loan.enums.LoanStatus;
 import com.lipalater.loan.domain.loan.enums.LoanType;
 import com.lipalater.loan.domain.loan.enums.TransactionProcessingStrategyId;
-import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
+import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -37,15 +34,10 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "loan")
-public class LoanEntity extends BaseEntity {
+public class LoanEntity extends AuditableEntity {
 
   @Serial
   private static final long serialVersionUID = 4968380345976081608L;
-
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "id", nullable = false)
-  private Integer id;
 
   @Size(max = 64)
   @Column(name = "account_no", length = 64)

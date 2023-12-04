@@ -5,16 +5,14 @@ import com.lipalater.loan.domain.customer.enums.CustomerType;
 import com.lipalater.loan.domain.customer.enums.Gender;
 import com.lipalater.loan.domain.customer.enums.MaritalStatus;
 import com.lipalater.loan.domain.customer.enums.OriginChannel;
-import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
+import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Size;
+import java.io.Serial;
 import java.time.LocalDate;
 import lombok.Getter;
 import lombok.Setter;
@@ -29,12 +27,10 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "customer")
-public class CustomerEntity extends BaseEntity {
+public class CustomerEntity extends AuditableEntity {
 
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "id", nullable = false)
-  private Integer id;
+  @Serial
+  private static final long serialVersionUID = -2045426721598952872L;
 
   @Size(max = 255)
   @Column(name = "account_no")

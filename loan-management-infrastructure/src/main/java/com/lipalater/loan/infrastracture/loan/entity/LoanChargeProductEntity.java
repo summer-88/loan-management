@@ -4,14 +4,11 @@ import com.lipalater.loan.domain.loan.enums.ChargeAppliesTo;
 import com.lipalater.loan.domain.loan.enums.ChargeCalculationType;
 import com.lipalater.loan.domain.loan.enums.ChargePaymentMode;
 import com.lipalater.loan.domain.loan.enums.ChargeTimeType;
-import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
+import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -31,15 +28,10 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "loan_charge_product")
-public class LoanChargeProductEntity extends BaseEntity {
+public class LoanChargeProductEntity extends AuditableEntity {
 
   @Serial
   private static final long serialVersionUID = 5744048395274163515L;
-
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "id", nullable = false)
-  private Integer id;
 
   @Size(max = 255)
   @NotBlank

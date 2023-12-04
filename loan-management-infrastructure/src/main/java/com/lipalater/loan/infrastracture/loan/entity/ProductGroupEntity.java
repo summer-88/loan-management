@@ -1,16 +1,13 @@
 package com.lipalater.loan.infrastracture.loan.entity;
 
 import com.lipalater.loan.domain.loan.enums.GroupType;
-import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
+import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
@@ -32,15 +29,10 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "product_group")
-public class ProductGroupEntity extends BaseEntity {
+public class ProductGroupEntity extends AuditableEntity {
 
   @Serial
   private static final long serialVersionUID = 424830775031029204L;
-
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "id", nullable = false)
-  private Integer id;
 
   @NotNull
   @Column(name = "type", nullable = false, length = 64)

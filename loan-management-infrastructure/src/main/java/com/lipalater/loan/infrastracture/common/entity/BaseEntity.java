@@ -1,31 +1,43 @@
 package com.lipalater.loan.infrastracture.common.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.EntityListeners;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
 import jakarta.persistence.MappedSuperclass;
+import jakarta.persistence.PostLoad;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.Transient;
 import java.io.Serial;
+import java.io.Serializable;
+import lombok.AccessLevel;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.ToString;
-import org.springframework.data.annotation.CreatedBy;
-import org.springframework.data.annotation.LastModifiedBy;
-import org.springframework.data.jpa.domain.support.AuditingEntityListener;
+import org.springframework.data.domain.Persistable;
 
 @Getter
 @Setter
-@ToString
-@EntityListeners(AuditingEntityListener.class)
 @MappedSuperclass
-public class BaseEntity extends BaseTimeEntity {
+@NoArgsConstructor
+public class BaseEntity implements Persistable<Long>, Serializable {
 
   @Serial
-  private static final long serialVersionUID = 6935714875709610710L;
+  private static final long serialVersionUID = 5576082391448453087L;
 
-  @CreatedBy
-  @Column(name = "created_by", updatable = false)
-  private Integer createdBy;
+  @Id
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
+  @Getter(onMethod = @__(@Override))
+  private Long id;
 
-  @LastModifiedBy
-  @Column(name = "updated_by")
-  private Integer updatedBy;
+  @Transient
+  @Setter(value = AccessLevel.NONE)
+  @Getter(onMethod = @__(@Override))
+  private boolean isNew = true;
+
+  @PrePersist
+  @PostLoad
+  void markNotNew() {
+    this.isNew = false;
+  }
+
 }
