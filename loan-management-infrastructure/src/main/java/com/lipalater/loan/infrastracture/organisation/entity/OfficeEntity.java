@@ -7,6 +7,7 @@ import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -24,7 +25,8 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Entity
-@Table(name = "org_office")
+@Table(name = "org_office", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"name"}, name = "name_org")})
 public class OfficeEntity extends AuditableEntity {
 
   @Serial
@@ -32,18 +34,18 @@ public class OfficeEntity extends AuditableEntity {
 
   @Size(max = 255)
   @NotBlank
-  @Column(name = "name", nullable = false)
+  @Column(name = "name", nullable = false, length = 128)
   private String name;
 
   @Size(max = 255)
-  @Column(name = "name_decorated")
+  @Column(name = "name_decorated", length = 128)
   private String nameDecorated;
 
   @NotNull
   @Column(name = "opening_date", nullable = false)
   private LocalDate openingDate;
 
-  @Column(name = "hierarchy")
+  @Column(name = "hierarchy", length = 64)
   private Integer hierarchy;
 
   @ManyToOne(fetch = FetchType.LAZY)

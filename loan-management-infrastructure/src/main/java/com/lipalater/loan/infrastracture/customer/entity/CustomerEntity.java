@@ -1,17 +1,22 @@
 package com.lipalater.loan.infrastracture.customer.entity;
 
+
 import com.lipalater.loan.domain.customer.enums.CustomerStatus;
 import com.lipalater.loan.domain.customer.enums.CustomerType;
 import com.lipalater.loan.domain.customer.enums.Gender;
 import com.lipalater.loan.domain.customer.enums.MaritalStatus;
 import com.lipalater.loan.domain.customer.enums.OriginChannel;
 import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
+import com.lipalater.loan.infrastracture.organisation.entity.OfficeEntity;
+import com.lipalater.loan.infrastracture.organisation.entity.StaffEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.Size;
+import jakarta.persistence.UniqueConstraint;
 import java.io.Serial;
 import java.time.LocalDate;
 import lombok.Getter;
@@ -26,42 +31,47 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Entity
-@Table(name = "customer")
+@Table(name = "customer", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"account_no"}, name = "account_no_UNIQUE"),
+    @UniqueConstraint(columnNames = {"phone_number"}, name = "phone_number_UNIQUE"),
+    @UniqueConstraint(columnNames = {"email"}, name = "email_UNIQUE")})
 public class CustomerEntity extends AuditableEntity {
 
   @Serial
-  private static final long serialVersionUID = -2045426721598952872L;
+  private static final long serialVersionUID = -6592564601119129793L;
 
-  @Size(max = 255)
-  @Column(name = "account_no")
-  private String accountNo;
+  @Column(name = "account_no", length = 20, unique = true, nullable = false)
+  private String accountNumber;
 
-  @Size(max = 255)
-  @Column(name = "external_id")
+  @Column(name = "external_id", length = 128, unique = true)
   private String externalId;
 
-  @Size(max = 255)
-  @Column(name = "first_name")
+  @Enumerated(EnumType.STRING)
+  @Column(name = "status", nullable = false)
+  private CustomerStatus status;
+
+  @Column(name = "activation_date")
+  private LocalDate activationDate;
+
+  @Column(name = "first_name", length = 64)
   private String firstName;
 
-  @Size(max = 255)
-  @Column(name = "middle_name")
+  @Column(name = "middle_name", length = 64)
   private String middleName;
 
-  @Size(max = 255)
-  @Column(name = "last_name")
+  @Column(name = "last_name", length = 64)
   private String lastName;
 
-  @Size(max = 255)
-  @Column(name = "display_name")
+  @Column(name = "display_name", length = 128, nullable = false)
   private String displayName;
 
-  @Size(max = 255)
-  @Column(name = "phone_number")
+  @Column(name = "country_iso_code", length = 8)
+  private String countryIsoCode;
+
+  @Column(name = "phone_number", length = 64, unique = true)
   private String phoneNumber;
 
-  @Size(max = 255)
-  @Column(name = "email")
+  @Column(name = "email", length = 128, unique = true)
   private String email;
 
   @Column(name = "date_of_birth")
@@ -76,25 +86,26 @@ public class CustomerEntity extends AuditableEntity {
   private MaritalStatus maritalStatus;
 
   @Enumerated(EnumType.STRING)
-  @Column(name = "status")
-  private CustomerStatus status;
-
-  @Enumerated(EnumType.STRING)
   @Column(name = "customer_type")
   private CustomerType customerType;
 
-  @Size(max = 255)
-  @Column(name = "country_iso_code")
-  private String countryIsoCode;
+  @Column(name = "default_savings_product")
+  private Long savingsProductId;
+
+  @Column(name = "default_savings_account")
+  private Long savingsAccountId;
 
   @Enumerated(EnumType.STRING)
   @Column(name = "origin_channel")
   private OriginChannel originChannel;
 
-  @Column(name = "office_id")
-  private Integer officeId;
+  @ToString.Exclude
+  @ManyToOne
+  @JoinColumn(name = "office_id", nullable = false)
+  private OfficeEntity office;
 
-  @Column(name = "staff_id")
-  private Integer staffId;
-
+  @ToString.Exclude
+  @ManyToOne
+  @JoinColumn(name = "staff_id")
+  private StaffEntity staff;
 }
