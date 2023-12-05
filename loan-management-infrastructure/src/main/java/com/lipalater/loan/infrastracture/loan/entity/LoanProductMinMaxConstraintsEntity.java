@@ -13,7 +13,7 @@ import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
 
 /**
- * LoanProductMinMaxConstraints encapsulates all the Min and Max details of a {@link LoanProduct}.
+ * LoanProductMinMaxConstraintsEntity encapsulates all the Min and Max details of a {@link LoanProduct}.
  */
 @Getter
 @Setter
@@ -21,7 +21,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Embeddable
-public class LoanProductMinMaxConstraints implements Serializable {
+public class LoanProductMinMaxConstraintsEntity implements Serializable {
 
     @Serial
     private static final long serialVersionUID = -1320833161053527648L;

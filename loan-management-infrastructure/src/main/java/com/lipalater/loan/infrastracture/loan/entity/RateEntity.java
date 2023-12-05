@@ -38,7 +38,7 @@ public class RateEntity extends AuditableEntity {
     private Integer productApply;
 
     @Column(name = "active", nullable = false)
-    private boolean active;
+    private Boolean active;
 
     @ManyToOne
     @JoinColumn(name = "approve_user", nullable = true)

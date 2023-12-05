@@ -17,7 +17,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Embeddable
-public class LoanProductTrancheDetails implements Serializable {
+public class LoanProductTrancheDetailsEntity implements Serializable {
 
   @Serial
   private static final long serialVersionUID = -4893315641020934362L;

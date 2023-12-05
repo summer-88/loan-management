@@ -66,19 +66,19 @@ public class LoanProductEntity extends AuditableEntity {
   private FundEntity fund;
 
   @Embedded
-  private LoanProductRelatedDetail loanProductRelatedDetail;
+  private LoanProductRelatedDetailEntity loanProductRelatedDetail;
 
   @Embedded
-  private LoanProductMinMaxConstraints loanProductMinMaxConstraints;
+  private LoanProductMinMaxConstraintsEntity loanProductMinMaxConstraints;
 
   @Embedded
-  private LoanProductTrancheDetails loanProductTrancheDetails;
+  private LoanProductTrancheDetailsEntity loanProductTrancheDetails;
 
   @Column(name = "loan_transaction_strategy_code", nullable = false)
   private String transactionProcessingStrategyCode;
 
-  @Column(name = "accounting_rule", length = 32)
   @Enumerated(EnumType.STRING)
+  @Column(name = "accounting_rule", length = 32)
   private AccountingRule accountingRule;
 
   @Column(name = "include_in_borrower_cycle")
@@ -100,7 +100,7 @@ public class LoanProductEntity extends AuditableEntity {
   private LoanProductInterestRecalculationDetailsEntity loanProductInterestRecalculationDetails;
 
   @Column(name = "hold_guarantee_funds")
-  private boolean holdGuaranteeFunds;
+  private Boolean holdGuaranteeFunds;
 
   @OneToOne(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true, fetch = FetchType.EAGER)
   private LoanProductGuaranteeDetailsEntity loanProductGuaranteeDetails;
@@ -108,44 +108,44 @@ public class LoanProductEntity extends AuditableEntity {
   @OneToOne(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true)
   private LoanProductConfigurableAttributesEntity loanConfigurableAttributes;
 
-  @Column(name = "principal_threshold_for_last_installment", scale = 2, precision = 5, nullable = false)
+  @Column(name = "principal_threshold_for_last_installment", scale = 6, precision = 10, nullable = false)
   private BigDecimal principalThresholdForLastInstallment;
 
   @Column(name = "account_moves_out_of_npa_only_on_arrears_completion")
-  private boolean accountMovesOutOfNPAOnlyOnArrearsCompletion;
+  private Boolean accountMovesOutOfNPAOnlyOnArrearsCompletion;
 
   @Column(name = "can_define_fixed_emi_amount")
-  private boolean canDefineInstallmentAmount;
+  private Boolean canDefineInstallmentAmount;
 
   @Column(name = "instalment_amount_in_multiples_of")
   private Integer installmentAmountInMultiplesOf;
 
   @Column(name = "is_linked_to_floating_interest_rates", nullable = false)
-  private boolean isLinkedToFloatingInterestRate;
+  private Boolean isLinkedToFloatingInterestRate;
 
   @OneToOne(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true, fetch = FetchType.EAGER)
   private LoanProductFloatingRatesEntity floatingRates;
 
   @Column(name = "allow_variable_installments", nullable = false)
-  private boolean allowVariableInstallments;
+  private Boolean allowVariableInstallments;
 
   @OneToOne(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true, fetch = FetchType.EAGER)
   private LoanProductVariableInstallmentConfigEntity variableInstallmentConfig;
 
   @Column(name = "sync_expected_with_disbursement_date")
-  private boolean syncExpectedWithDisbursementDate;
+  private Boolean syncExpectedWithDisbursementDate;
 
   @Column(name = "can_use_for_topup", nullable = false)
-  private boolean canUseForTopup = false;
+  private Boolean canUseForTopup = false;
 
   @Column(name = "fixed_principal_percentage_per_installment", scale = 2, precision = 5)
   private BigDecimal fixedPrincipalPercentagePerInstallment;
 
   @Column(name = "disallow_expected_disbursements", nullable = false)
-  private boolean disallowExpectedDisbursements;
+  private Boolean disallowExpectedDisbursements;
 
   @Column(name = "allow_approved_disbursed_amounts_over_applied", nullable = false)
-  private boolean allowApprovedDisbursedAmountsOverApplied;
+  private Boolean allowApprovedDisbursedAmountsOverApplied;
 
   @Column(name = "over_applied_calculation_type")
   private String overAppliedCalculationType;
@@ -158,7 +158,7 @@ public class LoanProductEntity extends AuditableEntity {
   private DelinquencyBucketEntity delinquencyBucket;
 
   @Column(name = "enable_installment_level_delinquency", nullable = false)
-  private boolean enableInstallmentLevelDelinquency = false;
+  private Boolean enableInstallmentLevelDelinquency = false;
 
   @Column(name = "due_days_for_repayment_event")
   private Integer dueDaysForRepaymentEvent;
@@ -166,6 +166,7 @@ public class LoanProductEntity extends AuditableEntity {
   @Column(name = "overdue_days_for_repayment_event")
   private Integer overDueDaysForRepaymentEvent;
 
+  @Enumerated(EnumType.STRING)
   @Column(name = "repayment_start_date_type_enum", nullable = false)
   private RepaymentStartDateType repaymentStartDateType;
 
