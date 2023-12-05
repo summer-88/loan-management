@@ -5,7 +5,7 @@ import com.lipalater.loan.app.loan.command.LoanChargeProductCreateCommand;
 import com.lipalater.loan.app.loan.event.LoanChargeProductCreateEvent;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
-import com.lipalater.loan.dto.loan.product.LoanChargeProductDto;
+import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.ApplicationContext;
@@ -13,12 +13,12 @@ import org.springframework.stereotype.Component;
 
 @RequiredArgsConstructor
 @Component
-public class LoanChargeProductCreateCmdExe extends CommandExecutor<LoanChargeProductCreateCommand, LoanChargeProductDto> {
+public class LoanChargeProductCreateCmdExe extends CommandExecutor<LoanChargeProductCreateCommand, Result> {
 
   private final ApplicationContext applicationContext;
 
   @Override
-  protected SingleResponse<LoanChargeProductDto> handler(LoanChargeProductCreateCommand cmd) {
+  protected SingleResponse<Result> handler(LoanChargeProductCreateCommand cmd) {
     return null;
   }
 

@@ -1,8 +1,8 @@
 package com.lipalater.loan.domain.loan.model;
 
 import com.lipalater.loan.domain.common.model.AuditableModel;
-import com.lipalater.loan.domain.loan.enums.ChargeCalculationType;
-import com.lipalater.loan.domain.loan.enums.ChargeTimeType;
+import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
+import com.lipalater.loan.dto.loan.product.enums.ChargeTimeType;
 import com.lipalater.loan.domain.shared.Entity;
 import java.io.Serial;
 import java.io.Serializable;

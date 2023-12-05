@@ -1,8 +1,8 @@
 package com.lipalater.loan.infrastracture.loan.entity;
 
-import com.lipalater.loan.domain.loan.enums.ChargeCalculationType;
-import com.lipalater.loan.domain.loan.enums.ChargePaymentMode;
-import com.lipalater.loan.domain.loan.enums.ChargeTimeType;
+import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
+import com.lipalater.loan.dto.loan.product.enums.ChargePaymentMode;
+import com.lipalater.loan.dto.loan.product.enums.ChargeTimeType;
 import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

@@ -1,11 +1,12 @@
 package com.lipalater.loan.domain.loan.model;
 
 import com.lipalater.loan.domain.common.model.AuditableModel;
-import com.lipalater.loan.domain.loan.enums.ChargeAppliesTo;
-import com.lipalater.loan.domain.loan.enums.ChargeCalculationType;
-import com.lipalater.loan.domain.loan.enums.ChargePaymentMode;
-import com.lipalater.loan.domain.loan.enums.ChargeTimeType;
+import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.dto.loan.product.enums.ChargeAppliesTo;
+import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
+import com.lipalater.loan.dto.loan.product.enums.ChargePaymentMode;
+import com.lipalater.loan.dto.loan.product.enums.ChargeTimeType;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
@@ -56,6 +57,45 @@ public class LoanChargeProduct extends AuditableModel implements Entity<LoanChar
 
   @NotNull
   private Boolean allowedOverride;
+
+  public LoanChargeProduct() {
+  }
+
+  private LoanChargeProduct(String name, BigDecimal amount, String currencyCode,
+      ChargeAppliesTo chargeAppliesTo, ChargeTimeType chargeTimeType,
+      ChargeCalculationType chargeCalculationType, ChargePaymentMode chargePaymentMode,
+      Boolean active, Boolean penalty, Boolean allowedOverride) {
+    this.name = name;
+    this.amount = amount;
+    this.currencyCode = currencyCode;
+    this.chargeAppliesTo = chargeAppliesTo;
+    this.chargeTimeType = chargeTimeType;
+    this.chargeCalculationType = chargeCalculationType;
+    this.chargePaymentMode = chargePaymentMode;
+    this.active = active;
+    this.penalty = penalty;
+    this.allowedOverride = allowedOverride;
+    if(isLoanCharge()){
+      if (penalty && chargeTimeType.isTimeOfDisbursement()) {
+        throw new BizException("error.msg.charge.due.at.disbursement.cannot.be.penalty");
+      }
+      if (!penalty && chargeTimeType.isOverdueInstallment()) {
+        throw new BizException("error.msg.charge.must.be.penalty");
+      }
+      if (!isAllowedLoanChargeTime()) {
+        throw new BizException("error.msg.charge.time.type.not.allowed");
+      }
+    }
+
+  }
+
+  public boolean isLoanCharge() {
+    return this.chargeAppliesTo.isLoanCharge();
+  }
+
+  public boolean isAllowedLoanChargeTime() {
+    return this.chargeTimeType.isAllowedLoanChargeTime();
+  }
 
   @Override
   public Long id() {
