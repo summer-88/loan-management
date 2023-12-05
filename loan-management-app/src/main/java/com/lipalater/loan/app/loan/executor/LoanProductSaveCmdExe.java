@@ -4,7 +4,7 @@ import com.lipalater.loan.app.DataValidator;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.loan.enums.ProductStatus;
 import com.lipalater.loan.domain.loan.model.LoanProduct;
-import com.lipalater.loan.domain.loan.repository.ProductRepository;
+import com.lipalater.loan.domain.loan.repository.LoanProductRepository;
 import com.lipalater.loan.dto.loan.product.LoanProductSaveCmd;
 import com.lipalater.loan.infrastracture.loan.mapper.LoanProductMapper;
 import io.vavr.control.Either;
@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class LoanProductSaveCmdExe {
 
-  private final ProductRepository productRepository;
+  private final LoanProductRepository loanProductRepository;
 
   private final LoanProductMapper loanProductMapper;
 
@@ -28,7 +28,7 @@ public class LoanProductSaveCmdExe {
               return Either.right("Product status error");
             }
 
-            LoanProduct loanProduct = productRepository.find(p.getId()).orElse(null);
+            LoanProduct loanProduct = loanProductRepository.find(p.getId()).orElse(null);
 
             if (!loanProduct.getStatus().equals(ProductStatus.DRAFT)) {
               return Either.right("Only draft status can be edited");
@@ -40,14 +40,14 @@ public class LoanProductSaveCmdExe {
 
     Assert.isTrue(dataValidator.validateData(), dataValidator.getErrorMessage());
 
-    return productRepository.save(loanProductMapper.cmdToDomain(loanProductSaveCmd));
+    return loanProductRepository.save(loanProductMapper.cmdToDomain(loanProductSaveCmd));
   }
 
   public LoanProduct executeStatus(Long id, String status) {
     DataValidator dataValidator = DataValidator
         .forData(id)
         .addValidator(i -> {
-          LoanProduct loanProduct = productRepository.find(i).orElse(null);
+          LoanProduct loanProduct = loanProductRepository.find(i).orElse(null);
 
           // TODO 校验有激活的贷款的对应商品不能下线
 
@@ -56,6 +56,6 @@ public class LoanProductSaveCmdExe {
 
     Assert.isTrue(dataValidator.validateData(), dataValidator.getErrorMessage());
 
-    return productRepository.changeStatus(id, status);
+    return loanProductRepository.changeStatus(id, status);
   }
 }

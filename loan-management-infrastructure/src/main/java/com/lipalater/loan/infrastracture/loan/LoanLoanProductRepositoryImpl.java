@@ -5,7 +5,7 @@ import com.lipalater.loan.domain.loan.enums.AmortizationType;
 import com.lipalater.loan.domain.loan.enums.FrequencyType;
 import com.lipalater.loan.domain.loan.enums.InterestType;
 import com.lipalater.loan.domain.loan.model.LoanProduct;
-import com.lipalater.loan.domain.loan.repository.ProductRepository;
+import com.lipalater.loan.domain.loan.repository.LoanProductRepository;
 import com.lipalater.loan.domain.shared.BaseEnum;
 import com.lipalater.loan.dto.loan.product.LoanProductListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
@@ -25,7 +25,7 @@ import org.springframework.util.StringUtils;
 
 @RequiredArgsConstructor
 @Repository
-public class LoanProductRepositoryImpl implements ProductRepository {
+public class LoanLoanProductRepositoryImpl implements LoanProductRepository {
 
   private final LoanProductJpaRepository loanProductJpaRepository;
 

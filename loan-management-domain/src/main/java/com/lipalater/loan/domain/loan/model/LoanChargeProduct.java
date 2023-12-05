@@ -24,6 +24,7 @@ public class LoanChargeProduct extends AuditableModel implements Entity<LoanChar
 
   @Serial
   private static final long serialVersionUID = 2968417989949994230L;
+
   @Size(max = 255)
   @NotBlank
   private String name;
