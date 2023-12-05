@@ -31,15 +31,6 @@ public abstract class ProductGroupMapper extends
 
   @Override
   @Named("toEntity")
-  @Mapping(target = "parent", expression = "java(mapParent(domain.getParentId()))")
+  @Mapping(target = "parent", expression = "java(com.lipalater.loan.infrastracture.common.convert.IdToEntityConvert.handle(com.lipalater.loan.infrastracture.loan.entity.ProductGroupEntity.class, domain.getParentId()))")
   public abstract ProductGroupEntity toEntity(ProductGroup domain);
-
-  protected ProductGroupEntity mapParent(Long parentId) {
-    if (parentId != null) {
-      ProductGroupEntity parentEntity = new ProductGroupEntity();
-      parentEntity.setId(parentId);
-      return parentEntity;
-    }
-    return null;
-  }
 }

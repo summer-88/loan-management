@@ -2,9 +2,8 @@ package com.lipalater.loan.app.customer.executor.query;
 
 import com.lipalater.loan.domain.customer.handler.CustomerQueryHandler;
 import com.lipalater.loan.domain.customer.model.Customer;
-import com.lipalater.loan.dto.data.CustomerDTO;
-import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.infrastracture.customer.mapper.CustomerMapper;
+import com.lipalater.loan.dto.customer.info.CustomerListQry;
+import com.lipalater.loan.dto.shared.PageResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -15,10 +14,11 @@ public class CustomerQueryExecutor {
 
   private final CustomerQueryHandler customerQueryHandler;
 
-  private final CustomerMapper customerMapper;
+  public Customer execute(Long id) {
+    return customerQueryHandler.getById(id);
+  }
 
-  public SingleResponse<CustomerDTO> execute(Long id) {
-    Customer customer = customerQueryHandler.getById(id);
-    return SingleResponse.of(customerMapper.toDTO(customer));
+  public PageResponse<Customer> page(CustomerListQry customerListQry) {
+    return customerQueryHandler.findAll(customerListQry);
   }
 }

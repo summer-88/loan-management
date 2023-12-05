@@ -1,18 +1,18 @@
 package com.lipalater.loan.api;
 
 
-import com.lipalater.loan.dto.CustomerCreate;
-import com.lipalater.loan.dto.CustomerListByNameQry;
+import com.lipalater.loan.dto.customer.info.CustomerListQry;
+import com.lipalater.loan.dto.customer.info.CustomerSaveCmd;
 import com.lipalater.loan.dto.data.CustomerDTO;
-import com.lipalater.loan.dto.shared.MultiResponse;
-import com.lipalater.loan.dto.shared.Response;
+import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 
 public interface CustomerService {
 
-  Response addCustomer(CustomerCreate customerCreate);
+  SingleResponse<Result> saveCustomer(CustomerSaveCmd customerSaveCmd);
 
-  SingleResponse<CustomerDTO> detail(Long id);
+  SingleResponse<CustomerDTO> findById(Long id);
 
-  MultiResponse<CustomerDTO> listByName(CustomerListByNameQry customerListByNameQry);
+  PageResponse<CustomerDTO> page(CustomerListQry customerListQry);
 }

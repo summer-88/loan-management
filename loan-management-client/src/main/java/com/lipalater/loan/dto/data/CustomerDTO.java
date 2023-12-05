@@ -1,21 +1,16 @@
 package com.lipalater.loan.dto.data;
 
-import java.io.Serial;
-import java.io.Serializable;
+import com.lipalater.loan.dto.shared.DTO;
 import java.time.LocalDate;
 import lombok.Data;
 
 
 @Data
-public class CustomerDTO implements Serializable {
-
-  @Serial
-  private static final long serialVersionUID = -1912358344725580962L;
-
+public class CustomerDTO extends DTO {
   /**
    * id
    */
-  private Integer id;
+  private Long id;
   /**
    * accountNo
    */
@@ -24,10 +19,6 @@ public class CustomerDTO implements Serializable {
    * externalId
    */
   private String externalId;
-  /**
-   * status
-   */
-  private String status;
   /**
    * firstName
    */
@@ -61,9 +52,21 @@ public class CustomerDTO implements Serializable {
    */
   private String gender;
   /**
+   * maritalStatus
+   */
+  private String maritalStatus;
+  /**
+   * status
+   */
+  private String status;
+  /**
    * clientType
    */
   private String customerType;
+  /**
+   * countryIsoCode
+   */
+  private String countryIsoCode;
   /**
    * officeId
    */
@@ -81,12 +84,11 @@ public class CustomerDTO implements Serializable {
    */
   private String staffName;
   /**
-   * countryIsoCode
-   */
-  private String countryIsoCode;
-  /**
    * originChannel
    */
   private String originChannel;
-
+  /**
+   * activationDate
+   */
+  private LocalDate activationDate;
 }

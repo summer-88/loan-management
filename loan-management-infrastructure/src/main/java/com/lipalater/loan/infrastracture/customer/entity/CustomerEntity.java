@@ -41,17 +41,10 @@ public class CustomerEntity extends AuditableEntity {
   private static final long serialVersionUID = -6592564601119129793L;
 
   @Column(name = "account_no", length = 20, unique = true, nullable = false)
-  private String accountNumber;
+  private String accountNo;
 
   @Column(name = "external_id", length = 128, unique = true)
   private String externalId;
-
-  @Enumerated(EnumType.STRING)
-  @Column(name = "status", nullable = false)
-  private CustomerStatus status;
-
-  @Column(name = "activation_date")
-  private LocalDate activationDate;
 
   @Column(name = "first_name", length = 64)
   private String firstName;
@@ -64,9 +57,6 @@ public class CustomerEntity extends AuditableEntity {
 
   @Column(name = "display_name", length = 128, nullable = false)
   private String displayName;
-
-  @Column(name = "country_iso_code", length = 8)
-  private String countryIsoCode;
 
   @Column(name = "phone_number", length = 64, unique = true)
   private String phoneNumber;
@@ -86,8 +76,15 @@ public class CustomerEntity extends AuditableEntity {
   private MaritalStatus maritalStatus;
 
   @Enumerated(EnumType.STRING)
+  @Column(name = "status", nullable = false)
+  private CustomerStatus status;
+
+  @Enumerated(EnumType.STRING)
   @Column(name = "customer_type")
   private CustomerType customerType;
+
+  @Column(name = "country_iso_code", length = 8)
+  private String countryIsoCode;
 
   @Enumerated(EnumType.STRING)
   @Column(name = "origin_channel")
@@ -102,4 +99,7 @@ public class CustomerEntity extends AuditableEntity {
   @ManyToOne
   @JoinColumn(name = "staff_id")
   private StaffEntity staff;
+
+  @Column(name = "activation_date")
+  private LocalDate activationDate;
 }

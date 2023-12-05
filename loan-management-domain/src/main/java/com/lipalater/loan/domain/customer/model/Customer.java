@@ -5,6 +5,7 @@ import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.customer.enums.CustomerStatus;
 import com.lipalater.loan.domain.customer.enums.CustomerType;
 import com.lipalater.loan.domain.customer.enums.Gender;
+import com.lipalater.loan.domain.customer.enums.MaritalStatus;
 import com.lipalater.loan.domain.customer.enums.OriginChannel;
 import com.lipalater.loan.domain.shared.Entity;
 import java.io.Serial;
@@ -12,7 +13,6 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import lombok.Data;
 
-//Domain Entity can choose to extend the domain model which is used for DTO
 @Data
 public class Customer extends AuditableModel implements Entity<Customer, Long>, Serializable {
 
@@ -29,10 +29,6 @@ public class Customer extends AuditableModel implements Entity<Customer, Long>, 
    * externalId
    */
   private String externalId;
-  /**
-   * status
-   */
-  private CustomerStatus status;
   /**
    * firstName
    */
@@ -66,25 +62,17 @@ public class Customer extends AuditableModel implements Entity<Customer, Long>, 
    */
   private Gender gender;
   /**
+   * maritalStatus
+   */
+  private MaritalStatus maritalStatus;
+  /**
+   * status
+   */
+  private CustomerStatus status;
+  /**
    * clientType
    */
   private CustomerType customerType;
-  /**
-   * officeId
-   */
-  private Integer officeId;
-  /**
-   * officeName
-   */
-  private String officeName;
-  /**
-   * staffId
-   */
-  private Integer staffId;
-  /**
-   * staffName
-   */
-  private String staffName;
   /**
    * countryIsoCode
    */
@@ -93,10 +81,29 @@ public class Customer extends AuditableModel implements Entity<Customer, Long>, 
    * originChannel
    */
   private OriginChannel originChannel;
+  /**
+   * officeId
+   */
+  private Long officeId;
+  /**
+   * officeName
+   */
+  private String officeName;
+  /**
+   * staffId
+   */
+  private Long staffId;
+  /**
+   * staffName
+   */
+  private String staffName;
+  /**
+   * activationDate
+   */
+  private LocalDate activationDate;
 
   @Override
   public Long id() {
     return id;
   }
-
 }

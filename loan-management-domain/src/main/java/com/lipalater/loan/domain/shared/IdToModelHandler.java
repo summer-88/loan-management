@@ -1,6 +1,7 @@
 package com.lipalater.loan.domain.shared;
 
 import com.lipalater.loan.domain.common.model.BaseModel;
+import com.lipalater.loan.domain.exception.BizException;
 import java.lang.reflect.InvocationTargetException;
 import lombok.extern.slf4j.Slf4j;
 
@@ -21,8 +22,7 @@ public class IdToModelHandler {
       return model;
     } catch (InstantiationException | IllegalAccessException | NoSuchMethodException |
              InvocationTargetException e) {
-      log.error("Error instantiating model", e);
-      return null;
+      throw new BizException("error init model");
     }
   }
 }
