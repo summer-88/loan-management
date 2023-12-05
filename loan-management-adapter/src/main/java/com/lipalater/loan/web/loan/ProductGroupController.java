@@ -31,7 +31,8 @@ public class ProductGroupController {
 
   @PostMapping(value = "")
   @Operation(summary = "saveProductGroup")
-  public SingleResponse<Result> saveProductGroup(@RequestBody @Validated ProductGroupSaveCmd productGroupSaveCmd) {
+  public SingleResponse<Result> saveProductGroup(
+      @RequestBody @Validated ProductGroupSaveCmd productGroupSaveCmd) {
     return productGroupService.saveProductGroup(productGroupSaveCmd);
   }
 
@@ -50,7 +51,8 @@ public class ProductGroupController {
 
   @GetMapping(value = "/list")
   @Operation(summary = "getProductGroupList")
-  public MultiResponse<ProductGroupDTO> getProductGroupList(ProductGroupListQry productGroupListQry) {
+  public MultiResponse<ProductGroupDTO> getProductGroupList(
+      ProductGroupListQry productGroupListQry) {
     return productGroupService.list(productGroupListQry);
   }
 

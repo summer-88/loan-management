@@ -64,9 +64,9 @@ public class AuthenticationRestController {
       authentication = authenticationManagerBuilder.getObject().authenticate(authenticationToken);
     } catch (AuthenticationException e) {
       return switch (e) {
-        case UsernameNotFoundException usernameNotFoundException ->
-            new ResponseEntity<>(SingleResponse.unAuthorized(usernameNotFoundException.getMessage()),
-                HttpStatus.UNAUTHORIZED);
+        case UsernameNotFoundException usernameNotFoundException -> new ResponseEntity<>(
+            SingleResponse.unAuthorized(usernameNotFoundException.getMessage()),
+            HttpStatus.UNAUTHORIZED);
         case BadCredentialsException badCredentialsException ->
             new ResponseEntity<>(SingleResponse.unAuthorized(badCredentialsException.getMessage()),
                 HttpStatus.UNAUTHORIZED);
@@ -76,8 +76,8 @@ public class AuthenticationRestController {
         case DisabledException disabledException ->
             new ResponseEntity<>(SingleResponse.unAuthorized(disabledException.getMessage()),
                 HttpStatus.UNAUTHORIZED);
-        default ->
-            new ResponseEntity<>(SingleResponse.unAuthorized(e.getMessage()), HttpStatus.UNAUTHORIZED);
+        default -> new ResponseEntity<>(SingleResponse.unAuthorized(e.getMessage()),
+            HttpStatus.UNAUTHORIZED);
       };
     }
     SecurityContextHolder.getContext().setAuthentication(authentication);
@@ -88,10 +88,13 @@ public class AuthenticationRestController {
     httpHeaders.add(JWTFilter.AUTHORIZATION_HEADER, JWTFilter.BEARER + jwt);
 
     User user = cacheUser.getUserByEmail(loginDto.getUsername());
-    String permissionCodes = user.getRoles().stream().flatMap(role -> role.getPermissions().stream())
+    String permissionCodes = user.getRoles().stream()
+        .flatMap(role -> role.getPermissions().stream())
         .map(p -> p.getCode()).distinct()
         .collect(Collectors.joining(","));
 
-    return new ResponseEntity<>(SingleResponse.of(new LoginVo(userMapper.toDTO(user), jwt, permissionCodes)), httpHeaders, HttpStatus.OK);
+    return new ResponseEntity<>(
+        SingleResponse.of(new LoginVo(userMapper.toDTO(user), jwt, permissionCodes)), httpHeaders,
+        HttpStatus.OK);
   }
 }

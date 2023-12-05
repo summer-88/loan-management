@@ -16,6 +16,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Embeddable
 public class MoneyEntity {
+
   @Column(name = "currency_code", length = 3)
   private String currencyCode;
 

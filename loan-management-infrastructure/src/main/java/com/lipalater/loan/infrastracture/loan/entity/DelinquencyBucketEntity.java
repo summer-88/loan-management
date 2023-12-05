@@ -27,20 +27,20 @@ import org.hibernate.annotations.DynamicUpdate;
 @NoArgsConstructor
 @Entity
 @Table(name = "m_delinquency_bucket", uniqueConstraints = {
-        @UniqueConstraint(name = "uq_delinquency_bucket_name", columnNames = { "name" }) })
+    @UniqueConstraint(name = "uq_delinquency_bucket_name", columnNames = {"name"})})
 public class DelinquencyBucketEntity extends AuditableEntity {
 
-    @Serial
-    private static final long serialVersionUID = 4524907919636661580L;
+  @Serial
+  private static final long serialVersionUID = 4524907919636661580L;
 
-    @Column(name = "name", nullable = false)
-    private String name;
+  @Column(name = "name", nullable = false)
+  private String name;
 
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(name = "m_delinquency_bucket_mappings", joinColumns = @JoinColumn(name = "delinquency_bucket_id"), inverseJoinColumns = @JoinColumn(name = "delinquency_range_id"))
-    private List<DelinquencyRangeEntity> ranges;
+  @ManyToMany(fetch = FetchType.LAZY)
+  @JoinTable(name = "m_delinquency_bucket_mappings", joinColumns = @JoinColumn(name = "delinquency_bucket_id"), inverseJoinColumns = @JoinColumn(name = "delinquency_range_id"))
+  private List<DelinquencyRangeEntity> ranges;
 
-    @Version
-    private Long version;
+  @Version
+  private Long version;
 
 }

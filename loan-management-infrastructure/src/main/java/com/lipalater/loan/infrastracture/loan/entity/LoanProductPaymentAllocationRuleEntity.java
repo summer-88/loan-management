@@ -26,27 +26,28 @@ import lombok.Setter;
 @Setter
 @Entity
 @Table(name = "loan_product_payment_allocation_rule", uniqueConstraints = {
-        @UniqueConstraint(columnNames = { "loan_product_id", "transaction_type" }, name = "uq_loan_product_payment_allocation_rule") })
+    @UniqueConstraint(columnNames = {"loan_product_id",
+        "transaction_type"}, name = "uq_loan_product_payment_allocation_rule")})
 @AllArgsConstructor
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class LoanProductPaymentAllocationRuleEntity extends AuditableEntity {
 
-    @Serial
-    private static final long serialVersionUID = -5258997460754532538L;
+  @Serial
+  private static final long serialVersionUID = -5258997460754532538L;
 
-    @ManyToOne
-    @JoinColumn(name = "loan_product_id", nullable = false)
-    private LoanProductEntity loanProduct;
+  @ManyToOne
+  @JoinColumn(name = "loan_product_id", nullable = false)
+  private LoanProductEntity loanProduct;
 
-    @Column(name = "transaction_type", nullable = false)
-    @Enumerated(EnumType.STRING)
-    private PaymentAllocationTransactionType transactionType;
+  @Column(name = "transaction_type", nullable = false)
+  @Enumerated(EnumType.STRING)
+  private PaymentAllocationTransactionType transactionType;
 
-    @Convert(converter = AllocationTypeListConverter.class)
-    @Column(name = "allocation_types", nullable = false)
-    private List<PaymentAllocationType> allocationTypes;
+  @Convert(converter = AllocationTypeListConverter.class)
+  @Column(name = "allocation_types", nullable = false)
+  private List<PaymentAllocationType> allocationTypes;
 
-    @Enumerated(EnumType.STRING)
-    @Column(name = "future_installment_allocation_rule", nullable = false)
-    private FutureInstallmentAllocationRule futureInstallmentAllocationRule;
+  @Enumerated(EnumType.STRING)
+  @Column(name = "future_installment_allocation_rule", nullable = false)
+  private FutureInstallmentAllocationRule futureInstallmentAllocationRule;
 }

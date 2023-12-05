@@ -7,5 +7,6 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 public interface OfficeJpaRepository extends JpaRepository<OfficeEntity, Long>,
     JpaSpecificationExecutor<OfficeEntity> {
+
   Optional<OfficeEntity> findByNameIgnoreCase(String name);
 }

@@ -73,7 +73,7 @@ public class WebSecurityConfig {
         .cors(c -> c.configurationSource(request -> {
           CorsConfiguration cors = new CorsConfiguration();
           cors.setAllowedOrigins(Arrays.asList("*"));
-          cors.setAllowedMethods(Arrays.asList("GET","POST","PUT","DELETE","OPTIONS"));
+          cors.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
           cors.setAllowedHeaders(Arrays.asList("*"));
           return cors;
         }))
@@ -99,8 +99,10 @@ public class WebSecurityConfig {
               // Allow anonymous access to the SpringMVC default error address
               .requestMatchers("/error").permitAll();
 
-          permissionRepository.findAll().forEach(permission -> authorizeHttpRequests.requestMatchers(HttpMethod.valueOf(permission.getType()),
-              permission.getUrl()).hasAuthority("ROLE_" + permission.getCode()));
+          permissionRepository.findAll().forEach(
+              permission -> authorizeHttpRequests.requestMatchers(
+                  HttpMethod.valueOf(permission.getType()),
+                  permission.getUrl()).hasAuthority("ROLE_" + permission.getCode()));
 
           // Allow arbitrary requests to be accessed by logged-in users without checking Authority
           authorizeHttpRequests.anyRequest().authenticated();

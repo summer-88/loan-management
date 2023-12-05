@@ -7,6 +7,7 @@ import com.lipalater.loan.dto.shared.PageResponse;
 import java.util.List;
 
 public interface OfficeRepository extends BaseRepository<Office, Long> {
+
   Office findByNameIgnoreCase(String name);
 
   PageResponse<Office> findAll(OfficeListQry officeListQry);

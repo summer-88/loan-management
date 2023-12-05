@@ -34,9 +34,9 @@ public class GlobalExceptionHandler {
     log.error("constraint violation error:", e);
 
     StringBuilder sb = new StringBuilder("constraint violation failure:");
-    e.getConstraintViolations().forEach( c ->
-      sb.append(c.getPropertyPath()).append("：").append(c.getMessage())
-          .append(", ")
+    e.getConstraintViolations().forEach(c ->
+        sb.append(c.getPropertyPath()).append("：").append(c.getMessage())
+            .append(", ")
     );
 
     return Response.buildFailure(HttpStatus.BAD_REQUEST.toString(), sb.toString());

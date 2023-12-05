@@ -7,7 +7,7 @@ import java.util.stream.Collectors;
 
 public class BaseEnum {
 
-  private BaseEnum(){
+  private BaseEnum() {
   }
 
   public static <T extends Enum<T>> T getEnumFromString(Class<T> enumClass, String value) {

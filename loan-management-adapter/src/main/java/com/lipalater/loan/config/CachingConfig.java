@@ -54,7 +54,8 @@ public class CachingConfig {
     objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
     objectMapper.configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false);
     objectMapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
-    objectMapper.activateDefaultTyping(objectMapper.getPolymorphicTypeValidator(), ObjectMapper.DefaultTyping.EVERYTHING, JsonTypeInfo.As.PROPERTY);
+    objectMapper.activateDefaultTyping(objectMapper.getPolymorphicTypeValidator(),
+        ObjectMapper.DefaultTyping.EVERYTHING, JsonTypeInfo.As.PROPERTY);
 
     return RedisCacheConfiguration.defaultCacheConfig()
         .entryTtl(Duration.ofDays(0))

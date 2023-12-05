@@ -22,17 +22,17 @@ import org.hibernate.annotations.DynamicUpdate;
 @Table(name = "m_product_loan_variable_installment_config")
 public class LoanProductVariableInstallmentConfigEntity extends BaseEntity {
 
-    @Serial
-    private static final long serialVersionUID = -5339446424711472597L;
+  @Serial
+  private static final long serialVersionUID = -5339446424711472597L;
 
-    @OneToOne
-    @JoinColumn(name = "loan_product_id", nullable = false)
-    private LoanProductEntity loanProduct;
+  @OneToOne
+  @JoinColumn(name = "loan_product_id", nullable = false)
+  private LoanProductEntity loanProduct;
 
-    @Column(name = "minimum_gap")
-    private Integer minimumGap;
+  @Column(name = "minimum_gap")
+  private Integer minimumGap;
 
-    @Column(name = "maximum_gap")
-    private Integer maximumGap;
+  @Column(name = "maximum_gap")
+  private Integer maximumGap;
 
 }

@@ -22,22 +22,23 @@ import org.hibernate.annotations.DynamicUpdate;
 @NoArgsConstructor
 @Entity
 @Table(name = "m_delinquency_range", uniqueConstraints = {
-        @UniqueConstraint(name = "uq_delinquency_range_classification", columnNames = { "classification" }) })
+    @UniqueConstraint(name = "uq_delinquency_range_classification", columnNames = {
+        "classification"})})
 public class DelinquencyRangeEntity extends AuditableEntity {
 
-    @Serial
-    private static final long serialVersionUID = 2003201216358414447L;
+  @Serial
+  private static final long serialVersionUID = 2003201216358414447L;
 
-    @Column(name = "classification", nullable = false)
-    private String classification;
+  @Column(name = "classification", nullable = false)
+  private String classification;
 
-    @Column(name = "min_age_days", nullable = false)
-    private Integer minimumAgeDays;
+  @Column(name = "min_age_days", nullable = false)
+  private Integer minimumAgeDays;
 
-    @Column(name = "max_age_days", nullable = true)
-    private Integer maximumAgeDays;
+  @Column(name = "max_age_days", nullable = true)
+  private Integer maximumAgeDays;
 
-    @Version
-    private Long version;
+  @Version
+  private Long version;
 
 }

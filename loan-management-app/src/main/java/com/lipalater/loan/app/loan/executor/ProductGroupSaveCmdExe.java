@@ -17,12 +17,14 @@ public class ProductGroupSaveCmdExe {
   private final ProductGroupMapper productGroupMapper;
 
   public ProductGroup execute(ProductGroupSaveCmd productGroupSaveCmd) {
-    ProductGroup productGroup = productGroupRepository.findByNameIgnoreCase(productGroupSaveCmd.getName());
+    ProductGroup productGroup = productGroupRepository.findByNameIgnoreCase(
+        productGroupSaveCmd.getName());
 
     if (productGroupSaveCmd.getId() == null) {
       Assert.isTrue(productGroup == null, "Product group already exists");
     } else {
-      Assert.isTrue(productGroup == null || productGroup.getId().equals(productGroupSaveCmd.getId()),
+      Assert.isTrue(
+          productGroup == null || productGroup.getId().equals(productGroupSaveCmd.getId()),
           "Product group already exists");
     }
 

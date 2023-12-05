@@ -9,6 +9,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Data
 public class LoanCreateCmd {
+
   private String loanType;
   private Integer productId;
   private Integer clientId;
@@ -40,6 +41,7 @@ public class LoanCreateCmd {
   @NoArgsConstructor
   @Data
   public static class ChargesDTO {
+
     private Integer chargeId;
     private Double amount;
     private Integer chargeTimeType;

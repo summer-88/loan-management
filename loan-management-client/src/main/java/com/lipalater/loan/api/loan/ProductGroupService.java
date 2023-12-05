@@ -8,6 +8,7 @@ import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 
 public interface ProductGroupService {
+
   SingleResponse<Result> saveProductGroup(ProductGroupSaveCmd productGroupSaveCmd);
 
   SingleResponse<ProductGroupDTO> findProductGroupById(Long id);

@@ -55,6 +55,7 @@ public class LoanChargeProduct extends AuditableModel implements Entity<LoanChar
 
   @NotNull
   private Boolean allowedOverride;
+
   @Override
   public Long id() {
     return getId();

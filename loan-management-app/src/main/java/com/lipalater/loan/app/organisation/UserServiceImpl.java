@@ -87,13 +87,17 @@ public class UserServiceImpl implements UserService {
 
     if (userDTO.getStaff() != null) {
       userDTO.getStaff().setCreatedBy(userIdNameHandler.getUserName(
-          Optional.ofNullable(userDTO.getStaff().getCreatedBy()).map(Long::parseLong).orElse(null)));
+          Optional.ofNullable(userDTO.getStaff().getCreatedBy()).map(Long::parseLong)
+              .orElse(null)));
       userDTO.getStaff().setUpdatedBy(userIdNameHandler.getUserName(
-          Optional.ofNullable(userDTO.getStaff().getUpdatedBy()).map(Long::parseLong).orElse(null)));
+          Optional.ofNullable(userDTO.getStaff().getUpdatedBy()).map(Long::parseLong)
+              .orElse(null)));
       userDTO.getStaff().getOffice().setCreatedBy(userIdNameHandler.getUserName(
-          Optional.ofNullable(userDTO.getStaff().getOffice().getCreatedBy()).map(Long::parseLong).orElse(null)));
+          Optional.ofNullable(userDTO.getStaff().getOffice().getCreatedBy()).map(Long::parseLong)
+              .orElse(null)));
       userDTO.getStaff().getOffice().setUpdatedBy(userIdNameHandler.getUserName(
-          Optional.ofNullable(userDTO.getStaff().getOffice().getUpdatedBy()).map(Long::parseLong).orElse(null)));
+          Optional.ofNullable(userDTO.getStaff().getOffice().getUpdatedBy()).map(Long::parseLong)
+              .orElse(null)));
     }
 
     return userDTO;

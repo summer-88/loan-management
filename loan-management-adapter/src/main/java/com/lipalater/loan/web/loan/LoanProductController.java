@@ -2,9 +2,9 @@ package com.lipalater.loan.web.loan;
 
 import com.lipalater.loan.api.loan.LoanProductService;
 import com.lipalater.loan.api.version.ApiVersion;
-import com.lipalater.loan.dto.loan.product.LoanProductListQry;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.product.LoanProductDTO;
+import com.lipalater.loan.dto.loan.product.LoanProductListQry;
 import com.lipalater.loan.dto.loan.product.LoanProductSaveCmd;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
@@ -28,7 +28,8 @@ public class LoanProductController {
 
   @PostMapping(value = "")
   @Operation(summary = "saveProductInfo")
-  public SingleResponse<Result> saveProductInfo(@RequestBody LoanProductSaveCmd loanProductSaveCmd) {
+  public SingleResponse<Result> saveProductInfo(
+      @RequestBody LoanProductSaveCmd loanProductSaveCmd) {
     return loanProductService.saveLoanProduct(loanProductSaveCmd);
   }
 

@@ -26,8 +26,10 @@ public class ProductGroupRepositoryImpl implements ProductGroupRepository {
   @Override
   public ProductGroup save(ProductGroup productGroup) {
     if (productGroup.getParentId() != null) {
-      ProductGroupEntity productGroupEntity = productGroupJpaRepository.findById(productGroup.getParentId())
-          .orElseThrow(() -> ExceptionFactory.notFound("Product Group", productGroup.getParentId()));
+      ProductGroupEntity productGroupEntity = productGroupJpaRepository.findById(
+              productGroup.getParentId())
+          .orElseThrow(
+              () -> ExceptionFactory.notFound("Product Group", productGroup.getParentId()));
       productGroup.setHierarchy(productGroupEntity.getHierarchy() + 1);
     } else {
       productGroup.setHierarchy(1);
@@ -44,13 +46,14 @@ public class ProductGroupRepositoryImpl implements ProductGroupRepository {
 
   @Override
   public Long delete(Long id) {
-     productGroupJpaRepository.deleteById(id);
-     return id;
+    productGroupJpaRepository.deleteById(id);
+    return id;
   }
 
   @Override
   public ProductGroup findByNameIgnoreCase(String name) {
-    return productGroupJpaRepository.findByNameIgnoreCase(name).map(productGroupMapper::toDomain).orElse(null);
+    return productGroupJpaRepository.findByNameIgnoreCase(name).map(productGroupMapper::toDomain)
+        .orElse(null);
   }
 
   @Override

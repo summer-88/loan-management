@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 public class EnumValidator implements ConstraintValidator<ValidEnumValue, String> {
+
   private List<String> allowedValues;
 
   @Override

@@ -8,6 +8,7 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
 public interface StaffJpaRepository extends JpaRepository<StaffEntity, Long>,
     JpaSpecificationExecutor<StaffEntity> {
+
   Optional<StaffEntity> findByOfficeIdAndFirstNameIgnoreCaseAndLastNameIgnoreCase(
       Long officeId, String firstName, String lastName);
 

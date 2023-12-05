@@ -29,7 +29,8 @@ public class UserSaveCmdExe {
 
   @Transactional(rollbackFor = Exception.class)
   public User execute(UserSaveCmd userSaveCmd) {
-    Assert.isTrue(!userSaveCmd.getUserName().equals("admin"), "you can not add or edit user named admin");
+    Assert.isTrue(!userSaveCmd.getUserName().equals("admin"),
+        "you can not add or edit user named admin");
 
     User userByName = userRepository.findByUserName(userSaveCmd.getUserName()).orElse(null);
     User userByEmail = userRepository.findByEmail(userSaveCmd.getEmail()).orElse(null);

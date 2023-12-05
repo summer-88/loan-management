@@ -16,9 +16,9 @@ import lombok.Getter;
 @AllArgsConstructor
 public class EnumOptionData implements Serializable {
 
-    @Serial
-    private static final long serialVersionUID = -2849266996040794123L;
-    private final Long id;
-    private final String code;
-    private final String value;
+  @Serial
+  private static final long serialVersionUID = -2849266996040794123L;
+  private final Long id;
+  private final String code;
+  private final String value;
 }

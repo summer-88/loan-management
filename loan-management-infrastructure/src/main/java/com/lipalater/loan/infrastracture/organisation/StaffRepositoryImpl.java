@@ -83,8 +83,10 @@ public class StaffRepositoryImpl implements StaffRepository {
                   cb.like(root.get("lastName"), "%" + staffListQry.getDisplayName() + "%")));
         } else {
           predicates.add(cb.and(
-              cb.like(root.get("firstName"), "%" + staffListQry.getDisplayName().split(" ")[0] + "%"),
-              cb.like(root.get("lastName"), "%" + staffListQry.getDisplayName().split(" ")[1] + "%")));
+              cb.like(root.get("firstName"),
+                  "%" + staffListQry.getDisplayName().split(" ")[0] + "%"),
+              cb.like(root.get("lastName"),
+                  "%" + staffListQry.getDisplayName().split(" ")[1] + "%")));
         }
       }
 

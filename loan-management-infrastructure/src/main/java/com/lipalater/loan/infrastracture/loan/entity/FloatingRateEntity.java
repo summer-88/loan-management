@@ -23,23 +23,24 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Entity
-@Table(name = "m_floating_rates", uniqueConstraints = { @UniqueConstraint(columnNames = { "name" }, name = "unq_name") })
+@Table(name = "m_floating_rates", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"name"}, name = "unq_name")})
 public class FloatingRateEntity extends AuditableEntity {
 
-    @Serial
-    private static final long serialVersionUID = -1087962889642709598L;
+  @Serial
+  private static final long serialVersionUID = -1087962889642709598L;
 
-    @Column(name = "name", length = 200, unique = true, nullable = false)
-    private String name;
+  @Column(name = "name", length = 200, unique = true, nullable = false)
+  private String name;
 
-    @Column(name = "is_base_lending_rate", nullable = false)
-    private boolean isBaseLendingRate;
+  @Column(name = "is_base_lending_rate", nullable = false)
+  private boolean isBaseLendingRate;
 
-    @Column(name = "is_active", nullable = false)
-    private boolean isActive;
+  @Column(name = "is_active", nullable = false)
+  private boolean isActive;
 
-    @OrderBy(value = "fromDate,id")
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "floatingRate", orphanRemoval = true, fetch = FetchType.EAGER)
-    private List<FloatingRatePeriodEntity> floatingRatePeriods;
+  @OrderBy(value = "fromDate,id")
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "floatingRate", orphanRemoval = true, fetch = FetchType.EAGER)
+  private List<FloatingRatePeriodEntity> floatingRatePeriods;
 
 }

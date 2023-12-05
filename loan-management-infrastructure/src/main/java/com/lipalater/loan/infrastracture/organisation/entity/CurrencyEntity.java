@@ -39,7 +39,7 @@ public class CurrencyEntity extends BaseEntity {
   @NotNull
   @Column(name = "decimal_places", nullable = false)
   private Integer decimalPlaces;
-  
+
   @Column(name = "currency_multiples_of")
   private Integer inMultiplesOf;
 

@@ -40,11 +40,13 @@ public class ProductGroupServiceImpl implements ProductGroupService {
 
   @Override
   public MultiResponse<ProductGroupDTO> list(ProductGroupListQry productGroupListQry) {
-    return MultiResponse.of(productGroupMapper.toDTOList(productGroupQueryExecutor.list(productGroupListQry)));
+    return MultiResponse.of(
+        productGroupMapper.toDTOList(productGroupQueryExecutor.list(productGroupListQry)));
   }
 
   @Override
   public SingleResponse<Result> delete(Long id) {
-    return SingleResponse.of(Result.builder().resourceId(productGroupDeleteCmdExe.execute(id)).build());
+    return SingleResponse.of(
+        Result.builder().resourceId(productGroupDeleteCmdExe.execute(id)).build());
   }
 }

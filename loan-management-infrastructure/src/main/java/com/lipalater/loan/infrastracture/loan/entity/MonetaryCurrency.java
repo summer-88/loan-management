@@ -18,16 +18,16 @@ import org.hibernate.annotations.DynamicUpdate;
 @Embeddable
 public class MonetaryCurrency implements Serializable {
 
-    @Serial
-    private static final long serialVersionUID = 3509832528124681480L;
+  @Serial
+  private static final long serialVersionUID = 3509832528124681480L;
 
-    @Column(name = "currency_code", length = 8, nullable = false)
-    private String code;
+  @Column(name = "currency_code", length = 8, nullable = false)
+  private String code;
 
-    @Column(name = "currency_digits", nullable = false)
-    private int digitsAfterDecimal;
+  @Column(name = "currency_digits", nullable = false)
+  private int digitsAfterDecimal;
 
-    @Column(name = "currency_multiplesof")
-    private Integer inMultiplesOf;
+  @Column(name = "currency_multiplesof")
+  private Integer inMultiplesOf;
 
 }

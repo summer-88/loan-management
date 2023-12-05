@@ -7,6 +7,7 @@ import lombok.Data;
 @Data
 @Builder
 public class OfficeListQry extends PageQuery {
+
   private String name;
 
   private Long parentId;

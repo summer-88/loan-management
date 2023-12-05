@@ -30,7 +30,7 @@ public class CustomerAuditableEntity extends BaseEntity {
   private static final long serialVersionUID = -5538032279844988126L;
 
   @ToString.Exclude
-  @Column(name = "customer_id",unique = true)
+  @Column(name = "customer_id", unique = true)
   private Long customerId;
 
   @Column(name = "closure_reason")

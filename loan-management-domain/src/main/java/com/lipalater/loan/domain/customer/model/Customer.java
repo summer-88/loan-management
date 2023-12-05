@@ -20,7 +20,7 @@ public class Customer extends AuditableModel implements Entity<Customer, Long>, 
   private static final long serialVersionUID = 840250984556918009L;
 
   private Long id;
-  
+
   /**
    * accountNo
    */

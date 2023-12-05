@@ -37,7 +37,8 @@ public class StaffController {
 
   @PutMapping(value = "")
   @Operation(summary = "editStaff")
-  public SingleResponse<Result> editUser(@RequestBody @Validated({Update.class}) StaffSaveCmd staffSaveCmd) {
+  public SingleResponse<Result> editUser(
+      @RequestBody @Validated({Update.class}) StaffSaveCmd staffSaveCmd) {
     return staffService.saveStaff(staffSaveCmd);
   }
 

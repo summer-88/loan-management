@@ -23,20 +23,20 @@ import org.hibernate.annotations.DynamicUpdate;
 @Table(name = "m_product_loan_guarantee_details")
 public class LoanProductGuaranteeDetailsEntity extends BaseEntity {
 
-    @Serial
-    private static final long serialVersionUID = -8507273453321693310L;
+  @Serial
+  private static final long serialVersionUID = -8507273453321693310L;
 
-    @OneToOne
-    @JoinColumn(name = "loan_product_id", nullable = false)
-    private LoanProductEntity loanProduct;
+  @OneToOne
+  @JoinColumn(name = "loan_product_id", nullable = false)
+  private LoanProductEntity loanProduct;
 
-    @Column(name = "mandatory_guarantee", scale = 6, precision = 19, nullable = false)
-    private BigDecimal mandatoryGuarantee;
+  @Column(name = "mandatory_guarantee", scale = 6, precision = 19, nullable = false)
+  private BigDecimal mandatoryGuarantee;
 
-    @Column(name = "minimum_guarantee_from_own_funds", scale = 6, precision = 19)
-    private BigDecimal minimumGuaranteeFromOwnFunds;
+  @Column(name = "minimum_guarantee_from_own_funds", scale = 6, precision = 19)
+  private BigDecimal minimumGuaranteeFromOwnFunds;
 
-    @Column(name = "minimum_guarantee_from_guarantor_funds", scale = 6, precision = 19)
-    private BigDecimal minimumGuaranteeFromGuarantor;
+  @Column(name = "minimum_guarantee_from_guarantor_funds", scale = 6, precision = 19)
+  private BigDecimal minimumGuaranteeFromGuarantor;
 
 }

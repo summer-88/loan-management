@@ -21,26 +21,27 @@ import org.springframework.transaction.annotation.Transactional;
 @Component("userDetailsService")
 public class UserModelDetailsService implements UserDetailsService {
 
- private final UserRepository userRepository;
+  private final UserRepository userRepository;
 
- private final CacheUser cacheUser;
+  private final CacheUser cacheUser;
 
- @Override
- @Transactional
- public UserDetails loadUserByUsername(final String login) throws UsernameNotFoundException {
-  log.debug("Authenticating user '{}'", login);
-  User user;
-  if (new EmailValidator().isValid(login, null)) {
-    cacheUser.evictCacheByEmail(login);
-    user = cacheUser.getUserByEmail(login);
-  }else {
-     if (login.equals("admin")) {
+  @Override
+  @Transactional
+  public UserDetails loadUserByUsername(final String login) throws UsernameNotFoundException {
+    log.debug("Authenticating user '{}'", login);
+    User user;
+    if (new EmailValidator().isValid(login, null)) {
+      cacheUser.evictCacheByEmail(login);
+      user = cacheUser.getUserByEmail(login);
+    } else {
+      if (login.equals("admin")) {
         user = userRepository.findByUserName(login)
-                .orElseThrow(() -> new UsernameNotFoundException("User with username " + login + " was not found in the database"));
-     } else {
+            .orElseThrow(() -> new UsernameNotFoundException(
+                "User with username " + login + " was not found in the database"));
+      } else {
         throw new BizException("Only email can login");
-     }
+      }
+    }
+    return new CustomUser(user);
   }
-  return new CustomUser(user);
- }
 }

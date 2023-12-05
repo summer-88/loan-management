@@ -6,6 +6,7 @@ import com.lipalater.loan.dto.loan.group.ProductGroupListQry;
 import java.util.List;
 
 public interface ProductGroupRepository extends BaseRepository<ProductGroup, Long> {
+
   ProductGroup findByNameIgnoreCase(String name);
 
   List<ProductGroup> findList(ProductGroupListQry productGroupListQry);

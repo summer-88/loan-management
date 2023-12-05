@@ -47,7 +47,8 @@ public class RoleController {
 
   @PutMapping(value = "")
   @Operation(summary = "editRole")
-  public SingleResponse<Result> editRole(@RequestBody @Validated({Update.class}) RoleSaveCmd roleSaveCmd) {
+  public SingleResponse<Result> editRole(
+      @RequestBody @Validated({Update.class}) RoleSaveCmd roleSaveCmd) {
     return roleService.saveRole(roleSaveCmd);
   }
 
