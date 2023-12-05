@@ -4,6 +4,7 @@ import com.lipalater.loan.domain.organisation.handler.StaffQueryHandler;
 import com.lipalater.loan.domain.organisation.model.Staff;
 import com.lipalater.loan.domain.organisation.repository.StaffRepository;
 import com.lipalater.loan.dto.organization.staff.StaffListQry;
+import com.lipalater.loan.dto.organization.staff.StaffOfficeListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -26,7 +27,7 @@ public class StaffQueryHandlerImpl implements StaffQueryHandler {
   }
 
   @Override
-  public List<Staff> findByOfficeId(Long officeId) {
-    return staffRepository.findByOfficeId(officeId);
+  public List<Staff> findByOffice(StaffOfficeListQry staffOfficeListQry) {
+    return staffRepository.findByOffice(staffOfficeListQry);
   }
 }

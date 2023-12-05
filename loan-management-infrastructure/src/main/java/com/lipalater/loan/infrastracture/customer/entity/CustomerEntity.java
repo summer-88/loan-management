@@ -89,12 +89,6 @@ public class CustomerEntity extends AuditableEntity {
   @Column(name = "customer_type")
   private CustomerType customerType;
 
-  @Column(name = "default_savings_product")
-  private Long savingsProductId;
-
-  @Column(name = "default_savings_account")
-  private Long savingsAccountId;
-
   @Enumerated(EnumType.STRING)
   @Column(name = "origin_channel")
   private OriginChannel originChannel;

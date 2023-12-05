@@ -3,6 +3,7 @@ package com.lipalater.loan.app.organisation.executor.query;
 import com.lipalater.loan.domain.organisation.handler.StaffQueryHandler;
 import com.lipalater.loan.domain.organisation.model.Staff;
 import com.lipalater.loan.dto.organization.staff.StaffListQry;
+import com.lipalater.loan.dto.organization.staff.StaffOfficeListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -22,7 +23,7 @@ public class StaffQueryExecutor {
     return staffQueryHandler.findAll(staffListQry);
   }
 
-  public List<Staff> findByOfficeId(Long officeId) {
-    return staffQueryHandler.findByOfficeId(officeId);
+  public List<Staff> findByOffice(StaffOfficeListQry staffOfficeListQry) {
+    return staffQueryHandler.findByOffice(staffOfficeListQry);
   }
 }

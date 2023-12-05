@@ -5,6 +5,7 @@ import com.lipalater.loan.domain.organisation.model.Staff;
 import com.lipalater.loan.domain.organisation.repository.StaffRepository;
 import com.lipalater.loan.domain.shared.BaseEnum;
 import com.lipalater.loan.dto.organization.staff.StaffListQry;
+import com.lipalater.loan.dto.organization.staff.StaffOfficeListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastracture.organisation.entity.StaffEntity;
 import com.lipalater.loan.infrastracture.organisation.mapper.StaffMapper;
@@ -64,8 +65,11 @@ public class StaffRepositoryImpl implements StaffRepository {
   }
 
   @Override
-  public List<Staff> findByOfficeId(Long officeId) {
-    return staffMapper.toDomainList(staffJpaRepository.findByOfficeId(officeId));
+  public List<Staff> findByOffice(StaffOfficeListQry staffOfficeListQry) {
+    if (staffOfficeListQry.getIsLoanOfficer() != null) {
+      return staffMapper.toDomainList(staffJpaRepository.findByOfficeIdAndIsLoanOfficer(staffOfficeListQry.getOfficeId(), staffOfficeListQry.getIsLoanOfficer()));
+    }
+    return staffMapper.toDomainList(staffJpaRepository.findByOfficeId(staffOfficeListQry.getOfficeId()));
   }
 
   private Specification<StaffEntity> getConditionSpecification(StaffListQry staffListQry) {

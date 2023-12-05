@@ -7,6 +7,7 @@ import com.lipalater.loan.domain.organisation.model.Staff;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.staff.StaffDTO;
 import com.lipalater.loan.dto.organization.staff.StaffListQry;
+import com.lipalater.loan.dto.organization.staff.StaffOfficeListQry;
 import com.lipalater.loan.dto.organization.staff.StaffSaveCmd;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
@@ -45,7 +46,7 @@ public class StaffServiceImpl implements StaffService {
   }
 
   @Override
-  public MultiResponse<StaffDTO> getOfficeStaffList(Long officeId) {
-    return MultiResponse.of(staffMapper.toDTOList(staffQueryExecutor.findByOfficeId(officeId)));
+  public MultiResponse<StaffDTO> getOfficeStaffList(StaffOfficeListQry staffOfficeListQry) {
+    return MultiResponse.of(staffMapper.toDTOList(staffQueryExecutor.findByOffice(staffOfficeListQry)));
   }
 }

@@ -13,4 +13,6 @@ public interface StaffJpaRepository extends JpaRepository<StaffEntity, Long>,
       Long officeId, String firstName, String lastName);
 
   List<StaffEntity> findByOfficeId(Long officeId);
+
+  List<StaffEntity> findByOfficeIdAndIsLoanOfficer(Long officeId, Boolean isLoanOfficer);
 }
