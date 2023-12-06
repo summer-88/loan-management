@@ -13,12 +13,14 @@ import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
 @Setter
 @Getter
+@Builder
 @EqualsAndHashCode(callSuper = true)
 public class LoanChargeProduct extends AuditableModel implements Entity<LoanChargeProduct, Long>,
     Serializable {
@@ -50,13 +52,13 @@ public class LoanChargeProduct extends AuditableModel implements Entity<LoanChar
   private ChargePaymentMode chargePaymentMode;
 
   @NotNull
-  private Boolean active;
+  private boolean active;
 
   @NotNull
-  private Boolean penalty;
+  private boolean penalty;
 
   @NotNull
-  private Boolean allowedOverride;
+  private boolean allowedOverride;
 
   public LoanChargeProduct() {
   }
@@ -64,7 +66,7 @@ public class LoanChargeProduct extends AuditableModel implements Entity<LoanChar
   private LoanChargeProduct(String name, BigDecimal amount, String currencyCode,
       ChargeAppliesTo chargeAppliesTo, ChargeTimeType chargeTimeType,
       ChargeCalculationType chargeCalculationType, ChargePaymentMode chargePaymentMode,
-      Boolean active, Boolean penalty, Boolean allowedOverride) {
+      boolean active, boolean penalty, boolean allowedOverride) {
     this.name = name;
     this.amount = amount;
     this.currencyCode = currencyCode;
@@ -101,4 +103,5 @@ public class LoanChargeProduct extends AuditableModel implements Entity<LoanChar
   public Long id() {
     return getId();
   }
+
 }

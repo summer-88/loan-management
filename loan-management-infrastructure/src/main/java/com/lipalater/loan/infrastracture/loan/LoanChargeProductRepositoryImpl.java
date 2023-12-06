@@ -16,7 +16,7 @@ import org.springframework.util.StringUtils;
 
 @RequiredArgsConstructor
 @Repository
-public class ChargeLoanProductRepositoryImpl implements LoanChargeProductRepository {
+public class LoanChargeProductRepositoryImpl implements LoanChargeProductRepository {
 
   private final LoanChargeProductJpaRepository loanChargeProductJpaRepository;
 

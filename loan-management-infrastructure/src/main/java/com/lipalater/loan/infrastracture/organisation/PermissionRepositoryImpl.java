@@ -1,6 +1,5 @@
 package com.lipalater.loan.infrastracture.organisation;
 
-import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.organisation.model.Permission;
 import com.lipalater.loan.domain.organisation.repository.PermissionRepository;
 import com.lipalater.loan.infrastracture.organisation.mapper.PermissionMapper;
@@ -25,7 +24,7 @@ public class PermissionRepositoryImpl implements PermissionRepository {
 
   @Override
   public Permission save(Permission permission) {
-    throw new BizException("not support");
+    throw new UnsupportedOperationException();
   }
 
   @Override
@@ -35,6 +34,6 @@ public class PermissionRepositoryImpl implements PermissionRepository {
 
   @Override
   public Long delete(Long id) {
-    throw new BizException("not support");
+    throw new UnsupportedOperationException();
   }
 }

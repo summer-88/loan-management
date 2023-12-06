@@ -4,12 +4,14 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.util.Collections;
 import java.util.List;
+import lombok.Setter;
 
 /**
  * Response with batch record to return, usually use in conditional query
  * <p/>
  * Created by Tony on 2023/10/18.
  */
+@Setter
 public class MultiResponse<T extends Serializable> extends Response {
 
   @Serial
@@ -38,10 +40,6 @@ public class MultiResponse<T extends Serializable> extends Response {
       return Collections.emptyList();
     }
     return data;
-  }
-
-  public void setData(List<T> data) {
-    this.data = data;
   }
 
   public boolean isEmpty() {
