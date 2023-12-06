@@ -12,6 +12,7 @@ import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -25,10 +26,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@RequestMapping(value = "/user")
-@RequiredArgsConstructor
+@Tag(name = "Users", description = "Users are used to model staff members. At present the key role of significance is whether this staff member is a loan officer or not.")
 @RestController
+@RequiredArgsConstructor
 @ApiVersion("1")
+@RequestMapping(value = "/user")
 public class UserController {
 
   private final UserService userService;

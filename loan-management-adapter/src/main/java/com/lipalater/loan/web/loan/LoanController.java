@@ -1,14 +1,108 @@
 package com.lipalater.loan.web.loan;
 
 import com.lipalater.loan.api.version.ApiVersion;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@RequestMapping(value = "/loans")
-@RequiredArgsConstructor
+
+@Tag(name = "Loans", description = """
+    The API concept of loans models the loan application process and the loan contract/monitoring process.
+    Field Descriptions
+    accountNo
+    The account no. associated with this loan. Is auto generated if not provided at loan application creation time.
+    externalId
+    A place to put an external reference for this loan e.g. The ID another system uses.
+    If provided, it must be unique.
+    fundId
+    Optional: For associating a loan with a given fund.
+    loanOfficerId
+    Optional: For associating a loan with a given staff member who is a loan officer.
+    loanPurposeId
+    Optional: For marking a loan with a given loan purpose option. Loan purposes are configurable and can be setup by system admin through code/code values screens.
+    principal
+    The loan amount to be disbursed to through loan.
+    loanTermFrequency
+    The length of loan term
+    Used like: loanTermFrequency loanTermFrequencyType
+    e.g. 12 Months
+    loanTermFrequencyType
+    The loan term period to use. Used like: loanTermFrequency loanTermFrequencyType
+    e.g. 12 Months Example Values: 0=Days, 1=Weeks, 2=Months, 3=Years
+    numberOfRepayments
+    Number of installments to repay.
+    Used like: numberOfRepayments Every repaymentEvery repaymentFrequencyType
+    e.g. 10 (repayments) Every 12 Weeks
+    repaymentEvery
+    Used like: numberOfRepayments Every repaymentEvery repaymentFrequencyType
+    e.g. 10 (repayments) Every 12 Weeks
+    repaymentFrequencyType
+    Used like: numberOfRepayments Every repaymentEvery repaymentFrequencyType
+    e.g. 10 (repayments) Every 12 Weeks
+    Example Values: 0=Days, 1=Weeks, 2=Months
+    interestRatePerPeriod
+    Interest Rate.
+    Used like: interestRatePerPeriod % interestRateFrequencyType - interestType
+    e.g. 12.0000% Per year - Declining Balance
+    interestRateFrequencyType
+    Used like: interestRatePerPeriod% interestRateFrequencyType - interestType
+    e.g. 12.0000% Per year - Declining Balance
+    Example Values: 2=Per month, 3=Per year
+    graceOnPrincipalPayment
+    Optional: Integer - represents the number of repayment periods that grace should apply to the principal component of a repayment period.
+    graceOnInterestPayment
+    Optional: Integer - represents the number of repayment periods that grace should apply to the interest component of a repayment period. Interest is still calculated but offset to later repayment periods.
+    graceOnInterestCharged
+    Optional: Integer - represents the number of repayment periods that should be interest-free.
+    graceOnArrearsAgeing
+    Optional: Integer - Used in Arrears calculation to only take into account loans that are more than graceOnArrearsAgeing days overdue.
+    interestChargedFromDate
+    Optional: Date - The date from with interest is to start being charged.
+    expectedDisbursementDate
+    The proposed disbursement date of the loan so a proposed repayment schedule can be provided.
+    submittedOnDate
+    The date the loan application was submitted by applicant.
+    linkAccountId
+    The Savings Account id for linking with loan account for payments.
+    amortizationType
+    Example Values: 0=Equal principle payments, 1=Equal installments
+    interestType
+    Used like: interestRatePerPeriod% interestRateFrequencyType - interestType
+    e.g. 12.0000% Per year - Declining Balance
+    Example Values: 0=Declining Balance, 1=Flat
+    interestCalculationPeriodType
+    Example Values: 0=Daily, 1=Same as repayment period
+    allowPartialPeriodInterestCalculation
+    This value will be supported along with interestCalculationPeriodType as Same as repayment period to calculate interest for partial periods. Example: Interest charged from is 5th of April , Principal is 10000 and interest is 1% per month then the interest will be (10000 * 1%)* (25/30) , it calculates for the month first then calculates exact periods between start date and end date(can be a decimal)
+    inArrearsTolerance
+    The amount that can be 'waived' at end of all loan payments because it is too small to worry about.
+    This is also the tolerance amount assessed when determining if a loan is in arrears.
+    transactionProcessingStrategyCode
+    An enumeration that indicates the type of transaction processing strategy to be used. This relates to functionality that is also known as Payment Application Logic.
+    A number of out of the box approaches exist, some are custom to specific MFIs, some are more general and indicate the order in which payments are processed.
+    Refer to the Payment Application Logic / Transaction Processing Strategy section in the appendix for more detailed overview of each available payment application logic provided out of the box.
+    List of current approaches:
+    4 = RBI (India)
+    5 = Principal Interest Penalties Fees Order
+    6 = Interest Principal Penalties Fees Order
+    7 = Early Payment Strategy
+    loanType
+    To represent different type of loans.
+    At present there are three type of loans are supported.
+    Available loan types:
+    individual: Loan given to individual member
+    group: Loan given to group as a whole
+    jlg: Joint liability group loan given to members in a group on individual basis. JLG loan can be given to one or more members in a group.
+    recalculationRestFrequencyDate
+    Specifies rest frequency start date for interest recalculation. This date must be before or equal to disbursement date
+    recalculationCompoundingFrequencyDate
+    Specifies compounding frequency start date for interest recalculation. This date must be equal to disbursement date
+    """)
 @RestController
+@RequiredArgsConstructor
 @ApiVersion("1")
+@RequestMapping(value = "/loans")
 public class LoanController {
 //  public SingleResponse calculateLoanSchedule(@RequestBody LoanSaveCmd loanSaveCmd) {
 //    return null;

@@ -2,6 +2,7 @@ package com.lipalater.loan.web;
 
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.domain.common.cache.CacheUser;
+import com.lipalater.loan.domain.organisation.model.Permission;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastracture.organisation.mapper.UserMapper;
@@ -10,8 +11,9 @@ import com.lipalater.loan.security.jwt.TokenProvider;
 import com.lipalater.loan.security.rest.dto.LoginDto;
 import com.lipalater.loan.vo.LoginVo;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
-import jakarta.annotation.Resource;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.stream.Collectors;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -31,24 +33,18 @@ import org.springframework.web.bind.annotation.RestController;
 /**
  * Controller to authenticate users.
  */
+@Tag(name = "Authentication", description = "Authentication is the process of verifying the identity of a user. This is done by providing a username and password. If the username and password are correct, the user is authenticated and a token is returned. This token is then used to access the system.")
 @RestController
+@RequiredArgsConstructor
 public class AuthenticationRestController {
 
   private final TokenProvider tokenProvider;
 
   private final AuthenticationManagerBuilder authenticationManagerBuilder;
 
-  @Resource
-  private CacheUser cacheUser;
+  private final CacheUser cacheUser;
 
-  @Resource
-  private UserMapper userMapper;
-
-  public AuthenticationRestController(TokenProvider tokenProvider,
-      AuthenticationManagerBuilder authenticationManagerBuilder) {
-    this.tokenProvider = tokenProvider;
-    this.authenticationManagerBuilder = authenticationManagerBuilder;
-  }
+  private final UserMapper userMapper;
 
   @ApiVersion("1")
   @ApiResponse(responseCode = "200", description = "OK")
@@ -90,7 +86,7 @@ public class AuthenticationRestController {
     User user = cacheUser.getUserByEmail(loginDto.getUsername());
     String permissionCodes = user.getRoles().stream()
         .flatMap(role -> role.getPermissions().stream())
-        .map(p -> p.getCode()).distinct()
+        .map(Permission::getCode).distinct()
         .collect(Collectors.joining(","));
 
     return new ResponseEntity<>(

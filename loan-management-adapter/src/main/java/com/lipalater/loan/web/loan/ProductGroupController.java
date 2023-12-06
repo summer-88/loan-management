@@ -10,6 +10,7 @@ import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -21,10 +22,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-@RequestMapping(value = "/productgroup")
-@RequiredArgsConstructor
+@Tag(name = "Product Groups", description = "Product Groups are used to group products together. Product Groups are then assigned to products.")
 @RestController
+@RequiredArgsConstructor
 @ApiVersion("1")
+@RequestMapping(value = "/productgroup")
 public class ProductGroupController {
 
   private final ProductGroupService productGroupService;
