@@ -1,5 +1,6 @@
 package com.lipalater.loan.dto.shared;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Collections;
@@ -42,10 +43,12 @@ public class MultiResponse<T extends Serializable> extends Response {
     return data;
   }
 
+  @Schema(hidden = true)
   public boolean isEmpty() {
     return data == null || data.isEmpty();
   }
 
+  @Schema(hidden = true)
   public boolean isNotEmpty() {
     return !isEmpty();
   }
