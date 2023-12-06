@@ -65,7 +65,7 @@
               </exclusion>
             </exclusions>
             <groupId>com.mysql</groupId>
-            <version>8.0.33</version>
+            <version>8.2.0</version>
           </dependency>
         </dependencies>
         <groupId>org.liquibase</groupId>
