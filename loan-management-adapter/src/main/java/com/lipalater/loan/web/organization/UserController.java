@@ -59,7 +59,7 @@ public class UserController {
 
   @GetMapping(value = "/{id}")
   @Operation(summary = "getUserDetail")
-  public SingleResponse<UserDetailDTO> getUserDetail(@PathVariable Long id) {
+  public SingleResponse<UserDetailDTO> getUserDetail(@PathVariable("id") Long id) {
     return userService.findUserById(id);
   }
 
