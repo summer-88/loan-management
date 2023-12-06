@@ -11,6 +11,7 @@ import com.lipalater.loan.domain.shared.Entity;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.List;
 import lombok.Data;
 
 @Data
@@ -101,6 +102,8 @@ public class Customer extends AuditableModel implements Entity<Customer, Long>, 
    * activationDate
    */
   private LocalDate activationDate;
+
+  private List<CustomerIdentification> identifiers;
 
   @Override
   public Long id() {

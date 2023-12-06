@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.data;
+package com.lipalater.loan.dto.customer.info;
 
 import com.lipalater.loan.dto.shared.DTO;
 import java.time.LocalDate;

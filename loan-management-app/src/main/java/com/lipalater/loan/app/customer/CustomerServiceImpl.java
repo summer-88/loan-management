@@ -1,17 +1,21 @@
 package com.lipalater.loan.app.customer;
 
 
-import com.lipalater.loan.api.CustomerService;
+import cn.hutool.core.text.CharSequenceUtil;
+import com.lipalater.loan.api.customer.CustomerService;
 import com.lipalater.loan.app.customer.executor.CustomerSaveCmdExe;
 import com.lipalater.loan.app.customer.executor.query.CustomerQueryExecutor;
 import com.lipalater.loan.domain.customer.model.Customer;
+import com.lipalater.loan.dto.customer.info.CustomerDTO;
+import com.lipalater.loan.dto.customer.info.CustomerDetailDTO;
 import com.lipalater.loan.dto.customer.info.CustomerListQry;
 import com.lipalater.loan.dto.customer.info.CustomerSaveCmd;
-import com.lipalater.loan.dto.data.CustomerDTO;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastracture.customer.mapper.CustomerMapper;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -31,8 +35,13 @@ public class CustomerServiceImpl implements CustomerService {
   }
 
   @Override
-  public SingleResponse<CustomerDTO> findById(Long id) {
-    return SingleResponse.of(customerMapper.toDTO(customerQueryExecutor.execute(id)));
+  public SingleResponse<CustomerDetailDTO> findById(Long id) {
+    CustomerDetailDTO customerDetailDTO = customerMapper.toDetail(customerQueryExecutor.execute(id));
+    customerDetailDTO.getIdentifiers().forEach(i -> {
+      i.setIdentifierType(Arrays.asList(i.getIdentifierType().toLowerCase().split("_")).stream()
+          .map(CharSequenceUtil::upperFirst).collect(Collectors.joining(" ")));
+    });
+    return SingleResponse.of(customerDetailDTO);
   }
 
   @Override

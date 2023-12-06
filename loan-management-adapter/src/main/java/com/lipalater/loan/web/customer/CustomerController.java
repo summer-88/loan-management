@@ -1,11 +1,12 @@
 package com.lipalater.loan.web.customer;
 
 
-import com.lipalater.loan.api.CustomerService;
+import com.lipalater.loan.api.customer.CustomerService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.customer.info.CustomerAddCmd;
+import com.lipalater.loan.dto.customer.info.CustomerDTO;
+import com.lipalater.loan.dto.customer.info.CustomerDetailDTO;
 import com.lipalater.loan.dto.customer.info.CustomerListQry;
-import com.lipalater.loan.dto.data.CustomerDTO;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.Response;
 import com.lipalater.loan.dto.shared.SingleResponse;
@@ -44,7 +45,7 @@ public class CustomerController {
 
   @GetMapping(value = "/{id}")
   @Operation(summary = "getCustomerDetail")
-  public SingleResponse<CustomerDTO> getCustomerDetail(@PathVariable("id") Long id) {
+  public SingleResponse<CustomerDetailDTO> getCustomerDetail(@PathVariable("id") Long id) {
     return customerService.findById(id);
   }
 }

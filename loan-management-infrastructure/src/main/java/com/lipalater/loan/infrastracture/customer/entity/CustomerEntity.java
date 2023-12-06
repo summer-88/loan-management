@@ -106,5 +106,5 @@ public class CustomerEntity extends AuditableEntity {
   private LocalDate activationDate;
 
   @OneToMany(mappedBy = "customer")
-  private List<CustomerIdentificationEntity> identifications;
+  private List<CustomerIdentificationEntity> identifiers;
 }

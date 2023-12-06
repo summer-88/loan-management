@@ -1,6 +1,6 @@
 package com.lipalater.loan.test;
 
-import com.lipalater.loan.api.CustomerService;
+import com.lipalater.loan.api.customer.CustomerService;
 import java.security.NoSuchAlgorithmException;
 import java.util.Base64;
 import javax.crypto.KeyGenerator;
