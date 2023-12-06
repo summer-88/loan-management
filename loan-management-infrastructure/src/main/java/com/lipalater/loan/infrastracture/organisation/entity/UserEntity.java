@@ -2,6 +2,7 @@ package com.lipalater.loan.infrastracture.organisation.entity;
 
 import com.lipalater.loan.domain.organisation.enums.UserStatus;
 import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -74,7 +75,7 @@ public class UserEntity extends AuditableEntity {
   @ToString.Exclude
   private StaffEntity staff;
 
-  @ManyToMany
+  @ManyToMany(cascade = { CascadeType.MERGE })
   @JoinTable(
       name = "org_user_role",
       joinColumns = @JoinColumn(name = "user_id"),
