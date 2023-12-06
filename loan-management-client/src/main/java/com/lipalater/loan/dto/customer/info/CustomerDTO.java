@@ -7,6 +7,7 @@ import lombok.Data;
 
 @Data
 public class CustomerDTO extends DTO {
+
   /**
    * id
    */

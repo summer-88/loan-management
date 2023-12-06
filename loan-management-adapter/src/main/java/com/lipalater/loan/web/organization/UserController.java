@@ -50,7 +50,8 @@ public class UserController {
 
   @PutMapping(value = "")
   @Operation(summary = "editUser")
-  public SingleResponse<Result> editUser(@RequestBody @Validated({Update.class}) UserSaveCmd userSaveCmd) {
+  public SingleResponse<Result> editUser(
+      @RequestBody @Validated({Update.class}) UserSaveCmd userSaveCmd) {
     if (CharSequenceUtil.isNotBlank(userSaveCmd.getPassword())) {
       BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
       userSaveCmd.setPassword(encoder.encode(userSaveCmd.getPassword()));

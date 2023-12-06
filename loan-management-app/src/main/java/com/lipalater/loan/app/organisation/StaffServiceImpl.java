@@ -47,6 +47,7 @@ public class StaffServiceImpl implements StaffService {
 
   @Override
   public MultiResponse<StaffDTO> getOfficeStaffList(StaffOfficeListQry staffOfficeListQry) {
-    return MultiResponse.of(staffMapper.toDTOList(staffQueryExecutor.findByOffice(staffOfficeListQry)));
+    return MultiResponse.of(
+        staffMapper.toDTOList(staffQueryExecutor.findByOffice(staffOfficeListQry)));
   }
 }

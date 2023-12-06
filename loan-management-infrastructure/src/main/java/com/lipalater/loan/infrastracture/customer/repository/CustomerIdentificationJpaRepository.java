@@ -10,6 +10,7 @@ public interface CustomerIdentificationJpaRepository extends
   CustomerIdentificationEntity findByCustomerIdAndIdentifierType(Long customerId,
       IdentifierType identifierType);
 
-  CustomerIdentificationEntity findByIdentifierTypeAndDocumentKeyIgnoreCase(IdentifierType identifierType,
+  CustomerIdentificationEntity findByIdentifierTypeAndDocumentKeyIgnoreCase(
+      IdentifierType identifierType,
       String documentKey);
 }

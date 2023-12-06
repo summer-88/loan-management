@@ -12,28 +12,31 @@ public abstract class CommandExecutor<C extends Command, R extends Serializable>
     SingleResponse<R> execute;
     try {
       execute = handler(cmd);
-      if(execute.isSuccess()) {
+      if (execute.isSuccess()) {
         pushSuccessEvent(cmd);
       } else {
         pushFailedEvent(cmd);
       }
       return execute;
-    }catch (Exception e) {
+    } catch (Exception e) {
       pushErrorEvent(cmd);
       throw e;
     }
   }
 
-  protected abstract SingleResponse<R> handler(C cmd);
+  public abstract SingleResponse<R> handler(C cmd);
 
   public abstract ActionName getActionName();
 
   public abstract EntityName getEntityName();
 
-  protected void pushErrorEvent(C cmd){}
+  protected void pushErrorEvent(C cmd) {
+  }
 
-  protected void pushSuccessEvent(C cmd){}
+  protected void pushSuccessEvent(C cmd) {
+  }
 
-  protected void pushFailedEvent(C cmd){}
+  protected void pushFailedEvent(C cmd) {
+  }
 
 }

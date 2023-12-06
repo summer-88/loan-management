@@ -21,7 +21,9 @@ public class CustomerIdentificationServiceImpl implements CustomerIdentification
   public SingleResponse<Result> saveIdentification(
       CustomerIdentificationSaveCmd customerIdentificationSaveCmd) {
     return SingleResponse.of(
-        Result.builder().resourceId(customerIdentificationSaveCmdExe.execute(customerIdentificationSaveCmd).getId()).build());
+        Result.builder().resourceId(
+                customerIdentificationSaveCmdExe.execute(customerIdentificationSaveCmd).getId())
+            .build());
   }
 
   @Override

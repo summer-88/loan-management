@@ -12,12 +12,14 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 @Component
 public class CustomerSaveCmdExe {
+
   private final CustomerRepository customerRepository;
 
   private final CustomerMapper customerMapper;
 
   public Customer execute(CustomerSaveCmd customerSaveCmd) {
-    Customer customerByPhoneNumber = customerRepository.findByPhoneNumber(customerSaveCmd.getPhoneNumber());
+    Customer customerByPhoneNumber = customerRepository.findByPhoneNumber(
+        customerSaveCmd.getPhoneNumber());
     Assert.isTrue(customerByPhoneNumber == null, "Customer phone number already exists");
 
     Customer customerByEmail = customerRepository.findByEmail(customerSaveCmd.getEmail());

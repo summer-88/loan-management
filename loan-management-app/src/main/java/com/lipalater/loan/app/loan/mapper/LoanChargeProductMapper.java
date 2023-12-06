@@ -7,5 +7,6 @@ import org.mapstruct.Mapper;
 
 @Mapper(config = MapstructMapperConfig.class)
 public interface LoanChargeProductMapper {
+
   LoanChargeProductCreateCommand postRequestToCommand(PostChargesRequest postChargesRequest);
 }

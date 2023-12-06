@@ -1,9 +1,13 @@
 package com.lipalater.loan.web.loan;
 
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
 import com.lipalater.loan.api.loan.LoanChargeProductService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.loan.product.LoanChargeProductDto;
 import com.lipalater.loan.dto.loan.product.PostChargesRequest;
+import com.lipalater.loan.dto.loan.product.PutChargesRequest;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -12,7 +16,10 @@ import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -29,12 +36,38 @@ public class LoanChargeProductController {
 
   private final LoanChargeProductService loanChargeProductService;
 
+  @Operation(summary = "Retrieve a Charge", description = """
+      Returns the details of a defined Charge.
+      Example Requests:
+      charges/1""")
+  @ApiResponse(responseCode = "200", description = "OK")
+  @GetMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE)
+  public SingleResponse<LoanChargeProductDto> retrieveCharge(@PathVariable("id") Long id) {
+    return loanChargeProductService.retrieveCharge(id);
+  }
+
   @Operation(summary = "Create/Define a Charge", description = "Define a new charge that can later be associated with loans and savings through their respective product definitions or directly on each account instance.")
   @RequestBody(required = true, content = @Content(schema = @Schema(implementation = PostChargesRequest.class)))
   @ApiResponse(responseCode = "200", description = "OK")
-  @PostMapping
-  public SingleResponse<Result> create(PostChargesRequest postChargesRequest) {
-    return loanChargeProductService.create(postChargesRequest);
+  @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  public SingleResponse<Result> createCharge(PostChargesRequest postChargesRequest) {
+    return loanChargeProductService.createCharge(postChargesRequest);
+  }
+
+  @Operation(summary = "Update a Charge", description = "Updates the details of a Charge.")
+  @RequestBody(required = true, content = @Content(schema = @Schema(implementation = PutChargesRequest.class)))
+  @ApiResponse(responseCode = "200", description = "OK")
+  @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  public SingleResponse<Result> updateCharge(@PathVariable("id") Long id,
+      PutChargesRequest putChargesRequest) {
+    return loanChargeProductService.updateCharge(id, putChargesRequest);
+  }
+
+  @Operation(summary = "Delete a Charge", description = "Deletes a Charge.")
+  @ApiResponse(responseCode = "200", description = "OK")
+  @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE)
+  public SingleResponse<Result> deleteCharge(@PathVariable("id") Long id) {
+    return loanChargeProductService.deleteCharge(id);
   }
 
 }

@@ -67,9 +67,12 @@ public class StaffRepositoryImpl implements StaffRepository {
   @Override
   public List<Staff> findByOffice(StaffOfficeListQry staffOfficeListQry) {
     if (staffOfficeListQry.getIsLoanOfficer() != null) {
-      return staffMapper.toDomainList(staffJpaRepository.findByOfficeIdAndIsLoanOfficer(staffOfficeListQry.getOfficeId(), staffOfficeListQry.getIsLoanOfficer()));
+      return staffMapper.toDomainList(
+          staffJpaRepository.findByOfficeIdAndIsLoanOfficer(staffOfficeListQry.getOfficeId(),
+              staffOfficeListQry.getIsLoanOfficer()));
     }
-    return staffMapper.toDomainList(staffJpaRepository.findByOfficeId(staffOfficeListQry.getOfficeId()));
+    return staffMapper.toDomainList(
+        staffJpaRepository.findByOfficeId(staffOfficeListQry.getOfficeId()));
   }
 
   private Specification<StaffEntity> getConditionSpecification(StaffListQry staffListQry) {

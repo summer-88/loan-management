@@ -6,5 +6,6 @@ import lombok.Data;
 
 @Data
 public class CustomerDetailDTO extends CustomerDTO {
+
   private List<CustomerIdentificationDTO> identifiers;
 }

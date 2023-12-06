@@ -13,7 +13,6 @@ import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
-import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -62,7 +61,6 @@ public class LoanChargeProduct extends AuditableModel implements Entity<LoanChar
   public LoanChargeProduct() {
   }
 
-  @Builder
   private LoanChargeProduct(String name, BigDecimal amount, String currencyCode,
       ChargeAppliesTo chargeAppliesTo, ChargeTimeType chargeTimeType,
       ChargeCalculationType chargeCalculationType, ChargePaymentMode chargePaymentMode,
@@ -77,7 +75,7 @@ public class LoanChargeProduct extends AuditableModel implements Entity<LoanChar
     this.active = active;
     this.penalty = penalty;
     this.allowedOverride = allowedOverride;
-    if(isLoanCharge()){
+    if (isLoanCharge()) {
       if (penalty && chargeTimeType.isTimeOfDisbursement()) {
         throw new BizException("error.msg.charge.due.at.disbursement.cannot.be.penalty");
       }
@@ -89,6 +87,15 @@ public class LoanChargeProduct extends AuditableModel implements Entity<LoanChar
       }
     }
 
+  }
+
+  public static LoanChargeProduct loanChargeProduct(
+      String name, BigDecimal amount, String currencyCode,
+      ChargeAppliesTo chargeAppliesTo, ChargeTimeType chargeTimeType,
+      ChargeCalculationType chargeCalculationType, ChargePaymentMode chargePaymentMode,
+      boolean active, boolean penalty, boolean allowedOverride) {
+    return new LoanChargeProduct(name, amount, currencyCode, chargeAppliesTo, chargeTimeType,
+        chargeCalculationType, chargePaymentMode, active, penalty, allowedOverride);
   }
 
   public boolean isLoanCharge() {

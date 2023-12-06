@@ -1,11 +1,11 @@
 package com.lipalater.loan.domain.loan.model;
 
 import com.lipalater.loan.domain.common.model.AuditableModel;
-import com.lipalater.loan.dto.loan.product.enums.ChargeAppliesTo;
 import com.lipalater.loan.domain.loan.enums.ChargeOption;
-import com.lipalater.loan.dto.loan.product.enums.ChargePaymentMode;
 import com.lipalater.loan.domain.loan.enums.ChargeType;
 import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.dto.loan.product.enums.ChargeAppliesTo;
+import com.lipalater.loan.dto.loan.product.enums.ChargePaymentMode;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;

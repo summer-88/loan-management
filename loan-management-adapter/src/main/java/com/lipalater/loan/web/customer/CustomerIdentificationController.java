@@ -27,7 +27,8 @@ public class CustomerIdentificationController {
 
   @PostMapping(value = "")
   @Operation(summary = "addIdentification")
-  public SingleResponse<Result> addIdentification(@RequestBody @Validated CustomerIdentificationSaveCmd customerIdentificationSaveCmd) {
+  public SingleResponse<Result> addIdentification(
+      @RequestBody @Validated CustomerIdentificationSaveCmd customerIdentificationSaveCmd) {
     return customerIdentificationService.saveIdentification(customerIdentificationSaveCmd);
   }
 

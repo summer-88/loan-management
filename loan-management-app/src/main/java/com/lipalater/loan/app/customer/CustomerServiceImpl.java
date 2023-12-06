@@ -36,7 +36,8 @@ public class CustomerServiceImpl implements CustomerService {
 
   @Override
   public SingleResponse<CustomerDetailDTO> findById(Long id) {
-    CustomerDetailDTO customerDetailDTO = customerMapper.toDetail(customerQueryExecutor.execute(id));
+    CustomerDetailDTO customerDetailDTO = customerMapper.toDetail(
+        customerQueryExecutor.execute(id));
     customerDetailDTO.getIdentifiers().forEach(i -> {
       i.setIdentifierType(Arrays.asList(i.getIdentifierType().toLowerCase().split("_")).stream()
           .map(CharSequenceUtil::upperFirst).collect(Collectors.joining(" ")));

@@ -24,12 +24,12 @@ public enum ChargeTimeType {
   SHARE_REDEEM(15, "chargeTimeType.shareRedeem"),
 
   SAVINGS_NO_ACTIVITY_FEE(16, "chargeTimeType.savingsNoActivityFee"),
-  DISBURSEMENT_PAID_WITH_REPAYMENT(17,"chargeTimeType.disbursementPaidWithRepayment"),
-  LOAN_RESCHEDULING_FEE(18,"chargeTimeType.loanReschedulingFee"),
-  OVERDUE_ON_MATURITY(19,"chargeTimeType.overdueOnMaturity"),
-  LAST_INSTALLMENT_FEE(20,"chargeTimeType.lastInstallmentFee"),
-  QUARTERLY_FEE(21,"chargeTimeType.quarterlyFee"),
-  DISBURSEMENT_ADDED_TO_PRINCIPAL(22,"chargeTimeType.disbursementAddedToPrincipal"),
+  DISBURSEMENT_PAID_WITH_REPAYMENT(17, "chargeTimeType.disbursementPaidWithRepayment"),
+  LOAN_RESCHEDULING_FEE(18, "chargeTimeType.loanReschedulingFee"),
+  OVERDUE_ON_MATURITY(19, "chargeTimeType.overdueOnMaturity"),
+  LAST_INSTALLMENT_FEE(20, "chargeTimeType.lastInstallmentFee"),
+  QUARTERLY_FEE(21, "chargeTimeType.quarterlyFee"),
+  DISBURSEMENT_ADDED_TO_PRINCIPAL(22, "chargeTimeType.disbursementAddedToPrincipal"),
   ;
 
   private final Integer value;
@@ -40,35 +40,37 @@ public enum ChargeTimeType {
     this.code = code;
   }
 
-  public boolean isTimeOfDisbursement() {
-    return DISBURSEMENT.equals(this);
-  }
-
   public static Object[] validLoanValues() {
-    return new Integer[] { ChargeTimeType.DISBURSEMENT.getValue(), ChargeTimeType.SPECIFIED_DUE_DATE.getValue(),
+    return new Integer[]{ChargeTimeType.DISBURSEMENT.getValue(),
+        ChargeTimeType.SPECIFIED_DUE_DATE.getValue(),
         ChargeTimeType.INSTALMENT_FEE.getValue(), ChargeTimeType.OVERDUE_INSTALLMENT.getValue(),
-        ChargeTimeType.TRANCHE_DISBURSEMENT.getValue() };
+        ChargeTimeType.TRANCHE_DISBURSEMENT.getValue()};
   }
 
   public static Object[] validLoanChargeValues() {
-    return new Integer[] { ChargeTimeType.DISBURSEMENT.getValue(), ChargeTimeType.SPECIFIED_DUE_DATE.getValue(),
-        ChargeTimeType.INSTALMENT_FEE.getValue() };
+    return new Integer[]{ChargeTimeType.DISBURSEMENT.getValue(),
+        ChargeTimeType.SPECIFIED_DUE_DATE.getValue(),
+        ChargeTimeType.INSTALMENT_FEE.getValue()};
   }
 
   public static Object[] validSavingsValues() {
-    return new Integer[] { ChargeTimeType.SPECIFIED_DUE_DATE.getValue(), ChargeTimeType.SAVINGS_ACTIVATION.getValue(),
-        ChargeTimeType.SAVINGS_CLOSURE.getValue(), ChargeTimeType.WITHDRAWAL_FEE.getValue(), ChargeTimeType.ANNUAL_FEE.getValue(),
-        ChargeTimeType.MONTHLY_FEE.getValue(), ChargeTimeType.OVERDRAFT_FEE.getValue(), ChargeTimeType.WEEKLY_FEE.getValue(),
-        ChargeTimeType.SAVINGS_NO_ACTIVITY_FEE.getValue() };
+    return new Integer[]{ChargeTimeType.SPECIFIED_DUE_DATE.getValue(),
+        ChargeTimeType.SAVINGS_ACTIVATION.getValue(),
+        ChargeTimeType.SAVINGS_CLOSURE.getValue(), ChargeTimeType.WITHDRAWAL_FEE.getValue(),
+        ChargeTimeType.ANNUAL_FEE.getValue(),
+        ChargeTimeType.MONTHLY_FEE.getValue(), ChargeTimeType.OVERDRAFT_FEE.getValue(),
+        ChargeTimeType.WEEKLY_FEE.getValue(),
+        ChargeTimeType.SAVINGS_NO_ACTIVITY_FEE.getValue()};
   }
 
   public static Object[] validClientValues() {
-    return new Integer[] { ChargeTimeType.SPECIFIED_DUE_DATE.getValue() };
+    return new Integer[]{ChargeTimeType.SPECIFIED_DUE_DATE.getValue()};
   }
 
   public static Object[] validShareValues() {
-    return new Integer[] { ChargeTimeType.SHARE_ACCOUNT_ACTIVATION.getValue(), ChargeTimeType.SHARE_PURCHASE.getValue(),
-        ChargeTimeType.SHARE_REDEEM.getValue() };
+    return new Integer[]{ChargeTimeType.SHARE_ACCOUNT_ACTIVATION.getValue(),
+        ChargeTimeType.SHARE_PURCHASE.getValue(),
+        ChargeTimeType.SHARE_REDEEM.getValue()};
   }
 
   public static ChargeTimeType fromInt(final Integer chargeTime) {
@@ -101,6 +103,10 @@ public enum ChargeTimeType {
       };
     }
     return chargeTimeType;
+  }
+
+  public boolean isTimeOfDisbursement() {
+    return DISBURSEMENT.equals(this);
   }
 
   public boolean isOnSpecifiedDueDate() {
@@ -188,7 +194,8 @@ public enum ChargeTimeType {
   }
 
   public boolean isAllowedLoanChargeTime() {
-    return isTimeOfDisbursement() || isOnSpecifiedDueDate() || isInstalmentFee() || isOverdueInstallment() || isTrancheDisbursement();
+    return isTimeOfDisbursement() || isOnSpecifiedDueDate() || isInstalmentFee()
+        || isOverdueInstallment() || isTrancheDisbursement();
   }
 
   public boolean isAllowedClientChargeTime() {
@@ -196,7 +203,8 @@ public enum ChargeTimeType {
   }
 
   public boolean isAllowedSavingsChargeTime() {
-    return isOnSpecifiedDueDate() || isSavingsActivation() || isSavingsClosure() || isWithdrawalFee() || isAnnualFee() || isMonthlyFee()
+    return isOnSpecifiedDueDate() || isSavingsActivation() || isSavingsClosure()
+        || isWithdrawalFee() || isAnnualFee() || isMonthlyFee()
         || isWeeklyFee() || isOverdraftFee() || isSavingsNoActivityFee();
   }
 }

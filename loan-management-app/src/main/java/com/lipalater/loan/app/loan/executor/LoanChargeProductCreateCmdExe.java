@@ -13,23 +13,18 @@ import org.springframework.stereotype.Component;
 
 @RequiredArgsConstructor
 @Component
-public class LoanChargeProductCreateCmdExe extends CommandExecutor<LoanChargeProductCreateCommand, Result> {
+public class LoanChargeProductCreateCmdExe extends
+    CommandExecutor<LoanChargeProductCreateCommand, Result> {
 
   private final LoanChargeProductRepository loanChargeProductRepository;
 
   @Override
-  protected SingleResponse<Result> handler(LoanChargeProductCreateCommand cmd) {
-    LoanChargeProduct loanChargeProduct = LoanChargeProduct.builder()
-        .name(cmd.getName())
-        .amount(cmd.getAmount())
-        .currencyCode(cmd.getCurrencyCode())
-        .chargeAppliesTo(cmd.getChargeAppliesTo())
-        .chargeTimeType(cmd.getChargeTimeType())
-        .chargeCalculationType(cmd.getChargeCalculationType())
-        .chargePaymentMode(cmd.getChargePaymentMode())
-        .active(cmd.isActive())
-        .penalty(cmd.isPenalty())
-        .build();
+  public SingleResponse<Result> handler(LoanChargeProductCreateCommand cmd) {
+    LoanChargeProduct loanChargeProduct = LoanChargeProduct.loanChargeProduct(cmd.getName(),
+        cmd.getAmount(),
+        cmd.getCurrencyCode(), cmd.getChargeAppliesTo(), cmd.getChargeTimeType(),
+        cmd.getChargeCalculationType(),
+        cmd.getChargePaymentMode(), cmd.isActive(), cmd.isPenalty(), false);
     loanChargeProduct = loanChargeProductRepository.save(loanChargeProduct);
     return SingleResponse.of(Result.builder().resourceId(loanChargeProduct.getId()).build());
   }

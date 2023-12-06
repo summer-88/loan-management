@@ -16,7 +16,8 @@ public abstract class CustomerIdentificationMapper extends
     BaseMapper<CustomerIdentification, CustomerIdentificationDTO, CustomerIdentificationEntity> {
 
   @Mapping(target = "identifierType", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.customer.enums.IdentifierType.class, customerIdentificationSaveCmd.getIdentifierType()))")
-  public abstract CustomerIdentification cmdToDomain(CustomerIdentificationSaveCmd customerIdentificationSaveCmd);
+  public abstract CustomerIdentification cmdToDomain(
+      CustomerIdentificationSaveCmd customerIdentificationSaveCmd);
 
   @Override
   @Named("toDTO")

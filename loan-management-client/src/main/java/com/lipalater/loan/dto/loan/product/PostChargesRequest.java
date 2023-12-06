@@ -54,5 +54,5 @@ public class PostChargesRequest implements Serializable {
 
   @Schema(example = "false")
   private boolean penalty;
-  
+
 }

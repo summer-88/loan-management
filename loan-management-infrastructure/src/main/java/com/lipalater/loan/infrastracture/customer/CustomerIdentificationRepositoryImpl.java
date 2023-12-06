@@ -47,10 +47,12 @@ public class CustomerIdentificationRepositoryImpl implements CustomerIdentificat
   }
 
   @Override
-  public CustomerIdentification findByIdentifierTypeAndDocumentKeyIgnoreCase(IdentifierType identifierType,
+  public CustomerIdentification findByIdentifierTypeAndDocumentKeyIgnoreCase(
+      IdentifierType identifierType,
       String documentKey) {
     return customerIdentificationMapper.toDomain(
-        customerIdentificationJpaRepository.findByIdentifierTypeAndDocumentKeyIgnoreCase(identifierType,
+        customerIdentificationJpaRepository.findByIdentifierTypeAndDocumentKeyIgnoreCase(
+            identifierType,
             documentKey));
   }
 }

@@ -5,6 +5,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class OfficeExpansionMapper {
+
   public OfficeEntity mapOffice(Long parentId) {
     if (parentId != null) {
       OfficeEntity parentEntity = new OfficeEntity();

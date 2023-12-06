@@ -49,7 +49,8 @@ public class CustomerRepositoryImpl implements CustomerRepository {
 
   @Override
   public Customer findByPhoneNumber(String phoneNumber) {
-    return customerJpaRepository.findByPhoneNumber(phoneNumber).map(customerMapper::toDomain).orElse(null);
+    return customerJpaRepository.findByPhoneNumber(phoneNumber).map(customerMapper::toDomain)
+        .orElse(null);
   }
 
   @Override
@@ -59,7 +60,8 @@ public class CustomerRepositoryImpl implements CustomerRepository {
 
   @Override
   public PageResponse<Customer> findAll(CustomerListQry customerListQry) {
-    Page<CustomerEntity> page = customerJpaRepository.findAll(getConditionSpecification(customerListQry),
+    Page<CustomerEntity> page = customerJpaRepository.findAll(
+        getConditionSpecification(customerListQry),
         pageUtils.getPageRequest(customerListQry));
     return pageUtils.getPageResponse(page, customerMapper.toDomainList(page.getContent()));
   }
@@ -73,7 +75,8 @@ public class CustomerRepositoryImpl implements CustomerRepository {
       }
 
       if (StringUtils.hasText(customerListQry.getDisplayName())) {
-        predicates.add(cb.like(root.get("displayName"), "%" + customerListQry.getDisplayName() + "%"));
+        predicates.add(
+            cb.like(root.get("displayName"), "%" + customerListQry.getDisplayName() + "%"));
       }
 
       if (StringUtils.hasText(customerListQry.getPhoneNumber())) {

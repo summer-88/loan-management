@@ -47,22 +47,18 @@ public class LoanChargeProductEntity extends AuditableEntity {
   @Column(name = "currency_code", nullable = false, length = 16)
   private String currencyCode;
 
-  @Size(max = 64)
   @Enumerated(EnumType.STRING)
   @Column(name = "charge_applies_to", length = 64)
   private ChargeAppliesTo chargeAppliesTo;
 
-  @Size(max = 64)
   @Enumerated(EnumType.STRING)
   @Column(name = "charge_time_type", length = 64)
   private ChargeTimeType chargeTimeType;
 
-  @Size(max = 64)
   @Enumerated(EnumType.STRING)
   @Column(name = "charge_calculation_type", length = 64)
   private ChargeCalculationType chargeCalculationType;
 
-  @Size(max = 64)
   @Enumerated(EnumType.STRING)
   @Column(name = "charge_payment_mode", length = 64)
   private ChargePaymentMode chargePaymentMode;

@@ -8,5 +8,7 @@ import org.mapstruct.MappingConstants;
 import org.mapstruct.ReportingPolicy;
 
 @MapperConfig(componentModel = MappingConstants.ComponentModel.SPRING, unmappedTargetPolicy = ReportingPolicy.ERROR, builder = @Builder(disableBuilder = true), uses = {
-    OfficeExpansionMapper.class }, injectionStrategy = InjectionStrategy.CONSTRUCTOR)
-public class MapstructMapperConfig {}
+    OfficeExpansionMapper.class}, injectionStrategy = InjectionStrategy.CONSTRUCTOR)
+public class MapstructMapperConfig {
+
+}
