@@ -30,10 +30,10 @@ public abstract class CommandExecutor<C extends Command, R extends Serializable>
 
   public abstract EntityName getEntityName();
 
-  protected abstract void pushErrorEvent(C cmd);
+  protected void pushErrorEvent(C cmd){}
 
-  protected abstract void pushSuccessEvent(C cmd);
+  protected void pushSuccessEvent(C cmd){}
 
-  protected abstract void pushFailedEvent(C cmd);
+  protected void pushFailedEvent(C cmd){}
 
 }

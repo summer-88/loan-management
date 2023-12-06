@@ -20,7 +20,6 @@ import lombok.Setter;
 
 @Setter
 @Getter
-@Builder
 @EqualsAndHashCode(callSuper = true)
 public class LoanChargeProduct extends AuditableModel implements Entity<LoanChargeProduct, Long>,
     Serializable {
@@ -63,6 +62,7 @@ public class LoanChargeProduct extends AuditableModel implements Entity<LoanChar
   public LoanChargeProduct() {
   }
 
+  @Builder
   private LoanChargeProduct(String name, BigDecimal amount, String currencyCode,
       ChargeAppliesTo chargeAppliesTo, ChargeTimeType chargeTimeType,
       ChargeCalculationType chargeCalculationType, ChargePaymentMode chargePaymentMode,
