@@ -65,7 +65,7 @@ public class UserController {
 
   @DeleteMapping(value = "/{id}")
   @Operation(summary = "deleteUser")
-  public SingleResponse<Result> deleteUser(@PathVariable Long id) {
+  public SingleResponse<Result> deleteUser(@PathVariable("id") Long id) {
     return userService.deleteById(id);
   }
 

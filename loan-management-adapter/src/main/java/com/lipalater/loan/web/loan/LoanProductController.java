@@ -35,7 +35,7 @@ public class LoanProductController {
 
   @GetMapping(value = "/{id}")
   @Operation(summary = "getProductDetail")
-  public SingleResponse<LoanProductDTO> getProductDetail(@PathVariable Long id) {
+  public SingleResponse<LoanProductDTO> getProductDetail(@PathVariable("id") Long id) {
     return loanProductService.detail(id);
   }
 

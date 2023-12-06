@@ -45,7 +45,7 @@ public class StaffController {
 
   @GetMapping(value = "/{id}")
   @Operation(summary = "getStaffDetail")
-  public SingleResponse<StaffDTO> getStaffDetail(@PathVariable Long id) {
+  public SingleResponse<StaffDTO> getStaffDetail(@PathVariable("id") Long id) {
     return staffService.findById(id);
   }
 

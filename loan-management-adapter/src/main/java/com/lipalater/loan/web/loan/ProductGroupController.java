@@ -45,7 +45,7 @@ public class ProductGroupController {
 
   @GetMapping(value = "/{id}")
   @Operation(summary = "getProductGroupDetail")
-  public SingleResponse<ProductGroupDTO> getProductGroupDetail(@PathVariable Long id) {
+  public SingleResponse<ProductGroupDTO> getProductGroupDetail(@PathVariable("id") Long id) {
     return productGroupService.findProductGroupById(id);
   }
 
@@ -58,7 +58,7 @@ public class ProductGroupController {
 
   @DeleteMapping(value = "/{id}")
   @Operation(summary = "deleteProductGroup")
-  public SingleResponse<Result> deleteProductGroup(@PathVariable Long id) {
+  public SingleResponse<Result> deleteProductGroup(@PathVariable("id") Long id) {
     return productGroupService.delete(id);
   }
 }
