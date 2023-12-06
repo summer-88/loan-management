@@ -4,6 +4,7 @@ import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.api.organization.UserService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.organization.user.UserAddCmd;
 import com.lipalater.loan.dto.organization.user.UserDetailDTO;
 import com.lipalater.loan.dto.organization.user.UserListQry;
 import com.lipalater.loan.dto.organization.user.UserSaveCmd;
@@ -40,17 +41,16 @@ public class UserController {
 
   @PostMapping(value = "")
   @Operation(summary = "addUser")
-  public SingleResponse<Result> addUser(@RequestBody @Validated UserSaveCmd userSaveCmd) {
+  public SingleResponse<Result> addUser(@RequestBody @Validated UserAddCmd userAddCmd) {
     BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-    userSaveCmd.setPassword(encoder.encode(userSaveCmd.getPassword()));
+    userAddCmd.setPassword(encoder.encode(userAddCmd.getPassword()));
 
-    return userService.saveUser(userSaveCmd);
+    return userService.saveUser(userAddCmd);
   }
 
   @PutMapping(value = "")
   @Operation(summary = "editUser")
-  public SingleResponse<Result> editUser(
-      @RequestBody @Validated({Update.class}) UserSaveCmd userSaveCmd) {
+  public SingleResponse<Result> editUser(@RequestBody @Validated({Update.class}) UserSaveCmd userSaveCmd) {
     if (CharSequenceUtil.isNotBlank(userSaveCmd.getPassword())) {
       BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
       userSaveCmd.setPassword(encoder.encode(userSaveCmd.getPassword()));

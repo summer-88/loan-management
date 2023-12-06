@@ -68,8 +68,12 @@ public class CustomerRepositoryImpl implements CustomerRepository {
     return (root, query, cb) -> {
       List<Predicate> predicates = new ArrayList<>();
 
+      if (customerListQry.getId() != null) {
+        predicates.add(cb.equal(root.get("id"), customerListQry.getId()));
+      }
+
       if (StringUtils.hasText(customerListQry.getDisplayName())) {
-        predicates.add(cb.equal(root.get("displayName"), customerListQry.getDisplayName()));
+        predicates.add(cb.like(root.get("displayName"), "%" + customerListQry.getDisplayName() + "%"));
       }
 
       if (StringUtils.hasText(customerListQry.getPhoneNumber())) {

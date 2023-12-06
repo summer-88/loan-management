@@ -13,6 +13,8 @@ public class CustomerListQry extends PageQuery {
   @Serial
   private static final long serialVersionUID = -4885298185734829886L;
 
+  private Long id;
+
   private String displayName;
 
   private String phoneNumber;
