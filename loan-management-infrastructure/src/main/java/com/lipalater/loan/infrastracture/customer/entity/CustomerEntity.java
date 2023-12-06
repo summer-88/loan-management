@@ -15,10 +15,12 @@ import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.io.Serial;
 import java.time.LocalDate;
+import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -102,4 +104,7 @@ public class CustomerEntity extends AuditableEntity {
 
   @Column(name = "activation_date")
   private LocalDate activationDate;
+
+  @OneToMany(mappedBy = "customer")
+  private List<CustomerIdentificationEntity> identifications;
 }
