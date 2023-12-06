@@ -3,6 +3,7 @@ package com.lipalater.loan.web.loan;
 import com.lipalater.loan.api.loan.ProductGroupService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.loan.group.ProductGroupAddCmd;
 import com.lipalater.loan.dto.loan.group.ProductGroupDTO;
 import com.lipalater.loan.dto.loan.group.ProductGroupListQry;
 import com.lipalater.loan.dto.loan.group.ProductGroupSaveCmd;
@@ -32,10 +33,10 @@ public class ProductGroupController {
   private final ProductGroupService productGroupService;
 
   @PostMapping(value = "")
-  @Operation(summary = "saveProductGroup")
-  public SingleResponse<Result> saveProductGroup(
-      @RequestBody @Validated ProductGroupSaveCmd productGroupSaveCmd) {
-    return productGroupService.saveProductGroup(productGroupSaveCmd);
+  @Operation(summary = "addProductGroup")
+  public SingleResponse<Result> addProductGroup(
+      @RequestBody @Validated ProductGroupAddCmd productGroupAddCmd) {
+    return productGroupService.saveProductGroup(productGroupAddCmd);
   }
 
   @PutMapping(value = "")

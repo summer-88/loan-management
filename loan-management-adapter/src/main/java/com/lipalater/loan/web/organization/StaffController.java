@@ -3,6 +3,7 @@ package com.lipalater.loan.web.organization;
 import com.lipalater.loan.api.organization.StaffService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.organization.staff.StaffAddCmd;
 import com.lipalater.loan.dto.organization.staff.StaffDTO;
 import com.lipalater.loan.dto.organization.staff.StaffListQry;
 import com.lipalater.loan.dto.organization.staff.StaffOfficeListQry;
@@ -34,13 +35,13 @@ public class StaffController {
 
   @PostMapping(value = "")
   @Operation(summary = "addStaff")
-  public SingleResponse<Result> addStaff(@RequestBody @Validated StaffSaveCmd staffSaveCmd) {
-    return staffService.saveStaff(staffSaveCmd);
+  public SingleResponse<Result> addStaff(@RequestBody @Validated StaffAddCmd staffAddCmd) {
+    return staffService.saveStaff(staffAddCmd);
   }
 
   @PutMapping(value = "")
   @Operation(summary = "editStaff")
-  public SingleResponse<Result> editUser(
+  public SingleResponse<Result> editStaff(
       @RequestBody @Validated({Update.class}) StaffSaveCmd staffSaveCmd) {
     return staffService.saveStaff(staffSaveCmd);
   }

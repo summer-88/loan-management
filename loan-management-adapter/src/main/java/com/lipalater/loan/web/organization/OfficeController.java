@@ -3,6 +3,7 @@ package com.lipalater.loan.web.organization;
 import com.lipalater.loan.api.organization.OfficeService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.organization.office.OfficeAddCmd;
 import com.lipalater.loan.dto.organization.office.OfficeDTO;
 import com.lipalater.loan.dto.organization.office.OfficeListQry;
 import com.lipalater.loan.dto.organization.office.OfficeSaveCmd;
@@ -32,9 +33,9 @@ public class OfficeController {
   private final OfficeService officeService;
 
   @PostMapping(value = "")
-  @Operation(summary = "saveOffice")
-  public SingleResponse<Result> saveOffice(@RequestBody @Validated OfficeSaveCmd officeSaveCmd) {
-    return officeService.saveOffice(officeSaveCmd);
+  @Operation(summary = "addOffice")
+  public SingleResponse<Result> addOffice(@RequestBody @Validated OfficeAddCmd officeAddCmd) {
+    return officeService.saveOffice(officeAddCmd);
   }
 
   @PutMapping(value = "")

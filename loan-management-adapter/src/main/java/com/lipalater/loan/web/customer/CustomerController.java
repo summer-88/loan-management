@@ -3,8 +3,8 @@ package com.lipalater.loan.web.customer;
 
 import com.lipalater.loan.api.CustomerService;
 import com.lipalater.loan.api.version.ApiVersion;
+import com.lipalater.loan.dto.customer.info.CustomerAddCmd;
 import com.lipalater.loan.dto.customer.info.CustomerListQry;
-import com.lipalater.loan.dto.customer.info.CustomerSaveCmd;
 import com.lipalater.loan.dto.data.CustomerDTO;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.Response;
@@ -32,8 +32,8 @@ public class CustomerController {
 
   @PostMapping(value = "")
   @Operation(summary = "saveCustomer")
-  public Response saveCustomer(@RequestBody @Validated CustomerSaveCmd customerSaveCmd) {
-    return customerService.saveCustomer(customerSaveCmd);
+  public Response saveCustomer(@RequestBody @Validated CustomerAddCmd customerAddCmd) {
+    return customerService.saveCustomer(customerAddCmd);
   }
 
   @GetMapping(value = "")

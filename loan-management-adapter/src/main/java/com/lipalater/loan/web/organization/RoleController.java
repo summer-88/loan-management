@@ -3,6 +3,7 @@ package com.lipalater.loan.web.organization;
 import com.lipalater.loan.api.organization.RoleService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.organization.role.RoleAddCmd;
 import com.lipalater.loan.dto.organization.role.RoleDTO;
 import com.lipalater.loan.dto.organization.role.RoleDetailDTO;
 import com.lipalater.loan.dto.organization.role.RoleListQry;
@@ -43,8 +44,8 @@ public class RoleController {
 
   @PostMapping(value = "")
   @Operation(summary = "addRole")
-  public SingleResponse<Result> addRole(@RequestBody @Validated RoleSaveCmd roleSaveCmd) {
-    return roleService.saveRole(roleSaveCmd);
+  public SingleResponse<Result> addRole(@RequestBody @Validated RoleAddCmd roleAddCmd) {
+    return roleService.saveRole(roleAddCmd);
   }
 
   @PutMapping(value = "")
