@@ -11,6 +11,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 @RestControllerAdvice
@@ -23,6 +24,7 @@ public class GlobalExceptionHandler {
     return Response.buildFailure(e.getErrCode(), e.getMessage());
   }
 
+  @ResponseStatus(HttpStatus.NOT_FOUND)
   @ExceptionHandler({NotFoundException.class})
   public Response handleNotFoundException(NotFoundException e) {
     log.error("no found error:", e);

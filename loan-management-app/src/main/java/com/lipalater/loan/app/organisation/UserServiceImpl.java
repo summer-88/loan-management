@@ -5,6 +5,7 @@ import com.lipalater.loan.api.organization.UserService;
 import com.lipalater.loan.app.organisation.executor.UserDeleteCmdExe;
 import com.lipalater.loan.app.organisation.executor.UserSaveCmdExe;
 import com.lipalater.loan.app.organisation.executor.query.UserQueryExecutor;
+import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.data.Result;
@@ -76,6 +77,8 @@ public class UserServiceImpl implements UserService {
 
   // 由于循环依赖，不能在UserMapper中注入UserIdNameHandler，所以在这里处理
   private UserDTO setName(UserDTO userDTO) {
+    userDTO = Optional.ofNullable(userDTO).orElseThrow(() -> new NotFoundException("User not found"));
+
     userDTO.setCreatedBy(userIdNameHandler.getUserName(
         Optional.ofNullable(userDTO.getCreatedBy()).map(Long::parseLong).orElse(null)));
     userDTO.setUpdatedBy(userIdNameHandler.getUserName(
