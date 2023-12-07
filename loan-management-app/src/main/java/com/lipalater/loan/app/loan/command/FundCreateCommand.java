@@ -1,6 +1,6 @@
 package com.lipalater.loan.app.loan.command;
 
-import com.lipalater.loan.dto.loan.product.PostFundRequest;
+import com.lipalater.loan.dto.loan.fund.PostFundRequest;
 import com.lipalater.loan.dto.shared.Command;
 import java.io.Serial;
 import lombok.Getter;

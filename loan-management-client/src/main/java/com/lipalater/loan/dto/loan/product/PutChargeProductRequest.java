@@ -15,8 +15,8 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@Schema(description = "PostChargesRequest")
-public class PostChargesRequest implements Serializable {
+@Schema(description = "PutChargeProductRequest")
+public class PutChargeProductRequest implements Serializable {
 
   @Serial
   private static final long serialVersionUID = 6117878716906672753L;

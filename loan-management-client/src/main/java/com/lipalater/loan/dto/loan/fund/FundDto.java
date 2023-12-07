@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.loan.product;
+package com.lipalater.loan.dto.loan.fund;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
@@ -8,8 +8,8 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@Schema(description = "FundDTO")
-public class FundDTO implements Serializable {
+@Schema(description = "FundDto")
+public class FundDto implements Serializable {
 
   @Serial
   private static final long serialVersionUID = 7637795742886043490L;

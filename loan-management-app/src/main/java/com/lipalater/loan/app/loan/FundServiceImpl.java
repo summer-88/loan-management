@@ -7,9 +7,9 @@ import com.lipalater.loan.app.loan.executor.FundCreateCmdExe;
 import com.lipalater.loan.app.loan.executor.FundUpdateCmdExe;
 import com.lipalater.loan.app.loan.executor.query.FundQueryExecutor;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.loan.product.FundDTO;
-import com.lipalater.loan.dto.loan.product.PostFundRequest;
-import com.lipalater.loan.dto.loan.product.PutFundRequest;
+import com.lipalater.loan.dto.loan.fund.FundDto;
+import com.lipalater.loan.dto.loan.fund.PostFundRequest;
+import com.lipalater.loan.dto.loan.fund.PutFundRequest;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastracture.loan.mapper.FundMapper;
@@ -29,12 +29,12 @@ public class FundServiceImpl implements FundService {
   private final FundMapper fundMapper;
 
   @Override
-  public MultiResponse<FundDTO> retrieveFunds() {
+  public MultiResponse<FundDto> retrieveFunds() {
     return MultiResponse.of(fundQueryExecutor.list().stream().map(fundMapper::toDto).toList());
   }
 
   @Override
-  public SingleResponse<FundDTO> retrieveFund(Long fundId) {
+  public SingleResponse<FundDto> retrieveFund(Long fundId) {
     return SingleResponse.of(fundMapper.toDto(fundQueryExecutor.find(fundId)));
   }
 

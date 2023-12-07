@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequiredArgsConstructor
 @ApiVersion("1")
-@RequestMapping(value = "/loanproducts")
+@RequestMapping(value = "/loanProducts")
 public class LoanProductController {
 
   private final LoanProductService loanProductService;

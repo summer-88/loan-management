@@ -5,9 +5,9 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 import com.lipalater.loan.api.loan.FundService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.loan.product.FundDTO;
-import com.lipalater.loan.dto.loan.product.PostFundRequest;
-import com.lipalater.loan.dto.loan.product.PutFundRequest;
+import com.lipalater.loan.dto.loan.fund.FundDto;
+import com.lipalater.loan.dto.loan.fund.PostFundRequest;
+import com.lipalater.loan.dto.loan.fund.PutFundRequest;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -36,14 +36,14 @@ public class FundController {
   @Operation(summary = "Retrieve Funds", description = "Returns the list of Funds.")
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(produces = APPLICATION_JSON_VALUE)
-  public MultiResponse<FundDTO> retrieveFunds() {
+  public MultiResponse<FundDto> retrieveFunds() {
     return fundService.retrieveFunds();
   }
 
   @Operation(summary = "Retrieve a Fund", description = "Returns the details of a Fund.")
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE)
-  public SingleResponse<FundDTO> retrieveFund(@PathVariable Long id) {
+  public SingleResponse<FundDto> retrieveFund(@PathVariable Long id) {
     return fundService.retrieveFund(id);
   }
 

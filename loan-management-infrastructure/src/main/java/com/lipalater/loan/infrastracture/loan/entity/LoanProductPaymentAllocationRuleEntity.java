@@ -1,8 +1,8 @@
 package com.lipalater.loan.infrastracture.loan.entity;
 
-import com.lipalater.loan.domain.loan.enums.FutureInstallmentAllocationRule;
-import com.lipalater.loan.domain.loan.enums.PaymentAllocationTransactionType;
-import com.lipalater.loan.domain.loan.enums.PaymentAllocationType;
+import com.lipalater.loan.dto.loan.product.enums.FutureInstallmentAllocationRule;
+import com.lipalater.loan.dto.loan.product.enums.PaymentAllocationTransactionType;
+import com.lipalater.loan.dto.loan.product.enums.PaymentAllocationType;
 import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import com.lipalater.loan.infrastracture.loan.convert.AllocationTypeListConverter;
 import jakarta.persistence.Column;

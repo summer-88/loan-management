@@ -1,0 +1,18 @@
+package com.lipalater.loan.api.loan;
+
+import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.loan.product.ChargeProductDto;
+import com.lipalater.loan.dto.loan.product.PostChargeProductRequest;
+import com.lipalater.loan.dto.loan.product.PutChargeProductRequest;
+import com.lipalater.loan.dto.shared.SingleResponse;
+
+public interface ChargeProductService {
+
+  SingleResponse<ChargeProductDto> retrieveCharge(Long chargeId);
+
+  SingleResponse<Result> createCharge(PostChargeProductRequest postChargeProductRequest);
+
+  SingleResponse<Result> updateCharge(Long chargeId, PutChargeProductRequest putChargeProductRequest);
+
+  SingleResponse<Result> deleteCharge(Long chargeId);
+}

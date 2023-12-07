@@ -1,7 +1,7 @@
 package com.lipalater.loan.infrastracture.loan.mapper;
 
 import com.lipalater.loan.domain.loan.model.Fund;
-import com.lipalater.loan.dto.loan.product.FundDTO;
+import com.lipalater.loan.dto.loan.fund.FundDto;
 import com.lipalater.loan.infrastracture.config.MapstructMapperConfig;
 import com.lipalater.loan.infrastracture.loan.entity.FundEntity;
 import org.mapstruct.Mapper;
@@ -13,5 +13,5 @@ public interface FundMapper {
 
   FundEntity toEntity(Fund fund);
 
-  FundDTO toDto(Fund fund);
+  FundDto toDto(Fund fund);
 }

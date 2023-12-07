@@ -1,8 +1,5 @@
-package com.lipalater.loan.domain.loan.enums;
+package com.lipalater.loan.dto.loan.product.enums;
 
-import com.lipalater.loan.domain.common.model.EnumOptionData;
-import java.util.Arrays;
-import java.util.List;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 
@@ -26,9 +23,4 @@ public enum PaymentAllocationTransactionType {
   private final LoanTransactionType loanTransactionType;
   private final String humanReadableName;
 
-  public static List<EnumOptionData> getValuesAsEnumOptionDataList() {
-    return Arrays.stream(values())
-        .map(v -> new EnumOptionData((long) (v.ordinal() + 1), v.name(), v.getHumanReadableName()))
-        .toList();
-  }
 }
