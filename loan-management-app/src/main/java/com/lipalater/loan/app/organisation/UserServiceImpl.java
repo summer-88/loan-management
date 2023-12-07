@@ -77,7 +77,8 @@ public class UserServiceImpl implements UserService {
 
   // 由于循环依赖，不能在UserMapper中注入UserIdNameHandler，所以在这里处理
   private UserDTO setName(UserDTO userDTO) {
-    userDTO = Optional.ofNullable(userDTO).orElseThrow(() -> new NotFoundException("User not found"));
+    userDTO = Optional.ofNullable(userDTO)
+        .orElseThrow(() -> new NotFoundException("User not found"));
 
     userDTO.setCreatedBy(userIdNameHandler.getUserName(
         Optional.ofNullable(userDTO.getCreatedBy()).map(Long::parseLong).orElse(null)));
