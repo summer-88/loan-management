@@ -8,7 +8,6 @@ import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.organisation.enums.UserStatus;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.PermissionRepository;
-import com.lipalater.loan.domain.organisation.repository.UserRepository;
 import com.lipalater.loan.security.CustomUser;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
@@ -42,9 +41,6 @@ public class TokenProvider implements InitializingBean {
   private SecretKey key;
 
   @Resource
-  private UserRepository userRepository;
-
-  @Resource
   private CacheUser cacheUser;
 
   @Resource
@@ -64,32 +60,21 @@ public class TokenProvider implements InitializingBean {
   }
 
   public String createToken(Authentication authentication, boolean rememberMe) {
-    long now = (new Date()).getTime();
-    Date validity;
-    if (rememberMe) {
-      validity = new Date(now + this.tokenValidityInMillisecondsForRememberMe);
-    } else {
-      validity = new Date(now + this.tokenValidityInMilliseconds);
-    }
+    long now = System.currentTimeMillis();
+    Date validity = new Date(now + (rememberMe ? this.tokenValidityInMillisecondsForRememberMe
+        : this.tokenValidityInMilliseconds));
 
     Object object = authentication.getPrincipal();
     if (object instanceof CustomUser customUser) {
-      return Jwts.builder()
-          .subject(customUser.getEmail())
-          .signWith(key, Jwts.SIG.HS512)
-          .expiration(validity)
-          .compact();
+      return Jwts.builder().subject(customUser.getEmail()).signWith(key, Jwts.SIG.HS512)
+          .expiration(validity).compact();
     } else {
       throw new BizException("wrong principal type");
     }
   }
 
   public Authentication getAuthentication(String token) {
-    Claims claims = Jwts.parser()
-        .verifyWith(key)
-        .build()
-        .parseSignedClaims(token)
-        .getPayload();
+    Claims claims = Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload();
 
     User user = cacheUser.getUserByEmail(claims.getSubject());
     Assert.isTrue(user != null, "user does not exist");
@@ -101,15 +86,13 @@ public class TokenProvider implements InitializingBean {
           .collect(Collectors.toSet());
     } else {
       codeSet = user.getRoles().stream().flatMap(role -> role.getPermissions().stream())
-          .map(p -> "ROLE_" + p.getCode())
-          .collect(Collectors.toSet());
+          .map(p -> "ROLE_" + p.getCode()).collect(Collectors.toSet());
     }
 
-    Collection<? extends GrantedAuthority> authorities =
-        codeSet.stream().map(SimpleGrantedAuthority::new).toList();
+    Collection<? extends GrantedAuthority> authorities = codeSet.stream()
+        .map(SimpleGrantedAuthority::new).toList();
 
     CustomUser principal = new CustomUser(user);
-
     return new UsernamePasswordAuthenticationToken(principal, token, authorities);
   }
 
