@@ -1,8 +1,9 @@
 package com.lipalater.loan.dto.shared;
 
 import cn.hutool.core.collection.CollUtil;
-import cn.hutool.core.util.StrUtil;
+import cn.hutool.core.text.CharSequenceUtil;
 import java.io.Serial;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -11,7 +12,7 @@ import java.util.List;
  *
  * @author Tony Xia
  */
-public abstract class PageQuery extends Query {
+public class PageQuery extends Query {
 
   public static final String ASC = "ASC";
   public static final String DESC = "DESC";
@@ -54,13 +55,11 @@ public abstract class PageQuery extends Query {
   }
 
   public List<OrderObject> getOrderObjectList() {
-    if (CollUtil.isEmpty(orderObjectList)) {
-      if (StrUtil.isNotBlank(orderBy)) {
-        OrderObject orderObject = new OrderObject();
-        orderObject.orderBy = orderBy;
-        orderObject.orderDirection = orderDirection;
-        orderObjectList.add(orderObject);
-      }
+    if (CollUtil.isEmpty(orderObjectList) && CharSequenceUtil.isNotBlank(orderBy)) {
+      OrderObject orderObject = new OrderObject();
+      orderObject.orderBy = orderBy;
+      orderObject.orderDirection = orderDirection;
+      orderObjectList.add(orderObject);
     }
 
     return orderObjectList;
@@ -99,7 +98,7 @@ public abstract class PageQuery extends Query {
     return ASC.equalsIgnoreCase(orderDirection);
   }
 
-  public static class OrderObject {
+  public static class OrderObject implements Serializable {
 
     private String orderBy;
 

@@ -1,6 +1,7 @@
 package com.lipalater.loan.app.organisation.executor;
 
 import com.lipalater.loan.domain.exception.Assert;
+import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
 import com.lipalater.loan.dto.organization.office.OfficeSaveCmd;
@@ -22,7 +23,9 @@ public class OfficeSaveCmdExe {
     if (officeSaveCmd.getId() == null) {
       Assert.isTrue(office == null, "Office already exists");
     } else {
-      Assert.isTrue(office == null || office.getId().equals(officeSaveCmd.getId()),
+      Office exist = officeRepository.find(officeSaveCmd.getId())
+          .orElseThrow(() -> new NotFoundException("id not found"));
+      Assert.isTrue(office == null || office.getId().equals(exist.getId()),
           "Office already exists");
     }
 

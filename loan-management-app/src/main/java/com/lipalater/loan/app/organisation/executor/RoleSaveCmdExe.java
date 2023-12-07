@@ -1,6 +1,7 @@
 package com.lipalater.loan.app.organisation.executor;
 
 import com.lipalater.loan.domain.exception.Assert;
+import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.domain.organisation.model.Role;
 import com.lipalater.loan.domain.organisation.model.RolePermission;
 import com.lipalater.loan.domain.organisation.repository.RolePermissionRepository;
@@ -29,7 +30,9 @@ public class RoleSaveCmdExe {
     if (roleSaveCmd.getId() == null) {
       Assert.isTrue(role == null, "Role already exists");
     } else {
-      Assert.isTrue(role == null || role.getId().equals(roleSaveCmd.getId()),
+      Role exist = roleRepository.find(roleSaveCmd.getId())
+          .orElseThrow(() -> new NotFoundException("id not found"));
+      Assert.isTrue(role == null || role.getId().equals(exist.getId()),
           "Role already exists");
     }
 

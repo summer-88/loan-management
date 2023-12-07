@@ -1,6 +1,7 @@
 package com.lipalater.loan.app.loan.executor;
 
 import com.lipalater.loan.domain.exception.Assert;
+import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.loan.repository.ProductGroupRepository;
 import com.lipalater.loan.dto.loan.group.ProductGroupSaveCmd;
@@ -23,8 +24,10 @@ public class ProductGroupSaveCmdExe {
     if (productGroupSaveCmd.getId() == null) {
       Assert.isTrue(productGroup == null, "Product group already exists");
     } else {
+      ProductGroup exist = productGroupRepository.find(productGroupSaveCmd.getId())
+          .orElseThrow(() -> new NotFoundException("id not found"));
       Assert.isTrue(
-          productGroup == null || productGroup.getId().equals(productGroupSaveCmd.getId()),
+          productGroup == null || productGroup.getId().equals(exist.getId()),
           "Product group already exists");
     }
 

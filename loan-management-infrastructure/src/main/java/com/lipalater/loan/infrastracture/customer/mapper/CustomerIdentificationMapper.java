@@ -20,6 +20,12 @@ public abstract class CustomerIdentificationMapper extends
       CustomerIdentificationSaveCmd customerIdentificationSaveCmd);
 
   @Override
+  @Named("toDomain")
+  @Mapping(target = "customerId", source = "customer.id")
+  @Mapping(target = "displayName", source = "customer.displayName")
+  public abstract CustomerIdentification toDomain(CustomerIdentificationEntity entity);
+
+  @Override
   @Named("toDTO")
   @Mapping(target = "identifierType", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(customerIdentification.getIdentifierType()))")
   public abstract CustomerIdentificationDTO toDTO(CustomerIdentification customerIdentification);

@@ -19,6 +19,8 @@ public class CustomerIdentification extends AuditableModel implements
 
   private Long customerId;
 
+  private String displayName;
+
   private IdentifierType identifierType;
 
   private String documentKey;

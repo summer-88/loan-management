@@ -1,6 +1,7 @@
 package com.lipalater.loan.app.organisation.executor;
 
 import com.lipalater.loan.domain.exception.Assert;
+import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.domain.organisation.model.Staff;
 import com.lipalater.loan.domain.organisation.repository.StaffRepository;
 import com.lipalater.loan.dto.organization.staff.StaffSaveCmd;
@@ -25,7 +26,9 @@ public class StaffSaveCmdExe {
     if (staffSaveCmd.getId() == null) {
       Assert.isTrue(staff == null, "Staff already exists");
     } else {
-      Assert.isTrue(staff == null || staff.getId().equals(staffSaveCmd.getId()),
+      Staff exist = staffRepository.find(staffSaveCmd.getId())
+          .orElseThrow(() -> new NotFoundException("id not found"));
+      Assert.isTrue(staff == null || staff.getId().equals(exist.getId()),
           "Staff already exists");
     }
 

@@ -3,6 +3,7 @@ package com.lipalater.loan.app.organisation.executor;
 import com.lipalater.loan.domain.common.cache.CacheUser;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.BizException;
+import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.domain.organisation.model.Role;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.model.UserRole;
@@ -39,9 +40,11 @@ public class UserSaveCmdExe {
       Assert.isTrue(userByName == null, "User name already exists");
       Assert.isTrue(userByEmail == null, "User email already exists");
     } else {
-      Assert.isTrue(userByName == null || userByName.getId().equals(userSaveCmd.getId()),
+      User exist = userRepository.find(userSaveCmd.getId())
+          .orElseThrow(() -> new NotFoundException("id not found"));
+      Assert.isTrue(userByName == null || userByName.getId().equals(exist.getId()),
           "User name already exists");
-      Assert.isTrue(userByEmail == null || userByEmail.getId().equals(userSaveCmd.getId()),
+      Assert.isTrue(userByEmail == null || userByEmail.getId().equals(exist.getId()),
           "User email already exists");
     }
 
