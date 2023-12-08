@@ -2,11 +2,15 @@ package com.lipalater.loan.app.organisation;
 
 import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.api.organization.UserService;
+import com.lipalater.loan.app.authentication.CustomUser;
 import com.lipalater.loan.app.organisation.executor.UserDeleteCmdExe;
 import com.lipalater.loan.app.organisation.executor.UserSaveCmdExe;
 import com.lipalater.loan.app.organisation.executor.query.UserQueryExecutor;
+import com.lipalater.loan.domain.common.cache.CacheUser;
+import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.domain.organisation.model.User;
+import com.lipalater.loan.domain.organisation.repository.UserRepository;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.user.UserDTO;
@@ -18,11 +22,18 @@ import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastracture.organisation.mapper.UserMapper;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.hibernate.validator.internal.constraintvalidators.hv.EmailValidator;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+@Slf4j
 @RequiredArgsConstructor
-@Service
-public class UserServiceImpl implements UserService {
+@Service("userDetailsService")
+public class UserServiceImpl implements UserService, UserDetailsService {
 
   private final UserQueryExecutor userQueryExecutor;
 
@@ -33,6 +44,30 @@ public class UserServiceImpl implements UserService {
   private final UserIdNameHandler userIdNameHandler;
 
   private final UserDeleteCmdExe userDeleteCmdExe;
+
+  private final UserRepository userRepository;
+
+  private final CacheUser cacheUser;
+
+  @Override
+  @Transactional
+  public UserDetails loadUserByUsername(final String login) throws UsernameNotFoundException {
+    log.debug("Authenticating user '{}'", login);
+    User user;
+    if (new EmailValidator().isValid(login, null)) {
+      cacheUser.evictCacheByEmail(login);
+      user = cacheUser.getUserByEmail(login);
+    } else {
+      if (login.equals("admin")) {
+        user = userRepository.findByUserName(login)
+            .orElseThrow(() -> new UsernameNotFoundException(
+                "User with username " + login + " was not found in the database"));
+      } else {
+        throw new BizException("Only email can login");
+      }
+    }
+    return new CustomUser(user);
+  }
 
   @Override
   public SingleResponse<UserDTO> findUserByUserName(String userName) {
@@ -119,4 +154,5 @@ public class UserServiceImpl implements UserService {
 
     return userDetailDTO;
   }
+
 }

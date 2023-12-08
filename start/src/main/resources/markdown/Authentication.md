@@ -29,7 +29,7 @@ public class AuthenticationRestController {
 ```java
 @ApiVersion("1")
 @PostMapping("/authenticate")
-public ResponseEntity<Response> authorize(@RequestBody LoginDto loginDto) {
+public ResponseEntity<Response> authorize(@RequestBody LoginDto postAuthenticationRequest) {
   ...
 }
 ```

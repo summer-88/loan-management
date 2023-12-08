@@ -1,4 +1,4 @@
-package com.lipalater.loan.security;
+package com.lipalater.loan.app.authentication;
 
 import java.util.Optional;
 import org.slf4j.Logger;

@@ -1,5 +1,6 @@
-package com.lipalater.loan.security.jwt;
+package com.lipalater.loan.security;
 
+import com.lipalater.loan.app.authentication.TokenProvider;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

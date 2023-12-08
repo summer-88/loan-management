@@ -1,6 +1,6 @@
 package com.lipalater.loan.config;
 
-import com.lipalater.loan.security.CustomUser;
+import com.lipalater.loan.app.authentication.CustomUser;
 import java.util.Optional;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.domain.AuditorAware;

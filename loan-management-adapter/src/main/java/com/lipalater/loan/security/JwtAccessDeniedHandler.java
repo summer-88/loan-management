@@ -1,5 +1,9 @@
 package com.lipalater.loan.security;
 
+import static org.springframework.http.HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN;
+import static org.springframework.http.HttpHeaders.CACHE_CONTROL;
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
 import cn.hutool.json.JSONUtil;
 import com.lipalater.loan.dto.shared.Response;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,10 +22,10 @@ public class JwtAccessDeniedHandler implements AccessDeniedHandler {
     // This is invoked when user tries to access a secured REST resource without the necessary authorization
     // We should just send a 403 Forbidden response because there is no 'error' page to redirect to
     // Here you can place any message you want
-    response.setHeader("Access-Control-Allow-Origin", "*");
-    response.setHeader("Cache-Control", "no-cache");
+    response.setHeader(ACCESS_CONTROL_ALLOW_ORIGIN, "*");
+    response.setHeader(CACHE_CONTROL, "no-cache");
     response.setCharacterEncoding("UTF-8");
-    response.setContentType("application/json");
+    response.setContentType(APPLICATION_JSON_VALUE);
     response.getWriter()
         .println(JSONUtil.parse(Response.forbidden(accessDeniedException.getMessage())));
     response.getWriter().flush();

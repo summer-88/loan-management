@@ -1,14 +1,12 @@
-package com.lipalater.loan.security.jwt;
+package com.lipalater.loan.app.authentication;
 
 
-import com.lipalater.loan.config.JWTProperties;
 import com.lipalater.loan.domain.common.cache.CacheUser;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.organisation.enums.UserStatus;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.PermissionRepository;
-import com.lipalater.loan.security.CustomUser;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;

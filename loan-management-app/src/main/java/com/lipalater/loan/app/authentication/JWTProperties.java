@@ -1,4 +1,4 @@
-package com.lipalater.loan.config;
+package com.lipalater.loan.app.authentication;
 
 import lombok.Getter;
 import lombok.Setter;

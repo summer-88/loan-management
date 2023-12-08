@@ -41,6 +41,7 @@ public class PostLoanProductsRequest implements Serializable {
   @Size(max = 500)
   @Schema(example = "non-interest bearing product")
   private String description;
+
   @Schema(example = "10 July 2022")
   private LocalDate startDate;
   @Schema(example = "10 July 2022")

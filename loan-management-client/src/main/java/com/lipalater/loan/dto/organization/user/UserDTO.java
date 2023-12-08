@@ -5,9 +5,11 @@ import com.lipalater.loan.dto.organization.staff.StaffDTO;
 import com.lipalater.loan.dto.shared.DTO;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 public class UserDTO extends DTO {
 
   @Serial

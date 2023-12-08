@@ -1,4 +1,4 @@
-package com.lipalater.loan.security;
+package com.lipalater.loan.app.authentication;
 
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.dto.organization.permission.PermissionDTO;
@@ -7,7 +7,8 @@ import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 import lombok.Getter;
 import lombok.ToString;
 import org.springframework.security.core.CredentialsContainer;
@@ -36,8 +37,8 @@ public class CustomUser implements UserDetails, CredentialsContainer {
   private final boolean accountNonLocked;
   private final boolean credentialsNonExpired;
   private final boolean enabled;
-  private final List<RoleDTO> roles;
-  private final List<PermissionDTO> permissions;
+  private final Set<RoleDTO> roles;
+  private final Set<PermissionDTO> permissions;
   @Size(max = 255)
   private String password;
 
@@ -50,8 +51,8 @@ public class CustomUser implements UserDetails, CredentialsContainer {
     this.password = user.getPassword();
     this.officeId = user.getOffice().getId();
     this.officeName = user.getOffice().getName();
-    this.roles = new ArrayList<>();
-    this.permissions = new ArrayList<>();
+    this.roles = new HashSet<>();
+    this.permissions = new HashSet<>();
     this.accountNonExpired = true;
     this.accountNonLocked = user.isAccountNonLocked();
     this.credentialsNonExpired = true;

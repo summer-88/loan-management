@@ -6,6 +6,7 @@ import com.lipalater.loan.dto.shared.Response;
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.BindException;
 import org.springframework.validation.BindingResult;
 import org.springframework.validation.FieldError;
@@ -29,6 +30,13 @@ public class GlobalExceptionHandler {
   public Response handleNotFoundException(NotFoundException e) {
     log.error("no found error:", e);
     return Response.buildFailure(e.getErrCode(), e.getMessage());
+  }
+
+  @ResponseStatus(HttpStatus.UNAUTHORIZED)
+  @ExceptionHandler(AuthenticationException.class)
+  public Response handleAuthenticationException(AuthenticationException e) {
+    log.error("authentication error:", e);
+    return Response.buildFailure(HttpStatus.UNAUTHORIZED.toString(), e.getMessage());
   }
 
   @ExceptionHandler({ConstraintViolationException.class})
