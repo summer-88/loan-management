@@ -1,18 +1,15 @@
 package com.lipalater.loan.app.authentication;
 
 import com.lipalater.loan.domain.organisation.model.User;
-import com.lipalater.loan.dto.organization.permission.PermissionDTO;
-import com.lipalater.loan.dto.organization.role.RoleDTO;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
-import java.util.ArrayList;
 import java.util.Collection;
-import java.util.HashSet;
 import java.util.Set;
 import lombok.Getter;
 import lombok.ToString;
 import org.springframework.security.core.CredentialsContainer;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 @Getter
@@ -37,8 +34,7 @@ public class CustomUser implements UserDetails, CredentialsContainer {
   private final boolean accountNonLocked;
   private final boolean credentialsNonExpired;
   private final boolean enabled;
-  private final Set<RoleDTO> roles;
-  private final Set<PermissionDTO> permissions;
+  private final Set<String> permissions;
   @Size(max = 255)
   private String password;
 
@@ -51,12 +47,11 @@ public class CustomUser implements UserDetails, CredentialsContainer {
     this.password = user.getPassword();
     this.officeId = user.getOffice().getId();
     this.officeName = user.getOffice().getName();
-    this.roles = new HashSet<>();
-    this.permissions = new HashSet<>();
     this.accountNonExpired = true;
     this.accountNonLocked = user.isAccountNonLocked();
     this.credentialsNonExpired = true;
     this.enabled = user.isEnabled();
+    this.permissions = user.permissions();
   }
 
   /**
@@ -74,7 +69,7 @@ public class CustomUser implements UserDetails, CredentialsContainer {
    */
   @Override
   public Collection<? extends GrantedAuthority> getAuthorities() {
-    return new ArrayList<>(1);
+    return permissions.stream().map(SimpleGrantedAuthority::new).toList();
   }
 
   /**

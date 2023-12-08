@@ -1,5 +1,6 @@
 package com.lipalater.loan.security;
 
+import com.lipalater.loan.app.authentication.RequestDetail;
 import com.lipalater.loan.app.authentication.TokenProvider;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -8,7 +9,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.lang.NonNull;
-import org.springframework.security.core.Authentication;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.util.StringUtils;
 import org.springframework.web.filter.OncePerRequestFilter;
@@ -36,9 +37,14 @@ public class JWTFilter extends OncePerRequestFilter {
       throws ServletException, IOException {
     String jwt = resolveToken(servletRequest);
     String requestURI = servletRequest.getRequestURI();
-
+    String remoteAddr = servletRequest.getRemoteAddr();
+    String servletPath = servletRequest.getServletPath();
     if (StringUtils.hasText(jwt) && tokenProvider.validateToken(jwt)) {
-      Authentication authentication = tokenProvider.getAuthentication(jwt);
+      RequestDetail requestDetail = new RequestDetail();
+      requestDetail.setRemoteAddr(remoteAddr);
+      requestDetail.setServletPath(servletPath);
+      UsernamePasswordAuthenticationToken authentication = tokenProvider.getAuthentication(jwt);
+      authentication.setDetails(requestDetail);
       SecurityContextHolder.getContext().setAuthentication(authentication);
       log.debug("set Authentication to security context for '{}', uri: {}",
           authentication.getName(), requestURI);

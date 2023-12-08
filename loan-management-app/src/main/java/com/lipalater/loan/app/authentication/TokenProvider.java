@@ -71,7 +71,7 @@ public class TokenProvider implements InitializingBean {
     }
   }
 
-  public Authentication getAuthentication(String token) {
+  public UsernamePasswordAuthenticationToken getAuthentication(String token) {
     Claims claims = Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload();
 
     User user = cacheUser.getUserByEmail(claims.getSubject());
@@ -83,8 +83,7 @@ public class TokenProvider implements InitializingBean {
       codeSet = permissionRepository.findAll().stream().map(p -> "ROLE_" + p.getCode())
           .collect(Collectors.toSet());
     } else {
-      codeSet = user.getRoles().stream().flatMap(role -> role.getPermissions().stream())
-          .map(p -> "ROLE_" + p.getCode()).collect(Collectors.toSet());
+      codeSet = user.permissions();
     }
 
     Collection<? extends GrantedAuthority> authorities = codeSet.stream()

@@ -8,6 +8,8 @@ import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.List;
+import java.util.Set;
+import java.util.stream.Collectors;
 import lombok.Data;
 
 @Data
@@ -52,5 +54,10 @@ public class User extends AuditableModel implements Entity<User, Long>, Serializ
 
   public boolean isAccountNonLocked() {
     return !status.equals(UserStatus.LOCKED);
+  }
+
+  public Set<String> permissions() {
+    return roles.stream().flatMap(role -> role.getPermissions().stream())
+        .map(p -> "ROLE_" + p.getCode()).collect(Collectors.toSet());
   }
 }

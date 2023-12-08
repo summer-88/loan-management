@@ -1,9 +1,15 @@
 package com.lipalater.loan.infrastracture.system.entity;
 
+import com.lipalater.loan.dto.data.ActionName;
+import com.lipalater.loan.dto.data.EntityName;
+import com.lipalater.loan.dto.system.CommandProcessingResultType;
+import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Table;
+import java.io.Serial;
 import java.time.Instant;
 import lombok.Getter;
 import lombok.Setter;
@@ -18,20 +24,22 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "sys_audit")
-public class AuditEntity {
+public class AuditEntity extends BaseEntity {
 
-  @Id
-  @Column(name = "id")
-  private Integer id;
+
+  @Serial
+  private static final long serialVersionUID = -5529545282940124557L;
 
   @Column(name = "global_unique_no")
   private String globalUniqueNo;
 
+  @Enumerated(EnumType.STRING)
   @Column(name = "action_name")
-  private String actionName;
+  private ActionName actionName;
 
+  @Enumerated(EnumType.STRING)
   @Column(name = "entity_name")
-  private String entityName;
+  private EntityName entityName;
 
   @Column(name = "resource_id")
   private Integer resourceId;
@@ -39,8 +47,9 @@ public class AuditEntity {
   @Column(name = "command_as_json")
   private String commandAsJson;
 
+  @Enumerated(EnumType.STRING)
   @Column(name = "processing_result")
-  private String processingResult;
+  private CommandProcessingResultType processingResult;
 
   @Column(name = "maker_ip")
   private String makerIp;
