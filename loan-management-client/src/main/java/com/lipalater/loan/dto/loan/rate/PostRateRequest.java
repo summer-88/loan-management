@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.loan.product;
+package com.lipalater.loan.dto.loan.rate;
 
 import com.lipalater.loan.dto.loan.product.enums.RateAppliesTo;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -10,8 +10,8 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@Schema(description = "PutRateRequest")
-public class PutRateRequest implements Serializable {
+@Schema(description = "PostRateRequest")
+public class PostRateRequest implements Serializable {
 
   @Serial
   private static final long serialVersionUID = -8810431230403021353L;

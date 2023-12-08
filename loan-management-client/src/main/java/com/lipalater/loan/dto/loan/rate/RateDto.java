@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.loan.product;
+package com.lipalater.loan.dto.loan.rate;
 
 import com.lipalater.loan.dto.loan.product.enums.RateAppliesTo;
 import io.swagger.v3.oas.annotations.media.Schema;

@@ -1,9 +1,9 @@
 package com.lipalater.loan.api.loan;
 
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.loan.product.ChargeProductDto;
-import com.lipalater.loan.dto.loan.product.PostChargeProductRequest;
-import com.lipalater.loan.dto.loan.product.PutChargeProductRequest;
+import com.lipalater.loan.dto.loan.charge.ChargeProductDto;
+import com.lipalater.loan.dto.loan.charge.PostChargeProductRequest;
+import com.lipalater.loan.dto.loan.charge.PutChargeProductRequest;
 import com.lipalater.loan.dto.shared.SingleResponse;
 
 public interface ChargeProductService {

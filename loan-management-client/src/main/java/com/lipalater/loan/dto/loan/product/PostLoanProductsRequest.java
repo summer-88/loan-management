@@ -1,10 +1,14 @@
 package com.lipalater.loan.dto.loan.product;
 
 import com.lipalater.loan.dto.data.AllowAttributeOverrides;
-import com.lipalater.loan.dto.data.ChargeData;
 import com.lipalater.loan.dto.loan.product.enums.LoanScheduleProcessingType;
 import com.lipalater.loan.dto.loan.product.enums.LoanScheduleType;
+import com.lipalater.loan.dto.loan.rate.RateDto;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -21,23 +25,38 @@ public class PostLoanProductsRequest implements Serializable {
   @Serial
   private static final long serialVersionUID = -7712358567049996127L;
 
+  @Size(max = 100)
+  @NotBlank
   @Schema(example = "LP Accrual Accounting")
   private String name;
+
   @Schema(example = "2075e308-d4a8-44d9-8203-f5a947b8c2f4")
   private String externalId;
+
+  @Size(max = 4)
+  @NotBlank
   @Schema(example = "LPAA")
   private String shortName;
+
+  @Size(max = 500)
   @Schema(example = "non-interest bearing product")
   private String description;
   @Schema(example = "10 July 2022")
   private LocalDate startDate;
   @Schema(example = "10 July 2022")
   private LocalDate closeDate;
+
+
+  @NotNull
+  @Min(1)
   @Schema(example = "3")
   private Long fundId;
 
+  @NotBlank
   @Schema(example = "USD")
   private String currencyCode;
+
+
   @Schema(example = "2")
   private Integer digitsAfterDecimal;
   @Schema(example = "1")
@@ -241,5 +260,16 @@ public class PostLoanProductsRequest implements Serializable {
   private LoanScheduleType loanScheduleType;
   @Schema(example = "HORIZONTAL")
   private LoanScheduleProcessingType loanScheduleProcessingType;
+
+  @Getter
+  @Setter
+  public static class ChargeData implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 4619253776926282461L;
+
+    @Schema(example = "1")
+    private Long id;
+  }
 
 }

@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.loan.product;
+package com.lipalater.loan.dto.loan.charge;
 
 import com.lipalater.loan.dto.loan.product.enums.ChargeAppliesTo;
 import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
@@ -15,8 +15,8 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@Schema(description = "PostChargeProductRequest")
-public class PostChargeProductRequest implements Serializable {
+@Schema(description = "PutChargeProductRequest")
+public class PutChargeProductRequest implements Serializable {
 
   @Serial
   private static final long serialVersionUID = 6117878716906672753L;

@@ -1,12 +1,11 @@
-package com.lipalater.loan.dto.loan.product;
+package com.lipalater.loan.dto.loan.charge;
 
 import com.lipalater.loan.dto.loan.product.enums.ChargeAppliesTo;
 import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
 import com.lipalater.loan.dto.loan.product.enums.ChargePaymentMode;
 import com.lipalater.loan.dto.loan.product.enums.ChargeTimeType;
+import com.lipalater.loan.dto.organization.currency.CurrencyDto;
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -15,44 +14,29 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@Schema(description = "PutChargeProductRequest")
-public class PutChargeProductRequest implements Serializable {
+public class ChargeProductDto implements Serializable {
 
   @Serial
-  private static final long serialVersionUID = 6117878716906672753L;
+  private static final long serialVersionUID = -2455878983977742631L;
 
-  @NotBlank
+  @Schema(example = "1")
+  private Long id;
   @Schema(example = "Loan Service fee")
   private String name;
-
-  @NotNull
-  @Schema(example = "LOAN")
-  private ChargeAppliesTo chargeAppliesTo;
-
-  @NotBlank
-  @Schema(example = "USD")
-  private String currencyCode;
-
-  @NotNull
-  @Schema(example = "230.56")
-  private BigDecimal amount;
-
-  @NotNull
-  @Schema(example = "DISBURSEMENT")
-  private ChargeTimeType chargeTimeType;
-
-  @NotNull
-  @Schema(example = "FLAT")
-  private ChargeCalculationType chargeCalculationType;
-
-  @NotNull
-  @Schema(example = "REGULAR")
-  private ChargePaymentMode chargePaymentMode;
-
   @Schema(example = "true")
   private boolean active;
-
   @Schema(example = "false")
   private boolean penalty;
+  private CurrencyDto currency;
+  @Schema(example = "230.56")
+  private BigDecimal amount;
+  @Schema(example = "DISBURSEMENT")
+  private ChargeTimeType chargeTimeType;
+  @Schema(example = "LOAN")
+  private ChargeAppliesTo chargeAppliesTo;
+  @Schema(example = "FLAT")
+  private ChargeCalculationType chargeCalculationType;
+  @Schema(example = "REGULAR")
+  private ChargePaymentMode chargePaymentMode;
 
 }

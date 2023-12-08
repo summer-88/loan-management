@@ -8,6 +8,7 @@ import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.product.LoanProductDTO;
 import com.lipalater.loan.dto.loan.product.LoanProductListQry;
 import com.lipalater.loan.dto.loan.product.LoanProductSaveCmd;
+import com.lipalater.loan.dto.loan.product.PostLoanProductsRequest;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastracture.loan.mapper.LoanProductMapper;
@@ -23,6 +24,11 @@ public class LoanProductServiceImpl implements LoanProductService {
   private final LoanProductQueryExecutor loanProductQueryExecutor;
 
   private final LoanProductMapper loanProductMapper;
+
+  @Override
+  public SingleResponse<Result> createLoanProduct(PostLoanProductsRequest postLoanProductsRequest) {
+    return null;
+  }
 
   @Override
   public SingleResponse<Result> saveLoanProduct(LoanProductSaveCmd loanProductSaveCmd) {
