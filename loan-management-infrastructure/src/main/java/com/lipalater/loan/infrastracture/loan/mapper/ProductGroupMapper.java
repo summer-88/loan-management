@@ -19,11 +19,6 @@ public abstract class ProductGroupMapper extends
   public abstract ProductGroup cmdToDomain(ProductGroupSaveCmd productGroupSaveCmd);
 
   @Override
-  @Named("toDTO")
-  @Mapping(target = "type", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(productGroup.getType()))")
-  public abstract ProductGroupDTO toDTO(ProductGroup productGroup);
-
-  @Override
   @Named("toDomain")
   @Mapping(target = "parentId", source = "parent.id")
   @Mapping(target = "parentName", source = "parent.name")

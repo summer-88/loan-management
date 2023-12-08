@@ -24,7 +24,7 @@ public class BaseEnum {
             "Invalid value: " + value + " for " + enumClass.getName()));
   }
 
-  public static <T extends Enum<T>> String getStringFromEnum(T t) {
+  public static String getStringFromEnum(Object t) {
     if (t == null) {
       return null;
     }

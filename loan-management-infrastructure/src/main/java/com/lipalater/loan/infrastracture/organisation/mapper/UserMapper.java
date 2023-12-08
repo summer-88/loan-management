@@ -24,7 +24,6 @@ public interface UserMapper {
   UserEntity toEntity(User user);
 
   @Named("toDTO")
-  @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(user.getStatus()))")
   UserDTO toDTO(User user);
 
   @Mapping(target = "staff", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Staff.class, userSaveCmd.getStaffId()))")
