@@ -33,7 +33,8 @@ public class ChargeProductServiceImpl implements ChargeProductService {
   }
 
   @Override
-  public SingleResponse<Result> updateCharge(Long chargeId, PutChargeProductRequest putChargeProductRequest) {
+  public SingleResponse<Result> updateCharge(Long chargeId,
+      PutChargeProductRequest putChargeProductRequest) {
     return null;
   }
 

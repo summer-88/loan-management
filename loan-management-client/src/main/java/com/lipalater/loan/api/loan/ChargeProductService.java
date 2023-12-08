@@ -12,7 +12,8 @@ public interface ChargeProductService {
 
   SingleResponse<Result> createCharge(PostChargeProductRequest postChargeProductRequest);
 
-  SingleResponse<Result> updateCharge(Long chargeId, PutChargeProductRequest putChargeProductRequest);
+  SingleResponse<Result> updateCharge(Long chargeId,
+      PutChargeProductRequest putChargeProductRequest);
 
   SingleResponse<Result> deleteCharge(Long chargeId);
 }

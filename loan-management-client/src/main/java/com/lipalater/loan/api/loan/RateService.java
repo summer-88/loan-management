@@ -8,6 +8,7 @@ import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 
 public interface RateService {
+
   SingleResponse<RateDto> retrieveRate(Long rateId);
 
   MultiResponse<RateDto> retrieveRates();

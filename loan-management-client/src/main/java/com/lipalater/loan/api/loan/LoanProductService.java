@@ -11,6 +11,7 @@ import com.lipalater.loan.dto.shared.SingleResponse;
 public interface LoanProductService {
 
   SingleResponse<Result> createLoanProduct(PostLoanProductsRequest postLoanProductsRequest);
+
   SingleResponse<Result> saveLoanProduct(LoanProductSaveCmd loanProductSaveCmd);
 
   SingleResponse<LoanProductDTO> detail(Long id);

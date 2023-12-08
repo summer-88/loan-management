@@ -1,10 +1,10 @@
 package com.lipalater.loan.config;
 
+import com.lipalater.loan.app.authentication.TokenProvider;
 import com.lipalater.loan.domain.organisation.repository.PermissionRepository;
+import com.lipalater.loan.security.JWTFilter;
 import com.lipalater.loan.security.JwtAccessDeniedHandler;
 import com.lipalater.loan.security.JwtAuthenticationEntryPoint;
-import com.lipalater.loan.security.JWTFilter;
-import com.lipalater.loan.app.authentication.TokenProvider;
 import jakarta.annotation.Resource;
 import java.util.Arrays;
 import java.util.List;
