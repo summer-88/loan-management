@@ -7,14 +7,10 @@ import com.lipalater.loan.dto.customer.blacklist.CustomerBlacklistSaveCmd;
 import com.lipalater.loan.infrastracture.common.mapper.BaseMapper;
 import com.lipalater.loan.infrastracture.customer.entity.CustomerBlacklistEntity;
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
 public abstract class CustomerBlacklistMapper extends
-    BaseMapper<CustomerBlacklist, CustomerBlacklistDTO, CustomerBlacklistEntity> {
+    BaseMapper<CustomerBlacklist, CustomerBlacklistDTO, CustomerBlacklistEntity, CustomerBlacklistSaveCmd> {
 
-  @Mapping(target = "identifierType", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.customer.enums.IdentifierType.class, customerBlacklistSaveCmd.getIdentifierType()))")
-  public abstract CustomerBlacklist cmdToDomain(
-      CustomerBlacklistSaveCmd customerBlacklistSaveCmd);
 }

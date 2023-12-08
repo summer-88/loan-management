@@ -9,10 +9,13 @@ import com.lipalater.loan.infrastracture.organisation.entity.StaffEntity;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants;
+import org.mapstruct.Named;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
-public abstract class StaffMapper extends BaseMapper<Staff, StaffDTO, StaffEntity> {
+public abstract class StaffMapper extends BaseMapper<Staff, StaffDTO, StaffEntity, StaffSaveCmd> {
 
+  @Override
+  @Named("cmdToDomain")
   @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, staffSaveCmd.getOfficeId()))")
   public abstract Staff cmdToDomain(StaffSaveCmd staffSaveCmd);
 }

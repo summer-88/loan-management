@@ -13,9 +13,7 @@ import org.mapstruct.MappingConstants;
 import org.mapstruct.Named;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
-public abstract class RoleMapper extends BaseMapper<Role, RoleDTO, RoleEntity> {
-
-  public abstract Role cmdToDomain(RoleSaveCmd roleSaveCmd);
+public abstract class RoleMapper extends BaseMapper<Role, RoleDTO, RoleEntity, RoleSaveCmd> {
 
   @Named("toDetail")
   @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(role.getStatus()))")

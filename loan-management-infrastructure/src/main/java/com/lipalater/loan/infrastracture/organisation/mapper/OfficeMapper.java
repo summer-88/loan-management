@@ -12,9 +12,8 @@ import org.mapstruct.MappingConstants;
 import org.mapstruct.Named;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
-public abstract class OfficeMapper extends BaseMapper<Office, OfficeDTO, OfficeEntity> {
-
-  public abstract Office cmdToDomain(OfficeSaveCmd officeSaveCmd);
+public abstract class OfficeMapper extends
+    BaseMapper<Office, OfficeDTO, OfficeEntity, OfficeSaveCmd> {
 
   @Override
   @Named("toDomain")

@@ -13,13 +13,11 @@ import org.mapstruct.MappingConstants;
 import org.mapstruct.Named;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
-public abstract class CustomerMapper extends BaseMapper<Customer, CustomerDTO, CustomerEntity> {
+public abstract class CustomerMapper extends
+    BaseMapper<Customer, CustomerDTO, CustomerEntity, CustomerSaveCmd> {
 
-  @Mapping(target = "gender", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.customer.enums.Gender.class, customerSaveCmd.getGender()))")
-  @Mapping(target = "maritalStatus", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.customer.enums.MaritalStatus.class, customerSaveCmd.getMaritalStatus()))")
-  @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.customer.enums.CustomerStatus.class, customerSaveCmd.getStatus()))")
-  @Mapping(target = "customerType", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.customer.enums.CustomerType.class, customerSaveCmd.getCustomerType()))")
-  @Mapping(target = "originChannel", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.customer.enums.OriginChannel.class, customerSaveCmd.getOriginChannel()))")
+  @Override
+  @Named("cmdToDomain")
   @Mapping(target = "displayName", expression = "java(customerSaveCmd.getFirstName() + (customerSaveCmd.getMiddleName() != null && !customerSaveCmd.getMiddleName().equals(\"\") ? \" \" + customerSaveCmd.getMiddleName() : \"\") + \" \" + customerSaveCmd.getLastName())")
   public abstract Customer cmdToDomain(CustomerSaveCmd customerSaveCmd);
 

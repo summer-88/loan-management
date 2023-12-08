@@ -32,4 +32,13 @@ public class BaseEnum {
     return Arrays.asList(t.toString().toLowerCase().split("_")).stream()
         .map(CharSequenceUtil::upperFirst).collect(Collectors.joining(" "));
   }
+
+  public static String transferString(String str) {
+    if (CharSequenceUtil.isBlank(str)) {
+      return null;
+    }
+
+    return Arrays.stream(str.split(" ")).map(String::toUpperCase).collect(
+        Collectors.joining("_"));
+  }
 }

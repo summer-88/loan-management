@@ -13,11 +13,7 @@ import org.mapstruct.Named;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
 public abstract class CustomerIdentificationMapper extends
-    BaseMapper<CustomerIdentification, CustomerIdentificationDTO, CustomerIdentificationEntity> {
-
-  @Mapping(target = "identifierType", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.customer.enums.IdentifierType.class, customerIdentificationSaveCmd.getIdentifierType()))")
-  public abstract CustomerIdentification cmdToDomain(
-      CustomerIdentificationSaveCmd customerIdentificationSaveCmd);
+    BaseMapper<CustomerIdentification, CustomerIdentificationDTO, CustomerIdentificationEntity, CustomerIdentificationSaveCmd> {
 
   @Override
   @Named("toDomain")
