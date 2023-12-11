@@ -31,7 +31,7 @@ public class ExcelUtil {
 
     OutputStream outputStream;
     try {
-      response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+      response.setContentType("application/ms-excel");
       response.setCharacterEncoding("utf-8");
       fileName = URLEncoder.encode(fileName, "UTF-8").replace("\\+", "%20");
       response.setHeader("Content-disposition", "attachment;filename=" + fileName);
