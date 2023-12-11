@@ -185,7 +185,7 @@
   <packaging>pom</packaging>
 
   <properties>
-    <ctrip.apollo.version>2.1.0</ctrip.apollo.version>
+    <ctrip.apollo.version>2.2.0</ctrip.apollo.version>
     <hutool.version>5.8.23</hutool.version>
     <java.version>21</java.version>
     <jjwt.version>0.12.3</jjwt.version>
