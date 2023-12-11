@@ -7,7 +7,6 @@ import com.alibaba.excel.write.metadata.WriteSheet;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
-import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.Serializable;
@@ -33,7 +32,6 @@ public class ExcelUtil {
     fileName = URLEncoder.encode(fileName, "UTF-8").replace("\\+", "%20");
     response.setHeader("Content-disposition", "attachment;filename=" + fileName);
     response.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
-    response.setHeader("Content-Length", null);
 
     int pageNo = 1;
     int pageSize = 1000;
@@ -51,7 +49,6 @@ public class ExcelUtil {
       } else { // 多sheet
         writeMultipleSheet(page, maxSingleSheetNum, sheetName, excelWriter, params, reportJob);
       }
-      response.flushBuffer();
     }
     log.info("end to export excel:" + fileName);
   }

@@ -1,7 +1,6 @@
 package com.lipalater.loan.web.customer;
 
 
-import com.alibaba.excel.EasyExcel;
 import com.lipalater.loan.api.customer.CustomerService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.customer.info.CustomerAddCmd;
@@ -11,12 +10,11 @@ import com.lipalater.loan.dto.customer.info.CustomerListQry;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.util.excel.ExcelUtil;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.net.URLEncoder;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
@@ -61,23 +59,22 @@ public class CustomerController {
   @Operation(summary = "exportCustomer")
   public void exportCustomer(HttpServletResponse response,
       CustomerListQry customerListQry) throws IOException {
-//    ExcelUtil.exportExcel(response, "用户信息", CustomerDTO.class,
-//        customerListQry, params -> customerService.page(customerListQry));
-//    System.out.println();
+    ExcelUtil.exportExcel(response, "用户信息", CustomerDTO.class,
+        customerListQry, params -> customerService.page(customerListQry));
+    System.out.println();
 
-    response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-    response.setCharacterEncoding("utf-8");
-    // 这里URLEncoder.encode可以防止中文乱码 当然和easyexcel没有关系
-    String fileName = URLEncoder.encode("测试", "UTF-8").replaceAll("\\+", "%20");
-    response.setHeader("Content-disposition", "attachment;filename=" + fileName + ".xlsx");
-    response.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
-    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-    EasyExcel.write(byteArrayOutputStream, CustomerDTO.class).sheet("模板").doWrite(customerService.page(customerListQry).getData());
-    byte[] bytes = byteArrayOutputStream.toByteArray();
-    log.info("contentLength:" + bytes.length);
-    response.setContentLength(bytes.length);
-    response.getOutputStream().write(bytes);
-    response.getOutputStream().flush();
-    response.getOutputStream().close();
+//    response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+//    response.setCharacterEncoding("utf-8");
+//    String fileName = URLEncoder.encode("测试", "UTF-8").replaceAll("\\+", "%20");
+//    response.setHeader("Content-disposition", "attachment;filename=" + fileName + ".xlsx");
+//    response.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+//    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+//    EasyExcel.write(byteArrayOutputStream, CustomerDTO.class).sheet("模板").doWrite(customerService.page(customerListQry).getData());
+//    byte[] bytes = byteArrayOutputStream.toByteArray();
+//    log.info("contentLength:" + bytes.length);
+//    response.setContentLength(bytes.length);
+//    response.getOutputStream().write(bytes);
+//    response.getOutputStream().flush();
+//    response.getOutputStream().close();
   }
 }
