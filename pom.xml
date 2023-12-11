@@ -189,7 +189,7 @@
     <hutool.version>5.8.23</hutool.version>
     <java.version>21</java.version>
     <jjwt.version>0.12.3</jjwt.version>
-    <knife4j.version>4.3.0</knife4j.version>
+    <knife4j.version>4.4.0</knife4j.version>
     <liquibase.version>4.25.0</liquibase.version>
     <lombok.version>1.18.30</lombok.version>
     <maven.deploy.skip>true</maven.deploy.skip>
