@@ -31,8 +31,10 @@ public class ExcelUtil {
 
     OutputStream outputStream;
     try {
-      response.setHeader("Content-Disposition",
-          "attachment;filename=" + URLEncoder.encode(fileName, "UTF-8"));
+      response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+      response.setCharacterEncoding("utf-8");
+      fileName = URLEncoder.encode(fileName, "UTF-8").replaceAll("\\+", "%20");
+      response.setHeader("Content-disposition", "attachment;filename*=utf-8''" + fileName + ".xlsx");
       response.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
       outputStream = response.getOutputStream();
     } catch (IOException e) {
@@ -57,7 +59,6 @@ public class ExcelUtil {
         writeMultipleSheet(page, maxSingleSheetNum, sheetName, excelWriter, params, reportJob);
       }
     }
-    response.setHeader("Content-Length", null);
     log.info("end to export excel:" + fileName);
   }
 
