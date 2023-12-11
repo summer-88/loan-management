@@ -34,8 +34,8 @@ public class ExcelUtil {
     response.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
 
     int pageNo = 1;
-    int pageSize = 1000;
-    int maxSingleSheetNum = 1000000; // maxSingleSheetNum应该为pageSize的整数倍，这样避免处理单个sheet可能没满或者超出maxSingleSheetNum的数量
+    int pageSize = 2;
+    int maxSingleSheetNum = 4; // maxSingleSheetNum应该为pageSize的整数倍，这样避免处理单个sheet可能没满或者超出maxSingleSheetNum的数量
     params.setPageIndex(pageNo);
     params.setPageSize(pageSize);
     PageResponse<T> page = reportJob.getPage(params);
