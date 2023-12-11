@@ -27,7 +27,7 @@ public class ExcelUtil {
     Assert.isTrue(!fileName.contains("."), "Filename should not contains suffix name");
     fileName = fileName + ".xlsx";
 
-    response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8");
+    response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
     response.setCharacterEncoding("utf-8");
     fileName = URLEncoder.encode(fileName, "UTF-8").replace("\\+", "%20");
     response.setHeader("Content-disposition", "attachment;filename=" + fileName);

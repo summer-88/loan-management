@@ -14,7 +14,6 @@ import com.lipalater.loan.util.excel.ExcelUtil;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
-import java.io.IOException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
@@ -58,10 +57,13 @@ public class CustomerController {
   @GetMapping(value = "/export")
   @Operation(summary = "exportCustomer")
   public void exportCustomer(HttpServletResponse response,
-      CustomerListQry customerListQry) throws IOException {
-    ExcelUtil.exportExcel(response, "用户信息", CustomerDTO.class,
-        customerListQry, params -> customerService.page(customerListQry));
-    System.out.println();
+      CustomerListQry customerListQry) {
+    try {
+      ExcelUtil.exportExcel(response, "用户信息", CustomerDTO.class,
+          customerListQry, params -> customerService.page(customerListQry));
+    } catch (Exception e) {
+      log.error("export error:", e);
+    }
 
 //    response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
 //    response.setCharacterEncoding("utf-8");
