@@ -15,7 +15,6 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
-import org.apache.commons.lang3.ObjectUtils.Null;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -55,11 +54,9 @@ public class CustomerController {
 
   @GetMapping(value = "/export")
   @Operation(summary = "exportCustomer")
-  public SingleResponse<Null> exportCustomer(HttpServletResponse response,
+  public void exportCustomer(HttpServletResponse response,
       CustomerListQry customerListQry) {
     ExcelUtil.exportExcel(response, "用户信息", CustomerDTO.class,
         customerListQry, params -> customerService.page(customerListQry));
-
-    return SingleResponse.of(null);
   }
 }
