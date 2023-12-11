@@ -34,6 +34,7 @@ public class ExcelUtil {
       response.setHeader("Content-Disposition",
           "attachment;filename=" + URLEncoder.encode(fileName, "UTF-8"));
       response.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+      response.setHeader("Content-Length", null);
       outputStream = response.getOutputStream();
     } catch (IOException e) {
       log.error("io exception", e);
