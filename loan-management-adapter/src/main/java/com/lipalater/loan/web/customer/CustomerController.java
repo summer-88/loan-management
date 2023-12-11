@@ -58,5 +58,6 @@ public class CustomerController {
       CustomerListQry customerListQry) {
     ExcelUtil.exportExcel(response, "用户信息", CustomerDTO.class,
         customerListQry, params -> customerService.page(customerListQry));
+    response.setHeader("Content-Length", null);
   }
 }
