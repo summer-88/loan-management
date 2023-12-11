@@ -33,8 +33,8 @@ public class ExcelUtil {
     try {
       response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
       response.setCharacterEncoding("utf-8");
-      fileName = URLEncoder.encode(fileName, "UTF-8").replaceAll("\\+", "%20");
-      response.setHeader("Content-disposition", "attachment;filename*=utf-8''" + fileName + ".xlsx");
+      fileName = URLEncoder.encode(fileName, "UTF-8").replace("\\+", "%20");
+      response.setHeader("Content-disposition", "attachment;filename=" + fileName);
       response.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
       outputStream = response.getOutputStream();
     } catch (IOException e) {
