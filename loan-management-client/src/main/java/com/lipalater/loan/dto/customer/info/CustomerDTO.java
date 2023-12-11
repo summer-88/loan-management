@@ -1,5 +1,7 @@
 package com.lipalater.loan.dto.customer.info;
 
+import com.alibaba.excel.annotation.ExcelIgnore;
+import com.alibaba.excel.annotation.ExcelProperty;
 import com.lipalater.loan.dto.shared.DTO;
 import java.time.LocalDate;
 import lombok.Data;
@@ -8,88 +10,66 @@ import lombok.Data;
 @Data
 public class CustomerDTO extends DTO {
 
-  /**
-   * id
-   */
+  @ExcelProperty("clientId")
   private Long id;
-  /**
-   * accountNo
-   */
+
+  @ExcelIgnore
   private String accountNo;
-  /**
-   * externalId
-   */
+
+  @ExcelIgnore
   private String externalId;
-  /**
-   * firstName
-   */
+
+  @ExcelIgnore
   private String firstName;
-  /**
-   * middleName
-   */
+
+  @ExcelIgnore
   private String middleName;
-  /**
-   * lastName
-   */
+
+  @ExcelIgnore
   private String lastName;
-  /**
-   * displayName
-   */
+
+  @ExcelProperty("displayName")
   private String displayName;
-  /**
-   * phoneNumber
-   */
+
+  @ExcelIgnore
   private String phoneNumber;
-  /**
-   * email
-   */
+
+  @ExcelIgnore
   private String email;
-  /**
-   * dateOfBirth
-   */
+
+  @ExcelIgnore
   private LocalDate dateOfBirth;
-  /**
-   * gender
-   */
+
+  @ExcelIgnore
   private String gender;
-  /**
-   * maritalStatus
-   */
+
+  @ExcelIgnore
   private String maritalStatus;
-  /**
-   * status
-   */
+
+  @ExcelIgnore
   private String status;
-  /**
-   * clientType
-   */
+
+  @ExcelIgnore
   private String customerType;
-  /**
-   * countryIsoCode
-   */
+
+  @ExcelIgnore
   private String countryIsoCode;
-  /**
-   * officeId
-   */
+
+  @ExcelIgnore
   private Integer officeId;
-  /**
-   * officeName
-   */
+
+  @ExcelProperty("branchName")
   private String officeName;
-  /**
-   * staffId
-   */
+
+  @ExcelIgnore
   private Integer staffId;
-  /**
-   * staffName
-   */
+
+  @ExcelIgnore
   private String staffName;
-  /**
-   * originChannel
-   */
+
+  @ExcelIgnore
   private String originChannel;
-  /**
-   * activationDate
-   */
+
+  @ExcelIgnore
   private LocalDate activationDate;
 }

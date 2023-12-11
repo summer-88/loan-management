@@ -7,12 +7,15 @@ import com.lipalater.loan.dto.customer.info.CustomerAddCmd;
 import com.lipalater.loan.dto.customer.info.CustomerDTO;
 import com.lipalater.loan.dto.customer.info.CustomerDetailDTO;
 import com.lipalater.loan.dto.customer.info.CustomerListQry;
+import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.PageResponse;
-import com.lipalater.loan.dto.shared.Response;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.util.excel.ExcelUtil;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.ObjectUtils.Null;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -33,7 +36,8 @@ public class CustomerController {
 
   @PostMapping(value = "")
   @Operation(summary = "saveCustomer")
-  public Response saveCustomer(@RequestBody @Validated CustomerAddCmd customerAddCmd) {
+  public SingleResponse<Result> saveCustomer(
+      @RequestBody @Validated CustomerAddCmd customerAddCmd) {
     return customerService.saveCustomer(customerAddCmd);
   }
 
@@ -47,5 +51,15 @@ public class CustomerController {
   @Operation(summary = "getCustomerDetail")
   public SingleResponse<CustomerDetailDTO> getCustomerDetail(@PathVariable("id") Long id) {
     return customerService.findById(id);
+  }
+
+  @GetMapping(value = "/export")
+  @Operation(summary = "exportCustomer")
+  public SingleResponse<Null> exportCustomer(HttpServletResponse response,
+      CustomerListQry customerListQry) {
+    ExcelUtil.exportExcel(response, "用户信息", CustomerDTO.class,
+        customerListQry, params -> customerService.page(customerListQry));
+
+    return SingleResponse.of(null);
   }
 }

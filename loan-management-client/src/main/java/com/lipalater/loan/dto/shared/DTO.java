@@ -1,5 +1,6 @@
 package com.lipalater.loan.dto.shared;
 
+import com.alibaba.excel.annotation.ExcelIgnore;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.Instant;
@@ -15,14 +16,19 @@ public abstract class DTO implements Serializable {
   @Serial
   private static final long serialVersionUID = 4480859987917236469L;
 
+  @ExcelIgnore
   private Long id;
 
+  @ExcelIgnore
   private Instant createdAt;
 
+  @ExcelIgnore
   private Instant updatedAt;
 
+  @ExcelIgnore
   private String createdBy;
 
+  @ExcelIgnore
   private String updatedBy;
 
   public void setCreatedAt(Instant createdAt) {
