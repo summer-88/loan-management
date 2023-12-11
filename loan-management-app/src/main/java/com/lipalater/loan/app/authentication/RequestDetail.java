@@ -8,6 +8,7 @@ import lombok.ToString;
 @Setter
 @ToString
 public class RequestDetail {
+
   private String remoteAddr;
   private String servletPath;
 }

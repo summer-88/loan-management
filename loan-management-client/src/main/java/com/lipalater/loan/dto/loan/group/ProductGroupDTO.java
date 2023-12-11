@@ -7,6 +7,8 @@ import lombok.Data;
 @Data
 public class ProductGroupDTO extends DTO {
 
+  private Long id;
+
   private String type;
 
   private String name;
