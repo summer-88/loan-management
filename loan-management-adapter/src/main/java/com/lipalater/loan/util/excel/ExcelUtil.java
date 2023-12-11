@@ -9,7 +9,6 @@ import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
-import java.io.OutputStream;
 import java.io.Serializable;
 import java.net.URLEncoder;
 import lombok.extern.slf4j.Slf4j;
@@ -28,13 +27,11 @@ public class ExcelUtil {
     Assert.isTrue(!fileName.contains("."), "Filename should not contains suffix name");
     fileName = fileName + ".xlsx";
 
-    OutputStream outputStream;
-      response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8");
-      response.setCharacterEncoding("utf-8");
-      fileName = URLEncoder.encode(fileName, "UTF-8").replace("\\+", "%20");
-      response.setHeader("Content-disposition", "attachment;filename=" + fileName);
-      response.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
-      outputStream = response.getOutputStream();
+    response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    response.setCharacterEncoding("utf-8");
+    fileName = URLEncoder.encode(fileName, "UTF-8").replace("\\+", "%20");
+    response.setHeader("Content-disposition", "attachment;filename=" + fileName);
+    response.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
 
     int pageNo = 1;
     int pageSize = 1000;
@@ -45,12 +42,14 @@ public class ExcelUtil {
     String sheetName = "Sheet";
 
     log.info("start to export excel:" + fileName);
-    try (ExcelWriter excelWriter = EasyExcelFactory.write(outputStream, resultClass).build()) {
+    try (ExcelWriter excelWriter = EasyExcelFactory.write(response.getOutputStream(), resultClass)
+        .build()) {
       if (maxSingleSheetNum >= page.getTotalCount()) { // 单sheet
         writeSingSheet(page, sheetName, excelWriter, params, reportJob);
       } else { // 多sheet
         writeMultipleSheet(page, maxSingleSheetNum, sheetName, excelWriter, params, reportJob);
       }
+      response.flushBuffer();
     }
     log.info("end to export excel:" + fileName);
   }
