@@ -32,6 +32,7 @@ public class ExcelUtil {
     fileName = URLEncoder.encode(fileName, "UTF-8").replace("\\+", "%20");
     response.setHeader("Content-disposition", "attachment;filename=" + fileName);
     response.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+    response.setHeader("Content-Length", null);
 
     int pageNo = 1;
     int pageSize = 1000;
