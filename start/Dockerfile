@@ -1,4 +1,4 @@
-FROM openjdk:21-jdk-slim
+FROM openjdk:21-jdk
 ARG PROFILE_ACTIVE
 ENV TZ Africa/Nairobi
 ENV WORK_DIR /usr/local/lipalater
