@@ -14,6 +14,7 @@ import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletResponse;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.net.URLEncoder;
 import lombok.RequiredArgsConstructor;
@@ -67,6 +68,13 @@ public class CustomerController {
     // 这里URLEncoder.encode可以防止中文乱码 当然和easyexcel没有关系
     String fileName = URLEncoder.encode("测试", "UTF-8").replaceAll("\\+", "%20");
     response.setHeader("Content-disposition", "attachment;filename=" + fileName + ".xlsx");
-    EasyExcel.write(response.getOutputStream(), CustomerDTO.class).sheet("模板").doWrite(customerService.page(customerListQry).getData());
+    response.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+    ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+    EasyExcel.write(byteArrayOutputStream, CustomerDTO.class).sheet("模板").doWrite(customerService.page(customerListQry).getData());
+    byte[] bytes = byteArrayOutputStream.toByteArray();
+    response.setContentLength(bytes.length);
+    response.getOutputStream().write(bytes);
+    response.getOutputStream().flush();
+    response.getOutputStream().close();
   }
 }
