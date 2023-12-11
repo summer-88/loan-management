@@ -5,11 +5,11 @@ import com.alibaba.excel.EasyExcelFactory;
 import com.alibaba.excel.ExcelWriter;
 import com.alibaba.excel.write.metadata.WriteSheet;
 import com.lipalater.loan.domain.exception.Assert;
-import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.io.Serializable;
 import java.net.URLEncoder;
 import lombok.extern.slf4j.Slf4j;
@@ -24,23 +24,17 @@ public class ExcelUtil {
   public static <T extends Serializable, P extends PageQuery> void exportExcel(
       HttpServletResponse response,
       String fileName,
-      Class<T> resultClass, P params, ReportJob<T, P> reportJob) {
+      Class<T> resultClass, P params, ReportJob<T, P> reportJob) throws IOException {
     Assert.isTrue(!fileName.contains("."), "Filename should not contains suffix name");
     fileName = fileName + ".xlsx";
 
-    // OutputStream outputStream;
-    try {
-      response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+    OutputStream outputStream;
+      response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=utf-8");
       response.setCharacterEncoding("utf-8");
       fileName = URLEncoder.encode(fileName, "UTF-8").replace("\\+", "%20");
       response.setHeader("Content-disposition", "attachment;filename=" + fileName);
       response.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
-      // outputStream = response.getOutputStream();
-    } catch (IOException e) {
-      log.error("io exception", e);
-
-      throw new BizException("io exception");
-    }
+      outputStream = response.getOutputStream();
 
     int pageNo = 1;
     int pageSize = 1000;
@@ -51,14 +45,12 @@ public class ExcelUtil {
     String sheetName = "Sheet";
 
     log.info("start to export excel:" + fileName);
-    try (ExcelWriter excelWriter = EasyExcelFactory.write(response.getOutputStream(), resultClass).build()) {
+    try (ExcelWriter excelWriter = EasyExcelFactory.write(outputStream, resultClass).build()) {
       if (maxSingleSheetNum >= page.getTotalCount()) { // 单sheet
         writeSingSheet(page, sheetName, excelWriter, params, reportJob);
       } else { // 多sheet
         writeMultipleSheet(page, maxSingleSheetNum, sheetName, excelWriter, params, reportJob);
       }
-    } catch (Exception e) {
-      
     }
     log.info("end to export excel:" + fileName);
   }
