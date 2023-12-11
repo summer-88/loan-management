@@ -18,6 +18,7 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.net.URLEncoder;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -32,6 +33,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 @ApiVersion("1")
 @RequestMapping(value = "/customer")
+@Slf4j
 public class CustomerController {
 
   private final CustomerService customerService;
@@ -72,6 +74,7 @@ public class CustomerController {
     ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
     EasyExcel.write(byteArrayOutputStream, CustomerDTO.class).sheet("模板").doWrite(customerService.page(customerListQry).getData());
     byte[] bytes = byteArrayOutputStream.toByteArray();
+    log.info("contentLength:" + bytes.length);
     response.setContentLength(bytes.length);
     response.getOutputStream().write(bytes);
     response.getOutputStream().flush();
