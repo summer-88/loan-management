@@ -29,13 +29,13 @@ public class ExcelUtil {
 
     response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
     response.setCharacterEncoding("utf-8");
-    fileName = URLEncoder.encode(fileName, "UTF-8").replace("\\+", "%20");
+    fileName = URLEncoder.encode(fileName, "UTF-8").replace("\\+", "%20"); // 如果fileName为中文，必须编码
     response.setHeader("Content-disposition", "attachment;filename=" + fileName);
-    response.setHeader("Access-Control-Expose-Headers", "Content-Disposition");
+    response.setHeader("Access-Control-Expose-Headers", "Content-Disposition"); // 前端需要这个来读取Header
 
     int pageNo = 1;
-    int pageSize = 2;
-    int maxSingleSheetNum = 4; // maxSingleSheetNum应该为pageSize的整数倍，这样避免处理单个sheet可能没满或者超出maxSingleSheetNum的数量
+    int pageSize = 1000;
+    int maxSingleSheetNum = 1000000; // maxSingleSheetNum应该为pageSize的整数倍，这样避免处理单个sheet可能没满或者超出maxSingleSheetNum的数量
     params.setPageIndex(pageNo);
     params.setPageSize(pageSize);
     PageResponse<T> page = reportJob.getPage(params);

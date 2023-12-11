@@ -59,7 +59,7 @@ public class CustomerController {
   @Operation(summary = "exportCustomer")
   public void exportCustomer(HttpServletResponse response,
       CustomerListQry customerListQry) throws IOException {
-    ExcelUtil.exportExcel(response, "用户信息", CustomerDTO.class,
+    ExcelUtil.exportExcel(response, "customer_info", CustomerDTO.class,
         customerListQry, params -> customerService.page(customerListQry));
   }
 }
