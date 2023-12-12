@@ -15,7 +15,7 @@ public class ProductGroupDTO extends DTO {
 
   private Integer hierarchy;
 
-  private Integer parentId;
+  private Long parentId;
 
   private String parentName;
 

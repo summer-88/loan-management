@@ -24,7 +24,8 @@ public class RedisTemplateConfig {
     objectMapper.setVisibility(PropertyAccessor.ALL, JsonAutoDetect.Visibility.ANY); // 包含private属性
     objectMapper.activateDefaultTyping(LaissezFaireSubTypeValidator.instance,
         ObjectMapper.DefaultTyping.NON_FINAL); // 对象有数据结构类型，更易读
-    Jackson2JsonRedisSerializer jackson2JsonRedisSerializer = new Jackson2JsonRedisSerializer(objectMapper, Object.class);
+    Jackson2JsonRedisSerializer jackson2JsonRedisSerializer = new Jackson2JsonRedisSerializer(
+        objectMapper, Object.class);
     redisTemplate.setKeySerializer(RedisSerializer.string());
     redisTemplate.setValueSerializer(jackson2JsonRedisSerializer);
     redisTemplate.setHashKeySerializer(RedisSerializer.string());

@@ -1,12 +1,11 @@
 package com.lipalater.loan.infrastracture.organisation.entity;
 
+import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
+import java.io.Serial;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -20,18 +19,16 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "org_role_permission")
-public class RolePermissionEntity {
+public class RolePermissionEntity extends BaseEntity {
 
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "id", nullable = false)
-  private Integer id;
+  @Serial
+  private static final long serialVersionUID = -7320531383111354367L;
 
   @NotNull
   @Column(name = "role_id", nullable = false)
-  private Integer roleId;
+  private Long roleId;
 
   @NotNull
   @Column(name = "permission_id", nullable = false)
-  private Integer permissionId;
+  private Long permissionId;
 }

@@ -52,15 +52,15 @@ public class LoanEntity extends AuditableEntity {
   @Enumerated(EnumType.STRING)
   private LoanStatus status;
 
-  @Column(name = "client_id")
-  private Integer clientId;
+  @Column(name = "customer_id")
+  private Long customerId;
 
   @NotNull
   @Column(name = "loan_product_id", nullable = false)
-  private Integer loanProductId;
+  private Long loanProductId;
 
   @Column(name = "fund_id")
-  private Integer fundId;
+  private Long fundId;
 
   @NotNull
   @Column(name = "loan_type", nullable = false, length = 32)
@@ -154,10 +154,10 @@ public class LoanEntity extends AuditableEntity {
   private Integer graceOnInterestCharged;
 
   @Column(name = "office_id")
-  private Integer officeId;
+  private Long officeId;
 
   @Column(name = "loan_officer_id")
-  private Integer loanOfficerId;
+  private Long loanOfficerId;
 
   @Column(name = "loan_purpose_id")
   private Integer loanPurposeId;

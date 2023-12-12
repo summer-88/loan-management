@@ -1,6 +1,6 @@
 package com.lipalater.loan.app.loan.executor;
 
-import com.lipalater.loan.app.CommandExecutor;
+import com.lipalater.loan.app.SynchronousCommandExecutor;
 import com.lipalater.loan.app.loan.command.LoanChargeProductCreateCommand;
 import com.lipalater.loan.domain.loan.model.LoanChargeProduct;
 import com.lipalater.loan.domain.loan.repository.LoanChargeProductRepository;
@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 @Component
 public class LoanChargeProductCreateCmdExe extends
-    CommandExecutor<LoanChargeProductCreateCommand, Result> {
+    SynchronousCommandExecutor<LoanChargeProductCreateCommand, Result> {
 
   private final LoanChargeProductRepository loanChargeProductRepository;
 

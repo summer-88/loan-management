@@ -30,7 +30,7 @@ public class LoanTransactionEntity extends AuditableEntity {
 
   @NotNull
   @Column(name = "loan_id", nullable = false)
-  private Integer loanId;
+  private Long loanId;
 
   @Size(max = 128)
   @NotNull

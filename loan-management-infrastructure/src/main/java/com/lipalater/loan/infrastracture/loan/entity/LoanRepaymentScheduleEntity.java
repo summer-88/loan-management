@@ -28,7 +28,7 @@ public class LoanRepaymentScheduleEntity extends AuditableEntity {
 
   @NotNull
   @Column(name = "loan_id", nullable = false)
-  private Integer loanId;
+  private Long loanId;
 
   @Size(max = 32)
   @Column(name = "currency", length = 32)

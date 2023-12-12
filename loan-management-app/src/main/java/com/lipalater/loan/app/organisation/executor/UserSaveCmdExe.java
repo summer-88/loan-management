@@ -98,7 +98,8 @@ public class UserSaveCmdExe {
     Assert.isTrue(userChangePasswordCmd.getPassword()
             .equals(userChangePasswordCmd.getConfirmPassword()),
         "Two password are inconsistent");
-    User user = userRepository.findByEmail(userChangePasswordCmd.getEmail()).orElseThrow(() -> new BizException("User does not exist"));
+    User user = userRepository.findByEmail(userChangePasswordCmd.getEmail())
+        .orElseThrow(() -> new BizException("User does not exist"));
     cacheUser.evictCacheByEmail(userChangePasswordCmd.getEmail());
     BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
     user.setPassword(encoder.encode(userChangePasswordCmd.getPassword()));

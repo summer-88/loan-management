@@ -61,7 +61,8 @@ public class JWTFilter extends OncePerRequestFilter {
 
   // 指定不需要经过JWT过滤器的URL模式
   private boolean isPathToExclude(String requestURI) {
-    String url = requestURI.substring(requestURI.indexOf("/", 1)); // application.properties中定义了context-path，requestURI开头会带有/lms, 这里要去掉
+    String url = requestURI.substring(requestURI.indexOf("/",
+        1)); // application.properties中定义了context-path，requestURI开头会带有/lms, 这里要去掉
     AntPathMatcher antPathMatcher = new AntPathMatcher();
     return Lists.newArrayList("/v1/authenticate", "/v1/user/sendEmailOTP", "/v1/user/checkEmailOTP",
             "/v1/user/changePassword").stream()

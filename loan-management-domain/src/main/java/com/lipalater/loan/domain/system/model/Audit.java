@@ -27,7 +27,7 @@ public class Audit extends BaseModel implements Entity<Audit, Long> {
 
   private EntityName entityName;
 
-  private Integer resourceId;
+  private Long resourceId;
 
   private String commandAsJson;
 
@@ -35,7 +35,7 @@ public class Audit extends BaseModel implements Entity<Audit, Long> {
 
   private String makerIp;
 
-  private Integer makerId;
+  private Long makerId;
 
   private Instant madeOn;
 
@@ -43,11 +43,11 @@ public class Audit extends BaseModel implements Entity<Audit, Long> {
 
   private String url;
 
-  private Integer customerId;
+  private Long customerId;
 
-  private Integer loanId;
+  private Long loanId;
 
-  private Integer officeId;
+  private Long officeId;
 
   private String originChannel;
 

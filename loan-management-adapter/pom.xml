@@ -80,8 +80,8 @@
       <groupId>org.apache.activemq</groupId>
     </dependency>
     <dependency>
-      <groupId>com.azure</groupId>
       <artifactId>azure-communication-email</artifactId>
+      <groupId>com.azure</groupId>
     </dependency>
   </dependencies>
   <modelVersion>4.0.0</modelVersion>

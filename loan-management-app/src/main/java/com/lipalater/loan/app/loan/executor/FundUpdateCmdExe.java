@@ -1,6 +1,6 @@
 package com.lipalater.loan.app.loan.executor;
 
-import com.lipalater.loan.app.CommandExecutor;
+import com.lipalater.loan.app.SynchronousCommandExecutor;
 import com.lipalater.loan.app.loan.command.FundUpdateCommand;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.model.Fund;
@@ -14,7 +14,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 @RequiredArgsConstructor
-public class FundUpdateCmdExe extends CommandExecutor<FundUpdateCommand, Result> {
+public class FundUpdateCmdExe extends SynchronousCommandExecutor<FundUpdateCommand, Result> {
 
   private final FundRepository fundRepository;
 

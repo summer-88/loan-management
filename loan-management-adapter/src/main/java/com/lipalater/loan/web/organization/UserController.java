@@ -39,11 +39,9 @@ import org.springframework.web.bind.annotation.RestController;
 public class UserController {
 
   private final UserService userService;
-
+  private final EmailUtil emailUtil;
   @Value("${user.default-password}")
   private String defaultPassword;
-
-  private final EmailUtil emailUtil;
 
   @PostMapping(value = "")
   @Operation(summary = "addUser")
@@ -101,14 +99,16 @@ public class UserController {
 
   @PostMapping(value = "/checkEmailOTP")
   @Operation(summary = "checkEmailOTP")
-  public SingleResponse<String> checkEmailOTP(@RequestBody @Validated UserCheckOTPCmd userCheckOTPCmd) {
+  public SingleResponse<String> checkEmailOTP(
+      @RequestBody @Validated UserCheckOTPCmd userCheckOTPCmd) {
     userService.checkEmailOTP(userCheckOTPCmd);
     return SingleResponse.of("Check successfully");
   }
 
   @PutMapping(value = "/changePassword")
   @Operation(summary = "changePassword")
-  public SingleResponse<Result> changePassword(@RequestBody @Validated UserChangePasswordCmd userChangePasswordCmd) {
+  public SingleResponse<Result> changePassword(
+      @RequestBody @Validated UserChangePasswordCmd userChangePasswordCmd) {
     return userService.changePassword(userChangePasswordCmd);
   }
 }

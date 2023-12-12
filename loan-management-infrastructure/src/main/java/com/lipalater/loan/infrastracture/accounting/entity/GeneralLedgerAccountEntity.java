@@ -5,6 +5,7 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.Size;
+import java.io.Serial;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -20,8 +21,11 @@ import org.hibernate.annotations.DynamicUpdate;
 @Table(name = "general_ledger_account")
 public class GeneralLedgerAccountEntity extends AuditableEntity {
 
+  @Serial
+  private static final long serialVersionUID = -8523775344485647961L;
+
   @Column(name = "parent_id")
-  private Integer parentId;
+  private Long parentId;
 
   @Size(max = 255)
   @Column(name = "name")

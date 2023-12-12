@@ -34,11 +34,11 @@ public class LoanChargeEntity extends AuditableEntity {
 
   @NotNull
   @Column(name = "loan_id", nullable = false)
-  private Integer loanId;
+  private Long loanId;
 
   @NotNull
   @Column(name = "charge_id", nullable = false)
-  private Integer chargeId;
+  private Long chargeId;
 
   @Size(max = 8)
   @Column(name = "charge_name", length = 8)

@@ -27,10 +27,10 @@ public class JournalEntryEntity extends AuditableEntity {
   private static final long serialVersionUID = -7793417087973587201L;
 
   @Column(name = "office_id")
-  private Integer officeId;
+  private Long officeId;
 
   @Column(name = "gl_account_id")
-  private Integer glAccountId;
+  private Long glAccountId;
 
   @Size(max = 255)
   @Column(name = "gl_account_code")
@@ -70,7 +70,7 @@ public class JournalEntryEntity extends AuditableEntity {
   private String entityType;
 
   @Column(name = "entity_id")
-  private Integer entityId;
+  private Long entityId;
 
   @Column(name = "reversed")
   private Boolean reversed;
@@ -79,5 +79,5 @@ public class JournalEntryEntity extends AuditableEntity {
   private Boolean isReconciled;
 
   @Column(name = "gl_closure_id")
-  private Integer glClosureId;
+  private Long glClosureId;
 }

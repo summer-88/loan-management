@@ -40,17 +40,20 @@ public class EmailUtil {
   public void sendAsyncEmail(EmailMessage message) {
     ThreadUtil.execAsync(() -> {
       try {
-        PollerFlux<EmailSendResult, EmailSendResult> pollerFlux = emailAsyncClient.beginSend(message);
+        PollerFlux<EmailSendResult, EmailSendResult> pollerFlux = emailAsyncClient.beginSend(
+            message);
         SyncPoller<EmailSendResult, EmailSendResult> syncPoller = pollerFlux.getSyncPoller();
 
         if (syncPoller.getFinalResult().getStatus() == EmailSendStatus.SUCCEEDED) {
-          log.info("sent the email (operation id: {}) succeed", syncPoller.getFinalResult().getId());
+          log.info("sent the email (operation id: {}) succeed",
+              syncPoller.getFinalResult().getId());
         } else if (syncPoller.getFinalResult().getStatus() == EmailSendStatus.RUNNING) {
-          log.info("sent the email (operation id: {}) running", syncPoller.getFinalResult().getId());
+          log.info("sent the email (operation id: {}) running",
+              syncPoller.getFinalResult().getId());
         } else {
           throw new BizException(syncPoller.getFinalResult().getError().getMessage());
         }
-        log.info("Email send poller status: {}" , syncPoller.getFinalResult().getStatus());
+        log.info("Email send poller status: {}", syncPoller.getFinalResult().getStatus());
       } catch (Exception exception) {
         log.error("send email error", exception);
 

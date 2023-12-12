@@ -19,7 +19,7 @@ public class Message implements Serializable {
   @Serial
   private static final long serialVersionUID = -4230834259274268474L;
 
-  private Integer businessId;
+  private Long businessId;
 
   private String tag;
 

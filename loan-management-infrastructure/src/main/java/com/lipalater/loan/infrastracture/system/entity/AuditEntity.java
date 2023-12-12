@@ -42,7 +42,7 @@ public class AuditEntity extends BaseEntity {
   private EntityName entityName;
 
   @Column(name = "resource_id")
-  private Integer resourceId;
+  private Long resourceId;
 
   @Column(name = "command_as_json")
   private String commandAsJson;
@@ -55,7 +55,7 @@ public class AuditEntity extends BaseEntity {
   private String makerIp;
 
   @Column(name = "maker_id")
-  private Integer makerId;
+  private Long makerId;
 
   @Column(name = "made_on")
   private Instant madeOn;
@@ -67,13 +67,13 @@ public class AuditEntity extends BaseEntity {
   private String url;
 
   @Column(name = "customer_id")
-  private Integer customerId;
+  private Long customerId;
 
   @Column(name = "loan_id")
-  private Integer loanId;
+  private Long loanId;
 
   @Column(name = "office_id")
-  private Integer officeId;
+  private Long officeId;
 
   @Column(name = "origin_channel")
   private String originChannel;

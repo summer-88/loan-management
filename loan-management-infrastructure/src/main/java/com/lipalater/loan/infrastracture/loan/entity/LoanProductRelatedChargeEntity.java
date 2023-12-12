@@ -23,7 +23,7 @@ public class LoanProductRelatedChargeEntity extends AuditableEntity {
   @Serial
   private static final long serialVersionUID = -2018913893500643548L;
   @Column(name = "loan_product_id")
-  private Integer loanProductId;
+  private Long loanProductId;
   @Column(name = "charge_product_id")
-  private Integer chargeProductId;
+  private Long chargeProductId;
 }
