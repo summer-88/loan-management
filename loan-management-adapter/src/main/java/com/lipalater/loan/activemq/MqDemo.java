@@ -24,7 +24,7 @@ public class MqDemo {
     ObjectNode jsonNode = objectMapper.createObjectNode();
     jsonNode.put("id", 5);
     jsonNode.put("name", "test");
-    Message message = Message.builder().businessId(123).tag("test").data(jsonNode).build();
+    Message message = Message.builder().businessId(123L).tag("test").data(jsonNode).build();
     activeMqSendUtil.sendTopicMq(MqTopicEnum.LMS, message);
   }
 
@@ -32,7 +32,7 @@ public class MqDemo {
   public void receiveLoansMessage(Message message) {
     log.info("监听到的信息:" + message.toString());
 
-    Integer businessId = message.getBusinessId();
+    Long businessId = message.getBusinessId();
     String tag = message.getTag();
 
     Integer id = message.getData().get("id").asInt();

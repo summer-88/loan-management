@@ -2,11 +2,10 @@ package com.lipalater.loan.infrastracture.system;
 
 import com.lipalater.loan.domain.system.model.Audit;
 import com.lipalater.loan.domain.system.repository.AuditRepository;
-import com.lipalater.loan.infrastracture.system.entity.AuditEntity;
 import com.lipalater.loan.infrastracture.system.mapper.AuditMapper;
+import com.lipalater.loan.infrastracture.system.repository.AuditJpaRepository;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
 @Repository
@@ -19,7 +18,8 @@ public class AuditRepositoryImpl implements AuditRepository {
 
   @Override
   public Audit save(Audit audit) {
-    return auditMapper.toDomain(auditJpaRepository.save(auditMapper.toEntity(audit)));
+    auditMapper.updateDomain(auditJpaRepository.save(auditMapper.toEntity(audit)), audit);
+    return audit;
   }
 
   @Override
@@ -32,7 +32,4 @@ public class AuditRepositoryImpl implements AuditRepository {
     throw new UnsupportedOperationException();
   }
 
-  interface AuditJpaRepository extends JpaRepository<AuditEntity, Long> {
-
-  }
 }

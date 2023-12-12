@@ -1,8 +1,6 @@
 package com.lipalater.loan.app;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.lipalater.loan.app.authentication.CustomUser;
-import com.lipalater.loan.app.authentication.RequestDetail;
 import com.lipalater.loan.app.authentication.SecurityUtils;
 import com.lipalater.loan.domain.system.model.Audit;
 import com.lipalater.loan.domain.system.repository.AuditRepository;
@@ -13,6 +11,8 @@ import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.dto.system.CommandProcessingResultType;
 import jakarta.annotation.Resource;
 import java.io.Serializable;
+import java.time.Instant;
+import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -26,24 +26,19 @@ public abstract class SynchronousCommandExecutor<C extends Command, R extends Se
 
   public SingleResponse<R> execute(C cmd) {
     SingleResponse<R> execute;
+    Audit audit = new Audit();
     try {
-      CustomUser currentUser = SecurityUtils.getCurrentUser();
-      RequestDetail requestDetail = SecurityUtils.getRequestDetail();
-      Audit audit = new Audit();
-      audit.setGlobalUniqueNo(cmd.getTransactionNo());
       audit.setActionName(getActionName());
       audit.setEntityName(getEntityName());
       audit.setCommandAsJson(objectMapper.writeValueAsString(cmd));
       audit.setProcessingResult(CommandProcessingResultType.UNDER_PROCESSING);
-      audit.setMakerIp();
-      audit.setMakerId(currentUser.getId());
-      audit.setMadeOn();
-      audit.setResponseAt();
-      audit.setUrl();
-      audit.setCustomerId();
-      audit.setLoanId();
-      audit.setOfficeId();
-      audit.setOriginChannel();
+      Optional.ofNullable(SecurityUtils.getRequestDetail()).ifPresent(requestDetail -> {
+        audit.setMakerIp(requestDetail.getRemoteAddr());
+        audit.setUrl(requestDetail.getServletPath());
+      });
+      Optional.ofNullable(SecurityUtils.getCurrentUser()).ifPresent(customUser -> audit.setMakerId(customUser.getId()));
+      audit.setMadeOn(Instant.now());
+      audit.setOriginChannel("WEB");
       auditRepository.save(audit);
       execute = handler(cmd);
       if (execute.isSuccess()) {
@@ -51,10 +46,16 @@ public abstract class SynchronousCommandExecutor<C extends Command, R extends Se
       } else {
         pushFailedEvent(cmd);
       }
+      audit.setProcessingResult(CommandProcessingResultType.PROCESSED);
+      audit.setResponseAt(Instant.now());
+      auditRepository.save(audit);
       return execute;
     } catch (Exception e) {
+      audit.setProcessingResult(CommandProcessingResultType.ERROR);
+      audit.setResponseAt(Instant.now());
+      auditRepository.save(audit);
       pushErrorEvent(cmd);
-      throw e;
+      return SingleResponse.failure("500",e.getMessage());
     }
   }
 
