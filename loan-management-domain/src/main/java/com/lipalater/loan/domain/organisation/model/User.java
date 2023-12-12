@@ -6,19 +6,22 @@ import com.lipalater.loan.domain.organisation.enums.UserStatus;
 import com.lipalater.loan.domain.shared.Entity;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
-import java.io.Serializable;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
 
-@Data
-public class User extends AuditableModel implements Entity<User, Long>, Serializable {
+@Setter
+@Getter
+@ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
+public class User extends AuditableModel implements Entity<User, Long> {
 
   @Serial
   private static final long serialVersionUID = -6360940800952823445L;
-
-  private Long id;
 
   @Size(max = 255)
   private String userName;
@@ -45,7 +48,7 @@ public class User extends AuditableModel implements Entity<User, Long>, Serializ
 
   @Override
   public Long id() {
-    return id;
+    return getId();
   }
 
   public boolean isEnabled() {

@@ -4,18 +4,20 @@ import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.customer.enums.IdentifierType;
 import com.lipalater.loan.domain.shared.Entity;
 import java.io.Serial;
-import java.io.Serializable;
-import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
 
-@Data
+@Setter
+@Getter
+@ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
 public class CustomerIdentification extends AuditableModel implements
-    Entity<CustomerIdentification, Long>,
-    Serializable {
+    Entity<CustomerIdentification, Long> {
 
   @Serial
   private static final long serialVersionUID = 840250984556918009L;
-
-  private Long id;
 
   private Long customerId;
 
@@ -29,6 +31,6 @@ public class CustomerIdentification extends AuditableModel implements
 
   @Override
   public Long id() {
-    return id;
+    return getId();
   }
 }

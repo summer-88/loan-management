@@ -16,16 +16,17 @@ import com.lipalater.loan.domain.loan.enums.RescheduleStrategyMethod;
 import com.lipalater.loan.domain.loan.enums.TransactionProcessingStrategyId;
 import com.lipalater.loan.domain.shared.Entity;
 import java.io.Serial;
-import java.io.Serializable;
 import java.math.BigDecimal;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 
 @Setter
 @Getter
+@ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
-public class LoanProduct extends AuditableModel implements Entity<LoanProduct, Long>, Serializable {
+public class LoanProduct extends AuditableModel implements Entity<LoanProduct, Long> {
 
   @Serial
   private static final long serialVersionUID = 4783819234935444886L;

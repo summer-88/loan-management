@@ -11,17 +11,17 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
-import java.io.Serializable;
 import java.math.BigDecimal;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 
 @Setter
 @Getter
+@ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
-public class LoanChargeProduct extends AuditableModel implements Entity<LoanChargeProduct, Long>,
-    Serializable {
+public class LoanChargeProduct extends AuditableModel implements Entity<LoanChargeProduct, Long> {
 
   @Serial
   private static final long serialVersionUID = 2968417989949994230L;

@@ -9,18 +9,21 @@ import com.lipalater.loan.domain.customer.enums.MaritalStatus;
 import com.lipalater.loan.domain.customer.enums.OriginChannel;
 import com.lipalater.loan.domain.shared.Entity;
 import java.io.Serial;
-import java.io.Serializable;
 import java.time.LocalDate;
 import java.util.List;
-import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
 
-@Data
-public class Customer extends AuditableModel implements Entity<Customer, Long>, Serializable {
+@Setter
+@Getter
+@ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
+public class Customer extends AuditableModel implements Entity<Customer, Long> {
 
   @Serial
   private static final long serialVersionUID = 840250984556918009L;
-
-  private Long id;
 
   /**
    * accountNo
@@ -107,6 +110,6 @@ public class Customer extends AuditableModel implements Entity<Customer, Long>, 
 
   @Override
   public Long id() {
-    return id;
+    return getId();
   }
 }

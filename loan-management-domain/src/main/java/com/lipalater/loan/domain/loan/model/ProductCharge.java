@@ -7,18 +7,20 @@ import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.dto.loan.product.enums.ChargeAppliesTo;
 import com.lipalater.loan.dto.loan.product.enums.ChargePaymentMode;
 import java.io.Serial;
-import java.io.Serializable;
 import java.math.BigDecimal;
-import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
 
-@Data
-public class ProductCharge extends AuditableModel implements Entity<ProductCharge, Long>,
-    Serializable {
+@Setter
+@Getter
+@ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
+public class ProductCharge extends AuditableModel implements Entity<ProductCharge, Long> {
 
   @Serial
   private static final long serialVersionUID = 7708423126448211711L;
-
-  private Long id;
 
   private String name;
 
@@ -46,6 +48,6 @@ public class ProductCharge extends AuditableModel implements Entity<ProductCharg
 
   @Override
   public Long id() {
-    return id;
+    return getId();
   }
 }
