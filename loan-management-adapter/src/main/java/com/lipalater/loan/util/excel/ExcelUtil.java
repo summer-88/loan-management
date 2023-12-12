@@ -5,8 +5,10 @@ import com.alibaba.excel.EasyExcelFactory;
 import com.alibaba.excel.ExcelWriter;
 import com.alibaba.excel.write.metadata.WriteSheet;
 import com.lipalater.loan.domain.exception.Assert;
+import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
+import jakarta.servlet.ServletOutputStream;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.Serializable;
@@ -23,15 +25,23 @@ public class ExcelUtil {
   public static <T extends Serializable, P extends PageQuery> void exportExcel(
       HttpServletResponse response,
       String fileName,
-      Class<T> resultClass, P params, ReportJob<T, P> reportJob) throws IOException {
+      Class<T> resultClass, P params, ReportJob<T, P> reportJob) {
     Assert.isTrue(!fileName.contains("."), "Filename should not contains suffix name");
     fileName = fileName + ".xlsx";
 
-    response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-    response.setCharacterEncoding("utf-8");
-    fileName = URLEncoder.encode(fileName, "UTF-8").replace("\\+", "%20"); // 如果fileName为中文，必须编码
-    response.setHeader("Content-disposition", "attachment;filename=" + fileName);
-    response.setHeader("Access-Control-Expose-Headers", "Content-Disposition"); // 前端需要这个来读取Header
+    ServletOutputStream outputStream;
+    try {
+      response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+      response.setCharacterEncoding("utf-8");
+      fileName = URLEncoder.encode(fileName, "UTF-8").replace("\\+", "%20"); // 如果fileName为中文，必须编码
+      response.setHeader("Content-disposition", "attachment;filename=" + fileName);
+      response.setHeader("Access-Control-Expose-Headers", "Content-Disposition"); // 前端需要这个来读取Header
+      outputStream = response.getOutputStream();
+    } catch (IOException e) {
+      log.error("io exception", e);
+
+      throw new BizException("io exception");
+    }
 
     int pageNo = 1;
     int pageSize = 1000;
@@ -42,7 +52,7 @@ public class ExcelUtil {
     String sheetName = "Sheet";
 
     log.info("start to export excel:" + fileName);
-    try (ExcelWriter excelWriter = EasyExcelFactory.write(response.getOutputStream(), resultClass)
+    try (ExcelWriter excelWriter = EasyExcelFactory.write(outputStream, resultClass)
         .build()) {
       if (maxSingleSheetNum >= page.getTotalCount()) { // 单sheet
         writeSingSheet(page, sheetName, excelWriter, params, reportJob);
