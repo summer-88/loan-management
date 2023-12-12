@@ -99,7 +99,7 @@ public class WebSecurityConfig {
               .requestMatchers(HttpMethod.POST, "/v1/authenticate").permitAll()
               .requestMatchers(HttpMethod.POST, "/v1/user/sendEmailOTP").permitAll()
               .requestMatchers(HttpMethod.POST, "/v1/user/checkEmailOTP").permitAll()
-              .requestMatchers(HttpMethod.POST, "/v1/user/changePassword").permitAll()
+              .requestMatchers(HttpMethod.PUT, "/v1/user/changePassword").permitAll()
               // Allow anonymous access to the SpringMVC default error address
               .requestMatchers("/error").permitAll();
 

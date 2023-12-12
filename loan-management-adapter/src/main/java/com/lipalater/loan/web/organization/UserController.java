@@ -106,7 +106,7 @@ public class UserController {
     return SingleResponse.of("Check successfully");
   }
 
-  @PostMapping(value = "/changePassword")
+  @PutMapping(value = "/changePassword")
   @Operation(summary = "changePassword")
   public SingleResponse<Result> changePassword(@RequestBody @Validated UserChangePasswordCmd userChangePasswordCmd) {
     return userService.changePassword(userChangePasswordCmd);
