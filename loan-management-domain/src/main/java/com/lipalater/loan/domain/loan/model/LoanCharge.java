@@ -5,18 +5,21 @@ import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
 import com.lipalater.loan.dto.loan.product.enums.ChargeTimeType;
 import java.io.Serial;
-import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
 
-@Data
-public class LoanCharge extends AuditableModel implements Entity<LoanCharge, Long>, Serializable {
+@Setter
+@Getter
+@ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
+public class LoanCharge extends AuditableModel implements Entity<LoanCharge, Long> {
 
   @Serial
   private static final long serialVersionUID = -7891428079602491392L;
-
-  private Long id;
 
   private Long loanId;
 
@@ -32,6 +35,6 @@ public class LoanCharge extends AuditableModel implements Entity<LoanCharge, Lon
 
   @Override
   public Long id() {
-    return null;
+    return getId();
   }
 }

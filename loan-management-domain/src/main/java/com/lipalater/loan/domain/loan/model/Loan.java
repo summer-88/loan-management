@@ -12,22 +12,21 @@ import com.lipalater.loan.domain.loan.enums.LoanType;
 import com.lipalater.loan.domain.loan.enums.TransactionProcessingStrategyId;
 import com.lipalater.loan.domain.shared.Entity;
 import java.io.Serial;
-import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.ToString;
 
-@Getter
 @Setter
+@Getter
+@ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
-public class Loan extends AuditableModel implements Entity<Loan, Long>, Serializable {
+public class Loan extends AuditableModel implements Entity<Loan, Long> {
 
   @Serial
   private static final long serialVersionUID = -8878026289977890517L;
-
-  private Long id;
 
   private String accountNo;
 
@@ -103,6 +102,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long>, Serializ
 
   @Override
   public Long id() {
-    return id;
+    return getId();
   }
 }

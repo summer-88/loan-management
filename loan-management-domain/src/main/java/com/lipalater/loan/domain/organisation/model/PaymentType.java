@@ -3,17 +3,19 @@ package com.lipalater.loan.domain.organisation.model;
 import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.shared.Entity;
 import java.io.Serial;
-import java.io.Serializable;
-import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
 
-@Data
-public class PaymentType extends AuditableModel implements Entity<PaymentType, Long>,
-    Serializable {
+@Setter
+@Getter
+@ToString(callSuper = true)
+@EqualsAndHashCode(callSuper = true)
+public class PaymentType extends AuditableModel implements Entity<PaymentType, Long> {
 
   @Serial
   private static final long serialVersionUID = 6425715611240065685L;
-
-  private Long id;
 
   private String name;
 
@@ -25,6 +27,6 @@ public class PaymentType extends AuditableModel implements Entity<PaymentType, L
 
   @Override
   public Long id() {
-    return id;
+    return getId();
   }
 }
