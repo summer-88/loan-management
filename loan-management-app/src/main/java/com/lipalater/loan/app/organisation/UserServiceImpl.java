@@ -13,9 +13,12 @@ import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.organization.user.UserChangePasswordCmd;
+import com.lipalater.loan.dto.organization.user.UserCheckOTPCmd;
 import com.lipalater.loan.dto.organization.user.UserDTO;
 import com.lipalater.loan.dto.organization.user.UserDetailDTO;
 import com.lipalater.loan.dto.organization.user.UserListQry;
+import com.lipalater.loan.dto.organization.user.UserSendOTPCmd;
 import com.lipalater.loan.dto.organization.user.UserSaveCmd;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
@@ -108,6 +111,22 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     return PageResponse.of(
         userMapper.toDetailList(pageResponse.getData()).stream().map(this::setDetailName).toList(),
         pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
+  }
+
+  @Override
+  public String sendEmailOTP(UserSendOTPCmd userOTPCmd) {
+    return userSaveCmdExe.sendEmailOTP(userOTPCmd);
+  }
+
+  @Override
+  public void checkEmailOTP(UserCheckOTPCmd userCheckOTPCmd) {
+    userSaveCmdExe.checkEmailOTP(userCheckOTPCmd);
+  }
+
+  @Override
+  public SingleResponse<Result> changePassword(UserChangePasswordCmd userChangePasswordCmd) {
+    return SingleResponse.of(Result.builder()
+        .resourceId(userSaveCmdExe.changePassword(userChangePasswordCmd).getId()).build());
   }
 
   // 由于循环依赖，不能在UserMapper中注入UserIdNameHandler，所以在这里处理

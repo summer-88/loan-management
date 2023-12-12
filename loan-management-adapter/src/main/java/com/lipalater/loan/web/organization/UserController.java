@@ -5,13 +5,17 @@ import com.lipalater.loan.api.organization.UserService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.user.UserAddCmd;
+import com.lipalater.loan.dto.organization.user.UserChangePasswordCmd;
+import com.lipalater.loan.dto.organization.user.UserCheckOTPCmd;
 import com.lipalater.loan.dto.organization.user.UserDetailDTO;
 import com.lipalater.loan.dto.organization.user.UserListQry;
 import com.lipalater.loan.dto.organization.user.UserSaveCmd;
+import com.lipalater.loan.dto.organization.user.UserSendOTPCmd;
 import com.lipalater.loan.dto.shared.IdCmd;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.dto.shared.Update;
+import com.lipalater.loan.util.email.EmailUtil;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -38,6 +42,8 @@ public class UserController {
 
   @Value("${user.default-password}")
   private String defaultPassword;
+
+  private final EmailUtil emailUtil;
 
   @PostMapping(value = "")
   @Operation(summary = "addUser")
@@ -83,5 +89,26 @@ public class UserController {
   @Operation(summary = "getUserPage")
   public PageResponse<UserDetailDTO> getUserPage(UserListQry userListQry) {
     return userService.page(userListQry);
+  }
+
+  @PostMapping(value = "/sendEmailOTP")
+  @Operation(summary = "sendEmailOTP")
+  public SingleResponse<String> sendEmailOTP(@RequestBody @Validated UserSendOTPCmd userOTPCmd) {
+    String otp = userService.sendEmailOTP(userOTPCmd);
+    emailUtil.sendEmail(userOTPCmd.getEmail(), "Loans OTP", otp);
+    return SingleResponse.of("OTP sent successfully");
+  }
+
+  @PostMapping(value = "/checkEmailOTP")
+  @Operation(summary = "checkEmailOTP")
+  public SingleResponse<String> checkEmailOTP(@RequestBody @Validated UserCheckOTPCmd userCheckOTPCmd) {
+    userService.checkEmailOTP(userCheckOTPCmd);
+    return SingleResponse.of("Check successfully");
+  }
+
+  @PostMapping(value = "/changePassword")
+  @Operation(summary = "changePassword")
+  public SingleResponse<Result> changePassword(@RequestBody @Validated UserChangePasswordCmd userChangePasswordCmd) {
+    return userService.changePassword(userChangePasswordCmd);
   }
 }

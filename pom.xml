@@ -166,6 +166,12 @@
         <artifactId>easyexcel</artifactId>
         <version>${easy-excel.version}</version>
       </dependency>
+
+      <dependency>
+        <groupId>com.azure</groupId>
+        <artifactId>azure-communication-email</artifactId>
+        <version>${azure-email.version}</version>
+      </dependency>
     </dependencies>
   </dependencyManagement>
   <groupId>com.lipalater.loan</groupId>
@@ -200,6 +206,7 @@
     <swagger.version>2.2.19</swagger.version>
     <vavr.version>0.10.4</vavr.version>
     <easy-excel.version>3.3.2</easy-excel.version>
+    <azure-email.version>1.0.9</azure-email.version>
   </properties>
 
   <version>1.0.0-SNAPSHOT</version>
