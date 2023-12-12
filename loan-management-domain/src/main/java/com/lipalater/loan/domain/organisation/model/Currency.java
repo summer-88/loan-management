@@ -1,13 +1,13 @@
 package com.lipalater.loan.domain.organisation.model;
 
-import com.lipalater.loan.domain.common.model.AuditableModel;
+import com.lipalater.loan.domain.common.model.BaseModel;
 import com.lipalater.loan.domain.shared.Entity;
 import java.io.Serial;
 import java.io.Serializable;
 import lombok.Data;
 
 @Data
-public class Currency extends AuditableModel implements Entity<Currency, Long>, Serializable {
+public class Currency extends BaseModel implements Entity<Currency, Long>, Serializable {
 
   @Serial
   private static final long serialVersionUID = 5602395298657265524L;
@@ -22,11 +22,11 @@ public class Currency extends AuditableModel implements Entity<Currency, Long>, 
 
   private String displaySymbol;
 
+  private Integer inMultiplesOf;
+
   private String nameCode;
 
   private String displayLabel;
-
-  private Boolean selected;
 
   @Override
   public Long id() {

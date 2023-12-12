@@ -1,6 +1,8 @@
 package com.lipalater.loan.infrastracture.organisation.mapper;
 
 import com.lipalater.loan.domain.organisation.model.Currency;
+import com.lipalater.loan.dto.organization.currency.CurrencyDto;
+import com.lipalater.loan.infrastracture.organisation.entity.AllCurrencyEntity;
 import com.lipalater.loan.infrastracture.organisation.entity.CurrencyEntity;
 import java.util.List;
 import org.mapstruct.IterableMapping;
@@ -14,8 +16,21 @@ public interface CurrencyMapper {
   @Named("toDomain")
   Currency toDomain(CurrencyEntity currencyEntity);
 
+  @Named("allToDomain")
+  Currency toDomain(AllCurrencyEntity allCurrencyEntity);
+
+  @Named("toEntity")
+  CurrencyEntity toEntity(Currency currency);
+
+  @Named("toDto")
+  CurrencyDto toDto(Currency currency);
+
   @IterableMapping(qualifiedByName = "toDomain")
   List<Currency> toDomainList(List<CurrencyEntity> entities);
 
-  CurrencyEntity toEntity(Currency office);
+  @IterableMapping(qualifiedByName = "allToDomain")
+  List<Currency> allToDomainList(List<AllCurrencyEntity> entities);
+
+  @IterableMapping(qualifiedByName = "toEntity")
+  List<CurrencyEntity> toEntityList(List<Currency> currencies);
 }

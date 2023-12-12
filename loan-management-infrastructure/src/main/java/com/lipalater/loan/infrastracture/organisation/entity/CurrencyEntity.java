@@ -57,6 +57,4 @@ public class CurrencyEntity extends BaseEntity {
   @Column(name = "display_label", nullable = false, length = 128)
   private String displayLabel;
 
-  @Column(name = "selected")
-  private Boolean selected;
 }
