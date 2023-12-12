@@ -1,4 +1,4 @@
-package com.lipalater.loan.web;
+package com.lipalater.loan.web.authentication;
 
 import com.lipalater.loan.api.organization.AuthenticationService;
 import com.lipalater.loan.api.version.ApiVersion;
@@ -22,7 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 @Tag(name = "Authentication", description = "Authentication is the process of verifying the identity of a user. This is done by providing a username and password. If the username and password are correct, the user is authenticated and a token is returned. This token is then used to access the system.")
 @RestController
 @RequiredArgsConstructor
-public class AuthenticationRestController {
+public class AuthenticationController {
 
   private final AuthenticationService authenticationService;
 

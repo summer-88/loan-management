@@ -21,8 +21,10 @@ public class CurrencyServiceImpl implements CurrencyService {
 
   @Override
   public SingleResponse<GetCurrenciesResponse> getCurrencies() {
-    List<CurrencyDto> all = currencyRepository.findAll().stream().map(currencyMapper::toDto).toList();
-    List<CurrencyDto> selected = currencyRepository.findSelected().stream().map(currencyMapper::toDto).toList();
+    List<CurrencyDto> all = currencyRepository.findAll().stream().map(currencyMapper::toDto)
+        .toList();
+    List<CurrencyDto> selected = currencyRepository.findSelected().stream()
+        .map(currencyMapper::toDto).toList();
     GetCurrenciesResponse getCurrenciesResponse = new GetCurrenciesResponse();
     getCurrenciesResponse.setCurrencyOptions(all);
     getCurrenciesResponse.setSelectedCurrencyOptions(selected);

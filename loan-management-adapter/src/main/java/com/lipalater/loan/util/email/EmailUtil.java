@@ -34,10 +34,10 @@ public class EmailUtil {
         .setSubject(subject)
         .setBodyHtml(htmlBody);
 
-    sendAsycEmail(message);
+    sendAsyncEmail(message);
   }
 
-  public void sendAsycEmail(EmailMessage message) {
+  public void sendAsyncEmail(EmailMessage message) {
     ThreadUtil.execAsync(() -> {
       try {
         PollerFlux<EmailSendResult, EmailSendResult> pollerFlux = emailAsyncClient.beginSend(message);
@@ -50,7 +50,7 @@ public class EmailUtil {
         } else {
           throw new BizException(syncPoller.getFinalResult().getError().getMessage());
         }
-        log.info("Email send poller status: {}" + syncPoller.getFinalResult().getStatus());
+        log.info("Email send poller status: {}" , syncPoller.getFinalResult().getStatus());
       } catch (Exception exception) {
         log.error("send email error", exception);
 

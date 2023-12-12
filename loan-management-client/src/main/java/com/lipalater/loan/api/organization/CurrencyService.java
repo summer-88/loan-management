@@ -6,6 +6,7 @@ import com.lipalater.loan.dto.shared.Response;
 import com.lipalater.loan.dto.shared.SingleResponse;
 
 public interface CurrencyService {
+
   SingleResponse<GetCurrenciesResponse> getCurrencies();
 
   Response updateCurrencies(PutCurrenciesRequest putCurrenciesRequest);

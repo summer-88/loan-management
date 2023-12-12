@@ -1,6 +1,7 @@
 # Loan Management Application
 
-This is a comprehensive loan management application developed using Java, SQL, Spring Boot, and Maven. The application allows users to manage loans, track payments, and generate reports.
+This is a comprehensive loan management application developed using Java, SQL, Spring Boot, and
+Maven. The application allows users to manage loans, track payments, and generate reports.
 
 ## Features
 
@@ -10,7 +11,8 @@ This is a comprehensive loan management application developed using Java, SQL, S
 
 ## Getting Started
 
-These instructions will get you a copy of the project up and running on your local machine for development and testing purposes.
+These instructions will get you a copy of the project up and running on your local machine for
+development and testing purposes.
 
 ### Prerequisites
 
@@ -36,7 +38,8 @@ To run the automated tests for this system, navigate to the project directory an
 
 ## Deployment
 
-This application is ready to be deployed on any platform that supports Java and MySQL. For detailed deployment instructions, please refer to the deployment guide.
+This application is ready to be deployed on any platform that supports Java and MySQL. For detailed
+deployment instructions, please refer to the deployment guide.
 
 ## Built With
 
@@ -47,13 +50,17 @@ This application is ready to be deployed on any platform that supports Java and 
 
 ## Contributing
 
-We welcome contributions from everyone. Please read [CONTRIBUTING.md](https://gist.github.com/PurpleBooth/b24679402957c63ec426) for details on our code of conduct, and the process for submitting pull requests to us.
+We welcome contributions from everyone. Please
+read [CONTRIBUTING.md](https://gist.github.com/PurpleBooth/b24679402957c63ec426) for details on our
+code of conduct, and the process for submitting pull requests to us.
 
 ## Authors
 
 - **Lipa Later** - *Initial work* - [Lipa Later](https://github.com/lipa-later)
 
-See also the list of [contributors](https://github.com/lipa-later/loan-management/graphs/contributors) who participated in this project.
+See also the list
+of [contributors](https://github.com/lipa-later/loan-management/graphs/contributors) who
+participated in this project.
 
 ## License
 

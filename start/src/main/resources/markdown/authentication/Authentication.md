@@ -1,6 +1,6 @@
-# AuthenticationRestController
+# AuthenticationController
 
-`AuthenticationRestController` is a REST controller that handles user authentication requests.
+`AuthenticationController` is a REST controller that handles user authentication requests.
 
 ## Class Definition
 
