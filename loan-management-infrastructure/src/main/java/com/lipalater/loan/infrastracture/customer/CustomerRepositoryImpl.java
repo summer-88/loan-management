@@ -10,6 +10,7 @@ import com.lipalater.loan.infrastracture.customer.mapper.CustomerMapper;
 import com.lipalater.loan.infrastracture.customer.repository.CustomerJpaRepository;
 import com.lipalater.loan.infrastracture.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
+import jakarta.transaction.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -38,6 +39,7 @@ public class CustomerRepositoryImpl implements CustomerRepository {
   }
 
   @Override
+  @Transactional
   public Optional<Customer> find(Long id) {
     return customerJpaRepository.findById(id).map(customerMapper::toDomain);
   }
@@ -48,17 +50,20 @@ public class CustomerRepositoryImpl implements CustomerRepository {
   }
 
   @Override
+  @Transactional
   public Customer findByPhoneNumber(String phoneNumber) {
     return customerJpaRepository.findByPhoneNumber(phoneNumber).map(customerMapper::toDomain)
         .orElse(null);
   }
 
   @Override
+  @Transactional
   public Customer findByEmail(String email) {
     return customerJpaRepository.findByEmail(email).map(customerMapper::toDomain).orElse(null);
   }
 
   @Override
+  @Transactional
   public PageResponse<Customer> findAll(CustomerListQry customerListQry) {
     Page<CustomerEntity> page = customerJpaRepository.findAll(
         getConditionSpecification(customerListQry),
