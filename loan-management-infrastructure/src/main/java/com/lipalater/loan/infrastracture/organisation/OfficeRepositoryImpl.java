@@ -10,6 +10,7 @@ import com.lipalater.loan.infrastracture.organisation.mapper.OfficeMapper;
 import com.lipalater.loan.infrastracture.organisation.repository.OfficeJpaRepository;
 import com.lipalater.loan.infrastracture.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
+import jakarta.transaction.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -30,6 +31,7 @@ public class OfficeRepositoryImpl implements OfficeRepository {
   private final PageUtils pageUtils;
 
   @Override
+  @Transactional
   public Office save(Office office) {
     if (office.getParentId() != null) {
       OfficeEntity officeEntity = officeJpaRepository.findById(office.getParentId())
@@ -44,6 +46,7 @@ public class OfficeRepositoryImpl implements OfficeRepository {
   }
 
   @Override
+  @Transactional
   public Optional<Office> find(Long officeId) {
     return officeJpaRepository.findById(officeId).map(officeMapper::toDomain);
   }
@@ -56,11 +59,13 @@ public class OfficeRepositoryImpl implements OfficeRepository {
   }
 
   @Override
+  @Transactional
   public Office findByNameIgnoreCase(String name) {
     return officeJpaRepository.findByNameIgnoreCase(name).map(officeMapper::toDomain).orElse(null);
   }
 
   @Override
+  @Transactional
   public PageResponse<Office> findAll(OfficeListQry officeListQry) {
     Page<OfficeEntity> page = officeJpaRepository.findAll(getConditionSpecification(officeListQry),
         pageUtils.getPageRequest(officeListQry));
@@ -68,6 +73,7 @@ public class OfficeRepositoryImpl implements OfficeRepository {
   }
 
   @Override
+  @Transactional
   public List<Office> findList() {
     return officeMapper.toDomainList(officeJpaRepository.findAll());
   }

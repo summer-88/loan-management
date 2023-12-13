@@ -10,6 +10,7 @@ import com.lipalater.loan.dto.loan.group.ProductGroupListQry;
 import com.lipalater.loan.infrastracture.loan.entity.ProductGroupEntity;
 import com.lipalater.loan.infrastracture.loan.mapper.ProductGroupMapper;
 import com.lipalater.loan.infrastracture.loan.repository.ProductGroupJpaRepository;
+import jakarta.transaction.Transactional;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
@@ -24,6 +25,7 @@ public class ProductGroupRepositoryImpl implements ProductGroupRepository {
   private final ProductGroupMapper productGroupMapper;
 
   @Override
+  @Transactional
   public ProductGroup save(ProductGroup productGroup) {
     if (productGroup.getParentId() != null) {
       ProductGroupEntity productGroupEntity = productGroupJpaRepository.findById(
@@ -40,6 +42,7 @@ public class ProductGroupRepositoryImpl implements ProductGroupRepository {
   }
 
   @Override
+  @Transactional
   public Optional<ProductGroup> find(Long id) {
     return productGroupJpaRepository.findById(id).map(productGroupMapper::toDomain);
   }
@@ -51,12 +54,14 @@ public class ProductGroupRepositoryImpl implements ProductGroupRepository {
   }
 
   @Override
+  @Transactional
   public ProductGroup findByNameIgnoreCase(String name) {
     return productGroupJpaRepository.findByNameIgnoreCase(name).map(productGroupMapper::toDomain)
         .orElse(null);
   }
 
   @Override
+  @Transactional
   public List<ProductGroup> findList(ProductGroupListQry productGroupListQry) {
     return Optional.ofNullable(productGroupListQry)
         .filter(qry -> !CharSequenceUtil.isBlank(qry.getType()))
