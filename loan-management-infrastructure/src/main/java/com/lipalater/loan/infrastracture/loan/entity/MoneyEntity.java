@@ -21,9 +21,9 @@ public class MoneyEntity {
   private String currencyCode;
 
   @Column(name = "currency_digits")
-  private int currencyDigitsAfterDecimal;
+  private Integer currencyDigitsAfterDecimal;
 
-  @Column(name = "currency_multiplesof")
+  @Column(name = "currency_multiples_of")
   private Integer inMultiplesOf;
 
   @Column(name = "amount", scale = 6, precision = 19)

@@ -9,12 +9,14 @@ import java.io.Serial;
 import java.time.Instant;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
 @Setter
 @Getter
 @ToString(callSuper = true)
+@NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 public class Audit extends BaseModel implements Entity<Audit, Long> {
 
@@ -55,4 +57,7 @@ public class Audit extends BaseModel implements Entity<Audit, Long> {
   public Long id() {
     return getId();
   }
+
+
+
 }

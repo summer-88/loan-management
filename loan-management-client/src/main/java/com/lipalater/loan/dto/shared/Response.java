@@ -35,7 +35,7 @@ public class Response implements Serializable {
   }
 
   public static Response buildSuccess() {
-    return new Response(false, null, null);
+    return new Response(true, null, null);
   }
 
   public static Response buildFailure(String errCode, String errMessage) {
