@@ -19,6 +19,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 @RequiredArgsConstructor
@@ -41,6 +42,7 @@ public class RoleRepositoryImpl implements RoleRepository {
   }
 
   @Override
+  @Transactional
   public Optional<Role> find(Long id) {
     return roleJpaRepository.findById(id).map(r -> {
       Role role = roleMapper.toDomain(r);
@@ -56,11 +58,13 @@ public class RoleRepositoryImpl implements RoleRepository {
   }
 
   @Override
+  @Transactional
   public Role findByNameIgnoreCase(String name) {
     return roleJpaRepository.findByNameIgnoreCase(name).map(roleMapper::toDomain).orElse(null);
   }
 
   @Override
+  @Transactional
   public PageResponse<Role> findAll(RoleListQry roleListQry) {
     Page<RoleEntity> page = roleJpaRepository.findAll(getConditionSpecification(roleListQry),
         pageUtils.getPageRequest(roleListQry));
@@ -68,6 +72,7 @@ public class RoleRepositoryImpl implements RoleRepository {
   }
 
   @Override
+  @Transactional
   public List<Role> findList(RoleListQry roleListQry) {
     return roleMapper.toDomainList(
         roleJpaRepository.findAll(getConditionSpecification(roleListQry)));

@@ -78,6 +78,7 @@ public class UserRepositoryImpl implements UserRepository {
   }
 
   @Override
+  @Transactional
   public PageResponse<User> findAll(UserListQry userListQry) {
     Page<UserEntity> page = userJpaRepository.findAll(getConditionSpecification(userListQry),
         pageUtils.getPageRequest(userListQry));
