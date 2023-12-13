@@ -45,6 +45,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     String jwt = tokenProvider.createToken(authentication,
         postAuthenticationRequest.isRememberMe());
 
+    cacheUser.evictCacheByEmail(postAuthenticationRequest.getUsername());
     User user = cacheUser.getUserByEmail(postAuthenticationRequest.getUsername());
     String permissionCodes = user.getRoles().stream()
         .flatMap(role -> role.getPermissions().stream())

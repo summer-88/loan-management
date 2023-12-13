@@ -58,7 +58,6 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     log.debug("Authenticating user '{}'", login);
     User user;
     if (new EmailValidator().isValid(login, null)) {
-      cacheUser.evictCacheByEmail(login);
       user = cacheUser.getUserByEmail(login);
     } else {
       if (login.equals("admin")) {
