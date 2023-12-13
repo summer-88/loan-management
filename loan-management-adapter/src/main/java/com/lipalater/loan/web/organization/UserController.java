@@ -76,7 +76,7 @@ public class UserController {
     return userService.deleteById(id);
   }
 
-  @PostMapping(value = "/reset")
+  @PutMapping(value = "/reset")
   @Operation(summary = "resetPassword")
   public SingleResponse<Result> resetPassword(@RequestBody @Validated IdCmd idCmd) {
     BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();

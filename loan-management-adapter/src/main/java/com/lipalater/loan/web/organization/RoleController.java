@@ -4,6 +4,7 @@ import com.lipalater.loan.api.organization.RoleService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.role.RoleAddCmd;
+import com.lipalater.loan.dto.organization.role.RoleChangeStatusCmd;
 import com.lipalater.loan.dto.organization.role.RoleDTO;
 import com.lipalater.loan.dto.organization.role.RoleDetailDTO;
 import com.lipalater.loan.dto.organization.role.RoleListQry;
@@ -78,5 +79,12 @@ public class RoleController {
   public SingleResponse<Result> setPermissions(
       @RequestBody @Validated RolePermissionSaveCmd rolePermissionSaveCmd) {
     return roleService.savePermissions(rolePermissionSaveCmd);
+  }
+
+  @PutMapping(value = "/changeStatus")
+  @Operation(summary = "changeStatus")
+  public SingleResponse<Result> changeStatus(
+      @RequestBody @Validated RoleChangeStatusCmd roleChangeStatusCmd) {
+    return roleService.changeStatus(roleChangeStatusCmd);
   }
 }

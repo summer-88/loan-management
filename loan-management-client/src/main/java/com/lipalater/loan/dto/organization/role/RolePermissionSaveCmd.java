@@ -9,7 +9,7 @@ import lombok.Data;
 public class RolePermissionSaveCmd extends Command {
 
   @NotNull
-  private Long roldId;
+  private Long roleId;
 
   @NotBlank
   private String permissionIds;

@@ -1,6 +1,7 @@
 package com.lipalater.loan.api.organization;
 
 import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.organization.role.RoleChangeStatusCmd;
 import com.lipalater.loan.dto.organization.role.RoleDTO;
 import com.lipalater.loan.dto.organization.role.RoleDetailDTO;
 import com.lipalater.loan.dto.organization.role.RoleListQry;
@@ -23,4 +24,6 @@ public interface RoleService {
   MultiResponse<RoleDTO> list(RoleListQry roleListQry);
 
   SingleResponse<Result> savePermissions(RolePermissionSaveCmd rolePermissionSaveCmd);
+
+  SingleResponse<Result> changeStatus(RoleChangeStatusCmd roleChangeStatusCmd);
 }

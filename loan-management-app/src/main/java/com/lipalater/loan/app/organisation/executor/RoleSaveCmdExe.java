@@ -1,11 +1,15 @@
 package com.lipalater.loan.app.organisation.executor;
 
+import com.lipalater.loan.domain.common.enums.CommonStatus;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.domain.organisation.model.Role;
 import com.lipalater.loan.domain.organisation.model.RolePermission;
 import com.lipalater.loan.domain.organisation.repository.RolePermissionRepository;
 import com.lipalater.loan.domain.organisation.repository.RoleRepository;
+import com.lipalater.loan.domain.organisation.repository.UserRoleRepository;
+import com.lipalater.loan.domain.shared.BaseEnum;
+import com.lipalater.loan.dto.organization.role.RoleChangeStatusCmd;
 import com.lipalater.loan.dto.organization.role.RolePermissionSaveCmd;
 import com.lipalater.loan.dto.organization.role.RoleSaveCmd;
 import com.lipalater.loan.infrastracture.organisation.mapper.RoleMapper;
@@ -24,6 +28,8 @@ public class RoleSaveCmdExe {
 
   private final RoleMapper roleMapper;
 
+  private final UserRoleRepository userRoleRepository;
+
   public Role execute(RoleSaveCmd roleSaveCmd) {
     Role role = roleRepository.findByNameIgnoreCase(roleSaveCmd.getName());
 
@@ -41,19 +47,33 @@ public class RoleSaveCmdExe {
 
   @Transactional(rollbackFor = Exception.class)
   public Role savePermissions(RolePermissionSaveCmd rolePermissionSaveCmd) {
-    Role role = roleRepository.find(rolePermissionSaveCmd.getRoldId()).orElse(null);
+    Role role = roleRepository.find(rolePermissionSaveCmd.getRoleId()).orElse(null);
     Assert.notNull(role, "Role does not exist");
 
-    rolePermissionRepository.deleteByRoleId(rolePermissionSaveCmd.getRoldId());
+    rolePermissionRepository.deleteByRoleId(rolePermissionSaveCmd.getRoleId());
 
     rolePermissionRepository.saveAll(
         Arrays.asList(rolePermissionSaveCmd.getPermissionIds().split(","))
             .stream().map(permissionId -> RolePermission.builder()
-                .roleId(rolePermissionSaveCmd.getRoldId())
+                .roleId(rolePermissionSaveCmd.getRoleId())
                 .permissionId(Long.parseLong(permissionId))
                 .build()
             ).toList());
 
     return role;
+  }
+
+  public Role changeStatus(RoleChangeStatusCmd roleChangeStatusCmd) {
+    Role role = roleRepository.find(roleChangeStatusCmd.getRoleId())
+        .orElseThrow(() -> new NotFoundException("id not found"));
+
+    CommonStatus status = BaseEnum.getEnumFromString(CommonStatus.class, BaseEnum.getStringFromEnum(roleChangeStatusCmd.getStatus()));
+    if (status.equals(CommonStatus.INACTIVE)) {
+      Assert.isTrue(!userRoleRepository.existsByRoleId(role.getId()), "Role is in use");
+    }
+
+    role.setStatus(status);
+
+    return roleRepository.save(role);
   }
 }

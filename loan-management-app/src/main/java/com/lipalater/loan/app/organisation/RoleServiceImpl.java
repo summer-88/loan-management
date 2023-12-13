@@ -6,6 +6,7 @@ import com.lipalater.loan.app.organisation.executor.RoleSaveCmdExe;
 import com.lipalater.loan.app.organisation.executor.query.RoleQueryExecutor;
 import com.lipalater.loan.domain.organisation.model.Role;
 import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.organization.role.RoleChangeStatusCmd;
 import com.lipalater.loan.dto.organization.role.RoleDTO;
 import com.lipalater.loan.dto.organization.role.RoleDetailDTO;
 import com.lipalater.loan.dto.organization.role.RoleListQry;
@@ -63,6 +64,13 @@ public class RoleServiceImpl implements RoleService {
   public SingleResponse<Result> savePermissions(RolePermissionSaveCmd rolePermissionSaveCmd) {
     return SingleResponse.of(
         Result.builder().resourceId(roleSaveCmdExe.savePermissions(rolePermissionSaveCmd).getId())
+            .build());
+  }
+
+  @Override
+  public SingleResponse<Result> changeStatus(RoleChangeStatusCmd roleChangeStatusCmd) {
+    return SingleResponse.of(
+        Result.builder().resourceId(roleSaveCmdExe.changeStatus(roleChangeStatusCmd).getId())
             .build());
   }
 }
