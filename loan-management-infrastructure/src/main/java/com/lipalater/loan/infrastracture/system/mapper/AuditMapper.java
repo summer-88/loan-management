@@ -11,7 +11,7 @@ public interface AuditMapper {
 
   Audit toDomain(AuditEntity auditEntity);
 
-  void updateDomain(AuditEntity auditEntity,@MappingTarget Audit audit);
+  void updateDomain(AuditEntity auditEntity, @MappingTarget Audit audit);
 
   AuditEntity toEntity(Audit audit);
 }

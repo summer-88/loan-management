@@ -67,7 +67,8 @@ public class RoleSaveCmdExe {
     Role role = roleRepository.find(roleChangeStatusCmd.getRoleId())
         .orElseThrow(() -> new NotFoundException("id not found"));
 
-    CommonStatus status = BaseEnum.getEnumFromString(CommonStatus.class, BaseEnum.getStringFromEnum(roleChangeStatusCmd.getStatus()));
+    CommonStatus status = BaseEnum.getEnumFromString(CommonStatus.class,
+        BaseEnum.getStringFromEnum(roleChangeStatusCmd.getStatus()));
     if (status.equals(CommonStatus.INACTIVE)) {
       Assert.isTrue(!userRoleRepository.existsByRoleId(role.getId()), "Role is in use");
     }

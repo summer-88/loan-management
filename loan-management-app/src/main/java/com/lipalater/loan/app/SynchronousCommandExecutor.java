@@ -36,7 +36,8 @@ public abstract class SynchronousCommandExecutor<C extends Command, R extends Se
         audit.setMakerIp(requestDetail.getRemoteAddr());
         audit.setUrl(requestDetail.getServletPath());
       });
-      Optional.ofNullable(SecurityUtils.getCurrentUser()).ifPresent(customUser -> audit.setMakerId(customUser.getId()));
+      Optional.ofNullable(SecurityUtils.getCurrentUser())
+          .ifPresent(customUser -> audit.setMakerId(customUser.getId()));
       audit.setMadeOn(Instant.now());
       audit.setOriginChannel("WEB");
       auditRepository.save(audit);
@@ -55,7 +56,7 @@ public abstract class SynchronousCommandExecutor<C extends Command, R extends Se
       audit.setResponseAt(Instant.now());
       auditRepository.save(audit);
       pushErrorEvent(cmd);
-      return SingleResponse.failure("500",e.getMessage());
+      return SingleResponse.failure("500", e.getMessage());
     }
   }
 

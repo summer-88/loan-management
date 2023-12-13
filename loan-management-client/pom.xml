@@ -21,7 +21,10 @@
             </path>
             <!-- other annotation processors -->
           </annotationProcessorPaths> <!-- depending on your project -->
-          <source>${java.version}</source> <!-- depending on your project -->
+          <compilerArgs>
+            <arg>-parameters</arg>
+          </compilerArgs> <!-- depending on your project -->
+          <source>${java.version}</source>
           <target>${java.version}</target>
         </configuration>
         <groupId>org.apache.maven.plugins</groupId>
