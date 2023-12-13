@@ -75,6 +75,7 @@ public class UserSaveCmdExe {
   public User resetExecute(Long id, String newPassword) {
     User user = userRepository.find(id).orElseThrow(() -> new BizException("User does not exist"));
     user.setPassword(newPassword);
+    cacheUser.evictCacheByEmail(user.getEmail());
     return userRepository.save(user);
   }
 

@@ -7,8 +7,10 @@ import com.lipalater.loan.app.organisation.executor.UserDeleteCmdExe;
 import com.lipalater.loan.app.organisation.executor.UserSaveCmdExe;
 import com.lipalater.loan.app.organisation.executor.query.UserQueryExecutor;
 import com.lipalater.loan.domain.common.cache.CacheUser;
+import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.exception.NotFoundException;
+import com.lipalater.loan.domain.organisation.enums.UserStatus;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
@@ -68,6 +70,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
         throw new BizException("Only email can login");
       }
     }
+    Assert.isTrue(user.getStatus().equals(UserStatus.ACTIVE), "User is not active");
     return new CustomUser(user);
   }
 
