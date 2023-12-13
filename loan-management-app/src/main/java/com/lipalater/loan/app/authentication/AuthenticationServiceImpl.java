@@ -34,7 +34,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
   public SingleResponse<PostAuthenticationResponse> authenticate(
       PostAuthenticationRequest postAuthenticationRequest) {
     UsernamePasswordAuthenticationToken authenticationToken =
-        UsernamePasswordAuthenticationToken.unauthenticated(postAuthenticationRequest.getUsername(),
+        UsernamePasswordAuthenticationToken.unauthenticated(postAuthenticationRequest.getEmail(),
             postAuthenticationRequest.getPassword());
 
     Authentication authentication = authenticationManagerBuilder.getObject()
@@ -45,8 +45,8 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     String jwt = tokenProvider.createToken(authentication,
         postAuthenticationRequest.isRememberMe());
 
-    cacheUser.evictCacheByEmail(postAuthenticationRequest.getUsername());
-    User user = cacheUser.getUserByEmail(postAuthenticationRequest.getUsername());
+    cacheUser.evictCacheByEmail(postAuthenticationRequest.getEmail());
+    User user = cacheUser.getUserByEmail(postAuthenticationRequest.getEmail());
     String permissionCodes = user.getRoles().stream()
         .flatMap(role -> role.getPermissions().stream())
         .map(Permission::getCode).distinct()

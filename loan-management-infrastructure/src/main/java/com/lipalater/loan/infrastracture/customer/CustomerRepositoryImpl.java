@@ -32,6 +32,7 @@ public class CustomerRepositoryImpl implements CustomerRepository {
   private final PageUtils pageUtils;
 
   @Override
+  @Transactional
   public Customer save(Customer customer) {
     CustomerEntity entity = customerMapper.toEntity(customer);
     entity = customerJpaRepository.save(entity);
@@ -45,6 +46,7 @@ public class CustomerRepositoryImpl implements CustomerRepository {
   }
 
   @Override
+  @Transactional
   public Long delete(Long id) {
     throw new BizException("not support");
   }

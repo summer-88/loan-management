@@ -52,6 +52,7 @@ public class OfficeRepositoryImpl implements OfficeRepository {
   }
 
   @Override
+  @Transactional
   public Long delete(Long id) {
     officeJpaRepository.deleteById(id);
 

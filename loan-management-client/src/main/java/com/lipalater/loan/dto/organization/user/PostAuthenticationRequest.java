@@ -15,7 +15,7 @@ public class PostAuthenticationRequest {
   @NotBlank
   @Size(min = 1, max = 50)
   @Schema(description = "The email of the user to be authenticated.", example = "admin@lipalater.com")
-  private String username;
+  private String email;
 
   @NotBlank
   @Size(min = 4, max = 100)

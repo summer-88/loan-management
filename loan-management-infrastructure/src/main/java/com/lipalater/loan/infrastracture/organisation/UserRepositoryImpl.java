@@ -35,6 +35,7 @@ public class UserRepositoryImpl implements UserRepository {
   private final PageUtils pageUtils;
 
   @Override
+  @Transactional
   public User save(User user) {
     if (CharSequenceUtil.isBlank(user.getPassword())) {
       user.setPassword(userJpaRepository.findById(user.getId())
@@ -52,6 +53,7 @@ public class UserRepositoryImpl implements UserRepository {
   }
 
   @Override
+  @Transactional
   public Long delete(Long id) {
     userJpaRepository.deleteById(id);
 

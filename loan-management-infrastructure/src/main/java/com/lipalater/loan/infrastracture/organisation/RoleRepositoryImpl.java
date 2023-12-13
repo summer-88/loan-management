@@ -35,6 +35,7 @@ public class RoleRepositoryImpl implements RoleRepository {
   private final PageUtils pageUtils;
 
   @Override
+  @Transactional
   public Role save(Role role) {
     RoleEntity entity = roleMapper.toEntity(role);
     entity = roleJpaRepository.save(entity);
@@ -52,6 +53,7 @@ public class RoleRepositoryImpl implements RoleRepository {
   }
 
   @Override
+  @Transactional
   public Long delete(Long id) {
     roleJpaRepository.deleteById(id);
     return id;

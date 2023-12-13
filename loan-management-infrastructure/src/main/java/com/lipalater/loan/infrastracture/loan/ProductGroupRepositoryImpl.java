@@ -48,6 +48,7 @@ public class ProductGroupRepositoryImpl implements ProductGroupRepository {
   }
 
   @Override
+  @Transactional
   public Long delete(Long id) {
     productGroupJpaRepository.deleteById(id);
     return id;
@@ -74,6 +75,7 @@ public class ProductGroupRepositoryImpl implements ProductGroupRepository {
   }
 
   @Override
+  @Transactional
   public boolean existsByParentId(Long parentId) {
     return productGroupJpaRepository.existsByParentId(parentId);
   }
