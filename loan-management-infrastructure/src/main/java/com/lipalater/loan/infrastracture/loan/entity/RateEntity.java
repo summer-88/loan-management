@@ -2,13 +2,10 @@ package com.lipalater.loan.infrastracture.loan.entity;
 
 import com.lipalater.loan.dto.loan.product.enums.RateAppliesTo;
 import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
-import com.lipalater.loan.infrastracture.organisation.entity.UserEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import java.io.Serial;
@@ -45,8 +42,7 @@ public class RateEntity extends AuditableEntity {
   @Column(name = "active", nullable = false)
   private Boolean active;
 
-  @ManyToOne
-  @JoinColumn(name = "approve_user", nullable = true)
-  private UserEntity approveUser;
+  @Column(name = "approve_user", nullable = true)
+  private Long approveUser;
 
 }

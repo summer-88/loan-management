@@ -1,11 +1,11 @@
 package com.lipalater.loan.infrastracture.loan.entity;
 
 import com.lipalater.loan.domain.loan.enums.AmortizationMethod;
-import com.lipalater.loan.domain.loan.enums.InterestCalculationPeriodMethod;
 import com.lipalater.loan.domain.loan.enums.InterestMethod;
-import com.lipalater.loan.domain.loan.enums.PeriodFrequencyType;
+import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
 import com.lipalater.loan.dto.loan.product.enums.LoanScheduleProcessingType;
 import com.lipalater.loan.dto.loan.product.enums.LoanScheduleType;
+import com.lipalater.loan.dto.loan.product.enums.RecalculationFrequencyType.PeriodFrequencyType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.Embedded;
@@ -53,7 +53,7 @@ public class LoanProductRelatedDetailEntity implements Serializable {
 
   @Enumerated(EnumType.STRING)
   @Column(name = "interest_calculated_in_period", nullable = false)
-  private InterestCalculationPeriodMethod interestCalculationPeriodMethod;
+  private InterestCalculationPeriodType interestCalculationPeriodType;
 
   @Column(name = "allow_partial_period_interest_calculation", nullable = false)
   private boolean allowPartialPeriodInterestCalculation;

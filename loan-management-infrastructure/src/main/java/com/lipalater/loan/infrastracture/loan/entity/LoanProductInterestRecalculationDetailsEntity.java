@@ -1,8 +1,8 @@
 package com.lipalater.loan.infrastracture.loan.entity;
 
-import com.lipalater.loan.domain.loan.enums.FrequencyType;
-import com.lipalater.loan.domain.loan.enums.InterestRecalculationCompoundingMethod;
-import com.lipalater.loan.domain.loan.enums.LoanRescheduleStrategyMethod;
+import com.lipalater.loan.dto.loan.product.enums.FrequencyType;
+import com.lipalater.loan.dto.loan.product.enums.InterestRecalculationCompoundingMethod;
+import com.lipalater.loan.dto.loan.product.enums.LoanRescheduleStrategyMethod;
 import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

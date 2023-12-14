@@ -27,6 +27,7 @@ public class LoanProductServiceImpl implements LoanProductService {
 
   @Override
   public SingleResponse<Result> createLoanProduct(PostLoanProductsRequest postLoanProductsRequest) {
+
     return null;
   }
 

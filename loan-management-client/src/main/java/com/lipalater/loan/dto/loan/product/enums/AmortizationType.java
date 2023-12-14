@@ -1,4 +1,4 @@
-package com.lipalater.loan.domain.loan.enums;
+package com.lipalater.loan.dto.loan.product.enums;
 
 public enum AmortizationType {
   EQUAL_PRINCIPAL,

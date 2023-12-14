@@ -59,5 +59,4 @@ public class Audit extends BaseModel implements Entity<Audit, Long> {
   }
 
 
-
 }

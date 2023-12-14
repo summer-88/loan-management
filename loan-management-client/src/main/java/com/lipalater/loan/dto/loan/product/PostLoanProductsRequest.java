@@ -3,7 +3,6 @@ package com.lipalater.loan.dto.loan.product;
 import com.lipalater.loan.dto.data.AllowAttributeOverrides;
 import com.lipalater.loan.dto.loan.product.enums.LoanScheduleProcessingType;
 import com.lipalater.loan.dto.loan.product.enums.LoanScheduleType;
-import com.lipalater.loan.dto.loan.rate.RateDto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
@@ -249,28 +248,17 @@ public class PostLoanProductsRequest implements Serializable {
   @Schema(example = "36000.00")
   private BigDecimal outstandingLoanBalance;
 
-  private List<ChargeData> charges;
+  private List<Long> charges;
   @Schema(example = "en_GB")
   private String locale;
   @Schema(example = "dd MMMM yyyy")
   private String dateFormat;
 
   private AllowAttributeOverrides allowAttributeOverrides;
-  private List<RateDto> rates;
+  private List<Long> rates;
   @Schema(example = "CUMULATIVE")
   private LoanScheduleType loanScheduleType;
   @Schema(example = "HORIZONTAL")
   private LoanScheduleProcessingType loanScheduleProcessingType;
-
-  @Getter
-  @Setter
-  public static class ChargeData implements Serializable {
-
-    @Serial
-    private static final long serialVersionUID = 4619253776926282461L;
-
-    @Schema(example = "1")
-    private Long id;
-  }
 
 }

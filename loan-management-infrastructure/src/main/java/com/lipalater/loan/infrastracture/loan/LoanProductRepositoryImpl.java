@@ -1,13 +1,13 @@
 package com.lipalater.loan.infrastracture.loan;
 
 import com.lipalater.loan.domain.exception.ExceptionFactory;
-import com.lipalater.loan.domain.loan.enums.AmortizationType;
-import com.lipalater.loan.domain.loan.enums.FrequencyType;
-import com.lipalater.loan.domain.loan.enums.InterestType;
 import com.lipalater.loan.domain.loan.model.LoanProduct;
 import com.lipalater.loan.domain.loan.repository.LoanProductRepository;
 import com.lipalater.loan.domain.shared.BaseEnum;
 import com.lipalater.loan.dto.loan.product.LoanProductListQry;
+import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
+import com.lipalater.loan.dto.loan.product.enums.FrequencyType;
+import com.lipalater.loan.dto.loan.product.enums.InterestType;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastracture.loan.entity.LoanProductEntity;
 import com.lipalater.loan.infrastracture.loan.mapper.LoanProductMapper;

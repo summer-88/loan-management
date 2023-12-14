@@ -1,14 +1,14 @@
 package com.lipalater.loan.infrastracture.loan.entity;
 
-import com.lipalater.loan.domain.loan.enums.AmortizationType;
 import com.lipalater.loan.domain.loan.enums.FrequencyDayOfWeekType;
 import com.lipalater.loan.domain.loan.enums.FrequencyNthDayType;
-import com.lipalater.loan.domain.loan.enums.FrequencyType;
-import com.lipalater.loan.domain.loan.enums.InterestCalculationPeriodType;
-import com.lipalater.loan.domain.loan.enums.InterestType;
 import com.lipalater.loan.domain.loan.enums.LoanStatus;
 import com.lipalater.loan.domain.loan.enums.LoanType;
 import com.lipalater.loan.domain.loan.enums.TransactionProcessingStrategyId;
+import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
+import com.lipalater.loan.dto.loan.product.enums.FrequencyType;
+import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
+import com.lipalater.loan.dto.loan.product.enums.InterestType;
 import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
