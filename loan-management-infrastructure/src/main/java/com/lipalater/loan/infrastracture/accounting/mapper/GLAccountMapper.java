@@ -1,0 +1,29 @@
+package com.lipalater.loan.infrastracture.accounting.mapper;
+
+import com.lipalater.loan.domain.accounting.model.GLAccount;
+import com.lipalater.loan.domain.util.UserIdNameHandler;
+import com.lipalater.loan.dto.accounting.gl.GLAccountDTO;
+import com.lipalater.loan.dto.accounting.gl.GLAccountSaveCommand;
+import com.lipalater.loan.infrastracture.accounting.entity.GLAccountEntity;
+import com.lipalater.loan.infrastracture.common.mapper.BaseMapper;
+import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
+import org.mapstruct.MappingConstants;
+import org.mapstruct.Named;
+
+@Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
+public abstract class GLAccountMapper extends
+    BaseMapper<GLAccount, GLAccountDTO, GLAccountEntity, GLAccountSaveCommand> {
+
+  @Override
+  @Named("toDomain")
+  @Mapping(target = "parentId", source = "parent.id")
+  @Mapping(target = "parentName", source = "parent.name")
+  @Mapping(target = "parentCode", source = "parent.glCode")
+  public abstract GLAccount toDomain(GLAccountEntity entity);
+
+  @Override
+  @Named("toEntity")
+  @Mapping(target = "parent", expression = "java(com.lipalater.loan.infrastracture.common.convert.IdToEntityConvert.handle(com.lipalater.loan.infrastracture.accounting.entity.GLAccountEntity.class, domain.getParentId()))")
+  public abstract GLAccountEntity toEntity(GLAccount domain);
+}

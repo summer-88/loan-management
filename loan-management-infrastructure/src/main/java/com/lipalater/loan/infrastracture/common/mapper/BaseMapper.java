@@ -69,12 +69,15 @@ public abstract class BaseMapper<T extends Entity, D extends DTO, E extends Base
 
   @BeforeMapping
   protected <U extends Enum<U>> void stringToEnum(@MappingTarget T target, C source) {
+    boolean isSuperCommand = source.getClass().getSuperclass().isAssignableFrom(Command.class);
     for (Field field : target.getClass().getDeclaredFields()) {
       if (field.getType().isEnum()) {
         try {
           field.setAccessible(true);
-          if (fieldExists(source.getClass().getSuperclass(), field.getName())) {
-            Field sourceField = source.getClass().getSuperclass().getDeclaredField(field.getName());
+          Class<?> c = isSuperCommand ? source.getClass() : source.getClass()
+              .getSuperclass(); // 由于Command有二层继承关系，编辑Command继承于Command，新增Command继承于编辑Command，编辑时isSuperCommand为true
+          if (fieldExists(c, field.getName())) {
+            Field sourceField = c.getDeclaredField(field.getName());
             sourceField.setAccessible(true);
             Object obj = sourceField.get(source);
             if (obj != null) {

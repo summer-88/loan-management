@@ -1,9 +1,18 @@
 package com.lipalater.loan.infrastracture.accounting.entity;
 
+import com.lipalater.loan.domain.accounting.enums.AccountType;
+import com.lipalater.loan.domain.accounting.enums.AccountUsage;
 import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import lombok.Getter;
@@ -18,17 +27,20 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Entity
-@Table(name = "general_ledger_account")
-public class GeneralLedgerAccountEntity extends AuditableEntity {
+@Table(name = "acc_general_ledger_account")
+public class GLAccountEntity extends AuditableEntity {
 
   @Serial
   private static final long serialVersionUID = -8523775344485647961L;
 
-  @Column(name = "parent_id")
-  private Long parentId;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "parent_id")
+  @ToString.Exclude
+  private GLAccountEntity parent;
 
   @Size(max = 255)
   @Column(name = "name")
+  @NotBlank
   private String name;
 
   @Size(max = 255)
@@ -37,31 +49,39 @@ public class GeneralLedgerAccountEntity extends AuditableEntity {
 
   @Size(max = 255)
   @Column(name = "gl_code")
+  @NotBlank
   private String glCode;
 
   @Column(name = "disabled")
+  @NotNull
   private Boolean disabled;
 
   @Column(name = "manual_entries_allowed")
+  @NotNull
   private Boolean manualEntriesAllowed;
 
-  @Size(max = 32)
-  @Column(name = "account_type", length = 32)
-  private String accountType;
+  @Column(name = "tag_id")
+  private Long tagId;
 
-  @Size(max = 32)
-  @Column(name = "account_usage", length = 32)
-  private String accountUsage;
+  @Column(name = "account_type")
+  @Enumerated(EnumType.STRING)
+  @NotNull
+  private AccountType type;
+
+  @Column(name = "account_usage")
+  @Enumerated(EnumType.STRING)
+  @NotNull
+  private AccountUsage usage;
 
   @Size(max = 255)
   @Column(name = "description")
   private String description;
 
   @Column(name = "reconciliation_enabled")
+  @NotNull
   private Boolean reconciliationEnabled;
 
   @Size(max = 255)
   @Column(name = "external_id")
   private String externalId;
-
 }

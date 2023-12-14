@@ -16,9 +16,6 @@ public class UserDeleteCmdExe {
 
   @Transactional(rollbackFor = Exception.class)
   public Long execute(Long id) {
-
-    // TODO check user with roles
-
     userRepository.delete(id);
     userRoleRepository.deleteByUserId(id);
     return id;

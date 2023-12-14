@@ -52,6 +52,8 @@ public abstract class SynchronousCommandExecutor<C extends Command, R extends Se
       auditRepository.save(audit);
       return execute;
     } catch (Exception e) {
+      log.error(
+          "Error executing entityName: " + getEntityName() + ", actionName: " + getActionName(), e);
       audit.setProcessingResult(CommandProcessingResultType.ERROR);
       audit.setResponseAt(Instant.now());
       auditRepository.save(audit);

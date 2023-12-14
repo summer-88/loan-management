@@ -5,7 +5,7 @@ import java.util.concurrent.ExecutionException;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
-public class AggregateRoot<C extends Command, E extends Event, D extends Serializable> {
+public class AggregateRoot<C, E extends Event, D extends Serializable> {
 
   private final CommandValidation<C> commandValidation;
 

@@ -7,4 +7,5 @@ public enum EntityName {
   LOAN_CHARGE,
   LOAN_PRODUCT,
   LOAN_CHARGE_PRODUCT,
+  GLACCOUNT
 }

@@ -1,0 +1,62 @@
+package com.lipalater.loan.app.accounting.executor;
+
+import com.lipalater.loan.app.SynchronousCommandExecutor;
+import com.lipalater.loan.domain.accounting.enums.AccountUsage;
+import com.lipalater.loan.domain.accounting.model.GLAccount;
+import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
+import com.lipalater.loan.domain.exception.Assert;
+import com.lipalater.loan.domain.exception.NotFoundException;
+import com.lipalater.loan.dto.accounting.gl.GLAccountSaveCommand;
+import com.lipalater.loan.dto.data.ActionName;
+import com.lipalater.loan.dto.data.EntityName;
+import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.infrastracture.accounting.mapper.GLAccountMapper;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
+@Component
+@RequiredArgsConstructor
+public class GLAccountSaveCmdExe extends SynchronousCommandExecutor<GLAccountSaveCommand, Result> {
+
+  private final GLAccountRepository glAccountRepository;
+
+  private final GLAccountMapper glAccountMapper;
+
+  @Override
+  public SingleResponse<Result> handler(GLAccountSaveCommand cmd) {
+    GLAccount glAccount = glAccountRepository.findByGlCodeAndNameIgnoreCase(cmd.getGlCode(),
+        cmd.getName());
+
+    if (cmd.getId() == null) {
+      Assert.isTrue(glAccount == null, "GL account already exists");
+    } else {
+      GLAccount exist = glAccountRepository.find(cmd.getId())
+          .orElseThrow(() -> new NotFoundException("id not found"));
+      Assert.isTrue(glAccount == null || glAccount.getId().equals(exist.getId()),
+          "GL account already exists");
+    }
+
+    if (cmd.getParentId() != null) {
+      GLAccount parent = glAccountRepository.find(cmd.getParentId())
+          .orElseThrow(() -> new NotFoundException("parent id not found"));
+      Assert.isTrue(parent.getUsage().equals(AccountUsage.HEADER),
+          "Parent GL account usage must be a header account");
+    }
+
+    return SingleResponse.of(
+        Result.builder()
+            .resourceId(glAccountRepository.save(glAccountMapper.cmdToDomain(cmd)).getId())
+            .build());
+  }
+
+  @Override
+  public ActionName getActionName() {
+    return ActionName.CREATE;
+  }
+
+  @Override
+  public EntityName getEntityName() {
+    return EntityName.GLACCOUNT;
+  }
+}
