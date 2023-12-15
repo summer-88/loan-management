@@ -39,6 +39,6 @@ public class LoanProductServiceImpl implements LoanProductService {
   @Override
   public PageResponse<LoanProductDTO> page(LoanProductListQry loanProductListQry) {
     PageResponse<LoanProduct> pageResponse = loanProductQueryExecutor.page(loanProductListQry);
-    return PageResponse.of(null, 1, 1,1);
+    return PageResponse.of(null, 1, 1, 1);
   }
 }

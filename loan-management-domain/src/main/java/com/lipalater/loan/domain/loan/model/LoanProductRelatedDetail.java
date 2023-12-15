@@ -64,38 +64,26 @@ public class LoanProductRelatedDetail implements Serializable {
 
   private boolean isEqualAmortization = false;
 
-  public static LoanProductRelatedDetail createFrom(final MonetaryCurrency currency, final BigDecimal principal,
-      final BigDecimal nominalInterestRatePerPeriod, final PeriodFrequencyType interestRatePeriodFrequencyType,
-      final BigDecimal nominalAnnualInterestRate, final InterestType interestType,
-      final InterestCalculationPeriodType interestCalculationPeriodType, final boolean allowPartialPeriodInterestCalculation,
-      final Integer repaymentEvery, final PeriodFrequencyType repaymentPeriodFrequencyType, final Integer numberOfRepayments,
-      final Integer graceOnPrincipalPayment, final Integer recurringMoratoriumOnPrincipalPeriods,
-      final Integer graceOnInterestPayment, final Integer graceOnInterestCharged, final AmortizationType amortizationType,
-      final BigDecimal inArrearsTolerance, final Integer graceOnArrearsAgeing, final DaysInMonthType daysInMonthType,
-      final DaysInYearType daysInYearType, final boolean isInterestRecalculationEnabled, final boolean isEqualAmortization) {
-
-    return new LoanProductRelatedDetail(currency, principal, nominalInterestRatePerPeriod, interestRatePeriodFrequencyType,
-        nominalAnnualInterestRate, interestType, interestCalculationPeriodType, allowPartialPeriodInterestCalculation,
-        repaymentEvery, repaymentPeriodFrequencyType, numberOfRepayments, graceOnPrincipalPayment,
-        recurringMoratoriumOnPrincipalPeriods, graceOnInterestPayment, graceOnInterestCharged,
-        amortizationType,
-        inArrearsTolerance, graceOnArrearsAgeing, daysInMonthType, daysInYearType, isInterestRecalculationEnabled,
-        isEqualAmortization);
-  }
-
   protected LoanProductRelatedDetail() {
     //
   }
 
-  public LoanProductRelatedDetail(final MonetaryCurrency currency, final BigDecimal defaultPrincipal,
-      final BigDecimal defaultNominalInterestRatePerPeriod, final PeriodFrequencyType interestPeriodFrequencyType,
+  public LoanProductRelatedDetail(final MonetaryCurrency currency,
+      final BigDecimal defaultPrincipal,
+      final BigDecimal defaultNominalInterestRatePerPeriod,
+      final PeriodFrequencyType interestPeriodFrequencyType,
       final BigDecimal defaultAnnualNominalInterestRate, final InterestType interestType,
-      final InterestCalculationPeriodType interestCalculationPeriodType, final boolean allowPartialPeriodInterestCalculation,
-      final Integer repayEvery, final PeriodFrequencyType repaymentFrequencyType, final Integer defaultNumberOfRepayments,
+      final InterestCalculationPeriodType interestCalculationPeriodType,
+      final boolean allowPartialPeriodInterestCalculation,
+      final Integer repayEvery, final PeriodFrequencyType repaymentFrequencyType,
+      final Integer defaultNumberOfRepayments,
       final Integer graceOnPrincipalPayment, final Integer recurringMoratoriumOnPrincipalPeriods,
-      final Integer graceOnInterestPayment, final Integer graceOnInterestCharged, final AmortizationType amortizationType,
-      final BigDecimal inArrearsTolerance, final Integer graceOnArrearsAgeing, final DaysInMonthType daysInMonthType,
-      final DaysInYearType daysInYearType, final boolean isInterestRecalculationEnabled, final boolean isEqualAmortization) {
+      final Integer graceOnInterestPayment, final Integer graceOnInterestCharged,
+      final AmortizationType amortizationType,
+      final BigDecimal inArrearsTolerance, final Integer graceOnArrearsAgeing,
+      final DaysInMonthType daysInMonthType,
+      final DaysInYearType daysInYearType, final boolean isInterestRecalculationEnabled,
+      final boolean isEqualAmortization) {
     this.currency = currency;
     this.principal = defaultPrincipal;
     this.nominalInterestRatePerPeriod = defaultNominalInterestRatePerPeriod;
@@ -124,6 +112,35 @@ public class LoanProductRelatedDetail implements Serializable {
     this.isEqualAmortization = isEqualAmortization;
   }
 
+  public static LoanProductRelatedDetail createFrom(final MonetaryCurrency currency,
+      final BigDecimal principal,
+      final BigDecimal nominalInterestRatePerPeriod,
+      final PeriodFrequencyType interestRatePeriodFrequencyType,
+      final BigDecimal nominalAnnualInterestRate, final InterestType interestType,
+      final InterestCalculationPeriodType interestCalculationPeriodType,
+      final boolean allowPartialPeriodInterestCalculation,
+      final Integer repaymentEvery, final PeriodFrequencyType repaymentPeriodFrequencyType,
+      final Integer numberOfRepayments,
+      final Integer graceOnPrincipalPayment, final Integer recurringMoratoriumOnPrincipalPeriods,
+      final Integer graceOnInterestPayment, final Integer graceOnInterestCharged,
+      final AmortizationType amortizationType,
+      final BigDecimal inArrearsTolerance, final Integer graceOnArrearsAgeing,
+      final DaysInMonthType daysInMonthType,
+      final DaysInYearType daysInYearType, final boolean isInterestRecalculationEnabled,
+      final boolean isEqualAmortization) {
+
+    return new LoanProductRelatedDetail(currency, principal, nominalInterestRatePerPeriod,
+        interestRatePeriodFrequencyType,
+        nominalAnnualInterestRate, interestType, interestCalculationPeriodType,
+        allowPartialPeriodInterestCalculation,
+        repaymentEvery, repaymentPeriodFrequencyType, numberOfRepayments, graceOnPrincipalPayment,
+        recurringMoratoriumOnPrincipalPeriods, graceOnInterestPayment, graceOnInterestCharged,
+        amortizationType,
+        inArrearsTolerance, graceOnArrearsAgeing, daysInMonthType, daysInYearType,
+        isInterestRecalculationEnabled,
+        isEqualAmortization);
+  }
+
   private Integer defaultToNullIfZero(final Integer value) {
     Integer defaultTo = value;
     if (Integer.valueOf(0).equals(value)) {
@@ -131,11 +148,11 @@ public class LoanProductRelatedDetail implements Serializable {
     }
     return defaultTo;
   }
-  
+
   public MonetaryCurrency getCurrency() {
     return this.currency.copy();
   }
-  
+
   public Money getPrincipal() {
     return Money.of(this.currency, this.principal);
   }
@@ -146,20 +163,22 @@ public class LoanProductRelatedDetail implements Serializable {
 
   public BigDecimal getNominalInterestRatePerPeriod() {
     return this.nominalInterestRatePerPeriod == null ? null
-        : BigDecimal.valueOf(Double.parseDouble(this.nominalInterestRatePerPeriod.stripTrailingZeros().toString()));
+        : BigDecimal.valueOf(
+            Double.parseDouble(this.nominalInterestRatePerPeriod.stripTrailingZeros().toString()));
   }
 
   public PeriodFrequencyType getInterestPeriodFrequencyType() {
-    return this.interestPeriodFrequencyType == null ? PeriodFrequencyType.INVALID : this.interestPeriodFrequencyType;
+    return this.interestPeriodFrequencyType == null ? PeriodFrequencyType.INVALID
+        : this.interestPeriodFrequencyType;
   }
 
-  
+
   public BigDecimal getAnnualNominalInterestRate() {
     return this.annualNominalInterestRate == null ? null
         : this.annualNominalInterestRate.stripTrailingZeros();
   }
 
-  
+
   private Integer defaultToZeroIfNull(final Integer value) {
     Integer result = value;
     if (value == null) {
@@ -169,7 +188,8 @@ public class LoanProductRelatedDetail implements Serializable {
   }
 
   private void updateInterestRateDerivedFields(final AprCalculator aprCalculator) {
-    this.annualNominalInterestRate = aprCalculator.calculateFrom(this.interestPeriodFrequencyType, this.nominalInterestRatePerPeriod,
+    this.annualNominalInterestRate = aprCalculator.calculateFrom(this.interestPeriodFrequencyType,
+        this.nominalInterestRatePerPeriod,
         this.numberOfRepayments, this.repayEvery, this.repaymentPeriodFrequencyType);
 
   }
@@ -178,11 +198,12 @@ public class LoanProductRelatedDetail implements Serializable {
     return this.currency.getCode().equalsIgnoreCase(currencyCode);
   }
 
-  public void updateInterestPeriodFrequencyType(final PeriodFrequencyType interestPeriodFrequencyType) {
+  public void updateInterestPeriodFrequencyType(
+      final PeriodFrequencyType interestPeriodFrequencyType) {
     this.interestPeriodFrequencyType = interestPeriodFrequencyType;
   }
 
-  
+
   public Integer getGraceOnDueDate() {
     return this.graceOnArrearsAgeing;
   }

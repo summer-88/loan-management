@@ -46,7 +46,6 @@ public class LoanProductCreateCmdExe extends
         postLoanProductsRequest.getCharges());
     List<Rate> rates = assembleListOfProductRates(postLoanProductsRequest.getRates());
 
-
     return null;
   }
 

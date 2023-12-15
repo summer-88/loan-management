@@ -43,7 +43,7 @@ public class FloatingRatePeriod extends AuditableModel implements Entity<Floatin
     final Instant updatedAt = getUpdatedAt();
 
     String createdBy = String.valueOf(getCreatedBy() != null ? getCreatedBy() : null);
-    String updateBy = String.valueOf(getUpdatedBy() != null ? getUpdatedBy(): null);
+    String updateBy = String.valueOf(getUpdatedBy() != null ? getUpdatedBy() : null);
     return new FloatingRatePeriodData(getId(), fromDate, interest,
         isDifferentialToBaseLendingRate(), isActive(), createdBy, createdAt,
         updateBy, updatedAt);

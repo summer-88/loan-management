@@ -25,14 +25,11 @@ public class MonetaryCurrency implements Serializable {
     this.inMultiplesOf = 0;
   }
 
-  public MonetaryCurrency(final String code, final int digitsAfterDecimal, final Integer inMultiplesOf) {
+  public MonetaryCurrency(final String code, final int digitsAfterDecimal,
+      final Integer inMultiplesOf) {
     this.code = code;
     this.digitsAfterDecimal = digitsAfterDecimal;
     this.inMultiplesOf = inMultiplesOf;
-  }
-
-  public MonetaryCurrency copy() {
-    return new MonetaryCurrency(this.code, this.digitsAfterDecimal, this.inMultiplesOf);
   }
 
   public static MonetaryCurrency fromApplicationCurrency(Currency currency) {
@@ -41,7 +38,12 @@ public class MonetaryCurrency implements Serializable {
   }
 
   public static MonetaryCurrency fromCurrencyData(final CurrencyDto currencyDto) {
-    return new MonetaryCurrency(currencyDto.getCode(), currencyDto.getDecimalPlaces(), currencyDto.getInMultiplesOf());
+    return new MonetaryCurrency(currencyDto.getCode(), currencyDto.getDecimalPlaces(),
+        currencyDto.getInMultiplesOf());
+  }
+
+  public MonetaryCurrency copy() {
+    return new MonetaryCurrency(this.code, this.digitsAfterDecimal, this.inMultiplesOf);
   }
 
 }

@@ -14,6 +14,7 @@ import org.mapstruct.Named;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
 public abstract class ProductGroupMapper extends
     BaseMapper<ProductGroup, ProductGroupDTO, ProductGroupEntity, ProductGroupSaveCmd> {
+
   @Override
   @Named("toDomain")
   @Mapping(target = "parentId", source = "parent.id")

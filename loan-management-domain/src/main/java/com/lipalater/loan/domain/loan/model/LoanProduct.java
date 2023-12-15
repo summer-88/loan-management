@@ -3,15 +3,13 @@ package com.lipalater.loan.domain.loan.model;
 import static org.springframework.util.StringUtils.hasText;
 
 import com.lipalater.loan.domain.common.model.AuditableModel;
-import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.domain.exception.LoanProductGeneralRuleException;
 import com.lipalater.loan.domain.loan.comp.AprCalculator;
 import com.lipalater.loan.domain.loan.constant.LoanProductConstants;
-
+import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.dto.loan.product.FloatingRateDTO;
 import com.lipalater.loan.dto.loan.product.FloatingRatePeriodData;
 import com.lipalater.loan.dto.loan.product.PostLoanProductsRequest;
-
 import com.lipalater.loan.dto.loan.product.enums.AccountingRuleType;
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
 import com.lipalater.loan.dto.loan.product.enums.DaysInMonthType;
@@ -125,40 +123,159 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
   private Integer overAppliedNumber;
 
 
-  public void updateLoanProductInRelatedClasses() {
-    if (this.isInterestRecalculationEnabled()) {
-      this.productInterestRecalculationDetails.updateProduct(this);
-    }
-    if (this.holdGuaranteeFunds) {
-      this.loanProductGuaranteeDetails.updateProduct(this);
-    }
+  public LoanProduct() {
+    this.loanProductRelatedDetail = null;
+    this.loanProductMinMaxConstraints = null;
   }
 
-  private List<Long> fetchAllVariationIds() {
-    List<Long> list = new ArrayList<>();
-    for (LoanProductBorrowerCycleVariations cycleVariation : this.borrowerCycleVariations) {
-      list.add(cycleVariation.getId());
-    }
-    return list;
-  }
-
-
-  private void clearVariations(LoanProductParamType paramType, boolean clearAll) {
-    if (clearAll) {
-      this.borrowerCycleVariations.clear();
+  public LoanProduct(final Fund fund,
+      final TransactionProcessingStrategy transactionProcessingStrategy, final String name,
+      final String shortName, final String description, final MonetaryCurrency currency,
+      final BigDecimal defaultPrincipal,
+      final BigDecimal defaultMinPrincipal, final BigDecimal defaultMaxPrincipal,
+      final BigDecimal defaultNominalInterestRatePerPeriod,
+      final BigDecimal defaultMinNominalInterestRatePerPeriod,
+      final BigDecimal defaultMaxNominalInterestRatePerPeriod,
+      final PeriodFrequencyType interestPeriodFrequencyType,
+      final BigDecimal defaultAnnualNominalInterestRate, final InterestType interestType,
+      final InterestCalculationPeriodType interestCalculationPeriodType,
+      final boolean considerPartialPeriodInterest,
+      final Integer repayEvery, final PeriodFrequencyType repaymentFrequencyType,
+      final Integer defaultNumberOfInstallments,
+      final Integer defaultMinNumberOfInstallments, final Integer defaultMaxNumberOfInstallments,
+      final Integer graceOnPrincipalPayment, final Integer recurringMoratoriumOnPrincipalPeriods,
+      final Integer graceOnInterestPayment, final Integer graceOnInterestCharged,
+      final AmortizationType amortizationType,
+      final BigDecimal inArrearsTolerance, final List<LoanChargeProduct> charges,
+      final AccountingRuleType accountingRuleType,
+      final boolean includeInBorrowerCycle, final LocalDate startDate, final LocalDate closeDate,
+      final String externalId,
+      final boolean useBorrowerCycle,
+      final Set<LoanProductBorrowerCycleVariations> loanProductBorrowerCycleVariations,
+      final boolean multiDisburseLoan, final Integer maxTrancheCount,
+      final BigDecimal outstandingLoanBalance,
+      final Integer graceOnArrearsAgeing, final Integer overdueDaysForNPA,
+      final DaysInMonthType daysInMonthType,
+      final DaysInYearType daysInYearType, final boolean isInterestRecalculationEnabled,
+      final LoanProductInterestRecalculationDetails productInterestRecalculationDetails,
+      final Integer minimumDaysBetweenDisbursalAndFirstRepayment, final boolean holdGuarantorFunds,
+      final LoanProductGuaranteeDetails loanProductGuaranteeDetails,
+      final BigDecimal principalThresholdForLastInstallment,
+      final boolean accountMovesOutOfNPAOnlyOnArrearsCompletion, final boolean canDefineEmiAmount,
+      final Integer installmentAmountInMultiplesOf,
+      final LoanProductConfigurableAttributes loanProductConfigurableAttributes,
+      Boolean isLinkedToFloatingInterestRates, FloatingRate floatingRate,
+      BigDecimal interestRateDifferential,
+      BigDecimal minDifferentialLendingRate, BigDecimal maxDifferentialLendingRate,
+      BigDecimal defaultDifferentialLendingRate,
+      Boolean isFloatingInterestRateCalculationAllowed, final Boolean isVariableInstallmentsAllowed,
+      final Integer minimumGapBetweenInstallments, final Integer maximumGapBetweenInstallments,
+      final boolean syncExpectedWithDisbursementDate, final boolean canUseForTopup,
+      final boolean isEqualAmortization,
+      final List<Rate> rates, final BigDecimal fixedPrincipalPercentagePerInstallment,
+      final boolean disallowExpectedDisbursements,
+      final boolean allowApprovedDisbursedAmountsOverApplied,
+      final String overAppliedCalculationType,
+      final Integer overAppliedNumber) {
+    this.fund = fund;
+    this.transactionProcessingStrategy = transactionProcessingStrategy;
+    this.name = name.trim();
+    this.shortName = shortName.trim();
+    if (hasText(description)) {
+      this.description = description.trim();
     } else {
-      Set<LoanProductBorrowerCycleVariations> remove = new HashSet<>();
-      for (LoanProductBorrowerCycleVariations borrowerCycleVariation : this.borrowerCycleVariations) {
-        if (paramType.equals(borrowerCycleVariation.getParamType())) {
-          remove.add(borrowerCycleVariation);
-        }
-      }
-      this.borrowerCycleVariations.removeAll(remove);
+      this.description = null;
     }
+
+    if (charges != null) {
+      this.charges = charges;
+    }
+
+    this.isLinkedToFloatingInterestRate =
+        isLinkedToFloatingInterestRates != null && isLinkedToFloatingInterestRates;
+    if (isLinkedToFloatingInterestRate) {
+      this.floatingRates = new LoanProductFloatingRates(floatingRate, this,
+          interestRateDifferential, minDifferentialLendingRate,
+          maxDifferentialLendingRate, defaultDifferentialLendingRate,
+          isFloatingInterestRateCalculationAllowed);
+    }
+
+    this.allowVariableInstallments =
+        isVariableInstallmentsAllowed != null && isVariableInstallmentsAllowed;
+
+    if (allowVariableInstallments) {
+      this.variableInstallmentConfig = new LoanProductVariableInstallmentConfig(this,
+          minimumGapBetweenInstallments,
+          maximumGapBetweenInstallments);
+    }
+
+    this.loanProductRelatedDetail = new LoanProductRelatedDetail(currency, defaultPrincipal,
+        defaultNominalInterestRatePerPeriod,
+        interestPeriodFrequencyType, defaultAnnualNominalInterestRate, interestType,
+        interestCalculationPeriodType,
+        considerPartialPeriodInterest, repayEvery, repaymentFrequencyType,
+        defaultNumberOfInstallments, graceOnPrincipalPayment,
+        recurringMoratoriumOnPrincipalPeriods, graceOnInterestPayment, graceOnInterestCharged,
+        amortizationType,
+        inArrearsTolerance, graceOnArrearsAgeing, daysInMonthType, daysInYearType,
+        isInterestRecalculationEnabled, isEqualAmortization);
+
+    this.loanProductRelatedDetail.validateRepaymentPeriodWithGraceSettings();
+
+    this.loanProductMinMaxConstraints = new LoanProductMinMaxConstraints(defaultMinPrincipal,
+        defaultMaxPrincipal,
+        defaultMinNominalInterestRatePerPeriod, defaultMaxNominalInterestRatePerPeriod,
+        defaultMinNumberOfInstallments,
+        defaultMaxNumberOfInstallments);
+
+    if (accountingRuleType != null) {
+      this.accountingRule = accountingRuleType.getValue();
+    }
+    this.includeInBorrowerCycle = includeInBorrowerCycle;
+    this.useBorrowerCycle = useBorrowerCycle;
+
+    this.startDate = startDate;
+    this.closeDate = closeDate;
+
+    this.externalId = externalId;
+    this.borrowerCycleVariations = loanProductBorrowerCycleVariations;
+    for (LoanProductBorrowerCycleVariations borrowerCycleVariation : this.borrowerCycleVariations) {
+      borrowerCycleVariation.updateLoanProduct(this);
+    }
+    if (loanProductConfigurableAttributes != null) {
+      this.loanConfigurableAttributes = loanProductConfigurableAttributes;
+      loanConfigurableAttributes.updateLoanProduct(this);
+    }
+
+    this.loanProductTrancheDetails = new LoanProductTrancheDetails(multiDisburseLoan,
+        maxTrancheCount, outstandingLoanBalance);
+    this.overdueDaysForNPA = overdueDaysForNPA;
+    this.productInterestRecalculationDetails = productInterestRecalculationDetails;
+    this.minimumDaysBetweenDisbursalAndFirstRepayment = minimumDaysBetweenDisbursalAndFirstRepayment;
+    this.holdGuaranteeFunds = holdGuarantorFunds;
+    this.loanProductGuaranteeDetails = loanProductGuaranteeDetails;
+    this.principalThresholdForLastInstallment = principalThresholdForLastInstallment;
+    this.accountMovesOutOfNPAOnlyOnArrearsCompletion = accountMovesOutOfNPAOnlyOnArrearsCompletion;
+    this.canDefineInstallmentAmount = canDefineEmiAmount;
+    this.installmentAmountInMultiplesOf = installmentAmountInMultiplesOf;
+    this.syncExpectedWithDisbursementDate = syncExpectedWithDisbursementDate;
+    this.canUseForTopUp = canUseForTopup;
+    this.fixedPrincipalPercentagePerInstallment = fixedPrincipalPercentagePerInstallment;
+
+    this.disallowExpectedDisbursements = disallowExpectedDisbursements;
+    this.allowApprovedDisbursedAmountsOverApplied = allowApprovedDisbursedAmountsOverApplied;
+    this.overAppliedCalculationType = overAppliedCalculationType;
+    this.overAppliedNumber = overAppliedNumber;
+
+    if (rates != null) {
+      this.rates = rates;
+    }
+    validateLoanProductPreSave();
   }
 
   public static LoanProduct assembleFromJson(final Fund fund,
-      final List<LoanChargeProduct> productCharges, final PostLoanProductsRequest postLoanProductsRequest,
+      final List<LoanChargeProduct> productCharges,
+      final PostLoanProductsRequest postLoanProductsRequest,
       final AprCalculator aprCalculator, FloatingRate floatingRate,
       final List<Rate> productRates) {
 
@@ -171,7 +288,8 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
 
     final TransactionProcessingStrategy loanTransactionProcessingStrategy = postLoanProductsRequest.getTransactionProcessingStrategy();
 
-    final MonetaryCurrency currency = new MonetaryCurrency(currencyCode, digitsAfterDecimal, inMultiplesOf);
+    final MonetaryCurrency currency = new MonetaryCurrency(currencyCode, digitsAfterDecimal,
+        inMultiplesOf);
     final BigDecimal principal = postLoanProductsRequest.getPrincipal();
     final BigDecimal minPrincipal = postLoanProductsRequest.getMinPrincipal();
     final BigDecimal maxPrincipal = postLoanProductsRequest.getMaxPrincipal();
@@ -209,7 +327,8 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
       interestRatePerPeriod = postLoanProductsRequest.getInterestRatePerPeriod();
       minInterestRatePerPeriod = postLoanProductsRequest.getMinInterestRatePerPeriod();
       maxInterestRatePerPeriod = postLoanProductsRequest.getMaxInterestRatePerPeriod();
-      annualInterestRate = aprCalculator.calculateFrom(interestFrequencyType, interestRatePerPeriod, numberOfRepayments,
+      annualInterestRate = aprCalculator.calculateFrom(interestFrequencyType, interestRatePerPeriod,
+          numberOfRepayments,
           repaymentEvery, repaymentFrequencyType);
 
     }
@@ -243,9 +362,6 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
 
     if (useBorrowerCycle) {
 
-
-
-
     }
 
     final boolean multiDisburseLoan = postLoanProductsRequest.getMultiDisburseLoan();
@@ -269,7 +385,8 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
     LoanProductInterestRecalculationDetails interestRecalculationSettings = null;
 
     if (isInterestRecalculationEnabled) {
-      interestRecalculationSettings = LoanProductInterestRecalculationDetails.createFrom(postLoanProductsRequest);
+      interestRecalculationSettings = LoanProductInterestRecalculationDetails.createFrom(
+          postLoanProductsRequest);
     }
 
     final boolean holdGuarantorFunds = postLoanProductsRequest.getHoldGuaranteeFunds();
@@ -280,7 +397,8 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
 
     LoanProductConfigurableAttributes loanConfigurableAttributes;
     if (postLoanProductsRequest.getAllowAttributeOverrides() != null) {
-      loanConfigurableAttributes = LoanProductConfigurableAttributes.createFrom(postLoanProductsRequest);
+      loanConfigurableAttributes = LoanProductConfigurableAttributes.createFrom(
+          postLoanProductsRequest);
     } else {
       loanConfigurableAttributes = LoanProductConfigurableAttributes.populateDefaultsForConfigurableAttributes();
     }
@@ -312,153 +430,77 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
 
     final Integer overAppliedNumber = postLoanProductsRequest.getOverAppliedNumber();
 
-    return new LoanProduct(fund, loanTransactionProcessingStrategy, name, shortName, description, currency, principal, minPrincipal,
-        maxPrincipal, interestRatePerPeriod, minInterestRatePerPeriod, maxInterestRatePerPeriod, interestFrequencyType,
-        annualInterestRate, interestType, interestCalculationPeriodType, allowPartialPeriodInterestCalculation, repaymentEvery,
-        repaymentFrequencyType, numberOfRepayments, minNumberOfRepayments, maxNumberOfRepayments, graceOnPrincipalPayment,
+    return new LoanProduct(fund, loanTransactionProcessingStrategy, name, shortName, description,
+        currency, principal, minPrincipal,
+        maxPrincipal, interestRatePerPeriod, minInterestRatePerPeriod, maxInterestRatePerPeriod,
+        interestFrequencyType,
+        annualInterestRate, interestType, interestCalculationPeriodType,
+        allowPartialPeriodInterestCalculation, repaymentEvery,
+        repaymentFrequencyType, numberOfRepayments, minNumberOfRepayments, maxNumberOfRepayments,
+        graceOnPrincipalPayment,
         recurringMoratoriumOnPrincipalPeriods, graceOnInterestPayment, graceOnInterestCharged,
         amortizationType,
-        inArrearsTolerance, productCharges, accountingRuleType, includeInBorrowerCycle, startDate, closeDate, externalId,
-        useBorrowerCycle, loanProductBorrowerCycleVariations, multiDisburseLoan, maxTrancheCount, outstandingLoanBalance,
-        graceOnArrearsAgeing, overdueDaysForNPA, daysInMonthType, daysInYearType, isInterestRecalculationEnabled,
-        interestRecalculationSettings, minimumDaysBetweenDisbursalAndFirstRepayment, holdGuarantorFunds,
-        loanProductGuaranteeDetails, principalThresholdForLastInstallment, accountMovesOutOfNPAOnlyOnArrearsCompletion,
-        canDefineEmiAmount, installmentAmountInMultiplesOf, loanConfigurableAttributes, isLinkedToFloatingInterestRates,
-        floatingRate, interestRateDifferential, minDifferentialLendingRate, maxDifferentialLendingRate,
-        defaultDifferentialLendingRate, isFloatingInterestRateCalculationAllowed, isVariableInstallmentsAllowed,
-        minimumGapBetweenInstallments, maximumGapBetweenInstallments, syncExpectedWithDisbursementDate, canUseForTopUp,
-        isEqualAmortization, productRates, fixedPrincipalPercentagePerInstallment, disallowExpectedDisbursements,
+        inArrearsTolerance, productCharges, accountingRuleType, includeInBorrowerCycle, startDate,
+        closeDate, externalId,
+        useBorrowerCycle, loanProductBorrowerCycleVariations, multiDisburseLoan, maxTrancheCount,
+        outstandingLoanBalance,
+        graceOnArrearsAgeing, overdueDaysForNPA, daysInMonthType, daysInYearType,
+        isInterestRecalculationEnabled,
+        interestRecalculationSettings, minimumDaysBetweenDisbursalAndFirstRepayment,
+        holdGuarantorFunds,
+        loanProductGuaranteeDetails, principalThresholdForLastInstallment,
+        accountMovesOutOfNPAOnlyOnArrearsCompletion,
+        canDefineEmiAmount, installmentAmountInMultiplesOf, loanConfigurableAttributes,
+        isLinkedToFloatingInterestRates,
+        floatingRate, interestRateDifferential, minDifferentialLendingRate,
+        maxDifferentialLendingRate,
+        defaultDifferentialLendingRate, isFloatingInterestRateCalculationAllowed,
+        isVariableInstallmentsAllowed,
+        minimumGapBetweenInstallments, maximumGapBetweenInstallments,
+        syncExpectedWithDisbursementDate, canUseForTopUp,
+        isEqualAmortization, productRates, fixedPrincipalPercentagePerInstallment,
+        disallowExpectedDisbursements,
         allowApprovedDisbursedAmountsOverApplied, overAppliedCalculationType, overAppliedNumber);
 
   }
 
-  public LoanProduct() {
-    this.loanProductRelatedDetail = null;
-    this.loanProductMinMaxConstraints = null;
+  public void updateLoanProductInRelatedClasses() {
+    if (this.isInterestRecalculationEnabled()) {
+      this.productInterestRecalculationDetails.updateProduct(this);
+    }
+    if (this.holdGuaranteeFunds) {
+      this.loanProductGuaranteeDetails.updateProduct(this);
+    }
   }
 
-  public LoanProduct(final Fund fund, final TransactionProcessingStrategy transactionProcessingStrategy, final String name,
-      final String shortName, final String description, final MonetaryCurrency currency, final BigDecimal defaultPrincipal,
-      final BigDecimal defaultMinPrincipal, final BigDecimal defaultMaxPrincipal,
-      final BigDecimal defaultNominalInterestRatePerPeriod, final BigDecimal defaultMinNominalInterestRatePerPeriod,
-      final BigDecimal defaultMaxNominalInterestRatePerPeriod, final PeriodFrequencyType interestPeriodFrequencyType,
-      final BigDecimal defaultAnnualNominalInterestRate, final InterestType interestType,
-      final InterestCalculationPeriodType interestCalculationPeriodType, final boolean considerPartialPeriodInterest,
-      final Integer repayEvery, final PeriodFrequencyType repaymentFrequencyType, final Integer defaultNumberOfInstallments,
-      final Integer defaultMinNumberOfInstallments, final Integer defaultMaxNumberOfInstallments,
-      final Integer graceOnPrincipalPayment, final Integer recurringMoratoriumOnPrincipalPeriods,
-      final Integer graceOnInterestPayment, final Integer graceOnInterestCharged, final AmortizationType amortizationType,
-      final BigDecimal inArrearsTolerance, final List<LoanChargeProduct> charges, final AccountingRuleType accountingRuleType,
-      final boolean includeInBorrowerCycle, final LocalDate startDate, final LocalDate closeDate, final String externalId,
-      final boolean useBorrowerCycle, final Set<LoanProductBorrowerCycleVariations> loanProductBorrowerCycleVariations,
-      final boolean multiDisburseLoan, final Integer maxTrancheCount, final BigDecimal outstandingLoanBalance,
-      final Integer graceOnArrearsAgeing, final Integer overdueDaysForNPA, final DaysInMonthType daysInMonthType,
-      final DaysInYearType daysInYearType, final boolean isInterestRecalculationEnabled,
-      final LoanProductInterestRecalculationDetails productInterestRecalculationDetails,
-      final Integer minimumDaysBetweenDisbursalAndFirstRepayment, final boolean holdGuarantorFunds,
-      final LoanProductGuaranteeDetails loanProductGuaranteeDetails, final BigDecimal principalThresholdForLastInstallment,
-      final boolean accountMovesOutOfNPAOnlyOnArrearsCompletion, final boolean canDefineEmiAmount,
-      final Integer installmentAmountInMultiplesOf, final LoanProductConfigurableAttributes loanProductConfigurableAttributes,
-      Boolean isLinkedToFloatingInterestRates, FloatingRate floatingRate, BigDecimal interestRateDifferential,
-      BigDecimal minDifferentialLendingRate, BigDecimal maxDifferentialLendingRate, BigDecimal defaultDifferentialLendingRate,
-      Boolean isFloatingInterestRateCalculationAllowed, final Boolean isVariableInstallmentsAllowed,
-      final Integer minimumGapBetweenInstallments, final Integer maximumGapBetweenInstallments,
-      final boolean syncExpectedWithDisbursementDate, final boolean canUseForTopup, final boolean isEqualAmortization,
-      final List<Rate> rates, final BigDecimal fixedPrincipalPercentagePerInstallment, final boolean disallowExpectedDisbursements,
-      final boolean allowApprovedDisbursedAmountsOverApplied, final String overAppliedCalculationType,
-      final Integer overAppliedNumber) {
-    this.fund = fund;
-    this.transactionProcessingStrategy = transactionProcessingStrategy;
-    this.name = name.trim();
-    this.shortName = shortName.trim();
-    if (hasText(description)) {
-      this.description = description.trim();
+  private List<Long> fetchAllVariationIds() {
+    List<Long> list = new ArrayList<>();
+    for (LoanProductBorrowerCycleVariations cycleVariation : this.borrowerCycleVariations) {
+      list.add(cycleVariation.getId());
+    }
+    return list;
+  }
+
+  private void clearVariations(LoanProductParamType paramType, boolean clearAll) {
+    if (clearAll) {
+      this.borrowerCycleVariations.clear();
     } else {
-      this.description = null;
+      Set<LoanProductBorrowerCycleVariations> remove = new HashSet<>();
+      for (LoanProductBorrowerCycleVariations borrowerCycleVariation : this.borrowerCycleVariations) {
+        if (paramType.equals(borrowerCycleVariation.getParamType())) {
+          remove.add(borrowerCycleVariation);
+        }
+      }
+      this.borrowerCycleVariations.removeAll(remove);
     }
-
-    if (charges != null) {
-      this.charges = charges;
-    }
-
-    this.isLinkedToFloatingInterestRate =
-        isLinkedToFloatingInterestRates != null && isLinkedToFloatingInterestRates;
-    if (isLinkedToFloatingInterestRate) {
-      this.floatingRates = new LoanProductFloatingRates(floatingRate, this, interestRateDifferential, minDifferentialLendingRate,
-          maxDifferentialLendingRate, defaultDifferentialLendingRate, isFloatingInterestRateCalculationAllowed);
-    }
-
-    this.allowVariableInstallments =
-        isVariableInstallmentsAllowed != null && isVariableInstallmentsAllowed;
-
-    if (allowVariableInstallments) {
-      this.variableInstallmentConfig = new LoanProductVariableInstallmentConfig(this, minimumGapBetweenInstallments,
-          maximumGapBetweenInstallments);
-    }
-
-    this.loanProductRelatedDetail = new LoanProductRelatedDetail(currency, defaultPrincipal, defaultNominalInterestRatePerPeriod,
-        interestPeriodFrequencyType, defaultAnnualNominalInterestRate, interestType, interestCalculationPeriodType,
-        considerPartialPeriodInterest, repayEvery, repaymentFrequencyType, defaultNumberOfInstallments, graceOnPrincipalPayment,
-        recurringMoratoriumOnPrincipalPeriods, graceOnInterestPayment, graceOnInterestCharged,
-        amortizationType,
-        inArrearsTolerance, graceOnArrearsAgeing, daysInMonthType, daysInYearType,
-        isInterestRecalculationEnabled, isEqualAmortization);
-
-    this.loanProductRelatedDetail.validateRepaymentPeriodWithGraceSettings();
-
-    this.loanProductMinMaxConstraints = new LoanProductMinMaxConstraints(defaultMinPrincipal, defaultMaxPrincipal,
-        defaultMinNominalInterestRatePerPeriod, defaultMaxNominalInterestRatePerPeriod, defaultMinNumberOfInstallments,
-        defaultMaxNumberOfInstallments);
-
-    if (accountingRuleType != null) {
-      this.accountingRule = accountingRuleType.getValue();
-    }
-    this.includeInBorrowerCycle = includeInBorrowerCycle;
-    this.useBorrowerCycle = useBorrowerCycle;
-
-    this.startDate = startDate;
-    this.closeDate = closeDate;
-
-    this.externalId = externalId;
-    this.borrowerCycleVariations = loanProductBorrowerCycleVariations;
-    for (LoanProductBorrowerCycleVariations borrowerCycleVariation : this.borrowerCycleVariations) {
-      borrowerCycleVariation.updateLoanProduct(this);
-    }
-    if (loanProductConfigurableAttributes != null) {
-      this.loanConfigurableAttributes = loanProductConfigurableAttributes;
-      loanConfigurableAttributes.updateLoanProduct(this);
-    }
-
-    this.loanProductTrancheDetails = new LoanProductTrancheDetails(multiDisburseLoan, maxTrancheCount, outstandingLoanBalance);
-    this.overdueDaysForNPA = overdueDaysForNPA;
-    this.productInterestRecalculationDetails = productInterestRecalculationDetails;
-    this.minimumDaysBetweenDisbursalAndFirstRepayment = minimumDaysBetweenDisbursalAndFirstRepayment;
-    this.holdGuaranteeFunds = holdGuarantorFunds;
-    this.loanProductGuaranteeDetails = loanProductGuaranteeDetails;
-    this.principalThresholdForLastInstallment = principalThresholdForLastInstallment;
-    this.accountMovesOutOfNPAOnlyOnArrearsCompletion = accountMovesOutOfNPAOnlyOnArrearsCompletion;
-    this.canDefineInstallmentAmount = canDefineEmiAmount;
-    this.installmentAmountInMultiplesOf = installmentAmountInMultiplesOf;
-    this.syncExpectedWithDisbursementDate = syncExpectedWithDisbursementDate;
-    this.canUseForTopUp = canUseForTopup;
-    this.fixedPrincipalPercentagePerInstallment = fixedPrincipalPercentagePerInstallment;
-
-    this.disallowExpectedDisbursements = disallowExpectedDisbursements;
-    this.allowApprovedDisbursedAmountsOverApplied = allowApprovedDisbursedAmountsOverApplied;
-    this.overAppliedCalculationType = overAppliedCalculationType;
-    this.overAppliedNumber = overAppliedNumber;
-
-    if (rates != null) {
-      this.rates = rates;
-    }
-    validateLoanProductPreSave();
   }
 
   public void validateLoanProductPreSave() {
 
     if (this.disallowExpectedDisbursements) {
       if (!this.isMultiDisburseLoan()) {
-        throw new LoanProductGeneralRuleException("allowMultipleDisbursal.not.set.disallowExpectedDisbursements.cant.be.set",
+        throw new LoanProductGeneralRuleException(
+            "allowMultipleDisbursal.not.set.disallowExpectedDisbursements.cant.be.set",
             "Allow Multiple Disbursal Not Set - Disallow Expected Disbursal Can't Be Set");
       }
     }
@@ -487,7 +529,8 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
 
       List<String> overAppliedCalculationTypeAllowedValues = Arrays.asList("percentage", "flat");
       if (!overAppliedCalculationTypeAllowedValues.contains(this.overAppliedCalculationType)) {
-        throw new LoanProductGeneralRuleException("overAppliedCalculationType.must.be.percentage.or.flat",
+        throw new LoanProductGeneralRuleException(
+            "overAppliedCalculationType.must.be.percentage.or.flat",
             "Over Applied Calculation Type Must Be 'percentage' or 'flat'");
       }
     }
@@ -500,7 +543,8 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
       }
     } else {
       if (this.allowApprovedDisbursedAmountsOverApplied) {
-        throw new LoanProductGeneralRuleException("allowApprovedDisbursedAmountsOverApplied.is.set.overAppliedNumber.is.mandatory",
+        throw new LoanProductGeneralRuleException(
+            "allowApprovedDisbursedAmountsOverApplied.is.set.overAppliedNumber.is.mandatory",
             "Allow Approved / Disbursed Amounts Over Applied is Set - Over Applied Number is Mandatory");
       }
     }
@@ -586,14 +630,18 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
   }
 
   private LoanProductFloatingRates loanProductFloatingRates() {
-    this.floatingRates = this.floatingRates == null ? new LoanProductFloatingRates(null, this, null, null, null, null, false)
-        : this.floatingRates;
+    this.floatingRates =
+        this.floatingRates == null ? new LoanProductFloatingRates(null, this, null, null, null,
+            null, false)
+            : this.floatingRates;
     return this.floatingRates;
   }
 
   public LoanProductVariableInstallmentConfig loanProductVariableInstallmentConfig() {
-    this.variableInstallmentConfig = this.variableInstallmentConfig == null ? new LoanProductVariableInstallmentConfig(this, null, null)
-        : this.variableInstallmentConfig;
+    this.variableInstallmentConfig =
+        this.variableInstallmentConfig == null ? new LoanProductVariableInstallmentConfig(this,
+            null, null)
+            : this.variableInstallmentConfig;
     return this.variableInstallmentConfig;
   }
 
@@ -622,11 +670,13 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
   }
 
   public Money getMinPrincipalAmount() {
-    return Money.of(this.loanProductRelatedDetail.getCurrency(), loanProductMinMaxConstraints().getMinPrincipal());
+    return Money.of(this.loanProductRelatedDetail.getCurrency(),
+        loanProductMinMaxConstraints().getMinPrincipal());
   }
 
   public Money getMaxPrincipalAmount() {
-    return Money.of(this.loanProductRelatedDetail.getCurrency(), loanProductMinMaxConstraints().getMaxPrincipal());
+    return Money.of(this.loanProductRelatedDetail.getCurrency(),
+        loanProductMinMaxConstraints().getMaxPrincipal());
   }
 
   public BigDecimal getNominalInterestRatePerPeriod() {
@@ -692,7 +742,8 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
   }
 
   public Integer getMinimumDaysBetweenDisbursalAndFirstRepayment() {
-    return this.minimumDaysBetweenDisbursalAndFirstRepayment == null ? 0 : this.minimumDaysBetweenDisbursalAndFirstRepayment;
+    return this.minimumDaysBetweenDisbursalAndFirstRepayment == null ? 0
+        : this.minimumDaysBetweenDisbursalAndFirstRepayment;
   }
 
   public LoanProductBorrowerCycleVariations fetchLoanProductBorrowerCycleVariationById(Long id) {
@@ -711,9 +762,11 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
   }
 
 
-  public Map<String, BigDecimal> fetchBorrowerCycleVariationsForCycleNumber(final Integer cycleNumber) {
+  public Map<String, BigDecimal> fetchBorrowerCycleVariationsForCycleNumber(
+      final Integer cycleNumber) {
     Map<String, BigDecimal> borrowerCycleVariations = new HashMap<>();
-    borrowerCycleVariations.put(LoanProductConstants.PRINCIPAL, this.loanProductRelatedDetail.getPrincipal().getAmount());
+    borrowerCycleVariations.put(LoanProductConstants.PRINCIPAL,
+        this.loanProductRelatedDetail.getPrincipal().getAmount());
     borrowerCycleVariations.put(LoanProductConstants.INTEREST_RATE_PER_PERIOD,
         this.loanProductRelatedDetail.getNominalInterestRatePerPeriod());
     if (this.loanProductRelatedDetail.getNumberOfRepayments() != null) {
@@ -722,8 +775,10 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
     }
 
     if (this.loanProductMinMaxConstraints != null) {
-      borrowerCycleVariations.put(LoanProductConstants.MIN_PRINCIPAL, this.loanProductMinMaxConstraints.getMinPrincipal());
-      borrowerCycleVariations.put(LoanProductConstants.MAX_PRINCIPAL, this.loanProductMinMaxConstraints.getMaxPrincipal());
+      borrowerCycleVariations.put(LoanProductConstants.MIN_PRINCIPAL,
+          this.loanProductMinMaxConstraints.getMinPrincipal());
+      borrowerCycleVariations.put(LoanProductConstants.MAX_PRINCIPAL,
+          this.loanProductMinMaxConstraints.getMaxPrincipal());
       borrowerCycleVariations.put(LoanProductConstants.MIN_INTEREST_RATE_PER_PERIOD,
           this.loanProductMinMaxConstraints.getMinNominalInterestRatePerPeriod());
       borrowerCycleVariations.put(LoanProductConstants.MAX_INTEREST_RATE_PER_PERIOD,
@@ -748,35 +803,47 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
             && cycleVariation.getValueConditionType().equals(LoanProductValueConditionType.EQUAL)) {
           switch (cycleVariation.getParamType()) {
             case PRINCIPAL:
-              borrowerCycleVariations.put(LoanProductConstants.PRINCIPAL, cycleVariation.getDefaultValue());
-              borrowerCycleVariations.put(LoanProductConstants.MIN_PRINCIPAL, cycleVariation.getMinValue());
-              borrowerCycleVariations.put(LoanProductConstants.MAX_PRINCIPAL, cycleVariation.getMaxValue());
+              borrowerCycleVariations.put(LoanProductConstants.PRINCIPAL,
+                  cycleVariation.getDefaultValue());
+              borrowerCycleVariations.put(LoanProductConstants.MIN_PRINCIPAL,
+                  cycleVariation.getMinValue());
+              borrowerCycleVariations.put(LoanProductConstants.MAX_PRINCIPAL,
+                  cycleVariation.getMaxValue());
               principalCycleUsed = cycleVariation.getBorrowerCycleNumber();
               break;
             case INTEREST_RATE:
-              borrowerCycleVariations.put(LoanProductConstants.INTEREST_RATE_PER_PERIOD, cycleVariation.getDefaultValue());
-              borrowerCycleVariations.put(LoanProductConstants.MIN_INTEREST_RATE_PER_PERIOD, cycleVariation.getMinValue());
-              borrowerCycleVariations.put(LoanProductConstants.MAX_INTEREST_RATE_PER_PERIOD, cycleVariation.getMaxValue());
+              borrowerCycleVariations.put(LoanProductConstants.INTEREST_RATE_PER_PERIOD,
+                  cycleVariation.getDefaultValue());
+              borrowerCycleVariations.put(LoanProductConstants.MIN_INTEREST_RATE_PER_PERIOD,
+                  cycleVariation.getMinValue());
+              borrowerCycleVariations.put(LoanProductConstants.MAX_INTEREST_RATE_PER_PERIOD,
+                  cycleVariation.getMaxValue());
               interestCycleUsed = cycleVariation.getBorrowerCycleNumber();
               break;
             case REPAYMENT:
               borrowerCycleVariations.put(LoanProductConstants.MAX_INTEREST_RATE_PER_PERIOD,
                   cycleVariation.getDefaultValue());
-              borrowerCycleVariations.put(LoanProductConstants.MIN_NUMBER_OF_REPAYMENTS, cycleVariation.getMinValue());
-              borrowerCycleVariations.put(LoanProductConstants.MAX_NUMBER_OF_REPAYMENTS, cycleVariation.getMaxValue());
+              borrowerCycleVariations.put(LoanProductConstants.MIN_NUMBER_OF_REPAYMENTS,
+                  cycleVariation.getMinValue());
+              borrowerCycleVariations.put(LoanProductConstants.MAX_NUMBER_OF_REPAYMENTS,
+                  cycleVariation.getMaxValue());
               repaymentCycleUsed = cycleVariation.getBorrowerCycleNumber();
               break;
             default:
               break;
           }
         } else if (cycleVariation.getBorrowerCycleNumber() < cycleNumber
-            && cycleVariation.getValueConditionType().equals(LoanProductValueConditionType.GREATER_THAN)) {
+            && cycleVariation.getValueConditionType()
+            .equals(LoanProductValueConditionType.GREATER_THAN)) {
           switch (cycleVariation.getParamType()) {
             case PRINCIPAL:
               if (principalCycleUsed < cycleVariation.getBorrowerCycleNumber()) {
-                borrowerCycleVariations.put(LoanProductConstants.PRINCIPAL, cycleVariation.getDefaultValue());
-                borrowerCycleVariations.put(LoanProductConstants.MIN_PRINCIPAL, cycleVariation.getMinValue());
-                borrowerCycleVariations.put(LoanProductConstants.MAX_PRINCIPAL, cycleVariation.getMaxValue());
+                borrowerCycleVariations.put(LoanProductConstants.PRINCIPAL,
+                    cycleVariation.getDefaultValue());
+                borrowerCycleVariations.put(LoanProductConstants.MIN_PRINCIPAL,
+                    cycleVariation.getMinValue());
+                borrowerCycleVariations.put(LoanProductConstants.MAX_PRINCIPAL,
+                    cycleVariation.getMaxValue());
                 principalCycleUsed = cycleVariation.getBorrowerCycleNumber();
               }
               break;
@@ -795,8 +862,10 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
               if (repaymentCycleUsed < cycleVariation.getBorrowerCycleNumber()) {
                 borrowerCycleVariations.put(LoanProductConstants.MAX_INTEREST_RATE_PER_PERIOD,
                     cycleVariation.getDefaultValue());
-                borrowerCycleVariations.put(LoanProductConstants.MIN_NUMBER_OF_REPAYMENTS, cycleVariation.getMinValue());
-                borrowerCycleVariations.put(LoanProductConstants.MAX_NUMBER_OF_REPAYMENTS, cycleVariation.getMaxValue());
+                borrowerCycleVariations.put(LoanProductConstants.MIN_NUMBER_OF_REPAYMENTS,
+                    cycleVariation.getMinValue());
+                borrowerCycleVariations.put(LoanProductConstants.MAX_NUMBER_OF_REPAYMENTS,
+                    cycleVariation.getMaxValue());
                 repaymentCycleUsed = cycleVariation.getBorrowerCycleNumber();
               }
               break;
@@ -850,7 +919,8 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
   }
 
 
-  public Collection<FloatingRatePeriodData> fetchInterestRates(final FloatingRateDTO floatingRateDTO) {
+  public Collection<FloatingRatePeriodData> fetchInterestRates(
+      final FloatingRateDTO floatingRateDTO) {
     Collection<FloatingRatePeriodData> applicableRates = new ArrayList<>(1);
     if (isLinkedToFloatingInterestRate()) {
       applicableRates = getFloatingRates().fetchInterestRates(floatingRateDTO);

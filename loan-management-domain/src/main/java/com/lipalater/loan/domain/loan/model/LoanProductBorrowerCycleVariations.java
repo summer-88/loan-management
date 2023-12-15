@@ -16,53 +16,55 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 public class LoanProductBorrowerCycleVariations extends BaseModel {
 
-    @Serial
-    private static final long serialVersionUID = 3941778248690424302L;
+  @Serial
+  private static final long serialVersionUID = 3941778248690424302L;
 
-    private LoanProduct loanProduct;
+  private LoanProduct loanProduct;
 
-    private Integer borrowerCycleNumber;
+  private Integer borrowerCycleNumber;
 
-    private Integer paramType;
+  private Integer paramType;
 
-    private Integer valueConditionType;
+  private Integer valueConditionType;
 
-    private BigDecimal minValue;
+  private BigDecimal minValue;
 
-    private BigDecimal maxValue;
+  private BigDecimal maxValue;
 
-    private BigDecimal defaultValue;
+  private BigDecimal defaultValue;
 
-    protected LoanProductBorrowerCycleVariations() {}
+  protected LoanProductBorrowerCycleVariations() {
+  }
 
-    public LoanProductBorrowerCycleVariations(final Integer borrowerCycleNumber, final Integer paramType, final Integer valueConditionType,
-            final BigDecimal minValue, final BigDecimal maxValue, final BigDecimal defaultValue) {
-        this.borrowerCycleNumber = borrowerCycleNumber;
-        this.paramType = paramType;
-        this.valueConditionType = valueConditionType;
-        this.minValue = minValue;
-        this.maxValue = maxValue;
-        this.defaultValue = defaultValue;
-    }
+  public LoanProductBorrowerCycleVariations(final Integer borrowerCycleNumber,
+      final Integer paramType, final Integer valueConditionType,
+      final BigDecimal minValue, final BigDecimal maxValue, final BigDecimal defaultValue) {
+    this.borrowerCycleNumber = borrowerCycleNumber;
+    this.paramType = paramType;
+    this.valueConditionType = valueConditionType;
+    this.minValue = minValue;
+    this.maxValue = maxValue;
+    this.defaultValue = defaultValue;
+  }
 
-    public void updateLoanProduct(final LoanProduct loanProduct) {
-        this.loanProduct = loanProduct;
-    }
+  public void updateLoanProduct(final LoanProduct loanProduct) {
+    this.loanProduct = loanProduct;
+  }
 
-    public LoanProductParamType getParamType() {
-        return LoanProductParamType.fromInt(this.paramType);
-    }
+  public LoanProductParamType getParamType() {
+    return LoanProductParamType.fromInt(this.paramType);
+  }
 
-    public LoanProductValueConditionType getValueConditionType() {
-        return LoanProductValueConditionType.fromInt(this.valueConditionType);
-    }
+  public LoanProductValueConditionType getValueConditionType() {
+    return LoanProductValueConditionType.fromInt(this.valueConditionType);
+  }
 
-    public void copy(final LoanProductBorrowerCycleVariations borrowerCycleVariations) {
-        this.defaultValue = borrowerCycleVariations.defaultValue;
-        this.minValue = borrowerCycleVariations.minValue;
-        this.maxValue = borrowerCycleVariations.maxValue;
-        this.valueConditionType = borrowerCycleVariations.valueConditionType;
-        this.borrowerCycleNumber = borrowerCycleVariations.borrowerCycleNumber;
-    }
+  public void copy(final LoanProductBorrowerCycleVariations borrowerCycleVariations) {
+    this.defaultValue = borrowerCycleVariations.defaultValue;
+    this.minValue = borrowerCycleVariations.minValue;
+    this.maxValue = borrowerCycleVariations.maxValue;
+    this.valueConditionType = borrowerCycleVariations.valueConditionType;
+    this.borrowerCycleNumber = borrowerCycleVariations.borrowerCycleNumber;
+  }
 
 }

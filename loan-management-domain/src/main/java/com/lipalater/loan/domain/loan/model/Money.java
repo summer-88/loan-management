@@ -15,342 +15,356 @@ import lombok.Setter;
 @EqualsAndHashCode
 public class Money implements Comparable<Money> {
 
-    private String currencyCode;
+  private String currencyCode;
 
-    private int currencyDigitsAfterDecimal;
+  private int currencyDigitsAfterDecimal;
 
-    private Integer inMultiplesOf;
+  private Integer inMultiplesOf;
 
-    private BigDecimal amount;
+  private BigDecimal amount;
 
-    public static Money total(final Money... monies) {
-        if (monies.length == 0) {
-            throw new IllegalArgumentException("Money array must not be empty");
-        }
-        Money total = monies[0];
-        for (int i = 1; i < monies.length; i++) {
-            total = total.plus(monies[i]);
-        }
-        return total;
+  protected Money() {
+    this.currencyCode = null;
+    this.currencyDigitsAfterDecimal = 0;
+    this.inMultiplesOf = 0;
+    this.amount = null;
+  }
+
+  private Money(final String currencyCode, final int digitsAfterDecimal, final BigDecimal amount,
+      final Integer inMultiplesOf) {
+    this.currencyCode = currencyCode;
+    this.currencyDigitsAfterDecimal = digitsAfterDecimal;
+    this.inMultiplesOf = inMultiplesOf;
+
+    final BigDecimal amountZeroed = defaultToZeroIfNull(amount);
+    BigDecimal amountScaled = amountZeroed.stripTrailingZeros();
+
+    // round monetary amounts into multiples of say 20/50.
+    if (inMultiplesOf != null && this.currencyDigitsAfterDecimal == 0 && inMultiplesOf > 0
+        && amountScaled.doubleValue() > 0) {
+      final double existingVal = amountScaled.doubleValue();
+      amountScaled = BigDecimal.valueOf(roundToMultiplesOf(existingVal, inMultiplesOf));
+    }
+    this.amount = amountScaled.setScale(this.currencyDigitsAfterDecimal,
+        MoneyHelper.getRoundingMode());
+  }
+
+  public static Money total(final Money... monies) {
+    if (monies.length == 0) {
+      throw new IllegalArgumentException("Money array must not be empty");
+    }
+    Money total = monies[0];
+    for (int i = 1; i < monies.length; i++) {
+      total = total.plus(monies[i]);
+    }
+    return total;
+  }
+
+  public static Money total(final Iterable<? extends Money> monies) {
+    final Iterator<? extends Money> it = monies.iterator();
+    if (!it.hasNext()) {
+      throw new IllegalArgumentException("Money iterator must not be empty");
+    }
+    Money total = it.next();
+    while (it.hasNext()) {
+      total = total.plus(it.next());
+    }
+    return total;
+  }
+
+  public static Money of(final MonetaryCurrency currency, final BigDecimal newAmount) {
+    return new Money(currency.getCode(), currency.getDigitsAfterDecimal(),
+        defaultToZeroIfNull(newAmount),
+        currency.getInMultiplesOf());
+  }
+
+  public static Money of(final CurrencyDto currency, final BigDecimal newAmount) {
+    return new Money(currency.getCode(), currency.getDecimalPlaces(),
+        defaultToZeroIfNull(newAmount), currency.getInMultiplesOf());
+  }
+
+  public static Money zero(final MonetaryCurrency currency) {
+    return new Money(currency.getCode(), currency.getDigitsAfterDecimal(), BigDecimal.ZERO,
+        currency.getInMultiplesOf());
+  }
+
+  public static Money zero(final CurrencyDto currency) {
+    return new Money(currency.getCode(), currency.getDecimalPlaces(), BigDecimal.ZERO,
+        currency.getInMultiplesOf());
+  }
+
+  public static double roundToMultiplesOf(final double existingVal, final Integer inMultiplesOf) {
+    double amountScaled = existingVal;
+    final double ceilingOfValue = ceiling(existingVal, inMultiplesOf);
+    final double floorOfValue = floor(existingVal, inMultiplesOf);
+
+    final double floorDiff = existingVal - floorOfValue;
+    final double ceilDiff = ceilingOfValue - existingVal;
+
+    if (ceilDiff > floorDiff) {
+      amountScaled = floorOfValue;
+    } else {
+      amountScaled = ceilingOfValue;
+    }
+    return amountScaled;
+  }
+
+  public static double ceiling(final double n, final double s) {
+    double c;
+
+    if ((n < 0 && s > 0) || (n > 0 && s < 0)) {
+      c = Double.NaN;
+    } else {
+      c = (n == 0 || s == 0) ? 0 : Math.ceil(n / s) * s;
     }
 
-    public static Money total(final Iterable<? extends Money> monies) {
-        final Iterator<? extends Money> it = monies.iterator();
-        if (!it.hasNext()) {
-            throw new IllegalArgumentException("Money iterator must not be empty");
-        }
-        Money total = it.next();
-        while (it.hasNext()) {
-            total = total.plus(it.next());
-        }
-        return total;
+    return c;
+  }
+
+  public static double floor(final double n, final double s) {
+    double f;
+
+    if ((n < 0 && s > 0) || (n > 0 && s < 0) || (s == 0 && n != 0)) {
+      f = Double.NaN;
+    } else {
+      f = (n == 0 || s == 0) ? 0 : Math.floor(n / s) * s;
     }
 
-    public static Money of(final MonetaryCurrency currency, final BigDecimal newAmount) {
-        return new Money(currency.getCode(), currency.getDigitsAfterDecimal(), defaultToZeroIfNull(newAmount),
-                currency.getInMultiplesOf());
+    return f;
+  }
+
+  private static BigDecimal defaultToZeroIfNull(final BigDecimal value) {
+    BigDecimal result = BigDecimal.ZERO;
+    if (value != null) {
+      result = value;
     }
+    return result;
+  }
 
-    public static Money of(final CurrencyDto currency, final BigDecimal newAmount) {
-        return new Money(currency.getCode(), currency.getDecimalPlaces(), defaultToZeroIfNull(newAmount), currency.getInMultiplesOf());
+  private static BigDecimal defaultToNullIfZero(final BigDecimal value) {
+    BigDecimal result = value;
+    if (value != null && BigDecimal.ZERO.compareTo(value) == 0) {
+      result = null;
     }
+    return result;
+  }
 
-    public static Money zero(final MonetaryCurrency currency) {
-        return new Money(currency.getCode(), currency.getDigitsAfterDecimal(), BigDecimal.ZERO, currency.getInMultiplesOf());
+  public Money copy() {
+    return new Money(this.currencyCode, this.currencyDigitsAfterDecimal,
+        this.amount.stripTrailingZeros(), this.inMultiplesOf);
+  }
+
+  public Money plus(final Iterable<? extends Money> moniesToAdd) {
+    BigDecimal total = this.amount;
+    for (final Money moneyProvider : moniesToAdd) {
+      final Money money = checkCurrencyEqual(moneyProvider);
+      total = total.add(money.amount);
     }
+    return Money.of(monetaryCurrency(), total);
+  }
 
-    public static Money zero(final CurrencyDto currency) {
-        return new Money(currency.getCode(), currency.getDecimalPlaces(), BigDecimal.ZERO, currency.getInMultiplesOf());
+  public Money plus(final Money moneyToAdd) {
+    final Money toAdd = checkCurrencyEqual(moneyToAdd);
+    return this.plus(toAdd.getAmount());
+  }
+
+  public Money plus(final BigDecimal amountToAdd) {
+    if (amountToAdd == null || amountToAdd.compareTo(BigDecimal.ZERO) == 0) {
+      return this;
     }
+    final BigDecimal newAmount = this.amount.add(amountToAdd);
+    return Money.of(monetaryCurrency(), newAmount);
+  }
 
-    protected Money() {
-        this.currencyCode = null;
-        this.currencyDigitsAfterDecimal = 0;
-        this.inMultiplesOf = 0;
-        this.amount = null;
+  public Money plus(final double amountToAdd) {
+    if (amountToAdd == 0) {
+      return this;
     }
+    final BigDecimal newAmount = this.amount.add(BigDecimal.valueOf(amountToAdd));
+    return Money.of(monetaryCurrency(), newAmount);
+  }
 
-    private Money(final String currencyCode, final int digitsAfterDecimal, final BigDecimal amount, final Integer inMultiplesOf) {
-        this.currencyCode = currencyCode;
-        this.currencyDigitsAfterDecimal = digitsAfterDecimal;
-        this.inMultiplesOf = inMultiplesOf;
+  public Money minus(final Money moneyToSubtract) {
+    final Money toSubtract = checkCurrencyEqual(moneyToSubtract);
+    return this.minus(toSubtract.getAmount());
+  }
 
-        final BigDecimal amountZeroed = defaultToZeroIfNull(amount);
-      BigDecimal amountScaled = amountZeroed.stripTrailingZeros();
-
-        // round monetary amounts into multiples of say 20/50.
-        if (inMultiplesOf != null && this.currencyDigitsAfterDecimal == 0 && inMultiplesOf > 0 && amountScaled.doubleValue() > 0) {
-            final double existingVal = amountScaled.doubleValue();
-            amountScaled = BigDecimal.valueOf(roundToMultiplesOf(existingVal, inMultiplesOf));
-        }
-        this.amount = amountScaled.setScale(this.currencyDigitsAfterDecimal, MoneyHelper.getRoundingMode());
+  public Money minus(final BigDecimal amountToSubtract) {
+    if (amountToSubtract == null || amountToSubtract.compareTo(BigDecimal.ZERO) == 0) {
+      return this;
     }
+    final BigDecimal newAmount = this.amount.subtract(amountToSubtract);
+    return Money.of(monetaryCurrency(), newAmount);
+  }
 
-    public static double roundToMultiplesOf(final double existingVal, final Integer inMultiplesOf) {
-        double amountScaled = existingVal;
-        final double ceilingOfValue = ceiling(existingVal, inMultiplesOf);
-        final double floorOfValue = floor(existingVal, inMultiplesOf);
-
-        final double floorDiff = existingVal - floorOfValue;
-        final double ceilDiff = ceilingOfValue - existingVal;
-
-        if (ceilDiff > floorDiff) {
-            amountScaled = floorOfValue;
-        } else {
-            amountScaled = ceilingOfValue;
-        }
-        return amountScaled;
+  private Money checkCurrencyEqual(final Money money) {
+    if (!isSameCurrency(money)) {
+      throw new UnsupportedOperationException("currencies are different.");
     }
+    return money;
+  }
 
-    public static double ceiling(final double n, final double s) {
-        double c;
+  public boolean isSameCurrency(final Money money) {
+    return this.currencyCode.equals(money.getCurrencyCode());
+  }
 
-        if ((n < 0 && s > 0) || (n > 0 && s < 0)) {
-            c = Double.NaN;
-        } else {
-            c = (n == 0 || s == 0) ? 0 : Math.ceil(n / s) * s;
-        }
-
-        return c;
+  public Money dividedBy(final BigDecimal valueToDivideBy, final RoundingMode roundingMode) {
+    if (valueToDivideBy.compareTo(BigDecimal.ONE) == 0) {
+      return this;
     }
+    final BigDecimal newAmount = this.amount.divide(valueToDivideBy, roundingMode);
+    return Money.of(monetaryCurrency(), newAmount);
+  }
 
-    public static double floor(final double n, final double s) {
-        double f;
-
-        if ((n < 0 && s > 0) || (n > 0 && s < 0) || (s == 0 && n != 0)) {
-            f = Double.NaN;
-        } else {
-            f = (n == 0 || s == 0) ? 0 : Math.floor(n / s) * s;
-        }
-
-        return f;
+  public Money dividedBy(final double valueToDivideBy, final RoundingMode roundingMode) {
+    if (valueToDivideBy == 1) {
+      return this;
     }
+    final BigDecimal newAmount = this.amount.divide(BigDecimal.valueOf(valueToDivideBy),
+        roundingMode);
+    return Money.of(monetaryCurrency(), newAmount);
+  }
 
-    private static BigDecimal defaultToZeroIfNull(final BigDecimal value) {
-        BigDecimal result = BigDecimal.ZERO;
-        if (value != null) {
-            result = value;
-        }
-        return result;
+  public Money dividedBy(final long valueToDivideBy, final RoundingMode roundingMode) {
+    if (valueToDivideBy == 1) {
+      return this;
     }
+    final BigDecimal newAmount = this.amount.divide(BigDecimal.valueOf(valueToDivideBy),
+        roundingMode);
+    return Money.of(monetaryCurrency(), newAmount);
+  }
 
-    public Money copy() {
-        return new Money(this.currencyCode, this.currencyDigitsAfterDecimal, this.amount.stripTrailingZeros(), this.inMultiplesOf);
+  public Money multipliedBy(final BigDecimal valueToMultiplyBy) {
+    if (valueToMultiplyBy.compareTo(BigDecimal.ONE) == 0) {
+      return this;
     }
+    final BigDecimal newAmount = this.amount.multiply(valueToMultiplyBy);
+    return Money.of(monetaryCurrency(), newAmount);
+  }
 
-    public Money plus(final Iterable<? extends Money> moniesToAdd) {
-        BigDecimal total = this.amount;
-        for (final Money moneyProvider : moniesToAdd) {
-            final Money money = checkCurrencyEqual(moneyProvider);
-            total = total.add(money.amount);
-        }
-        return Money.of(monetaryCurrency(), total);
+  public Money multipliedBy(final double valueToMultiplyBy) {
+    if (valueToMultiplyBy == 1) {
+      return this;
     }
+    final BigDecimal newAmount = this.amount.multiply(BigDecimal.valueOf(valueToMultiplyBy));
+    return Money.of(monetaryCurrency(), newAmount);
+  }
 
-    public Money plus(final Money moneyToAdd) {
-        final Money toAdd = checkCurrencyEqual(moneyToAdd);
-        return this.plus(toAdd.getAmount());
+  public Money multipliedBy(final long valueToMultiplyBy) {
+    if (valueToMultiplyBy == 1) {
+      return this;
     }
+    final BigDecimal newAmount = this.amount.multiply(BigDecimal.valueOf(valueToMultiplyBy));
+    return Money.of(monetaryCurrency(), newAmount);
+  }
 
-    public Money plus(final BigDecimal amountToAdd) {
-        if (amountToAdd == null || amountToAdd.compareTo(BigDecimal.ZERO) == 0) {
-            return this;
-        }
-        final BigDecimal newAmount = this.amount.add(amountToAdd);
-        return Money.of(monetaryCurrency(), newAmount);
+  public Money multiplyRetainScale(final BigDecimal valueToMultiplyBy,
+      final RoundingMode roundingMode) {
+    if (valueToMultiplyBy.compareTo(BigDecimal.ONE) == 0) {
+      return this;
     }
+    BigDecimal newAmount = this.amount.multiply(valueToMultiplyBy);
+    newAmount = newAmount.setScale(this.currencyDigitsAfterDecimal, roundingMode);
+    return Money.of(monetaryCurrency(), newAmount);
+  }
 
-    public Money plus(final double amountToAdd) {
-        if (amountToAdd == 0) {
-            return this;
-        }
-        final BigDecimal newAmount = this.amount.add(BigDecimal.valueOf(amountToAdd));
-        return Money.of(monetaryCurrency(), newAmount);
-    }
+  public Money multiplyRetainScale(final double valueToMultiplyBy,
+      final RoundingMode roundingMode) {
+    return this.multiplyRetainScale(BigDecimal.valueOf(valueToMultiplyBy), roundingMode);
+  }
 
-    public Money minus(final Money moneyToSubtract) {
-        final Money toSubtract = checkCurrencyEqual(moneyToSubtract);
-        return this.minus(toSubtract.getAmount());
-    }
+  public Money percentageOf(BigDecimal percentage, final RoundingMode roundingMode) {
+    final BigDecimal newAmount = this.amount.multiply(percentage)
+        .divide(BigDecimal.valueOf(100), roundingMode);
+    return Money.of(monetaryCurrency(), newAmount);
+  }
 
-    public Money minus(final BigDecimal amountToSubtract) {
-        if (amountToSubtract == null || amountToSubtract.compareTo(BigDecimal.ZERO) == 0) {
-            return this;
-        }
-        final BigDecimal newAmount = this.amount.subtract(amountToSubtract);
-        return Money.of(monetaryCurrency(), newAmount);
+  @Override
+  public int compareTo(final Money other) {
+    if (!this.currencyCode.equals(other.currencyCode)) {
+      throw new UnsupportedOperationException("currencies arent different");
     }
+    return this.amount.compareTo(other.amount);
+  }
 
-    private Money checkCurrencyEqual(final Money money) {
-        if (!isSameCurrency(money)) {
-            throw new UnsupportedOperationException("currencies are different.");
-        }
-        return money;
-    }
+  public boolean isZero() {
+    return isEqualTo(Money.zero(getCurrency()));
+  }
 
-    public boolean isSameCurrency(final Money money) {
-        return this.currencyCode.equals(money.getCurrencyCode());
-    }
+  public boolean isEqualTo(final Money other) {
+    return compareTo(other) == 0;
+  }
 
-    public Money dividedBy(final BigDecimal valueToDivideBy, final RoundingMode roundingMode) {
-        if (valueToDivideBy.compareTo(BigDecimal.ONE) == 0) {
-            return this;
-        }
-        final BigDecimal newAmount = this.amount.divide(valueToDivideBy, roundingMode);
-        return Money.of(monetaryCurrency(), newAmount);
-    }
+  public boolean isNotEqualTo(final Money other) {
+    return !isEqualTo(other);
+  }
 
-    public Money dividedBy(final double valueToDivideBy, final RoundingMode roundingMode) {
-        if (valueToDivideBy == 1) {
-            return this;
-        }
-        final BigDecimal newAmount = this.amount.divide(BigDecimal.valueOf(valueToDivideBy), roundingMode);
-        return Money.of(monetaryCurrency(), newAmount);
-    }
+  public boolean isGreaterThanOrEqualTo(final Money other) {
+    return isGreaterThan(other) || isEqualTo(other);
+  }
 
-    public Money dividedBy(final long valueToDivideBy, final RoundingMode roundingMode) {
-        if (valueToDivideBy == 1) {
-            return this;
-        }
-        final BigDecimal newAmount = this.amount.divide(BigDecimal.valueOf(valueToDivideBy), roundingMode);
-        return Money.of(monetaryCurrency(), newAmount);
-    }
+  public boolean isGreaterThan(final Money other) {
+    return compareTo(other) > 0;
+  }
 
-    public Money multipliedBy(final BigDecimal valueToMultiplyBy) {
-        if (valueToMultiplyBy.compareTo(BigDecimal.ONE) == 0) {
-            return this;
-        }
-        final BigDecimal newAmount = this.amount.multiply(valueToMultiplyBy);
-        return Money.of(monetaryCurrency(), newAmount);
-    }
+  public boolean isGreaterThanZero() {
+    return isGreaterThan(Money.zero(getCurrency()));
+  }
 
-    public Money multipliedBy(final double valueToMultiplyBy) {
-        if (valueToMultiplyBy == 1) {
-            return this;
-        }
-        final BigDecimal newAmount = this.amount.multiply(BigDecimal.valueOf(valueToMultiplyBy));
-        return Money.of(monetaryCurrency(), newAmount);
-    }
+  public boolean isLessThan(final Money other) {
+    return compareTo(other) < 0;
+  }
 
-    public Money multipliedBy(final long valueToMultiplyBy) {
-        if (valueToMultiplyBy == 1) {
-            return this;
-        }
-        final BigDecimal newAmount = this.amount.multiply(BigDecimal.valueOf(valueToMultiplyBy));
-        return Money.of(monetaryCurrency(), newAmount);
-    }
+  public boolean isLessThanZero() {
+    return isLessThan(Money.zero(getCurrency()));
+  }
 
-    public Money multiplyRetainScale(final BigDecimal valueToMultiplyBy, final RoundingMode roundingMode) {
-        if (valueToMultiplyBy.compareTo(BigDecimal.ONE) == 0) {
-            return this;
-        }
-        BigDecimal newAmount = this.amount.multiply(valueToMultiplyBy);
-        newAmount = newAmount.setScale(this.currencyDigitsAfterDecimal, roundingMode);
-        return Money.of(monetaryCurrency(), newAmount);
-    }
+  public String getCurrencyCode() {
+    return this.currencyCode;
+  }
 
-    public Money multiplyRetainScale(final double valueToMultiplyBy, final RoundingMode roundingMode) {
-        return this.multiplyRetainScale(BigDecimal.valueOf(valueToMultiplyBy), roundingMode);
-    }
+  public int getCurrencyDigitsAfterDecimal() {
+    return this.currencyDigitsAfterDecimal;
+  }
 
-    public Money percentageOf(BigDecimal percentage, final RoundingMode roundingMode) {
-        final BigDecimal newAmount = this.amount.multiply(percentage).divide(BigDecimal.valueOf(100), roundingMode);
-        return Money.of(monetaryCurrency(), newAmount);
-    }
+  public Integer getCurrencyInMultiplesOf() {
+    return this.inMultiplesOf;
+  }
 
-    @Override
-    public int compareTo(final Money other) {
-      if (!this.currencyCode.equals(other.currencyCode)) {
-            throw new UnsupportedOperationException("currencies arent different");
-        }
-        return this.amount.compareTo(other.amount);
-    }
+  public BigDecimal getAmount() {
+    return this.amount;
+  }
 
-    public boolean isZero() {
-        return isEqualTo(Money.zero(getCurrency()));
-    }
+  public BigDecimal getAmountDefaultedToNullIfZero() {
+    return defaultToNullIfZero(this.amount);
+  }
 
-    public boolean isEqualTo(final Money other) {
-        return compareTo(other) == 0;
-    }
+  @Override
+  public String toString() {
+    return this.currencyCode + ' ' + this.amount.toPlainString();
+  }
 
-    public boolean isNotEqualTo(final Money other) {
-        return !isEqualTo(other);
+  public Money negated() {
+    if (isZero()) {
+      return this;
     }
+    return Money.of(monetaryCurrency(), this.amount.negate());
+  }
 
-    public boolean isGreaterThanOrEqualTo(final Money other) {
-        return isGreaterThan(other) || isEqualTo(other);
-    }
+  public Money abs() {
+    return isLessThanZero() ? negated() : this;
+  }
 
-    public boolean isGreaterThan(final Money other) {
-        return compareTo(other) > 0;
-    }
+  public MonetaryCurrency getCurrency() {
+    return monetaryCurrency();
+  }
 
-    public boolean isGreaterThanZero() {
-        return isGreaterThan(Money.zero(getCurrency()));
-    }
+  private MonetaryCurrency monetaryCurrency() {
+    return new MonetaryCurrency(this.currencyCode, this.currencyDigitsAfterDecimal,
+        this.inMultiplesOf);
+  }
 
-    public boolean isLessThan(final Money other) {
-        return compareTo(other) < 0;
-    }
-
-    public boolean isLessThanZero() {
-        return isLessThan(Money.zero(getCurrency()));
-    }
-
-    public String getCurrencyCode() {
-        return this.currencyCode;
-    }
-
-    public int getCurrencyDigitsAfterDecimal() {
-        return this.currencyDigitsAfterDecimal;
-    }
-
-    public Integer getCurrencyInMultiplesOf() {
-        return this.inMultiplesOf;
-    }
-
-    public BigDecimal getAmount() {
-        return this.amount;
-    }
-
-    public BigDecimal getAmountDefaultedToNullIfZero() {
-        return defaultToNullIfZero(this.amount);
-    }
-
-    private static BigDecimal defaultToNullIfZero(final BigDecimal value) {
-        BigDecimal result = value;
-        if (value != null && BigDecimal.ZERO.compareTo(value) == 0) {
-            result = null;
-        }
-        return result;
-    }
-
-    @Override
-    public String toString() {
-        return this.currencyCode + ' ' + this.amount.toPlainString();
-    }
-
-    public Money negated() {
-        if (isZero()) {
-            return this;
-        }
-        return Money.of(monetaryCurrency(), this.amount.negate());
-    }
-
-    public Money abs() {
-        return isLessThanZero() ? negated() : this;
-    }
-
-    public MonetaryCurrency getCurrency() {
-        return monetaryCurrency();
-    }
-
-    private MonetaryCurrency monetaryCurrency() {
-        return new MonetaryCurrency(this.currencyCode, this.currencyDigitsAfterDecimal, this.inMultiplesOf);
-    }
-
-    public Money zero() {
-        return Money.zero(getCurrency());
-    }
+  public Money zero() {
+    return Money.zero(getCurrency());
+  }
 }

@@ -30,14 +30,16 @@ public class FloatingRate extends AuditableModel implements Entity<FloatingRate,
 
   private List<FloatingRatePeriod> floatingRatePeriods;
 
-  public Collection<FloatingRatePeriodData> fetchInterestRates(final FloatingRateDTO floatingRateDTO) {
+  public Collection<FloatingRatePeriodData> fetchInterestRates(
+      final FloatingRateDTO floatingRateDTO) {
     Collection<FloatingRatePeriodData> applicableRates = new ArrayList<>();
     FloatingRatePeriod previousPeriod = null;
     boolean addPeriodData = false;
     for (FloatingRatePeriod floatingRatePeriod : this.floatingRatePeriods) {
       if (floatingRatePeriod.isActive()) {
         // will enter
-        if (applicableRates.isEmpty() && floatingRateDTO.getStartDate().isBefore(floatingRatePeriod.getFromDate())) {
+        if (applicableRates.isEmpty() && floatingRateDTO.getStartDate()
+            .isBefore(floatingRatePeriod.getFromDate())) {
           if (floatingRateDTO.isFloatingInterestRate()) {
             addPeriodData = true;
           }

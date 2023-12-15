@@ -12,11 +12,12 @@ public class FloatingRateDTO {
 
   private final boolean isFloatingInterestRate;
   private final LocalDate startDate;
+  private final Collection<FloatingRatePeriodData> baseLendingRatePeriods;
   private BigDecimal interestRateDiff;
   private BigDecimal actualInterestRateDiff;
-  private final Collection<FloatingRatePeriodData> baseLendingRatePeriods;
 
-  public FloatingRateDTO(final boolean isFloatingInterestRate, final LocalDate startDate, final BigDecimal interestRateDiff,
+  public FloatingRateDTO(final boolean isFloatingInterestRate, final LocalDate startDate,
+      final BigDecimal interestRateDiff,
       final Collection<FloatingRatePeriodData> baseLendingRatePeriods) {
     this.isFloatingInterestRate = isFloatingInterestRate;
     this.startDate = startDate;

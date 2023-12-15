@@ -14,57 +14,64 @@ import lombok.Setter;
 @Setter
 public class LoanProductMinMaxConstraints implements Serializable {
 
-    @Serial
-    private static final long serialVersionUID = -7576424133820100923L;
+  @Serial
+  private static final long serialVersionUID = -7576424133820100923L;
 
-    private BigDecimal minPrincipal;
+  private BigDecimal minPrincipal;
 
-    private BigDecimal maxPrincipal;
+  private BigDecimal maxPrincipal;
 
-    private BigDecimal minNominalInterestRatePerPeriod;
+  private BigDecimal minNominalInterestRatePerPeriod;
 
-    private BigDecimal maxNominalInterestRatePerPeriod;
+  private BigDecimal maxNominalInterestRatePerPeriod;
 
-    private Integer minNumberOfRepayments;
+  private Integer minNumberOfRepayments;
 
-    private Integer maxNumberOfRepayments;
+  private Integer maxNumberOfRepayments;
 
-    public static LoanProductMinMaxConstraints createFrom(final BigDecimal minPrincipal, final BigDecimal maxPrincipal,
-            final BigDecimal minNominalInterestRatePerPeriod, final BigDecimal maxNominalInterestRatePerPeriod,
-            final Integer minNumberOfRepayments, final Integer maxNumberOfRepayments) {
+  protected LoanProductMinMaxConstraints() {
+    //
+  }
 
-        return new LoanProductMinMaxConstraints(minPrincipal, maxPrincipal, minNominalInterestRatePerPeriod,
-                maxNominalInterestRatePerPeriod, minNumberOfRepayments, maxNumberOfRepayments);
-    }
+  public LoanProductMinMaxConstraints(final BigDecimal defaultMinPrincipal,
+      final BigDecimal defaultMaxPrincipal,
+      final BigDecimal defaultMinNominalInterestRatePerPeriod,
+      final BigDecimal defaultMaxNominalInterestRatePerPeriod,
+      final Integer defaultMinNumberOfRepayments, final Integer defaultMaxNumberOfRepayments) {
+    this.minPrincipal = defaultMinPrincipal;
+    this.maxPrincipal = defaultMaxPrincipal;
+    this.minNominalInterestRatePerPeriod = defaultMinNominalInterestRatePerPeriod;
+    this.maxNominalInterestRatePerPeriod = defaultMaxNominalInterestRatePerPeriod;
+    this.minNumberOfRepayments = defaultMinNumberOfRepayments;
+    this.maxNumberOfRepayments = defaultMaxNumberOfRepayments;
+  }
 
-    protected LoanProductMinMaxConstraints() {
-        //
-    }
+  public static LoanProductMinMaxConstraints createFrom(final BigDecimal minPrincipal,
+      final BigDecimal maxPrincipal,
+      final BigDecimal minNominalInterestRatePerPeriod,
+      final BigDecimal maxNominalInterestRatePerPeriod,
+      final Integer minNumberOfRepayments, final Integer maxNumberOfRepayments) {
 
-    public LoanProductMinMaxConstraints(final BigDecimal defaultMinPrincipal, final BigDecimal defaultMaxPrincipal,
-            final BigDecimal defaultMinNominalInterestRatePerPeriod, final BigDecimal defaultMaxNominalInterestRatePerPeriod,
-            final Integer defaultMinNumberOfRepayments, final Integer defaultMaxNumberOfRepayments) {
-        this.minPrincipal = defaultMinPrincipal;
-        this.maxPrincipal = defaultMaxPrincipal;
-        this.minNominalInterestRatePerPeriod = defaultMinNominalInterestRatePerPeriod;
-        this.maxNominalInterestRatePerPeriod = defaultMaxNominalInterestRatePerPeriod;
-        this.minNumberOfRepayments = defaultMinNumberOfRepayments;
-        this.maxNumberOfRepayments = defaultMaxNumberOfRepayments;
-    }
+    return new LoanProductMinMaxConstraints(minPrincipal, maxPrincipal,
+        minNominalInterestRatePerPeriod,
+        maxNominalInterestRatePerPeriod, minNumberOfRepayments, maxNumberOfRepayments);
+  }
 
-    public BigDecimal getMinNominalInterestRatePerPeriod() {
-        return this.minNominalInterestRatePerPeriod == null ? null
-                : BigDecimal.valueOf(Double.parseDouble(this.minNominalInterestRatePerPeriod.stripTrailingZeros().toString()));
-    }
+  public BigDecimal getMinNominalInterestRatePerPeriod() {
+    return this.minNominalInterestRatePerPeriod == null ? null
+        : BigDecimal.valueOf(Double.parseDouble(
+            this.minNominalInterestRatePerPeriod.stripTrailingZeros().toString()));
+  }
 
-    public BigDecimal getMaxNominalInterestRatePerPeriod() {
-        return this.maxNominalInterestRatePerPeriod == null ? null
-                : BigDecimal.valueOf(Double.parseDouble(this.maxNominalInterestRatePerPeriod.stripTrailingZeros().toString()));
-    }
+  public BigDecimal getMaxNominalInterestRatePerPeriod() {
+    return this.maxNominalInterestRatePerPeriod == null ? null
+        : BigDecimal.valueOf(Double.parseDouble(
+            this.maxNominalInterestRatePerPeriod.stripTrailingZeros().toString()));
+  }
 
-    public void updateForFloatingInterestRates() {
-        this.minNominalInterestRatePerPeriod = null;
-        this.maxNominalInterestRatePerPeriod = null;
-    }
+  public void updateForFloatingInterestRates() {
+    this.minNominalInterestRatePerPeriod = null;
+    this.maxNominalInterestRatePerPeriod = null;
+  }
 
 }

@@ -18,47 +18,50 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 public class LoanProductFloatingRates extends BaseModel {
 
-    @Serial
-    private static final long serialVersionUID = -8759104557472520695L;
+  @Serial
+  private static final long serialVersionUID = -8759104557472520695L;
 
-    private LoanProduct loanProduct;
+  private LoanProduct loanProduct;
 
-    private FloatingRate floatingRate;
+  private FloatingRate floatingRate;
 
-    private BigDecimal interestRateDifferential;
+  private BigDecimal interestRateDifferential;
 
-    private BigDecimal minDifferentialLendingRate;
+  private BigDecimal minDifferentialLendingRate;
 
-    private BigDecimal defaultDifferentialLendingRate;
+  private BigDecimal defaultDifferentialLendingRate;
 
-    private BigDecimal maxDifferentialLendingRate;
+  private BigDecimal maxDifferentialLendingRate;
 
-    private boolean isFloatingInterestRateCalculationAllowed;
+  private boolean isFloatingInterestRateCalculationAllowed;
 
-    public LoanProductFloatingRates() {
+  public LoanProductFloatingRates() {
 
-    }
+  }
 
-    public LoanProductFloatingRates(FloatingRate floatingRate, LoanProduct loanProduct, BigDecimal interestRateDifferential,
-            BigDecimal minDifferentialLendingRate, BigDecimal maxDifferentialLendingRate, BigDecimal defaultDifferentialLendingRate,
-            boolean isFloatingInterestRateCalculationAllowed) {
-        this.floatingRate = floatingRate;
-        this.loanProduct = loanProduct;
-        this.interestRateDifferential = interestRateDifferential;
-        this.minDifferentialLendingRate = minDifferentialLendingRate;
-        this.maxDifferentialLendingRate = maxDifferentialLendingRate;
-        this.defaultDifferentialLendingRate = defaultDifferentialLendingRate;
-        this.isFloatingInterestRateCalculationAllowed = isFloatingInterestRateCalculationAllowed;
-    }
+  public LoanProductFloatingRates(FloatingRate floatingRate, LoanProduct loanProduct,
+      BigDecimal interestRateDifferential,
+      BigDecimal minDifferentialLendingRate, BigDecimal maxDifferentialLendingRate,
+      BigDecimal defaultDifferentialLendingRate,
+      boolean isFloatingInterestRateCalculationAllowed) {
+    this.floatingRate = floatingRate;
+    this.loanProduct = loanProduct;
+    this.interestRateDifferential = interestRateDifferential;
+    this.minDifferentialLendingRate = minDifferentialLendingRate;
+    this.maxDifferentialLendingRate = maxDifferentialLendingRate;
+    this.defaultDifferentialLendingRate = defaultDifferentialLendingRate;
+    this.isFloatingInterestRateCalculationAllowed = isFloatingInterestRateCalculationAllowed;
+  }
 
-    public boolean isFloatingInterestRateCalculationAllowed() {
-        return this.isFloatingInterestRateCalculationAllowed;
-    }
+  public boolean isFloatingInterestRateCalculationAllowed() {
+    return this.isFloatingInterestRateCalculationAllowed;
+  }
 
-    public Collection<FloatingRatePeriodData> fetchInterestRates(final FloatingRateDTO floatingRateDTO) {
-        floatingRateDTO.addInterestRateDiff(this.interestRateDifferential);
-        return floatingRate.fetchInterestRates(floatingRateDTO);
+  public Collection<FloatingRatePeriodData> fetchInterestRates(
+      final FloatingRateDTO floatingRateDTO) {
+    floatingRateDTO.addInterestRateDiff(this.interestRateDifferential);
+    return floatingRate.fetchInterestRates(floatingRateDTO);
 
-    }
+  }
 
 }

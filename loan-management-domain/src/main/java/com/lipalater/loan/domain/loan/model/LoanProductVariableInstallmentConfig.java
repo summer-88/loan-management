@@ -14,23 +14,24 @@ import lombok.ToString;
 @EqualsAndHashCode(callSuper = true)
 public class LoanProductVariableInstallmentConfig extends BaseModel {
 
-    @Serial
-    private static final long serialVersionUID = 6107196543958879357L;
+  @Serial
+  private static final long serialVersionUID = 6107196543958879357L;
 
-    private LoanProduct loanProduct;
+  private LoanProduct loanProduct;
 
-    private Integer minimumGap;
+  private Integer minimumGap;
 
-    private Integer maximumGap;
+  private Integer maximumGap;
 
-    protected LoanProductVariableInstallmentConfig() {
+  protected LoanProductVariableInstallmentConfig() {
 
-    }
+  }
 
-    public LoanProductVariableInstallmentConfig(final LoanProduct loanProduct, final Integer minimumGap, final Integer maximumGap) {
-        this.loanProduct = loanProduct;
-        this.minimumGap = minimumGap;
-        this.maximumGap = maximumGap;
-    }
+  public LoanProductVariableInstallmentConfig(final LoanProduct loanProduct,
+      final Integer minimumGap, final Integer maximumGap) {
+    this.loanProduct = loanProduct;
+    this.minimumGap = minimumGap;
+    this.maximumGap = maximumGap;
+  }
 
 }
