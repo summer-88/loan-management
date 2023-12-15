@@ -14,7 +14,7 @@ public class ProductGroupSaveCmd extends Command {
   private Long id;
 
   @NotBlank
-  @Schema(allowableValues = {"Loan", "Savings"})
+  @Schema(allowableValues = {"LOAN", "SAVINGS"})
   private String type;
 
   @NotBlank

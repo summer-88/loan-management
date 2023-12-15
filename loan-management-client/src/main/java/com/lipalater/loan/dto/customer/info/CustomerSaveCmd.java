@@ -27,22 +27,22 @@ public class CustomerSaveCmd extends Command {
 
   private String dateOfBirth;
 
-  @Schema(allowableValues = {"Male", "Female", "Other"})
+  @Schema(allowableValues = {"MALE", "FEMALE", "OTHER"})
   private String gender;
 
-  @Schema(allowableValues = {"Single", "Married", "Divorced"})
+  @Schema(allowableValues = {"SINGLE", "MARRIED", "DIVORCED"})
   private String maritalStatus;
 
-  @Schema(allowableValues = {"Active", "Pending", "Closed", "Rejected", "Withdrawn",
-      "Transfer In Progress", "Transfer On Hold"})
+  @Schema(allowableValues = {"ACTIVE", "PENDING", "CLOSED", "REJECTED", "WITHDRAWN",
+      "TRANSFER_IN_PROGRESS", "TRANSFER_ON_HOLD"})
   private String status;
 
-  @Schema(allowableValues = {"Employed", "Self Employed"})
+  @Schema(allowableValues = {"EMPLOYED", "SELF_EMPLOYED"})
   private String customerType;
 
   private String countryIsoCode;
 
-  @Schema(allowableValues = {"Web", "Android", "IOS", "Pos", "Third", "Other"})
+  @Schema(allowableValues = {"WEB", "ANDROID", "IOS", "POS", "THIRD", "OTHER"})
   private String originChannel;
 
   private Long officeId;

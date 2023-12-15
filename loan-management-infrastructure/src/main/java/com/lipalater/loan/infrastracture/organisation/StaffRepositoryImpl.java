@@ -3,7 +3,6 @@ package com.lipalater.loan.infrastracture.organisation;
 import com.lipalater.loan.domain.common.enums.CommonStatus;
 import com.lipalater.loan.domain.organisation.model.Staff;
 import com.lipalater.loan.domain.organisation.repository.StaffRepository;
-import com.lipalater.loan.domain.shared.BaseEnum;
 import com.lipalater.loan.dto.organization.staff.StaffListQry;
 import com.lipalater.loan.dto.organization.staff.StaffOfficeListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
@@ -98,8 +97,7 @@ public class StaffRepositoryImpl implements StaffRepository {
       }
 
       if (StringUtils.hasText(staffListQry.getStatus())) {
-        predicates.add(cb.equal(root.get("status"),
-            BaseEnum.getEnumFromString(CommonStatus.class, staffListQry.getStatus())));
+        predicates.add(cb.equal(root.get("status"), CommonStatus.valueOf(staffListQry.getStatus())));
       }
 
       if (staffListQry.getIsLoanOfficer() != null) {

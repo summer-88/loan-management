@@ -6,7 +6,6 @@ import com.lipalater.loan.domain.customer.repository.CustomerBlacklistRepository
 import com.lipalater.loan.domain.customer.repository.CustomerIdentificationRepository;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.NotFoundException;
-import com.lipalater.loan.domain.shared.BaseEnum;
 import com.lipalater.loan.dto.customer.blacklist.CustomerBlacklistSaveCmd;
 import com.lipalater.loan.infrastracture.customer.mapper.CustomerBlacklistMapper;
 import java.util.Optional;
@@ -25,8 +24,7 @@ public class CustomerBlacklistSaveCmdExe {
 
   public CustomerBlacklist execute(CustomerBlacklistSaveCmd customerBlacklistSaveCmd) {
     CustomerBlacklist customerBlacklist = customerBlacklistRepository.findByIdentifierTypeAndDocumentKeyIgnoreCase(
-        BaseEnum.getEnumFromString(IdentifierType.class,
-            customerBlacklistSaveCmd.getIdentifierType()),
+        IdentifierType.valueOf(customerBlacklistSaveCmd.getIdentifierType()),
         customerBlacklistSaveCmd.getDocumentKey());
 
     if (customerBlacklistSaveCmd.getId() == null) {
@@ -40,8 +38,7 @@ public class CustomerBlacklistSaveCmdExe {
 
     Optional.ofNullable(
         customerIdentificationRepository.findByIdentifierTypeAndDocumentKeyIgnoreCase(
-            BaseEnum.getEnumFromString(IdentifierType.class,
-                customerBlacklistSaveCmd.getIdentifierType()),
+            IdentifierType.valueOf(customerBlacklistSaveCmd.getIdentifierType()),
             customerBlacklistSaveCmd.getDocumentKey())).ifPresent(c -> {
       customerBlacklistSaveCmd.setCustomerId(c.getCustomerId());
       customerBlacklistSaveCmd.setDisplayName(c.getDisplayName());

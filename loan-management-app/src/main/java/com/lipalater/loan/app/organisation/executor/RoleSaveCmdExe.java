@@ -8,7 +8,6 @@ import com.lipalater.loan.domain.organisation.model.RolePermission;
 import com.lipalater.loan.domain.organisation.repository.RolePermissionRepository;
 import com.lipalater.loan.domain.organisation.repository.RoleRepository;
 import com.lipalater.loan.domain.organisation.repository.UserRoleRepository;
-import com.lipalater.loan.domain.shared.BaseEnum;
 import com.lipalater.loan.dto.organization.role.RoleChangeStatusCmd;
 import com.lipalater.loan.dto.organization.role.RolePermissionSaveCmd;
 import com.lipalater.loan.dto.organization.role.RoleSaveCmd;
@@ -67,8 +66,7 @@ public class RoleSaveCmdExe {
     Role role = roleRepository.find(roleChangeStatusCmd.getRoleId())
         .orElseThrow(() -> new NotFoundException("id not found"));
 
-    CommonStatus status = BaseEnum.getEnumFromString(CommonStatus.class,
-        BaseEnum.getStringFromEnum(roleChangeStatusCmd.getStatus()));
+    CommonStatus status = CommonStatus.valueOf(roleChangeStatusCmd.getStatus());
     if (status.equals(CommonStatus.INACTIVE)) {
       Assert.isTrue(!userRoleRepository.existsByRoleId(role.getId()), "Role is in use");
     }

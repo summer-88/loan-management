@@ -5,7 +5,6 @@ import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.enums.GroupType;
 import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.loan.repository.ProductGroupRepository;
-import com.lipalater.loan.domain.shared.BaseEnum;
 import com.lipalater.loan.dto.loan.group.ProductGroupListQry;
 import com.lipalater.loan.infrastracture.loan.entity.ProductGroupEntity;
 import com.lipalater.loan.infrastracture.loan.mapper.ProductGroupMapper;
@@ -67,7 +66,7 @@ public class ProductGroupRepositoryImpl implements ProductGroupRepository {
     return Optional.ofNullable(productGroupListQry)
         .filter(qry -> !CharSequenceUtil.isBlank(qry.getType()))
         .map(qry -> productGroupJpaRepository.findByParentIdIsNullAndType(
-            BaseEnum.getEnumFromString(GroupType.class, qry.getType())))
+            GroupType.valueOf(qry.getType())))
         .orElseGet(productGroupJpaRepository::findByParentIdIsNull)
         .stream()
         .map(productGroupMapper::toDomain)

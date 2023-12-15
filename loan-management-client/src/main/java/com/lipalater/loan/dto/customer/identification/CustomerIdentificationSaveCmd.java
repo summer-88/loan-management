@@ -13,8 +13,8 @@ public class CustomerIdentificationSaveCmd extends Command {
   private Long customerId;
 
   @NotBlank
-  @Schema(allowableValues = {"National Id", "MPESA", "Pay Slips", "Business Certificate",
-      "Any Other Id Type"})
+  @Schema(allowableValues = {"NATIONAL_ID", "MPESA", "PAY_SLIPS", "BUSINESS_CERTIFICATE",
+      "ANY_OTHER_ID_TYPE"})
   private String identifierType;
 
   @NotBlank

@@ -32,12 +32,12 @@ public class GLAccountSaveCommand extends Command {
   private Long tagId;
 
   @NotBlank
-  @Schema(allowableValues = {"Assert", "Liability", "Equity", "Income",
-      "Expense"})
+  @Schema(allowableValues = {"ASSET", "LIABILITY", "EQUITY", "INCOME",
+      "EXPENSE"})
   private String type;
 
   @NotBlank
-  @Schema(allowableValues = {"Detail", "Header"})
+  @Schema(allowableValues = {"DETAIL", "HEADER"})
   private String usage;
 
   private String description;

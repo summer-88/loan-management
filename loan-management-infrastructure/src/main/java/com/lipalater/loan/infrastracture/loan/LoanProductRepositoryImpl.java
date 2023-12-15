@@ -3,7 +3,6 @@ package com.lipalater.loan.infrastracture.loan;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.model.LoanProduct;
 import com.lipalater.loan.domain.loan.repository.LoanProductRepository;
-import com.lipalater.loan.domain.shared.BaseEnum;
 import com.lipalater.loan.dto.loan.product.LoanProductListQry;
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
 import com.lipalater.loan.dto.loan.product.enums.FrequencyType;
@@ -56,26 +55,22 @@ public class LoanProductRepositoryImpl implements LoanProductRepository {
       }
 
       if (StringUtils.hasText(loanProductListQry.getInterestType())) {
-        predicates.add(cb.equal(root.get("interestType"),
-            BaseEnum.getEnumFromString(InterestType.class, loanProductListQry.getInterestType())));
+        predicates.add(cb.equal(root.get("interestType"), InterestType.valueOf(loanProductListQry.getInterestType())));
       }
 
       if (StringUtils.hasText(loanProductListQry.getAmorizationMethod())) {
-        predicates.add(cb.equal(root.get("amorizationMethod"),
-            BaseEnum.getEnumFromString(AmortizationType.class,
-                loanProductListQry.getAmorizationMethod())));
+        predicates.add(cb.equal(root.get("amorizationMethod"), AmortizationType.valueOf(loanProductListQry.getAmorizationMethod())
+        ));
       }
 
       if (StringUtils.hasText(loanProductListQry.getRepaymentFrequencyType())) {
-        predicates.add(cb.equal(root.get("repaymentFrequencyType"),
-            BaseEnum.getEnumFromString(FrequencyType.class,
-                loanProductListQry.getRepaymentFrequencyType())));
+        predicates.add(cb.equal(root.get("repaymentFrequencyType"), FrequencyType.valueOf(loanProductListQry.getRepaymentFrequencyType())
+        ));
       }
 
       if (StringUtils.hasText(loanProductListQry.getInterestRateFrequencyType())) {
-        predicates.add(cb.equal(root.get("interestRateFrequencyType"),
-            BaseEnum.getEnumFromString(FrequencyType.class,
-                loanProductListQry.getInterestRateFrequencyType())));
+        predicates.add(cb.equal(root.get("interestRateFrequencyType"), FrequencyType.valueOf(loanProductListQry.getInterestRateFrequencyType())
+        ));
       }
 
       return cb.and(predicates.toArray(new Predicate[0]));

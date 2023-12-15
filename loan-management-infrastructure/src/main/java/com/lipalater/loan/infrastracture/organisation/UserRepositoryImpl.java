@@ -5,7 +5,6 @@ import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.organisation.enums.UserStatus;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
-import com.lipalater.loan.domain.shared.BaseEnum;
 import com.lipalater.loan.dto.organization.user.UserListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastracture.organisation.entity.UserEntity;
@@ -108,8 +107,7 @@ public class UserRepositoryImpl implements UserRepository {
       }
 
       if (StringUtils.hasText(userListQry.getStatus())) {
-        predicates.add(cb.equal(root.get("status"),
-            BaseEnum.getEnumFromString(UserStatus.class, userListQry.getStatus())));
+        predicates.add(cb.equal(root.get("status"), UserStatus.valueOf(userListQry.getStatus())));
       }
 
       return cb.and(predicates.toArray(new Predicate[0]));
