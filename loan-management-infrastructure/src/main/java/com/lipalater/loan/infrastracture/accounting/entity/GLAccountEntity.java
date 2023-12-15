@@ -1,7 +1,7 @@
 package com.lipalater.loan.infrastracture.accounting.entity;
 
-import com.lipalater.loan.domain.accounting.enums.AccountType;
-import com.lipalater.loan.domain.accounting.enums.AccountUsage;
+import com.lipalater.loan.dto.accounting.enums.AccountType;
+import com.lipalater.loan.dto.accounting.enums.AccountUsage;
 import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

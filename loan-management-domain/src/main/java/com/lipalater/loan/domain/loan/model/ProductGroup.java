@@ -1,8 +1,8 @@
 package com.lipalater.loan.domain.loan.model;
 
 import com.lipalater.loan.domain.common.model.AuditableModel;
-import com.lipalater.loan.domain.loan.enums.GroupType;
 import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.dto.loan.enums.GroupType;
 import java.io.Serial;
 import java.util.List;
 import lombok.EqualsAndHashCode;

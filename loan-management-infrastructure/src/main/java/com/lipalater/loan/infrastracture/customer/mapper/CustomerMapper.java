@@ -36,10 +36,5 @@ public abstract class CustomerMapper extends
   public abstract Customer toDomain(CustomerEntity entity);
 
   @Named("toDetail")
-  @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(customer.getStatus()))")
-  @Mapping(target = "gender", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(customer.getGender()))")
-  @Mapping(target = "maritalStatus", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(customer.getMaritalStatus()))")
-  @Mapping(target = "customerType", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(customer.getCustomerType()))")
-  @Mapping(target = "originChannel", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(customer.getOriginChannel()))")
   public abstract CustomerDetailDTO toDetail(Customer customer);
 }

@@ -1,4 +1,4 @@
-package com.lipalater.loan.domain.accounting.enums;
+package com.lipalater.loan.dto.accounting.enums;
 
 public enum AccountType {
   ASSET,

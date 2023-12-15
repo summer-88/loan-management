@@ -1,4 +1,4 @@
-package com.lipalater.loan.domain.customer.enums;
+package com.lipalater.loan.dto.customer.enums;
 
 public enum IdentifierType {
   NATIONAL_ID,

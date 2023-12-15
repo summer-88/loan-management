@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastracture.customer.entity;
 
-import com.lipalater.loan.domain.customer.enums.IdentifierType;
+import com.lipalater.loan.dto.customer.enums.IdentifierType;
 import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

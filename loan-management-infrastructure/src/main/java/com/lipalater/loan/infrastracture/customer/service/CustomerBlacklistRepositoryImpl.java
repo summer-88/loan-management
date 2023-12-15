@@ -1,8 +1,8 @@
 package com.lipalater.loan.infrastracture.customer.service;
 
-import com.lipalater.loan.domain.customer.enums.IdentifierType;
 import com.lipalater.loan.domain.customer.model.CustomerBlacklist;
 import com.lipalater.loan.domain.customer.repository.CustomerBlacklistRepository;
+import com.lipalater.loan.dto.customer.enums.IdentifierType;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastracture.customer.entity.CustomerBlacklistEntity;

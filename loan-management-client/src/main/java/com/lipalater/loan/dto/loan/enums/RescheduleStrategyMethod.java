@@ -1,4 +1,4 @@
-package com.lipalater.loan.domain.loan.enums;
+package com.lipalater.loan.dto.loan.enums;
 
 public enum RescheduleStrategyMethod {
   RESCHEDULE_NEXT_REPAYMENTS,

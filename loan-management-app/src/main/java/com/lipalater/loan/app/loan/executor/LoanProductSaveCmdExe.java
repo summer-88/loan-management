@@ -2,9 +2,9 @@ package com.lipalater.loan.app.loan.executor;
 
 import com.lipalater.loan.app.DataValidator;
 import com.lipalater.loan.domain.exception.Assert;
-import com.lipalater.loan.domain.loan.enums.ProductStatus;
 import com.lipalater.loan.domain.loan.model.LoanProduct;
 import com.lipalater.loan.domain.loan.repository.LoanProductRepository;
+import com.lipalater.loan.dto.loan.enums.ProductStatus;
 import com.lipalater.loan.dto.loan.product.LoanProductSaveCmd;
 import com.lipalater.loan.infrastracture.loan.mapper.LoanProductMapper;
 import io.vavr.control.Either;

@@ -1,4 +1,4 @@
-package com.lipalater.loan.domain.loan.enums;
+package com.lipalater.loan.dto.loan.enums;
 
 public enum PreClosureInterestCalculationStrategy {
   TILL_PRE_CLOSURE_DATE,

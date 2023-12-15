@@ -2,6 +2,11 @@ package com.lipalater.loan.dto.customer.info;
 
 import com.alibaba.excel.annotation.ExcelIgnore;
 import com.alibaba.excel.annotation.ExcelProperty;
+import com.lipalater.loan.dto.customer.enums.CustomerStatus;
+import com.lipalater.loan.dto.customer.enums.CustomerType;
+import com.lipalater.loan.dto.customer.enums.Gender;
+import com.lipalater.loan.dto.customer.enums.MaritalStatus;
+import com.lipalater.loan.dto.customer.enums.OriginChannel;
 import com.lipalater.loan.dto.shared.DTO;
 import java.time.LocalDate;
 import lombok.Data;
@@ -41,16 +46,16 @@ public class CustomerDTO extends DTO {
   private LocalDate dateOfBirth;
 
   @ExcelIgnore
-  private String gender;
+  private Gender gender;
 
   @ExcelIgnore
-  private String maritalStatus;
+  private MaritalStatus maritalStatus;
 
   @ExcelIgnore
-  private String status;
+  private CustomerStatus status;
 
   @ExcelIgnore
-  private String customerType;
+  private CustomerType customerType;
 
   @ExcelIgnore
   private String countryIsoCode;
@@ -68,7 +73,7 @@ public class CustomerDTO extends DTO {
   private String staffName;
 
   @ExcelIgnore
-  private String originChannel;
+  private OriginChannel originChannel;
 
   @ExcelIgnore
   private LocalDate activationDate;

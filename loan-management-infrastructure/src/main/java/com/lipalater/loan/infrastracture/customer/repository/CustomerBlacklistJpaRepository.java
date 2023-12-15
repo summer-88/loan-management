@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastracture.customer.repository;
 
-import com.lipalater.loan.domain.customer.enums.IdentifierType;
+import com.lipalater.loan.dto.customer.enums.IdentifierType;
 import com.lipalater.loan.infrastracture.customer.entity.CustomerBlacklistEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;

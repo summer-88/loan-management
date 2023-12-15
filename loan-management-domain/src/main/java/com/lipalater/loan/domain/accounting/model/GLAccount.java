@@ -1,9 +1,9 @@
 package com.lipalater.loan.domain.accounting.model;
 
-import com.lipalater.loan.domain.accounting.enums.AccountType;
-import com.lipalater.loan.domain.accounting.enums.AccountUsage;
 import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.dto.accounting.enums.AccountType;
+import com.lipalater.loan.dto.accounting.enums.AccountUsage;
 import java.io.Serial;
 import java.util.List;
 import lombok.EqualsAndHashCode;

@@ -1,5 +1,6 @@
 package com.lipalater.loan.dto.customer.blacklist;
 
+import com.lipalater.loan.dto.customer.enums.IdentifierType;
 import com.lipalater.loan.dto.shared.Command;
 import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -13,10 +14,8 @@ public class CustomerBlacklistSaveCmd extends Command {
   @NotNull(groups = Update.class)
   private Long id;
 
-  @NotBlank
-  @Schema(allowableValues = {"NATIONAL_ID", "MPESA", "PAY_SLIPS", "BUSINESS_CERTIFICATE",
-      "ANY_OTHER_ID_TYPE"})
-  private String identifierType;
+  @NotNull
+  private IdentifierType identifierType;
 
   @NotBlank
   private String documentKey;

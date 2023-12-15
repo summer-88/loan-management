@@ -2,12 +2,12 @@ package com.lipalater.loan.domain.customer.model;
 
 
 import com.lipalater.loan.domain.common.model.AuditableModel;
-import com.lipalater.loan.domain.customer.enums.CustomerStatus;
-import com.lipalater.loan.domain.customer.enums.CustomerType;
-import com.lipalater.loan.domain.customer.enums.Gender;
-import com.lipalater.loan.domain.customer.enums.MaritalStatus;
-import com.lipalater.loan.domain.customer.enums.OriginChannel;
 import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.dto.customer.enums.CustomerStatus;
+import com.lipalater.loan.dto.customer.enums.CustomerType;
+import com.lipalater.loan.dto.customer.enums.Gender;
+import com.lipalater.loan.dto.customer.enums.MaritalStatus;
+import com.lipalater.loan.dto.customer.enums.OriginChannel;
 import java.io.Serial;
 import java.time.LocalDate;
 import java.util.List;

@@ -35,7 +35,6 @@ public interface UserMapper {
   List<UserDTO> toDTOList(List<User> userList);
 
   @Named("toDetail")
-  @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(user.getStatus()))")
   UserDetailDTO toDetail(User user);
 
   @IterableMapping(qualifiedByName = "toDetail")

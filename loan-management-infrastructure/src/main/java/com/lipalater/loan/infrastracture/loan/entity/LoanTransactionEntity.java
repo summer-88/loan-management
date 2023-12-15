@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastracture.loan.entity;
 
-import com.lipalater.loan.domain.loan.enums.TransactionType;
+import com.lipalater.loan.dto.loan.enums.TransactionType;
 import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

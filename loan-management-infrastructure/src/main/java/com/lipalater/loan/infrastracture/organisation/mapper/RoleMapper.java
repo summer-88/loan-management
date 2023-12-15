@@ -8,7 +8,6 @@ import com.lipalater.loan.dto.organization.role.RoleSaveCmd;
 import com.lipalater.loan.infrastracture.common.mapper.BaseMapper;
 import com.lipalater.loan.infrastracture.organisation.entity.RoleEntity;
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants;
 import org.mapstruct.Named;
 
@@ -16,6 +15,5 @@ import org.mapstruct.Named;
 public abstract class RoleMapper extends BaseMapper<Role, RoleDTO, RoleEntity, RoleSaveCmd> {
 
   @Named("toDetail")
-  @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getStringFromEnum(role.getStatus()))")
   public abstract RoleDetailDTO toDetail(Role role);
 }

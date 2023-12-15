@@ -1,8 +1,9 @@
 package com.lipalater.loan.dto.accounting.gl;
 
+import com.lipalater.loan.dto.accounting.enums.AccountType;
+import com.lipalater.loan.dto.accounting.enums.AccountUsage;
 import com.lipalater.loan.dto.shared.Command;
 import com.lipalater.loan.dto.shared.Update;
-import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
@@ -31,14 +32,11 @@ public class GLAccountSaveCommand extends Command {
 
   private Long tagId;
 
-  @NotBlank
-  @Schema(allowableValues = {"ASSET", "LIABILITY", "EQUITY", "INCOME",
-      "EXPENSE"})
-  private String type;
+  @NotNull
+  private AccountType type;
 
-  @NotBlank
-  @Schema(allowableValues = {"DETAIL", "HEADER"})
-  private String usage;
+  @NotNull
+  private AccountUsage usage;
 
   private String description;
 

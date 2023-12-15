@@ -1,8 +1,8 @@
 package com.lipalater.loan.infrastracture.customer.service;
 
-import com.lipalater.loan.domain.customer.enums.IdentifierType;
 import com.lipalater.loan.domain.customer.model.CustomerIdentification;
 import com.lipalater.loan.domain.customer.repository.CustomerIdentificationRepository;
+import com.lipalater.loan.dto.customer.enums.IdentifierType;
 import com.lipalater.loan.infrastracture.customer.entity.CustomerIdentificationEntity;
 import com.lipalater.loan.infrastracture.customer.mapper.CustomerIdentificationMapper;
 import com.lipalater.loan.infrastracture.customer.repository.CustomerIdentificationJpaRepository;

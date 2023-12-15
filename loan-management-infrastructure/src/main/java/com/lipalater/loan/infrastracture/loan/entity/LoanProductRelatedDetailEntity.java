@@ -1,7 +1,7 @@
 package com.lipalater.loan.infrastracture.loan.entity;
 
-import com.lipalater.loan.domain.loan.enums.AmortizationMethod;
-import com.lipalater.loan.domain.loan.enums.InterestMethod;
+import com.lipalater.loan.dto.loan.enums.AmortizationMethod;
+import com.lipalater.loan.dto.loan.enums.InterestMethod;
 import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
 import com.lipalater.loan.dto.loan.product.enums.LoanScheduleProcessingType;
 import com.lipalater.loan.dto.loan.product.enums.LoanScheduleType;

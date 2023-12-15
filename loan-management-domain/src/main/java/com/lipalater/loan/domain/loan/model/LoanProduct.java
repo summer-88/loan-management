@@ -1,12 +1,12 @@
 package com.lipalater.loan.domain.loan.model;
 
 import com.lipalater.loan.domain.common.model.AuditableModel;
-import com.lipalater.loan.domain.loan.enums.AccountingRule;
-import com.lipalater.loan.domain.loan.enums.PreClosureInterestCalculationStrategy;
-import com.lipalater.loan.domain.loan.enums.ProductStatus;
-import com.lipalater.loan.domain.loan.enums.RescheduleStrategyMethod;
-import com.lipalater.loan.domain.loan.enums.TransactionProcessingStrategyId;
 import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.dto.loan.enums.AccountingRule;
+import com.lipalater.loan.dto.loan.enums.PreClosureInterestCalculationStrategy;
+import com.lipalater.loan.dto.loan.enums.ProductStatus;
+import com.lipalater.loan.dto.loan.enums.RescheduleStrategyMethod;
+import com.lipalater.loan.dto.loan.enums.TransactionProcessingStrategyId;
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
 import com.lipalater.loan.dto.loan.product.enums.DaysInMonthType;
 import com.lipalater.loan.dto.loan.product.enums.DaysInYearType;

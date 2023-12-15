@@ -1,6 +1,5 @@
 package com.lipalater.loan.app.customer.executor;
 
-import com.lipalater.loan.domain.customer.enums.IdentifierType;
 import com.lipalater.loan.domain.customer.model.CustomerBlacklist;
 import com.lipalater.loan.domain.customer.repository.CustomerBlacklistRepository;
 import com.lipalater.loan.domain.customer.repository.CustomerIdentificationRepository;
@@ -24,7 +23,7 @@ public class CustomerBlacklistSaveCmdExe {
 
   public CustomerBlacklist execute(CustomerBlacklistSaveCmd customerBlacklistSaveCmd) {
     CustomerBlacklist customerBlacklist = customerBlacklistRepository.findByIdentifierTypeAndDocumentKeyIgnoreCase(
-        IdentifierType.valueOf(customerBlacklistSaveCmd.getIdentifierType()),
+        customerBlacklistSaveCmd.getIdentifierType(),
         customerBlacklistSaveCmd.getDocumentKey());
 
     if (customerBlacklistSaveCmd.getId() == null) {
@@ -38,7 +37,7 @@ public class CustomerBlacklistSaveCmdExe {
 
     Optional.ofNullable(
         customerIdentificationRepository.findByIdentifierTypeAndDocumentKeyIgnoreCase(
-            IdentifierType.valueOf(customerBlacklistSaveCmd.getIdentifierType()),
+            customerBlacklistSaveCmd.getIdentifierType(),
             customerBlacklistSaveCmd.getDocumentKey())).ifPresent(c -> {
       customerBlacklistSaveCmd.setCustomerId(c.getCustomerId());
       customerBlacklistSaveCmd.setDisplayName(c.getDisplayName());

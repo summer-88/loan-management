@@ -2,11 +2,11 @@ package com.lipalater.loan.app.accounting.executor;
 
 import cn.hutool.core.collection.CollUtil;
 import com.lipalater.loan.app.SynchronousCommandExecutor;
-import com.lipalater.loan.domain.accounting.enums.AccountUsage;
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.NotFoundException;
+import com.lipalater.loan.dto.accounting.enums.AccountUsage;
 import com.lipalater.loan.dto.accounting.gl.GLAccountSaveCommand;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;

@@ -2,9 +2,9 @@ package com.lipalater.loan.infrastracture.loan;
 
 import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
-import com.lipalater.loan.domain.loan.enums.GroupType;
 import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.loan.repository.ProductGroupRepository;
+import com.lipalater.loan.dto.loan.enums.GroupType;
 import com.lipalater.loan.dto.loan.group.ProductGroupListQry;
 import com.lipalater.loan.infrastracture.loan.entity.ProductGroupEntity;
 import com.lipalater.loan.infrastracture.loan.mapper.ProductGroupMapper;

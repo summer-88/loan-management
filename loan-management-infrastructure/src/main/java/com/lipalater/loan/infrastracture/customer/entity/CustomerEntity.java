@@ -1,11 +1,10 @@
 package com.lipalater.loan.infrastracture.customer.entity;
 
-
-import com.lipalater.loan.domain.customer.enums.CustomerStatus;
-import com.lipalater.loan.domain.customer.enums.CustomerType;
-import com.lipalater.loan.domain.customer.enums.Gender;
-import com.lipalater.loan.domain.customer.enums.MaritalStatus;
-import com.lipalater.loan.domain.customer.enums.OriginChannel;
+import com.lipalater.loan.dto.customer.enums.CustomerStatus;
+import com.lipalater.loan.dto.customer.enums.CustomerType;
+import com.lipalater.loan.dto.customer.enums.Gender;
+import com.lipalater.loan.dto.customer.enums.MaritalStatus;
+import com.lipalater.loan.dto.customer.enums.OriginChannel;
 import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import com.lipalater.loan.infrastracture.organisation.entity.OfficeEntity;
 import com.lipalater.loan.infrastracture.organisation.entity.StaffEntity;

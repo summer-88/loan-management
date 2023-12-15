@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastracture.loan.repository;
 
-import com.lipalater.loan.domain.loan.enums.GroupType;
+import com.lipalater.loan.dto.loan.enums.GroupType;
 import com.lipalater.loan.infrastracture.loan.entity.ProductGroupEntity;
 import java.util.List;
 import java.util.Optional;

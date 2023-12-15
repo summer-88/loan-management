@@ -14,10 +14,6 @@ import org.mapstruct.Named;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
 public abstract class ProductGroupMapper extends
     BaseMapper<ProductGroup, ProductGroupDTO, ProductGroupEntity, ProductGroupSaveCmd> {
-
-  @Mapping(target = "type", expression = "java(com.lipalater.loan.domain.shared.BaseEnum.getEnumFromString(com.lipalater.loan.domain.loan.enums.GroupType.class, productGroupSaveCmd.getType()))")
-  public abstract ProductGroup cmdToDomain(ProductGroupSaveCmd productGroupSaveCmd);
-
   @Override
   @Named("toDomain")
   @Mapping(target = "parentId", source = "parent.id")

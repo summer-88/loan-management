@@ -1,6 +1,5 @@
 package com.lipalater.loan.app.customer.executor;
 
-import com.lipalater.loan.domain.customer.enums.IdentifierType;
 import com.lipalater.loan.domain.customer.model.CustomerIdentification;
 import com.lipalater.loan.domain.customer.repository.CustomerBlacklistRepository;
 import com.lipalater.loan.domain.customer.repository.CustomerIdentificationRepository;
@@ -26,17 +25,17 @@ public class CustomerIdentificationSaveCmdExe {
       CustomerIdentificationSaveCmd customerIdentificationSaveCmd) {
     CustomerIdentification customerIdentification = customerIdentificationRepository.findByCustomerIdAndType(
         customerIdentificationSaveCmd.getCustomerId(),
-        IdentifierType.valueOf(customerIdentificationSaveCmd.getIdentifierType()));
+        customerIdentificationSaveCmd.getIdentifierType());
     Assert.isTrue(customerIdentification == null,
         "The customer already has this identification type");
 
     customerIdentification = customerIdentificationRepository.findByIdentifierTypeAndDocumentKeyIgnoreCase(
-        IdentifierType.valueOf(customerIdentificationSaveCmd.getIdentifierType()),
+        customerIdentificationSaveCmd.getIdentifierType(),
         customerIdentificationSaveCmd.getDocumentKey());
     Assert.isTrue(customerIdentification == null, "The type value has already been taken");
 
     Optional.ofNullable(customerBlacklistRepository.findByIdentifierTypeAndDocumentKeyIgnoreCase(
-            IdentifierType.valueOf(customerIdentificationSaveCmd.getIdentifierType()),
+            customerIdentificationSaveCmd.getIdentifierType(),
             customerIdentificationSaveCmd.getDocumentKey()))
         .ifPresent(c -> {
           throw new BizException("This identifier is in the blacklist");

@@ -1,12 +1,12 @@
 package com.lipalater.loan.domain.loan.model;
 
 import com.lipalater.loan.domain.common.model.AuditableModel;
-import com.lipalater.loan.domain.loan.enums.FrequencyDayOfWeekType;
-import com.lipalater.loan.domain.loan.enums.FrequencyNthDayType;
-import com.lipalater.loan.domain.loan.enums.LoanStatus;
-import com.lipalater.loan.domain.loan.enums.LoanType;
-import com.lipalater.loan.domain.loan.enums.TransactionProcessingStrategyId;
 import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.dto.loan.enums.FrequencyDayOfWeekType;
+import com.lipalater.loan.dto.loan.enums.FrequencyNthDayType;
+import com.lipalater.loan.dto.loan.enums.LoanStatus;
+import com.lipalater.loan.dto.loan.enums.LoanType;
+import com.lipalater.loan.dto.loan.enums.TransactionProcessingStrategyId;
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
 import com.lipalater.loan.dto.loan.product.enums.FrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
