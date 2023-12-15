@@ -5,6 +5,7 @@ import com.lipalater.loan.domain.accounting.enums.AccountUsage;
 import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.shared.Entity;
 import java.io.Serial;
+import java.util.List;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
@@ -46,6 +47,8 @@ public class GLAccount extends AuditableModel implements Entity<GLAccount, Long>
   private String externalId;
 
   private Boolean reconciliationEnabled;
+
+  private List<GLAccount> children;
 
   @Override
   public Long id() {

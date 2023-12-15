@@ -1,0 +1,24 @@
+package com.lipalater.loan.app.accounting.executor.query;
+
+import com.lipalater.loan.domain.accounting.model.GLAccount;
+import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
+import com.lipalater.loan.domain.exception.ExceptionFactory;
+import com.lipalater.loan.dto.accounting.gl.GLAccountListQry;
+import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
+@Component
+@RequiredArgsConstructor
+public class GLAccountQueryExecutor {
+
+  private final GLAccountRepository glAccountRepository;
+
+  public List<GLAccount> list(GLAccountListQry glAccountListQry) {
+    return glAccountRepository.findAll(glAccountListQry);
+  }
+
+  public GLAccount find(Long id) {
+    return glAccountRepository.find(id).orElseThrow(() -> ExceptionFactory.notFound("GL Account", id));
+  }
+}

@@ -1,5 +1,6 @@
 package com.lipalater.loan.app.accounting.executor;
 
+import cn.hutool.core.collection.CollUtil;
 import com.lipalater.loan.app.SynchronousCommandExecutor;
 import com.lipalater.loan.domain.accounting.enums.AccountUsage;
 import com.lipalater.loan.domain.accounting.model.GLAccount;
@@ -12,6 +13,7 @@ import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastracture.accounting.mapper.GLAccountMapper;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -25,15 +27,15 @@ public class GLAccountSaveCmdExe extends SynchronousCommandExecutor<GLAccountSav
 
   @Override
   public SingleResponse<Result> handler(GLAccountSaveCommand cmd) {
-    GLAccount glAccount = glAccountRepository.findByGlCodeAndNameIgnoreCase(cmd.getGlCode(),
+    List<GLAccount> glAccounts = glAccountRepository.findByGlCodeOrNameIgnoreCase(cmd.getGlCode(),
         cmd.getName());
 
     if (cmd.getId() == null) {
-      Assert.isTrue(glAccount == null, "GL account already exists");
+      Assert.isTrue(CollUtil.isEmpty(glAccounts), "GL account already exists");
     } else {
       GLAccount exist = glAccountRepository.find(cmd.getId())
           .orElseThrow(() -> new NotFoundException("id not found"));
-      Assert.isTrue(glAccount == null || glAccount.getId().equals(exist.getId()),
+      Assert.isTrue(CollUtil.isEmpty(glAccounts) || glAccounts.size() == 1 && glAccounts.getFirst().getId().equals(exist.getId()),
           "GL account already exists");
     }
 

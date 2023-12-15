@@ -1,13 +1,19 @@
 package com.lipalater.loan.infrastracture.accounting;
 
+import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
+import com.lipalater.loan.dto.accounting.gl.GLAccountListQry;
 import com.lipalater.loan.infrastracture.accounting.entity.GLAccountEntity;
 import com.lipalater.loan.infrastracture.accounting.mapper.GLAccountMapper;
 import com.lipalater.loan.infrastracture.accounting.repository.GLAccountJpaRepository;
+import jakarta.persistence.criteria.Predicate;
 import jakarta.transaction.Transactional;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 
 @RequiredArgsConstructor
@@ -42,8 +48,38 @@ public class GLAccountRepositoryImpl implements GLAccountRepository {
 
   @Override
   @Transactional
-  public GLAccount findByGlCodeAndNameIgnoreCase(String glCode, String name) {
-    return glAccountMapper.toDomain(
-        glAccountJpaRepository.findByGlCodeAndNameIgnoreCase(glCode, name));
+  public List<GLAccount> findByGlCodeOrNameIgnoreCase(String glCode, String name) {
+    return glAccountMapper.toDomainList(
+        glAccountJpaRepository.findByGlCodeOrNameIgnoreCase(glCode, name));
+  }
+
+  @Override
+  @Transactional
+  public List<GLAccount> findAll(GLAccountListQry glAccountListQry) {
+    return glAccountMapper.toDomainList(glAccountJpaRepository.findAll(getConditionSpecification(glAccountListQry)));
+  }
+
+  private Specification<GLAccountEntity> getConditionSpecification(GLAccountListQry glAccountListQry) {
+    return (root, query, cb) -> {
+      List<Predicate> predicates = new ArrayList<>();
+
+      if (CharSequenceUtil.isNotBlank(glAccountListQry.getType())) {
+        predicates.add(cb.equal(root.get("type"), glAccountListQry.getType()));
+      }
+
+      if (CharSequenceUtil.isNotBlank(glAccountListQry.getUsage())) {
+        predicates.add(cb.equal(root.get("usage"), glAccountListQry.getUsage()));
+      }
+
+      if (glAccountListQry.getManualEntriesAllowed() != null) {
+        predicates.add(cb.equal(root.get("manual_entries_allowed"), glAccountListQry.getManualEntriesAllowed()));
+      }
+
+      if (glAccountListQry.getDisabled() != null) {
+        predicates.add(cb.equal(root.get("disabled"), glAccountListQry.getDisabled()));
+      }
+
+      return cb.and(predicates.toArray(new Predicate[0]));
+    };
   }
 }

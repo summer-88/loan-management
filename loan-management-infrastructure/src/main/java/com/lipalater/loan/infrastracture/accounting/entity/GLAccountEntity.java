@@ -10,11 +10,13 @@ import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
+import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -84,4 +86,8 @@ public class GLAccountEntity extends AuditableEntity {
   @Size(max = 255)
   @Column(name = "external_id")
   private String externalId;
+
+  @OneToMany(fetch = FetchType.LAZY)
+  @JoinColumn(name = "parent_id")
+  private List<GLAccountEntity> children;
 }

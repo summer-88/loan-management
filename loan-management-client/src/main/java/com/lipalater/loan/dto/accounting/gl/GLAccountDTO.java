@@ -1,9 +1,12 @@
 package com.lipalater.loan.dto.accounting.gl;
 
 import com.lipalater.loan.dto.shared.DTO;
-import lombok.Data;
+import java.util.List;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 public class GLAccountDTO extends DTO {
 
   private Long id;
@@ -35,4 +38,6 @@ public class GLAccountDTO extends DTO {
   private String externalId;
 
   private Boolean reconciliationEnabled;
+
+  private List<GLAccountDTO> children;
 }

@@ -1,0 +1,44 @@
+package com.lipalater.loan.app.accounting.executor;
+
+import cn.hutool.core.collection.CollUtil;
+import com.lipalater.loan.app.SynchronousCommandExecutor;
+import com.lipalater.loan.domain.accounting.model.GLAccount;
+import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
+import com.lipalater.loan.domain.exception.Assert;
+import com.lipalater.loan.domain.exception.ExceptionFactory;
+import com.lipalater.loan.dto.data.ActionName;
+import com.lipalater.loan.dto.data.EntityName;
+import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.shared.CommonDeleteCommand;
+import com.lipalater.loan.dto.shared.SingleResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
+@Component
+@RequiredArgsConstructor
+public class GLAccountDeleteCmdExe extends
+    SynchronousCommandExecutor<CommonDeleteCommand, Result> {
+
+  private final GLAccountRepository glAccountRepository;
+
+  @Override
+  public SingleResponse<Result> handler(CommonDeleteCommand cmd) {
+    GLAccount glAccount = glAccountRepository.find(cmd.getId()).orElseThrow(() -> ExceptionFactory.notFound("GL Account", cmd.getId()));
+    Assert.isTrue(CollUtil.isEmpty(glAccount.getChildren()), "this account has children, please delete them first");
+
+    return SingleResponse.of(
+        Result.builder()
+            .resourceId(glAccountRepository.delete(cmd.getId()))
+            .build());
+  }
+
+  @Override
+  public ActionName getActionName() {
+    return ActionName.DELETE;
+  }
+
+  @Override
+  public EntityName getEntityName() {
+    return EntityName.GLACCOUNT;
+  }
+}
