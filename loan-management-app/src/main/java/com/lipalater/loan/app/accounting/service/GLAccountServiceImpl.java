@@ -39,7 +39,8 @@ public class GLAccountServiceImpl implements GLAccountService {
 
   @Override
   public MultiResponse<GLAccountDTO> retrieveAllAccounts(GLAccountListQry glAccountListQry) {
-    return MultiResponse.of(glAccountMapper.toDTOList(glAccountQueryExecutor.list(glAccountListQry)));
+    return MultiResponse.of(
+        glAccountMapper.toDTOList(glAccountQueryExecutor.list(glAccountListQry)));
   }
 
   @Override

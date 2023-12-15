@@ -19,6 +19,7 @@ public class GLAccountQueryExecutor {
   }
 
   public GLAccount find(Long id) {
-    return glAccountRepository.find(id).orElseThrow(() -> ExceptionFactory.notFound("GL Account", id));
+    return glAccountRepository.find(id)
+        .orElseThrow(() -> ExceptionFactory.notFound("GL Account", id));
   }
 }

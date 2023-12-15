@@ -35,7 +35,9 @@ public class GLAccountSaveCmdExe extends SynchronousCommandExecutor<GLAccountSav
     } else {
       GLAccount exist = glAccountRepository.find(cmd.getId())
           .orElseThrow(() -> new NotFoundException("id not found"));
-      Assert.isTrue(CollUtil.isEmpty(glAccounts) || glAccounts.size() == 1 && glAccounts.getFirst().getId().equals(exist.getId()),
+      Assert.isTrue(
+          CollUtil.isEmpty(glAccounts) || glAccounts.size() == 1 && glAccounts.getFirst().getId()
+              .equals(exist.getId()),
           "GL account already exists");
     }
 

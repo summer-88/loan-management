@@ -55,21 +55,25 @@ public class LoanProductRepositoryImpl implements LoanProductRepository {
       }
 
       if (StringUtils.hasText(loanProductListQry.getInterestType())) {
-        predicates.add(cb.equal(root.get("interestType"), InterestType.valueOf(loanProductListQry.getInterestType())));
+        predicates.add(cb.equal(root.get("interestType"),
+            InterestType.valueOf(loanProductListQry.getInterestType())));
       }
 
       if (StringUtils.hasText(loanProductListQry.getAmorizationMethod())) {
-        predicates.add(cb.equal(root.get("amorizationMethod"), AmortizationType.valueOf(loanProductListQry.getAmorizationMethod())
+        predicates.add(cb.equal(root.get("amorizationMethod"),
+            AmortizationType.valueOf(loanProductListQry.getAmorizationMethod())
         ));
       }
 
       if (StringUtils.hasText(loanProductListQry.getRepaymentFrequencyType())) {
-        predicates.add(cb.equal(root.get("repaymentFrequencyType"), FrequencyType.valueOf(loanProductListQry.getRepaymentFrequencyType())
+        predicates.add(cb.equal(root.get("repaymentFrequencyType"),
+            FrequencyType.valueOf(loanProductListQry.getRepaymentFrequencyType())
         ));
       }
 
       if (StringUtils.hasText(loanProductListQry.getInterestRateFrequencyType())) {
-        predicates.add(cb.equal(root.get("interestRateFrequencyType"), FrequencyType.valueOf(loanProductListQry.getInterestRateFrequencyType())
+        predicates.add(cb.equal(root.get("interestRateFrequencyType"),
+            FrequencyType.valueOf(loanProductListQry.getInterestRateFrequencyType())
         ));
       }
 

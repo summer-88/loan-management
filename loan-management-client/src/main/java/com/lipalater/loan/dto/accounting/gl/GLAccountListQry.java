@@ -5,11 +5,11 @@ import lombok.Data;
 @Data
 public class GLAccountListQry {
 
-    private String type;
+  private String type;
 
-    private String usage;
+  private String usage;
 
-    private Boolean manualEntriesAllowed;
+  private Boolean manualEntriesAllowed;
 
-    private Boolean disabled;
+  private Boolean disabled;
 }

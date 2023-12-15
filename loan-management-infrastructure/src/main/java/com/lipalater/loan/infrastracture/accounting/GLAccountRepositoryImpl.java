@@ -56,10 +56,12 @@ public class GLAccountRepositoryImpl implements GLAccountRepository {
   @Override
   @Transactional
   public List<GLAccount> findAll(GLAccountListQry glAccountListQry) {
-    return glAccountMapper.toDomainList(glAccountJpaRepository.findAll(getConditionSpecification(glAccountListQry)));
+    return glAccountMapper.toDomainList(
+        glAccountJpaRepository.findAll(getConditionSpecification(glAccountListQry)));
   }
 
-  private Specification<GLAccountEntity> getConditionSpecification(GLAccountListQry glAccountListQry) {
+  private Specification<GLAccountEntity> getConditionSpecification(
+      GLAccountListQry glAccountListQry) {
     return (root, query, cb) -> {
       List<Predicate> predicates = new ArrayList<>();
 
@@ -72,7 +74,8 @@ public class GLAccountRepositoryImpl implements GLAccountRepository {
       }
 
       if (glAccountListQry.getManualEntriesAllowed() != null) {
-        predicates.add(cb.equal(root.get("manual_entries_allowed"), glAccountListQry.getManualEntriesAllowed()));
+        predicates.add(cb.equal(root.get("manual_entries_allowed"),
+            glAccountListQry.getManualEntriesAllowed()));
       }
 
       if (glAccountListQry.getDisabled() != null) {

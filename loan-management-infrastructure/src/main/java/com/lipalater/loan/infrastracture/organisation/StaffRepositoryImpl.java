@@ -97,7 +97,8 @@ public class StaffRepositoryImpl implements StaffRepository {
       }
 
       if (StringUtils.hasText(staffListQry.getStatus())) {
-        predicates.add(cb.equal(root.get("status"), CommonStatus.valueOf(staffListQry.getStatus())));
+        predicates.add(
+            cb.equal(root.get("status"), CommonStatus.valueOf(staffListQry.getStatus())));
       }
 
       if (staffListQry.getIsLoanOfficer() != null) {
