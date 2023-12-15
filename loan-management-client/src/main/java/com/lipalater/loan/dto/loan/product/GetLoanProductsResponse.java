@@ -8,6 +8,7 @@ import com.lipalater.loan.dto.loan.product.enums.FrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
 import com.lipalater.loan.dto.loan.product.enums.InterestType;
 import com.lipalater.loan.dto.loan.product.enums.RepaymentStartDateType;
+import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
@@ -70,10 +71,8 @@ public class GetLoanProductsResponse implements Serializable {
   private BigDecimal fixedPrincipalPercentagePerInstallment;
   private InterestType interestType;
   private InterestCalculationPeriodType interestCalculationPeriodType;
-  @Schema(example = "mifos-standard-strategy")
-  private String transactionProcessingStrategy;
-  @Schema(example = "Mifos style")
-  private String transactionProcessingStrategyName;
+  @Schema(example = "PENALTIES_FEES_INTEREST_PRINCIPAL")
+  private TransactionProcessingStrategy transactionProcessingStrategy;
   @Schema(example = "[]")
   private List<Integer> principalVariationsForBorrowerCycle;
   @Schema(example = "[]")

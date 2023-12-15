@@ -1,7 +1,5 @@
 package com.lipalater.loan.dto.loan.product.enums;
 
-import java.util.HashMap;
-import java.util.Map;
 import lombok.Getter;
 
 /***
@@ -22,14 +20,6 @@ public enum InterestRecalculationCompoundingMethod {
   FEE(2, "interestRecalculationCompoundingMethod.fee"), //
   INTEREST_AND_FEE(3, "interestRecalculationCompoundingMethod.interest.and.fee");
 
-  private static final Map<Integer, InterestRecalculationCompoundingMethod> intToEnumMap = new HashMap<>();
-
-  static {
-    for (final InterestRecalculationCompoundingMethod type : InterestRecalculationCompoundingMethod.values()) {
-      intToEnumMap.put(type.value, type);
-    }
-  }
-
   private final Integer value;
   private final String code;
 
@@ -38,9 +28,6 @@ public enum InterestRecalculationCompoundingMethod {
     this.code = code;
   }
 
-  public static InterestRecalculationCompoundingMethod fromInt(final Integer ruleTypeValue) {
-    return intToEnumMap.get(ruleTypeValue);
-  }
 
   public boolean isFeeCompoundingEnabled() {
     return this.getValue().equals(InterestRecalculationCompoundingMethod.FEE.getValue())

@@ -1,10 +1,10 @@
 package com.lipalater.loan.dto.loan.product;
 
 import com.lipalater.loan.dto.loan.product.enums.InterestRecalculationCompoundingMethod;
-import com.lipalater.loan.dto.loan.product.enums.InterestType.RecalculationRestFrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.LoanPreClosureInterestCalculationStrategy;
 import com.lipalater.loan.dto.loan.product.enums.LoanRescheduleStrategyMethod;
 import com.lipalater.loan.dto.loan.product.enums.RecalculationFrequencyType;
+import com.lipalater.loan.dto.loan.product.enums.RecalculationRestFrequencyType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;

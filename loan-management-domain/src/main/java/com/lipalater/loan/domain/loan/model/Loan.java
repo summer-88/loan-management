@@ -6,11 +6,11 @@ import com.lipalater.loan.dto.loan.enums.FrequencyDayOfWeekType;
 import com.lipalater.loan.dto.loan.enums.FrequencyNthDayType;
 import com.lipalater.loan.dto.loan.enums.LoanStatus;
 import com.lipalater.loan.dto.loan.enums.LoanType;
-import com.lipalater.loan.dto.loan.enums.TransactionProcessingStrategyId;
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
 import com.lipalater.loan.dto.loan.product.enums.FrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
 import com.lipalater.loan.dto.loan.product.enums.InterestType;
+import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
 import java.io.Serial;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -68,7 +68,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
 
   private AmortizationType amortizationType;
 
-  private TransactionProcessingStrategyId transactionProcessingStrategyId;
+  private TransactionProcessingStrategy transactionProcessingStrategy;
 
   private LocalDate expectedDisbursementDate;
 

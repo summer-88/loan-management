@@ -14,8 +14,8 @@ import com.lipalater.loan.domain.loan.repository.RateRepository;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.loan.product.AdvancedPaymentData;
 import com.lipalater.loan.dto.loan.product.PostLoanProductsRequest;
+import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -40,12 +40,12 @@ public class LoanProductCreateCmdExe extends
   public SingleResponse<Result> handler(LoanProductCreateCommand cmd) {
     PostLoanProductsRequest postLoanProductsRequest = cmd.getPostLoanProductsRequest();
     Fund fund = findFundByIdIfProvided(postLoanProductsRequest.getFundId());
-    String transactionProcessingStrategyCode = postLoanProductsRequest.getTransactionProcessingStrategyCode();
+    TransactionProcessingStrategy transactionProcessingStrategyCode = postLoanProductsRequest.getTransactionProcessingStrategy();
     String currencyCode = postLoanProductsRequest.getCurrencyCode();
     List<LoanChargeProduct> loanChargeProducts = assembleListOfProductCharges(
         postLoanProductsRequest.getCharges());
     List<Rate> rates = assembleListOfProductRates(postLoanProductsRequest.getRates());
-    List<AdvancedPaymentData> paymentAllocation = postLoanProductsRequest.getPaymentAllocation();
+
 
     return null;
   }

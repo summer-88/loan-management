@@ -9,7 +9,6 @@ import com.lipalater.loan.dto.loan.product.enums.FrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.InterestType;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastracture.loan.entity.LoanProductEntity;
-import com.lipalater.loan.infrastracture.loan.mapper.LoanProductMapper;
 import com.lipalater.loan.infrastracture.loan.repository.LoanProductJpaRepository;
 import com.lipalater.loan.infrastracture.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
@@ -28,8 +27,6 @@ public class LoanProductRepositoryImpl implements LoanProductRepository {
 
   private final LoanProductJpaRepository loanProductJpaRepository;
 
-  private final LoanProductMapper loanProductMapper;
-
   private final PageUtils pageUtils;
 
   @Override
@@ -37,7 +34,7 @@ public class LoanProductRepositoryImpl implements LoanProductRepository {
     Page<LoanProductEntity> page = loanProductJpaRepository.findAll(
         getConditionSpecification(loanProductListQry),
         pageUtils.getPageRequest(loanProductListQry));
-    return pageUtils.getPageResponse(page, loanProductMapper.toDomainList(page.getContent()));
+    return pageUtils.getPageResponse(page, null);
   }
 
   private Specification<LoanProductEntity> getConditionSpecification(
@@ -85,19 +82,18 @@ public class LoanProductRepositoryImpl implements LoanProductRepository {
   public LoanProduct changeStatus(Long id, String status) {
     LoanProductEntity loanProductEntity = loanProductJpaRepository.findById(id)
         .orElseThrow(() -> ExceptionFactory.notFound("loan product", id));
-    return loanProductMapper.toDomain(loanProductJpaRepository.save(loanProductEntity));
+    return null;
   }
 
   @Override
   public LoanProduct save(LoanProduct loanProduct) {
-    LoanProductEntity entity = loanProductMapper.toEntity(loanProduct);
-    entity = loanProductJpaRepository.save(entity);
-    return loanProductMapper.toDomain(entity);
+
+    return null;
   }
 
   @Override
   public Optional<LoanProduct> find(Long id) {
-    return loanProductJpaRepository.findById(id).map(loanProductMapper::toDomain);
+    return null;
   }
 
   @Override

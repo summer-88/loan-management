@@ -1,11 +1,11 @@
 package com.lipalater.loan.infrastracture.loan.entity;
 
-import com.lipalater.loan.dto.loan.enums.AmortizationMethod;
-import com.lipalater.loan.dto.loan.enums.InterestMethod;
+import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
+import com.lipalater.loan.dto.loan.product.enums.InterestType;
 import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
 import com.lipalater.loan.dto.loan.product.enums.LoanScheduleProcessingType;
 import com.lipalater.loan.dto.loan.product.enums.LoanScheduleType;
-import com.lipalater.loan.dto.loan.product.enums.RecalculationFrequencyType.PeriodFrequencyType;
+import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.Embedded;
@@ -49,7 +49,7 @@ public class LoanProductRelatedDetailEntity implements Serializable {
 
   @Enumerated(EnumType.STRING)
   @Column(name = "interest_method", nullable = false)
-  private InterestMethod interestMethod;
+  private InterestType interestType;
 
   @Enumerated(EnumType.STRING)
   @Column(name = "interest_calculated_in_period", nullable = false)
@@ -82,7 +82,7 @@ public class LoanProductRelatedDetailEntity implements Serializable {
 
   @Enumerated(EnumType.STRING)
   @Column(name = "amortization_method", nullable = false)
-  private AmortizationMethod amortizationMethod;
+  private AmortizationType amortizationType;
 
   @Column(name = "arrearstolerance_amount", scale = 6, precision = 19)
   private BigDecimal inArrearsTolerance;

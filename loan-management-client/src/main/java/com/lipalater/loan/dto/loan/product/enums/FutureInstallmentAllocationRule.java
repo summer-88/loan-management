@@ -12,5 +12,4 @@ public enum FutureInstallmentAllocationRule {
   RE_AMORTIZATION("Re amortization"); //
 
   private final String humanReadableName;
-
 }

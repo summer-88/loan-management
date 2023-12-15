@@ -4,11 +4,11 @@ import com.lipalater.loan.dto.loan.enums.FrequencyDayOfWeekType;
 import com.lipalater.loan.dto.loan.enums.FrequencyNthDayType;
 import com.lipalater.loan.dto.loan.enums.LoanStatus;
 import com.lipalater.loan.dto.loan.enums.LoanType;
-import com.lipalater.loan.dto.loan.enums.TransactionProcessingStrategyId;
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
 import com.lipalater.loan.dto.loan.product.enums.FrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
 import com.lipalater.loan.dto.loan.product.enums.InterestType;
+import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
 import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -127,7 +127,7 @@ public class LoanEntity extends AuditableEntity {
   @NotNull
   @Column(name = "transaction_processing_strategy_id", nullable = false, length = 128)
   @Enumerated(EnumType.STRING)
-  private TransactionProcessingStrategyId transactionProcessingStrategyId;
+  private TransactionProcessingStrategy transactionProcessingStrategy;
 
   @NotNull
   @Column(name = "expected_disbursement_date", nullable = false)
