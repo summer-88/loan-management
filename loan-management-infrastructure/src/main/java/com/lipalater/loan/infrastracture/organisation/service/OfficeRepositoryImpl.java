@@ -1,4 +1,4 @@
-package com.lipalater.loan.infrastracture.organisation;
+package com.lipalater.loan.infrastracture.organisation.service;
 
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.organisation.model.Office;

@@ -1,4 +1,4 @@
-package com.lipalater.loan.infrastracture.accounting;
+package com.lipalater.loan.infrastracture.accounting.service;
 
 import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.domain.accounting.model.GLAccount;

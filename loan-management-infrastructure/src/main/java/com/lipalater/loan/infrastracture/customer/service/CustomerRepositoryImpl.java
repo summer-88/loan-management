@@ -1,4 +1,4 @@
-package com.lipalater.loan.infrastracture.customer;
+package com.lipalater.loan.infrastracture.customer.service;
 
 import com.lipalater.loan.domain.customer.model.Customer;
 import com.lipalater.loan.domain.customer.repository.CustomerRepository;

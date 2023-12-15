@@ -1,4 +1,4 @@
-package com.lipalater.loan.infrastracture.organisation;
+package com.lipalater.loan.infrastracture.organisation.service;
 
 import com.lipalater.loan.domain.organisation.model.Permission;
 import com.lipalater.loan.domain.organisation.repository.PermissionRepository;

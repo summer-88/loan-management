@@ -1,4 +1,4 @@
-package com.lipalater.loan.infrastracture.system;
+package com.lipalater.loan.infrastracture.system.service;
 
 import com.lipalater.loan.domain.system.model.Audit;
 import com.lipalater.loan.domain.system.repository.AuditRepository;

@@ -1,4 +1,4 @@
-package com.lipalater.loan.infrastracture.organisation;
+package com.lipalater.loan.infrastracture.organisation.service;
 
 import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.domain.exception.ExceptionFactory;

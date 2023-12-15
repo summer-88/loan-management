@@ -1,4 +1,4 @@
-package com.lipalater.loan.infrastracture.customer;
+package com.lipalater.loan.infrastracture.customer.service;
 
 import com.lipalater.loan.domain.customer.enums.IdentifierType;
 import com.lipalater.loan.domain.customer.model.CustomerIdentification;
