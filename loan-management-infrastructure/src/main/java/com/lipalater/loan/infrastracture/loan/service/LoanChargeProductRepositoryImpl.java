@@ -1,4 +1,4 @@
-package com.lipalater.loan.infrastracture.loan;
+package com.lipalater.loan.infrastracture.loan.service;
 
 import com.lipalater.loan.domain.loan.model.LoanChargeProduct;
 import com.lipalater.loan.domain.loan.repository.LoanChargeProductRepository;
