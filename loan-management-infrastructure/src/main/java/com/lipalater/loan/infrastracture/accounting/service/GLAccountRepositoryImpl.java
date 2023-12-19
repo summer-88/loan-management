@@ -3,7 +3,7 @@ package com.lipalater.loan.infrastracture.accounting.service;
 import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
-import com.lipalater.loan.dto.accounting.gl.GLAccountListQry;
+import com.lipalater.loan.dto.accounting.glaccount.GLAccountListQry;
 import com.lipalater.loan.infrastracture.accounting.entity.GLAccountEntity;
 import com.lipalater.loan.infrastracture.accounting.mapper.GLAccountMapper;
 import com.lipalater.loan.infrastracture.accounting.repository.GLAccountJpaRepository;

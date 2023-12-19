@@ -2,8 +2,8 @@ package com.lipalater.loan.infrastracture.accounting.mapper;
 
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
-import com.lipalater.loan.dto.accounting.gl.GLAccountDTO;
-import com.lipalater.loan.dto.accounting.gl.GLAccountSaveCommand;
+import com.lipalater.loan.dto.accounting.glaccount.GLAccountDTO;
+import com.lipalater.loan.dto.accounting.glaccount.GLAccountSaveCommand;
 import com.lipalater.loan.infrastracture.accounting.entity.GLAccountEntity;
 import com.lipalater.loan.infrastracture.common.mapper.BaseMapper;
 import org.mapstruct.Mapper;

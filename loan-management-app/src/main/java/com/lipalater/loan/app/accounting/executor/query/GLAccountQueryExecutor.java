@@ -3,7 +3,7 @@ package com.lipalater.loan.app.accounting.executor.query;
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
-import com.lipalater.loan.dto.accounting.gl.GLAccountListQry;
+import com.lipalater.loan.dto.accounting.glaccount.GLAccountListQry;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

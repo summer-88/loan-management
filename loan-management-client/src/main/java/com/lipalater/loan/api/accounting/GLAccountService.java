@@ -1,8 +1,9 @@
 package com.lipalater.loan.api.accounting;
 
-import com.lipalater.loan.dto.accounting.gl.GLAccountDTO;
-import com.lipalater.loan.dto.accounting.gl.GLAccountListQry;
-import com.lipalater.loan.dto.accounting.gl.GLAccountSaveCommand;
+
+import com.lipalater.loan.dto.accounting.glaccount.GLAccountDTO;
+import com.lipalater.loan.dto.accounting.glaccount.GLAccountListQry;
+import com.lipalater.loan.dto.accounting.glaccount.GLAccountSaveCommand;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;

@@ -8,6 +8,7 @@ public class MoneyHelper {
   private static final int PRECISION = 12;
   private static RoundingMode roundingMode;
   private static MathContext mathContext;
+
   private MoneyHelper() {
 
   }

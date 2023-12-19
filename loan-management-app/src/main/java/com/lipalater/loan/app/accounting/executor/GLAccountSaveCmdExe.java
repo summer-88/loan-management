@@ -7,7 +7,7 @@ import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.dto.accounting.enums.AccountUsage;
-import com.lipalater.loan.dto.accounting.gl.GLAccountSaveCommand;
+import com.lipalater.loan.dto.accounting.glaccount.GLAccountSaveCommand;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;

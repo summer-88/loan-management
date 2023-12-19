@@ -33,7 +33,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -55,20 +54,14 @@ public class UserServiceImpl implements UserService, UserDetailsService {
   private final CacheUser cacheUser;
 
   @Override
-  @Transactional
   public UserDetails loadUserByUsername(final String login) throws UsernameNotFoundException {
     log.debug("Authenticating user '{}'", login);
     User user;
-    if (new EmailValidator().isValid(login, null)) {
+    cacheUser.evictCacheByEmail(login);
+    if (new EmailValidator().isValid(login, null) || (login.equals("admin"))) {
       user = cacheUser.getUserByEmail(login);
     } else {
-      if (login.equals("admin")) {
-        user = userRepository.findByUserName(login)
-            .orElseThrow(() -> new UsernameNotFoundException(
-                "User with username " + login + " was not found in the database"));
-      } else {
-        throw new BizException("Only email can login");
-      }
+      throw new BizException("Only email can login");
     }
     Assert.isTrue(user.getStatus().equals(UserStatus.ACTIVE), "User is not active");
     return new CustomUser(user);

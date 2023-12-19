@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.accounting.gl;
+package com.lipalater.loan.dto.accounting.glaccount;
 
 import lombok.Data;
 

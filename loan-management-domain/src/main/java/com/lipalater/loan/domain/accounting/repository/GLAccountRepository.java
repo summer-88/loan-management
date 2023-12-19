@@ -2,7 +2,7 @@ package com.lipalater.loan.domain.accounting.repository;
 
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.shared.BaseRepository;
-import com.lipalater.loan.dto.accounting.gl.GLAccountListQry;
+import com.lipalater.loan.dto.accounting.glaccount.GLAccountListQry;
 import java.util.List;
 
 public interface GLAccountRepository extends BaseRepository<GLAccount, Long> {
