@@ -13,7 +13,7 @@ public class ProductGroupSaveCmd extends Command {
   @NotNull(groups = Update.class)
   private Long id;
 
-  @NotBlank
+  @NotNull
   private GroupType type;
 
   @NotBlank
