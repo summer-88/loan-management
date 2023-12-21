@@ -23,9 +23,9 @@ public class LoanProductBorrowerCycleVariations extends BaseModel {
 
   private Integer borrowerCycleNumber;
 
-  private Integer paramType;
+  private LoanProductParamType paramType;
 
-  private Integer valueConditionType;
+  private LoanProductValueConditionType valueConditionType;
 
   private BigDecimal minValue;
 
@@ -37,7 +37,7 @@ public class LoanProductBorrowerCycleVariations extends BaseModel {
   }
 
   public LoanProductBorrowerCycleVariations(final Integer borrowerCycleNumber,
-      final Integer paramType, final Integer valueConditionType,
+      final LoanProductParamType paramType, final LoanProductValueConditionType valueConditionType,
       final BigDecimal minValue, final BigDecimal maxValue, final BigDecimal defaultValue) {
     this.borrowerCycleNumber = borrowerCycleNumber;
     this.paramType = paramType;
@@ -49,14 +49,6 @@ public class LoanProductBorrowerCycleVariations extends BaseModel {
 
   public void updateLoanProduct(final LoanProduct loanProduct) {
     this.loanProduct = loanProduct;
-  }
-
-  public LoanProductParamType getParamType() {
-    return LoanProductParamType.fromInt(this.paramType);
-  }
-
-  public LoanProductValueConditionType getValueConditionType() {
-    return LoanProductValueConditionType.fromInt(this.valueConditionType);
   }
 
   public void copy(final LoanProductBorrowerCycleVariations borrowerCycleVariations) {

@@ -14,12 +14,13 @@
  */
 package com.lipalater.loan.domain.loan.model;
 
-import com.lipalater.loan.domain.common.model.AuditableModel;
+import com.lipalater.loan.domain.common.model.BaseModel;
 import com.lipalater.loan.dto.loan.product.PostLoanProductsRequest;
 import java.io.Serial;
 import java.math.BigDecimal;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
@@ -31,9 +32,10 @@ import lombok.ToString;
  */
 @Getter
 @Setter
+@NoArgsConstructor
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
-public class LoanProductGuaranteeDetails extends AuditableModel {
+public class LoanProductGuaranteeDetails extends BaseModel {
 
   @Serial
   private static final long serialVersionUID = -5342232667015362534L;

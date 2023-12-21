@@ -6,10 +6,13 @@ import java.util.List;
 import org.mapstruct.IterableMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;
+import org.mapstruct.MappingTarget;
 import org.mapstruct.Named;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface LoanMapper {
+
+  void update(LoanEntity loanEntity,@MappingTarget Loan loan);
 
   @Named("toDomain")
   Loan toDomain(LoanEntity loanEntity);

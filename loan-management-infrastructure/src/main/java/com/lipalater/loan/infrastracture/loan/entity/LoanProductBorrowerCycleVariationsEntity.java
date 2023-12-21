@@ -1,8 +1,12 @@
 package com.lipalater.loan.infrastracture.loan.entity;
 
+import com.lipalater.loan.dto.loan.product.enums.LoanProductParamType;
+import com.lipalater.loan.dto.loan.product.enums.LoanProductValueConditionType;
 import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
@@ -33,11 +37,13 @@ public class LoanProductBorrowerCycleVariationsEntity extends BaseEntity {
   @Column(name = "borrower_cycle_number", nullable = false)
   private Integer borrowerCycleNumber;
 
+  @Enumerated(EnumType.STRING)
   @Column(name = "param_type", nullable = false)
-  private Integer paramType;
+  private LoanProductParamType paramType;
 
+  @Enumerated(EnumType.STRING)
   @Column(name = "value_condition", nullable = false)
-  private Integer valueConditionType;
+  private LoanProductValueConditionType valueConditionType;
 
   @Column(name = "min_value", scale = 6, precision = 19)
   private BigDecimal minValue;

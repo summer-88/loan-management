@@ -5,25 +5,23 @@ import com.lipalater.loan.dto.organization.currency.CurrencyDto;
 import java.io.Serial;
 import java.io.Serializable;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Getter
+@Setter
+@NoArgsConstructor
 public class MonetaryCurrency implements Serializable {
 
   @Serial
   private static final long serialVersionUID = 493306553211850812L;
 
 
-  private final String code;
+  private String code;
 
-  private final int digitsAfterDecimal;
+  private int digitsAfterDecimal;
 
-  private final Integer inMultiplesOf;
-
-  protected MonetaryCurrency() {
-    this.code = null;
-    this.digitsAfterDecimal = 0;
-    this.inMultiplesOf = 0;
-  }
+  private Integer inMultiplesOf;
 
   public MonetaryCurrency(final String code, final int digitsAfterDecimal,
       final Integer inMultiplesOf) {

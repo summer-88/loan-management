@@ -11,10 +11,12 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Setter
 @Getter
+@NoArgsConstructor
 public class LoanProductRelatedDetail implements Serializable {
 
   @Serial
@@ -63,10 +65,6 @@ public class LoanProductRelatedDetail implements Serializable {
   private boolean isInterestRecalculationEnabled;
 
   private boolean isEqualAmortization = false;
-
-  protected LoanProductRelatedDetail() {
-    //
-  }
 
   public LoanProductRelatedDetail(final MonetaryCurrency currency,
       final BigDecimal defaultPrincipal,
@@ -153,11 +151,11 @@ public class LoanProductRelatedDetail implements Serializable {
     return this.currency.copy();
   }
 
-  public Money getPrincipal() {
+  public Money getPrincipalMoney() {
     return Money.of(this.currency, this.principal);
   }
 
-  public Money getInArrearsTolerance() {
+  public Money getInArrearsToleranceMoney() {
     return Money.of(this.currency, this.inArrearsTolerance);
   }
 

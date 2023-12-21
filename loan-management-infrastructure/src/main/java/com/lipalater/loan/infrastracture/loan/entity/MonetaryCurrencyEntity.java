@@ -16,7 +16,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Embeddable
-public class MonetaryCurrency implements Serializable {
+public class MonetaryCurrencyEntity implements Serializable {
 
   @Serial
   private static final long serialVersionUID = 3509832528124681480L;
