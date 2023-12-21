@@ -1,5 +1,6 @@
 package com.lipalater.loan.app.organisation.executor;
 
+import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.domain.common.enums.CommonStatus;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.NotFoundException;
@@ -51,13 +52,15 @@ public class RoleSaveCmdExe {
 
     rolePermissionRepository.deleteByRoleId(rolePermissionSaveCmd.getRoleId());
 
-    rolePermissionRepository.saveAll(
-        Arrays.asList(rolePermissionSaveCmd.getPermissionIds().split(","))
-            .stream().map(permissionId -> RolePermission.builder()
-                .roleId(rolePermissionSaveCmd.getRoleId())
-                .permissionId(Long.parseLong(permissionId))
-                .build()
-            ).toList());
+    if (CharSequenceUtil.isNotBlank(rolePermissionSaveCmd.getPermissionIds())) {
+      rolePermissionRepository.saveAll(
+          Arrays.stream(rolePermissionSaveCmd.getPermissionIds().split(","))
+              .map(permissionId -> RolePermission.builder()
+                  .roleId(rolePermissionSaveCmd.getRoleId())
+                  .permissionId(Long.parseLong(permissionId))
+                  .build()
+              ).toList());
+    }
 
     return role;
   }
