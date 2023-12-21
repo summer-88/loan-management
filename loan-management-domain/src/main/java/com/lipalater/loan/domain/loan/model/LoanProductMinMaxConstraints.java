@@ -4,6 +4,7 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 
@@ -12,6 +13,7 @@ import lombok.Setter;
  */
 @Getter
 @Setter
+@NoArgsConstructor
 public class LoanProductMinMaxConstraints implements Serializable {
 
   @Serial
@@ -28,10 +30,6 @@ public class LoanProductMinMaxConstraints implements Serializable {
   private Integer minNumberOfRepayments;
 
   private Integer maxNumberOfRepayments;
-
-  protected LoanProductMinMaxConstraints() {
-    //
-  }
 
   public LoanProductMinMaxConstraints(final BigDecimal defaultMinPrincipal,
       final BigDecimal defaultMaxPrincipal,

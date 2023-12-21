@@ -1,7 +1,7 @@
 package com.lipalater.loan.infrastracture.loan.entity;
 
-import com.lipalater.loan.dto.loan.enums.AccountingRule;
-import com.lipalater.loan.dto.loan.product.enums.RepaymentStartDateType;
+import com.lipalater.loan.dto.loan.product.enums.AccountingRuleType;
+import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
 import com.lipalater.loan.infrastracture.common.entity.AuditableEntity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
@@ -57,6 +57,10 @@ public class LoanProductEntity extends AuditableEntity {
   @Column(name = "short_name", nullable = false, unique = true, length = 32)
   private String shortName;
 
+  @Size(max = 128)
+  @Column(name = "external_id", unique = true, length = 128)
+  private String externalId;
+
   @Size(max = 512)
   @Column(name = "description", length = 512)
   private String description;
@@ -74,12 +78,13 @@ public class LoanProductEntity extends AuditableEntity {
   @Embedded
   private LoanProductTrancheDetailsEntity loanProductTrancheDetails;
 
-  @Column(name = "loan_transaction_strategy_code", nullable = false)
-  private String transactionProcessingStrategyCode;
+  @Enumerated(EnumType.STRING)
+  @Column(name = "loan_transaction_strategy", nullable = false)
+  private TransactionProcessingStrategy transactionProcessingStrategy;
 
   @Enumerated(EnumType.STRING)
   @Column(name = "accounting_rule", length = 32)
-  private AccountingRule accountingRule;
+  private AccountingRuleType accountingRule;
 
   @Column(name = "include_in_borrower_cycle")
   private Boolean includeInBorrowerCycle;
@@ -95,6 +100,12 @@ public class LoanProductEntity extends AuditableEntity {
 
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true, fetch = FetchType.EAGER)
   private Set<LoanProductBorrowerCycleVariationsEntity> borrowerCycleVariations = new HashSet<>();
+
+  @Column(name = "overdue_days_for_npa", nullable = true)
+  private Integer overdueDaysForNPA;
+
+  @Column(name = "min_days_between_disbursal_and_first_repayment", nullable = true)
+  private Integer minimumDaysBetweenDisbursalAndFirstRepayment;
 
   @OneToOne(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true, fetch = FetchType.EAGER)
   private LoanProductInterestRecalculationDetailsEntity loanProductInterestRecalculationDetails;
@@ -121,7 +132,7 @@ public class LoanProductEntity extends AuditableEntity {
   private Integer installmentAmountInMultiplesOf;
 
   @Column(name = "is_linked_to_floating_interest_rates", nullable = false)
-  private Boolean isLinkedToFloatingInterestRate;
+  private boolean isLinkedToFloatingInterestRate;
 
   @OneToOne(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true, fetch = FetchType.EAGER)
   private LoanProductFloatingRatesEntity floatingRates;
@@ -135,8 +146,8 @@ public class LoanProductEntity extends AuditableEntity {
   @Column(name = "sync_expected_with_disbursement_date")
   private Boolean syncExpectedWithDisbursementDate;
 
-  @Column(name = "can_use_for_topup", nullable = false)
-  private Boolean canUseForTopup = false;
+  @Column(name = "can_use_for_top_up", nullable = false)
+  private Boolean canUseForTopUp = false;
 
   @Column(name = "fixed_principal_percentage_per_installment", scale = 2, precision = 5)
   private BigDecimal fixedPrincipalPercentagePerInstallment;
@@ -153,23 +164,6 @@ public class LoanProductEntity extends AuditableEntity {
   @Column(name = "over_applied_number")
   private Integer overAppliedNumber;
 
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "delinquency_bucket_id")
-  private DelinquencyBucketEntity delinquencyBucket;
-
-  @Column(name = "enable_installment_level_delinquency", nullable = false)
-  private Boolean enableInstallmentLevelDelinquency = false;
-
-  @Column(name = "due_days_for_repayment_event")
-  private Integer dueDaysForRepaymentEvent;
-
-  @Column(name = "overdue_days_for_repayment_event")
-  private Integer overDueDaysForRepaymentEvent;
-
-  @Enumerated(EnumType.STRING)
-  @Column(name = "repayment_start_date_type_enum", nullable = false)
-  private RepaymentStartDateType repaymentStartDateType;
-
   @ManyToMany(fetch = FetchType.LAZY)
   @JoinTable(name = "loan_product_related_rate", joinColumns = @JoinColumn(name = "loan_product_id"), inverseJoinColumns = @JoinColumn(name = "loan_product_rate_id"))
   private List<RateEntity> rates;
@@ -177,8 +171,5 @@ public class LoanProductEntity extends AuditableEntity {
   @ManyToMany
   @JoinTable(name = "loan_product_related_charge", joinColumns = @JoinColumn(name = "loan_product_id"), inverseJoinColumns = @JoinColumn(name = "loan_charge_product_id"))
   private List<LoanChargeProductEntity> charges = new ArrayList<>();
-
-  @OneToMany(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true, fetch = FetchType.EAGER)
-  private List<LoanProductPaymentAllocationRuleEntity> paymentAllocationRules = new ArrayList<>();
 
 }

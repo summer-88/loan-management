@@ -36,7 +36,7 @@ public class LoanProductConfigurableAttributesEntity extends BaseEntity {
   private Boolean interestType;
 
   @Column(name = "loan_transaction_strategy_code")
-  private Boolean transactionProcessingStrategyCode;
+  private Boolean transactionProcessingStrategy;
 
   @Column(name = "interest_calculated_in_period_enum")
   private Boolean interestCalculationPeriodType;

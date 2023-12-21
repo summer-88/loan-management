@@ -117,7 +117,7 @@ public class PostLoanProductsRequest implements Serializable {
   @Schema(example = "MONTHS")
   private PeriodFrequencyType interestRateFrequencyType;
   @Schema(example = "1")
-  private Integer floatingRatesId;
+  private Long floatingRatesId;
   @Schema(example = "1")
   private BigDecimal interestRateDifferential;
   @Schema(example = "1")

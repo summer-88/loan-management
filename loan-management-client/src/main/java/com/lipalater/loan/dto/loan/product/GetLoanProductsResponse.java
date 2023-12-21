@@ -1,6 +1,6 @@
 package com.lipalater.loan.dto.loan.product;
 
-import com.lipalater.loan.dto.loan.enums.AccountingRule;
+import com.lipalater.loan.dto.loan.product.enums.AccountingRuleType;
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
 import com.lipalater.loan.dto.loan.product.enums.DaysInMonthType;
 import com.lipalater.loan.dto.loan.product.enums.DaysInYearType;
@@ -84,7 +84,7 @@ public class GetLoanProductsResponse implements Serializable {
   @Schema(example = "true")
   private Boolean isInterestRecalculationEnabled;
   private GetLoanProductsInterestRecalculationData interestRecalculationData;
-  private AccountingRule accountingRule;
+  private AccountingRuleType accountingRule;
   @Schema(example = "0")
   private Integer principalThresholdForLastInstalment;
   private RepaymentStartDateType repaymentStartDateType;

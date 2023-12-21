@@ -5,21 +5,26 @@ import static org.springframework.util.CollectionUtils.isEmpty;
 import com.lipalater.loan.app.SynchronousCommandExecutor;
 import com.lipalater.loan.app.loan.command.LoanProductCreateCommand;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
+import com.lipalater.loan.domain.loan.comp.AprCalculator;
+import com.lipalater.loan.domain.loan.model.FloatingRate;
 import com.lipalater.loan.domain.loan.model.Fund;
 import com.lipalater.loan.domain.loan.model.LoanChargeProduct;
+import com.lipalater.loan.domain.loan.model.LoanProduct;
 import com.lipalater.loan.domain.loan.model.Rate;
+import com.lipalater.loan.domain.loan.repository.FloatingRateRepository;
 import com.lipalater.loan.domain.loan.repository.FundRepository;
 import com.lipalater.loan.domain.loan.repository.LoanChargeProductRepository;
+import com.lipalater.loan.domain.loan.repository.LoanProductRepository;
 import com.lipalater.loan.domain.loan.repository.RateRepository;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.product.PostLoanProductsRequest;
-import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Objects;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -36,16 +41,29 @@ public class LoanProductCreateCmdExe extends
 
   private final RateRepository rateRepository;
 
+  private final FloatingRateRepository floatingRateRepository;
+
+  private final AprCalculator aprCalculator;
+
+  private final LoanProductRepository loanProductRepository;
+
   @Override
   public SingleResponse<Result> handler(LoanProductCreateCommand cmd) {
     PostLoanProductsRequest postLoanProductsRequest = cmd.getPostLoanProductsRequest();
     Fund fund = findFundByIdIfProvided(postLoanProductsRequest.getFundId());
-    TransactionProcessingStrategy transactionProcessingStrategyCode = postLoanProductsRequest.getTransactionProcessingStrategy();
-    String currencyCode = postLoanProductsRequest.getCurrencyCode();
     List<LoanChargeProduct> loanChargeProducts = assembleListOfProductCharges(
         postLoanProductsRequest.getCharges());
     List<Rate> rates = assembleListOfProductRates(postLoanProductsRequest.getRates());
-
+    FloatingRate floatingRate = null;
+    Long floatingRatesId = postLoanProductsRequest.getFloatingRatesId();
+    if (Objects.nonNull(floatingRatesId)) {
+      floatingRate = floatingRateRepository.find(floatingRatesId)
+          .orElseThrow(() -> ExceptionFactory.notFound("FloatingRate", floatingRatesId));
+    }
+    LoanProduct loanProduct = LoanProduct.assembleFromJson(fund, loanChargeProducts,
+        postLoanProductsRequest, aprCalculator, floatingRate, rates);
+    loanProduct.updateLoanProductInRelatedClasses();
+    loanProduct = loanProductRepository.save(loanProduct);
     return null;
   }
 
