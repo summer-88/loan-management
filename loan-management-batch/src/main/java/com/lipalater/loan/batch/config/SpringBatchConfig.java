@@ -12,18 +12,18 @@ import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 @EnableBatchProcessing(modular = true)
 public class SpringBatchConfig {
 
-    @Bean
-    public CommandLineRunner commandLineRunner(JobLauncher launcher) {
-        return args -> (( TaskExecutorJobLauncher ) launcher).setTaskExecutor(taskExecutor());
-    }
+  @Bean
+  public CommandLineRunner commandLineRunner(JobLauncher launcher) {
+    return args -> ((TaskExecutorJobLauncher) launcher).setTaskExecutor(taskExecutor());
+  }
 
-    @Bean
-    public ThreadPoolTaskExecutor taskExecutor() {
-        ThreadPoolTaskExecutor taskExecutor = new ThreadPoolTaskExecutor();
-        taskExecutor.setCorePoolSize(5);
-        taskExecutor.setMaxPoolSize(10);
-        taskExecutor.setQueueCapacity(200);
-        taskExecutor.setThreadNamePrefix("batch-thread-");
-        return taskExecutor;
-    }
+  @Bean
+  public ThreadPoolTaskExecutor taskExecutor() {
+    ThreadPoolTaskExecutor taskExecutor = new ThreadPoolTaskExecutor();
+    taskExecutor.setCorePoolSize(5);
+    taskExecutor.setMaxPoolSize(10);
+    taskExecutor.setQueueCapacity(200);
+    taskExecutor.setThreadNamePrefix("batch-thread-");
+    return taskExecutor;
+  }
 }

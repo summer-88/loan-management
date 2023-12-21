@@ -12,7 +12,7 @@ import org.mapstruct.Named;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface LoanMapper {
 
-  void update(LoanEntity loanEntity,@MappingTarget Loan loan);
+  void update(LoanEntity loanEntity, @MappingTarget Loan loan);
 
   @Named("toDomain")
   Loan toDomain(LoanEntity loanEntity);

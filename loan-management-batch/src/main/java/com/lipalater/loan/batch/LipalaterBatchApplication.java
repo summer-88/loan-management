@@ -8,7 +8,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 @SpringBootApplication
 public class LipalaterBatchApplication {
 
-    public static void main(String[] args) {
-        SpringApplication.run(LipalaterBatchApplication.class);
-    }
+  public static void main(String[] args) {
+    SpringApplication.run(LipalaterBatchApplication.class);
+  }
 }
