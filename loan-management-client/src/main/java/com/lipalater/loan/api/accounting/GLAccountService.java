@@ -5,7 +5,7 @@ import com.lipalater.loan.dto.accounting.glaccount.GLAccountDTO;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountListQry;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountSaveCommand;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.shared.MultiResponse;
+import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 
 public interface GLAccountService {
@@ -14,7 +14,7 @@ public interface GLAccountService {
 
   SingleResponse<GLAccountDTO> retrieveAccount(Long id);
 
-  MultiResponse<GLAccountDTO> retrieveAllAccounts(GLAccountListQry glAccountListQry);
+  PageResponse<GLAccountDTO> retrieveAllAccounts(GLAccountListQry glAccountListQry);
 
   SingleResponse<Result> delete(Long id);
 }

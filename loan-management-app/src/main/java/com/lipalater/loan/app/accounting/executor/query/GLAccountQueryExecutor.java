@@ -4,6 +4,7 @@ import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountListQry;
+import com.lipalater.loan.dto.shared.PageResponse;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -16,6 +17,10 @@ public class GLAccountQueryExecutor {
 
   public List<GLAccount> list(GLAccountListQry glAccountListQry) {
     return glAccountRepository.findAll(glAccountListQry);
+  }
+
+  public PageResponse<GLAccount> page(GLAccountListQry glAccountListQry) {
+    return glAccountRepository.getPage(glAccountListQry);
   }
 
   public GLAccount find(Long id) {

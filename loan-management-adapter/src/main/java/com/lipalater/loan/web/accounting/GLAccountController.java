@@ -9,7 +9,7 @@ import com.lipalater.loan.dto.accounting.glaccount.GLAccountDTO;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountListQry;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountSaveCommand;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.shared.MultiResponse;
+import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.Operation;
@@ -65,7 +65,7 @@ public class GLAccountController {
   @Operation(summary = "List General Ledger Accounts")
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(produces = APPLICATION_JSON_VALUE)
-  public MultiResponse<GLAccountDTO> retrieveAllAccounts(GLAccountListQry glAccountListQry) {
+  public PageResponse<GLAccountDTO> retrieveAllAccounts(GLAccountListQry glAccountListQry) {
     return glAccountService.retrieveAllAccounts(glAccountListQry);
   }
 

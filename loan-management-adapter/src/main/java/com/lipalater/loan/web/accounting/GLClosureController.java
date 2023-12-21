@@ -10,7 +10,7 @@ import com.lipalater.loan.dto.accounting.glclosure.GLClosureListQry;
 import com.lipalater.loan.dto.accounting.glclosure.GLClosureUpdateCommand;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.Add;
-import com.lipalater.loan.dto.shared.MultiResponse;
+import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.Operation;
@@ -73,7 +73,7 @@ public class GLClosureController {
   @Operation(summary = "List Accounting closures")
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(produces = APPLICATION_JSON_VALUE)
-  public MultiResponse<GLClosureDTO> retrieveAllClosures(GLClosureListQry glClosureListQry) {
+  public PageResponse<GLClosureDTO> retrieveAllClosures(GLClosureListQry glClosureListQry) {
     return glClosureService.retrieveAllClosures(glClosureListQry);
   }
 

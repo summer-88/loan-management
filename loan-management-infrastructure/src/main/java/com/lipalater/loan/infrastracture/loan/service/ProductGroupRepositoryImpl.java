@@ -10,6 +10,7 @@ import com.lipalater.loan.infrastracture.loan.entity.ProductGroupEntity;
 import com.lipalater.loan.infrastracture.loan.mapper.ProductGroupMapper;
 import com.lipalater.loan.infrastracture.loan.repository.ProductGroupJpaRepository;
 import jakarta.transaction.Transactional;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
@@ -70,6 +71,7 @@ public class ProductGroupRepositoryImpl implements ProductGroupRepository {
         .orElseGet(productGroupJpaRepository::findByParentIdIsNull)
         .stream()
         .map(productGroupMapper::toDomain)
+        .sorted(Comparator.comparing(ProductGroup::getUpdatedAt).reversed())
         .toList();
   }
 

@@ -4,12 +4,13 @@ import com.lipalater.loan.api.accounting.GLClosureService;
 import com.lipalater.loan.app.accounting.executor.GLClosureDeleteCmdExe;
 import com.lipalater.loan.app.accounting.executor.GLClosureSaveCmdExe;
 import com.lipalater.loan.app.accounting.executor.query.GLClosureQueryExecutor;
+import com.lipalater.loan.domain.accounting.model.GLClosure;
 import com.lipalater.loan.dto.accounting.glclosure.GLClosureDTO;
 import com.lipalater.loan.dto.accounting.glclosure.GLClosureListQry;
 import com.lipalater.loan.dto.accounting.glclosure.GLClosureSaveCommand;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.CommonDeleteCommand;
-import com.lipalater.loan.dto.shared.MultiResponse;
+import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastracture.accounting.mapper.GLClosureMapper;
 import lombok.RequiredArgsConstructor;
@@ -38,9 +39,11 @@ public class GLClosureServiceImpl implements GLClosureService {
   }
 
   @Override
-  public MultiResponse<GLClosureDTO> retrieveAllClosures(GLClosureListQry glClosureListQry) {
-    return MultiResponse.of(
-        glClosureMapper.toDTOList(glClosureQueryExecutor.list(glClosureListQry)));
+  public PageResponse<GLClosureDTO> retrieveAllClosures(GLClosureListQry glClosureListQry) {
+    PageResponse<GLClosure> pageResponse = glClosureQueryExecutor.page(glClosureListQry);
+
+    return PageResponse.of(glClosureMapper.toDTOList(pageResponse.getData()),
+        pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
   }
 
   @Override
