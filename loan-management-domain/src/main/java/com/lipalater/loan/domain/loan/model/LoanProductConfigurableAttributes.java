@@ -1,36 +1,29 @@
 package com.lipalater.loan.domain.loan.model;
 
 import com.lipalater.loan.domain.common.model.BaseModel;
-import com.lipalater.loan.domain.loan.constant.LoanProductConstants;
 import com.lipalater.loan.dto.data.AllowAttributeOverrides;
 import com.lipalater.loan.dto.loan.product.PostLoanProductsRequest;
 import java.io.Serial;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
 @Getter
 @Setter
+@NoArgsConstructor
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = false)
 public class LoanProductConfigurableAttributes extends BaseModel {
 
   @Serial
   private static final long serialVersionUID = 4162015494019259017L;
-  private static final String[] supportedLoanConfigurableAttributes = {
-      LoanProductConstants.AMORTIZATION_TYPE_PARAM_NAME,
-      LoanProductConstants.interestTypeParamName,
-      LoanProductConstants.transactionProcessingStrategyIdParamName,
-      LoanProductConstants.interestCalculationPeriodTypeParamName,
-      LoanProductConstants.inArrearsToleranceParamName,
-      LoanProductConstants.repaymentEveryParamName,
-      LoanProductConstants.graceOnPrincipalAndInterestPaymentParamName,
-      LoanProductConstants.GRACE_ON_ARREARS_AGEING_PARAMETER_NAME};
+
   private LoanProduct loanProduct;
   private Boolean amortizationType;
   private Boolean interestType;
-  private Boolean transactionProcessingStrategyId;
+  private Boolean transactionProcessingStrategy;
   private Boolean interestCalculationPeriodType;
   private Boolean inArrearsTolerance;
   private Boolean repaymentEvery;
@@ -49,7 +42,7 @@ public class LoanProductConfigurableAttributes extends BaseModel {
     this.interestCalculationPeriodType = interestCalcPeriod;
     this.graceOnPrincipalAndInterestPayment = graceOnPrincipalAndInterestPayment;
     this.repaymentEvery = repaymentEvery;
-    this.transactionProcessingStrategyId = transactionProcessingStrategy;
+    this.transactionProcessingStrategy = transactionProcessingStrategy;
   }
 
   public static LoanProductConfigurableAttributes populateDefaultsForConfigurableAttributes() {

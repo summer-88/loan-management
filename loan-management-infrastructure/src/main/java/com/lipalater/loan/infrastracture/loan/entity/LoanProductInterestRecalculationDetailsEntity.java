@@ -1,8 +1,9 @@
 package com.lipalater.loan.infrastracture.loan.entity;
 
-import com.lipalater.loan.dto.loan.product.enums.FrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.InterestRecalculationCompoundingMethod;
+import com.lipalater.loan.dto.loan.product.enums.LoanPreClosureInterestCalculationStrategy;
 import com.lipalater.loan.dto.loan.product.enums.LoanRescheduleStrategyMethod;
+import com.lipalater.loan.dto.loan.product.enums.RecalculationFrequencyType;
 import com.lipalater.loan.infrastracture.common.entity.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -50,7 +51,7 @@ public class LoanProductInterestRecalculationDetailsEntity extends BaseEntity {
 
   @Enumerated(EnumType.STRING)
   @Column(name = "rest_frequency_type_enum", nullable = false)
-  private FrequencyType restFrequencyType;
+  private RecalculationFrequencyType restFrequencyType;
 
   @Column(name = "rest_frequency_interval", nullable = false)
   private Integer restInterval;
@@ -65,7 +66,7 @@ public class LoanProductInterestRecalculationDetailsEntity extends BaseEntity {
   private Integer restFrequencyOnDay;
 
   @Column(name = "compounding_frequency_type_enum")
-  private Integer compoundingFrequencyType;
+  private RecalculationFrequencyType compoundingFrequencyType;
 
   @Column(name = "compounding_frequency_interval")
   private Integer compoundingInterval;
@@ -83,7 +84,7 @@ public class LoanProductInterestRecalculationDetailsEntity extends BaseEntity {
   private boolean isArrearsBasedOnOriginalSchedule;
 
   @Column(name = "pre_close_interest_calculation_strategy")
-  private Integer preClosureInterestCalculationStrategy;
+  private LoanPreClosureInterestCalculationStrategy preClosureInterestCalculationStrategy;
 
   @Column(name = "is_compounding_to_be_posted_as_transaction")
   private Boolean isCompoundingToBePostedAsTransaction;

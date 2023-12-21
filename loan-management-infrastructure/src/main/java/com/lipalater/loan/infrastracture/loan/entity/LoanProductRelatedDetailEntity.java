@@ -1,10 +1,10 @@
 package com.lipalater.loan.infrastracture.loan.entity;
 
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
+import com.lipalater.loan.dto.loan.product.enums.DaysInMonthType;
+import com.lipalater.loan.dto.loan.product.enums.DaysInYearType;
 import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
 import com.lipalater.loan.dto.loan.product.enums.InterestType;
-import com.lipalater.loan.dto.loan.product.enums.LoanScheduleProcessingType;
-import com.lipalater.loan.dto.loan.product.enums.LoanScheduleType;
 import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
@@ -32,7 +32,7 @@ public class LoanProductRelatedDetailEntity implements Serializable {
   private static final long serialVersionUID = -3948493805429002525L;
 
   @Embedded
-  private MonetaryCurrency currency;
+  private MonetaryCurrencyEntity currency;
 
   @Column(name = "principal_amount", scale = 6, precision = 19)
   private BigDecimal principal;
@@ -90,36 +90,18 @@ public class LoanProductRelatedDetailEntity implements Serializable {
   @Column(name = "grace_on_arrears_ageing")
   private Integer graceOnArrearsAgeing;
 
+  @Enumerated(EnumType.STRING)
   @Column(name = "days_in_month", nullable = false)
-  private Integer daysInMonthType;
+  private DaysInMonthType daysInMonthType;
 
+  @Enumerated(EnumType.STRING)
   @Column(name = "days_in_year", nullable = false)
-  private Integer daysInYearType;
+  private DaysInYearType daysInYearType;
 
   @Column(name = "interest_recalculation_enabled")
   private boolean isInterestRecalculationEnabled;
 
   @Column(name = "is_equal_amortization", nullable = false)
   private boolean isEqualAmortization = false;
-
-  @Column(name = "enable_down_payment", nullable = false)
-  private boolean enableDownPayment;
-
-  @Column(name = "disbursed_amount_percentage_for_down_payment", scale = 6, precision = 9)
-  private BigDecimal disbursedAmountPercentageForDownPayment;
-
-  @Column(name = "enable_auto_repayment_for_down_payment", nullable = false)
-  private boolean enableAutoRepaymentForDownPayment;
-
-  @Column(name = "disable_schedule_extension_for_down_payment", nullable = false)
-  private boolean disableScheduleExtensionForDownPayment;
-
-  @Column(name = "loan_schedule_type", nullable = false)
-  @Enumerated(EnumType.STRING)
-  private LoanScheduleType loanScheduleType;
-
-  @Column(name = "loan_schedule_processing_type", nullable = false)
-  @Enumerated(EnumType.STRING)
-  private LoanScheduleProcessingType loanScheduleProcessingType;
 
 }

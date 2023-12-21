@@ -4,15 +4,18 @@ import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountListQry;
+import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastracture.accounting.entity.GLAccountEntity;
 import com.lipalater.loan.infrastracture.accounting.mapper.GLAccountMapper;
 import com.lipalater.loan.infrastracture.accounting.repository.GLAccountJpaRepository;
+import com.lipalater.loan.infrastracture.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.transaction.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 
@@ -23,6 +26,8 @@ public class GLAccountRepositoryImpl implements GLAccountRepository {
   private final GLAccountJpaRepository glAccountJpaRepository;
 
   private final GLAccountMapper glAccountMapper;
+
+  private final PageUtils pageUtils;
 
   @Override
   @Transactional
@@ -58,6 +63,15 @@ public class GLAccountRepositoryImpl implements GLAccountRepository {
   public List<GLAccount> findAll(GLAccountListQry glAccountListQry) {
     return glAccountMapper.toDomainList(
         glAccountJpaRepository.findAll(getConditionSpecification(glAccountListQry)));
+  }
+
+  @Override
+  @Transactional
+  public PageResponse<GLAccount> getPage(GLAccountListQry glAccountListQry) {
+    Page<GLAccountEntity> page = glAccountJpaRepository.findAll(
+        getConditionSpecification(glAccountListQry),
+        pageUtils.getPageRequest(glAccountListQry));
+    return pageUtils.getPageResponse(page, glAccountMapper.toDomainList(page.getContent()));
   }
 
   private Specification<GLAccountEntity> getConditionSpecification(

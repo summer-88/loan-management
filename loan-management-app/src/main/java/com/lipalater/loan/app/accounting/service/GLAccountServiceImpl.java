@@ -4,12 +4,13 @@ import com.lipalater.loan.api.accounting.GLAccountService;
 import com.lipalater.loan.app.accounting.executor.GLAccountDeleteCmdExe;
 import com.lipalater.loan.app.accounting.executor.GLAccountSaveCmdExe;
 import com.lipalater.loan.app.accounting.executor.query.GLAccountQueryExecutor;
+import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountDTO;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountListQry;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountSaveCommand;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.CommonDeleteCommand;
-import com.lipalater.loan.dto.shared.MultiResponse;
+import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastracture.accounting.mapper.GLAccountMapper;
 import lombok.RequiredArgsConstructor;
@@ -38,9 +39,11 @@ public class GLAccountServiceImpl implements GLAccountService {
   }
 
   @Override
-  public MultiResponse<GLAccountDTO> retrieveAllAccounts(GLAccountListQry glAccountListQry) {
-    return MultiResponse.of(
-        glAccountMapper.toDTOList(glAccountQueryExecutor.list(glAccountListQry)));
+  public PageResponse<GLAccountDTO> retrieveAllAccounts(GLAccountListQry glAccountListQry) {
+    PageResponse<GLAccount> pageResponse = glAccountQueryExecutor.page(glAccountListQry);
+
+    return PageResponse.of(glAccountMapper.toDTOList(pageResponse.getData()),
+        pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
   }
 
   @Override

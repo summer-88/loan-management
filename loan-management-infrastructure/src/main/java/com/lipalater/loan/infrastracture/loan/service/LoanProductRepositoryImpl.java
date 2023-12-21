@@ -9,6 +9,7 @@ import com.lipalater.loan.dto.loan.product.enums.FrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.InterestType;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastracture.loan.entity.LoanProductEntity;
+import com.lipalater.loan.infrastracture.loan.mapper.LoanProductMapper;
 import com.lipalater.loan.infrastracture.loan.repository.LoanProductJpaRepository;
 import com.lipalater.loan.infrastracture.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
@@ -26,6 +27,8 @@ import org.springframework.util.StringUtils;
 public class LoanProductRepositoryImpl implements LoanProductRepository {
 
   private final LoanProductJpaRepository loanProductJpaRepository;
+
+  private final LoanProductMapper loanProductMapper;
 
   private final PageUtils pageUtils;
 
@@ -93,7 +96,7 @@ public class LoanProductRepositoryImpl implements LoanProductRepository {
 
   @Override
   public Optional<LoanProduct> find(Long id) {
-    return null;
+    return loanProductJpaRepository.findById(id).map(loanProductMapper::toDomain);
   }
 
   @Override

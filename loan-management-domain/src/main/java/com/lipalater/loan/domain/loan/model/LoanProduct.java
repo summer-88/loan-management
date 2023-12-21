@@ -64,7 +64,7 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
 
   private LoanProductMinMaxConstraints loanProductMinMaxConstraints;
 
-  private Integer accountingRule;
+  private AccountingRuleType accountingRule;
 
   private boolean includeInBorrowerCycle;
 
@@ -84,7 +84,7 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
 
   private Integer minimumDaysBetweenDisbursalAndFirstRepayment;
 
-  private LoanProductInterestRecalculationDetails productInterestRecalculationDetails;
+  private LoanProductInterestRecalculationDetails loanProductInterestRecalculationDetails;
 
   private boolean holdGuaranteeFunds;
 
@@ -157,7 +157,7 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
       final Integer graceOnArrearsAgeing, final Integer overdueDaysForNPA,
       final DaysInMonthType daysInMonthType,
       final DaysInYearType daysInYearType, final boolean isInterestRecalculationEnabled,
-      final LoanProductInterestRecalculationDetails productInterestRecalculationDetails,
+      final LoanProductInterestRecalculationDetails loanProductInterestRecalculationDetails,
       final Integer minimumDaysBetweenDisbursalAndFirstRepayment, final boolean holdGuarantorFunds,
       final LoanProductGuaranteeDetails loanProductGuaranteeDetails,
       final BigDecimal principalThresholdForLastInstallment,
@@ -228,9 +228,7 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
         defaultMinNumberOfInstallments,
         defaultMaxNumberOfInstallments);
 
-    if (accountingRuleType != null) {
-      this.accountingRule = accountingRuleType.getValue();
-    }
+    this.accountingRule = accountingRuleType;
     this.includeInBorrowerCycle = includeInBorrowerCycle;
     this.useBorrowerCycle = useBorrowerCycle;
 
@@ -250,7 +248,7 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
     this.loanProductTrancheDetails = new LoanProductTrancheDetails(multiDisburseLoan,
         maxTrancheCount, outstandingLoanBalance);
     this.overdueDaysForNPA = overdueDaysForNPA;
-    this.productInterestRecalculationDetails = productInterestRecalculationDetails;
+    this.loanProductInterestRecalculationDetails = loanProductInterestRecalculationDetails;
     this.minimumDaysBetweenDisbursalAndFirstRepayment = minimumDaysBetweenDisbursalAndFirstRepayment;
     this.holdGuaranteeFunds = holdGuarantorFunds;
     this.loanProductGuaranteeDetails = loanProductGuaranteeDetails;
@@ -466,7 +464,7 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
 
   public void updateLoanProductInRelatedClasses() {
     if (this.isInterestRecalculationEnabled()) {
-      this.productInterestRecalculationDetails.updateProduct(this);
+      this.loanProductInterestRecalculationDetails.updateProduct(this);
     }
     if (this.holdGuaranteeFunds) {
       this.loanProductGuaranteeDetails.updateProduct(this);
@@ -613,14 +611,6 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
     return updated;
   }
 
-  public Integer getAccountingType() {
-    return this.accountingRule;
-  }
-
-  public List<LoanChargeProduct> getLoanProductCharges() {
-    return this.charges;
-  }
-
   public void update(final LoanProductConfigurableAttributes loanConfigurableAttributes) {
     this.loanConfigurableAttributes = loanConfigurableAttributes;
   }
@@ -646,11 +636,11 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
   }
 
   public boolean isAccountingDisabled() {
-    return AccountingRuleType.NONE.getValue().equals(this.accountingRule);
+    return AccountingRuleType.NONE.equals(this.accountingRule);
   }
 
   public boolean isCashBasedAccountingEnabled() {
-    return AccountingRuleType.CASH_BASED.getValue().equals(this.accountingRule);
+    return AccountingRuleType.CASH_BASED.equals(this.accountingRule);
   }
 
   public boolean isAccrualBasedAccountingEnabled() {
@@ -658,15 +648,15 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
   }
 
   public boolean isUpfrontAccrualAccountingEnabled() {
-    return AccountingRuleType.ACCRUAL_UPFRONT.getValue().equals(this.accountingRule);
+    return AccountingRuleType.ACCRUAL_UPFRONT.equals(this.accountingRule);
   }
 
   public boolean isPeriodicAccrualAccountingEnabled() {
-    return AccountingRuleType.ACCRUAL_PERIODIC.getValue().equals(this.accountingRule);
+    return AccountingRuleType.ACCRUAL_PERIODIC.equals(this.accountingRule);
   }
 
   public Money getPrincipalAmount() {
-    return this.loanProductRelatedDetail.getPrincipal();
+    return this.loanProductRelatedDetail.getPrincipalMoney();
   }
 
   public Money getMinPrincipalAmount() {
@@ -766,7 +756,7 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
       final Integer cycleNumber) {
     Map<String, BigDecimal> borrowerCycleVariations = new HashMap<>();
     borrowerCycleVariations.put(LoanProductConstants.PRINCIPAL,
-        this.loanProductRelatedDetail.getPrincipal().getAmount());
+        this.loanProductRelatedDetail.getPrincipalMoney().getAmount());
     borrowerCycleVariations.put(LoanProductConstants.INTEREST_RATE_PER_PERIOD,
         this.loanProductRelatedDetail.getNominalInterestRatePerPeriod());
     if (this.loanProductRelatedDetail.getNumberOfRepayments() != null) {
@@ -894,8 +884,8 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
 
   public boolean isArrearsBasedOnOriginalSchedule() {
     boolean isBasedOnOriginalSchedule = false;
-    if (getProductInterestRecalculationDetails() != null) {
-      isBasedOnOriginalSchedule = getProductInterestRecalculationDetails().isArrearsBasedOnOriginalSchedule();
+    if (getLoanProductInterestRecalculationDetails() != null) {
+      isBasedOnOriginalSchedule = getLoanProductInterestRecalculationDetails().isArrearsBasedOnOriginalSchedule();
     }
     return isBasedOnOriginalSchedule;
   }
@@ -908,21 +898,16 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
   public LoanPreClosureInterestCalculationStrategy preCloseInterestCalculationStrategy() {
     LoanPreClosureInterestCalculationStrategy preCloseInterestCalculationStrategy = LoanPreClosureInterestCalculationStrategy.NONE;
     if (this.isInterestRecalculationEnabled()) {
-      preCloseInterestCalculationStrategy = getProductInterestRecalculationDetails().getPreClosureInterestCalculationStrategy();
+      preCloseInterestCalculationStrategy = getLoanProductInterestRecalculationDetails().getPreClosureInterestCalculationStrategy();
     }
     return preCloseInterestCalculationStrategy;
-  }
-
-
-  public boolean isLinkedToFloatingInterestRate() {
-    return this.isLinkedToFloatingInterestRate;
   }
 
 
   public Collection<FloatingRatePeriodData> fetchInterestRates(
       final FloatingRateDTO floatingRateDTO) {
     Collection<FloatingRatePeriodData> applicableRates = new ArrayList<>(1);
-    if (isLinkedToFloatingInterestRate()) {
+    if (isLinkedToFloatingInterestRate) {
       applicableRates = getFloatingRates().fetchInterestRates(floatingRateDTO);
     }
     return applicableRates;

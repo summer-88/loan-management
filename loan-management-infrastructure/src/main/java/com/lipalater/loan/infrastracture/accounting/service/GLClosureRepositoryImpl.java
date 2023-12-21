@@ -3,15 +3,18 @@ package com.lipalater.loan.infrastracture.accounting.service;
 import com.lipalater.loan.domain.accounting.model.GLClosure;
 import com.lipalater.loan.domain.accounting.repository.GLClosureRepository;
 import com.lipalater.loan.dto.accounting.glclosure.GLClosureListQry;
+import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastracture.accounting.entity.GLClosureEntity;
 import com.lipalater.loan.infrastracture.accounting.mapper.GLClosureMapper;
 import com.lipalater.loan.infrastracture.accounting.repository.GLClosureJpaRepository;
+import com.lipalater.loan.infrastracture.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
 import jakarta.transaction.Transactional;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 
@@ -22,6 +25,8 @@ public class GLClosureRepositoryImpl implements GLClosureRepository {
   private final GLClosureJpaRepository glClosureJpaRepository;
 
   private final GLClosureMapper glClosureMapper;
+
+  private final PageUtils pageUtils;
 
   @Override
   @Transactional
@@ -57,6 +62,15 @@ public class GLClosureRepositoryImpl implements GLClosureRepository {
   public List<GLClosure> findAll(GLClosureListQry glClosureListQry) {
     return glClosureMapper.toDomainList(
         glClosureJpaRepository.findAll(getConditionSpecification(glClosureListQry)));
+  }
+
+  @Override
+  @Transactional
+  public PageResponse<GLClosure> getPage(GLClosureListQry glClosureListQry) {
+    Page<GLClosureEntity> page = glClosureJpaRepository.findAll(
+        getConditionSpecification(glClosureListQry),
+        pageUtils.getPageRequest(glClosureListQry));
+    return pageUtils.getPageResponse(page, glClosureMapper.toDomainList(page.getContent()));
   }
 
   private Specification<GLClosureEntity> getConditionSpecification(

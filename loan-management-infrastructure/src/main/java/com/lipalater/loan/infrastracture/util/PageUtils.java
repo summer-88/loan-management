@@ -19,10 +19,10 @@ public class PageUtils {
 
     if (CollUtil.isNotEmpty(pageQuery.getOrderObjectList())) {
       List<Sort.Order> sortList = new ArrayList<>();
-      pageQuery.getOrderObjectList().forEach(o -> {
-        sortList.add(
-            new Sort.Order(Sort.Direction.fromString(o.getOrderDirection()), o.getOrderBy()));
-      });
+      pageQuery.getOrderObjectList().forEach(o ->
+          sortList.add(
+              new Sort.Order(Sort.Direction.fromString(o.getOrderDirection()), o.getOrderBy()))
+      );
 
       pageRequest = PageRequest.of(pageQuery.getPageIndex(), pageQuery.getPageSize(),
           Sort.by(sortList));

@@ -4,12 +4,14 @@ import com.lipalater.loan.domain.common.model.BaseModel;
 import java.io.Serial;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
 
 @Getter
 @Setter
+@NoArgsConstructor
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
 public class LoanProductVariableInstallmentConfig extends BaseModel {
@@ -22,10 +24,6 @@ public class LoanProductVariableInstallmentConfig extends BaseModel {
   private Integer minimumGap;
 
   private Integer maximumGap;
-
-  protected LoanProductVariableInstallmentConfig() {
-
-  }
 
   public LoanProductVariableInstallmentConfig(final LoanProduct loanProduct,
       final Integer minimumGap, final Integer maximumGap) {
