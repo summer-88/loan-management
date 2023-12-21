@@ -9,7 +9,8 @@ jobs:
       - uses: actions/checkout@main
       - uses: axel-op/googlejavaformat-action@v3.6.0
         with:
-          args: "--skip-sorting-imports --replace"
+          args: "--version --replace"
+          files: "**/*.*"
   build:
     runs-on: ubuntu-latest
     steps:
