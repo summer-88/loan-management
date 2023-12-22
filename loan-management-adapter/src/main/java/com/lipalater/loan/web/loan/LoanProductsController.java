@@ -69,16 +69,17 @@ public class LoanProductsController {
       Retrieves a Loan Product
             
       Example Requests:
-      
+            
       loanProducts/1
-      
+            
       loanProducts/1?template=true
-      
+            
       loanProducts/1?fields=name,description,numberOfRepayments
       """)
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(value = "{loanProductId}", produces = APPLICATION_JSON_VALUE)
-  public SingleResponse<LoanProductDTO> getProductDetail(@PathVariable("loanProductId") Long loanProductId) {
+  public SingleResponse<LoanProductDTO> getProductDetail(
+      @PathVariable("loanProductId") Long loanProductId) {
     return loanProductService.retrieveLoanProduct(loanProductId);
   }
 

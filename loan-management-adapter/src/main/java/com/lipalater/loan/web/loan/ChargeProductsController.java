@@ -41,9 +41,9 @@ public class ChargeProductsController {
 
   @Operation(summary = "Retrieve a Charge", description = """
       Returns the details of a defined Charge.
-      
+            
       Example Requests:
-      
+            
       charges/1""")
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE)
@@ -53,9 +53,9 @@ public class ChargeProductsController {
 
   @Operation(summary = "Retrieve Charges", description = """
       Returns the list of defined charges.
-      
+            
       Example Requests:
-      
+            
       charges""")
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(produces = APPLICATION_JSON_VALUE)
