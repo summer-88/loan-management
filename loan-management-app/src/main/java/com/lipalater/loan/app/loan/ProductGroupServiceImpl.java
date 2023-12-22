@@ -10,7 +10,7 @@ import com.lipalater.loan.dto.loan.group.ProductGroupListQry;
 import com.lipalater.loan.dto.loan.group.ProductGroupSaveCmd;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.infrastracture.loan.mapper.ProductGroupMapper;
+import com.lipalater.loan.infrastructure.loan.mapper.ProductGroupMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

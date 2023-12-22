@@ -52,7 +52,7 @@ public abstract class Assert {
    * <pre class="code">Assert.isFalse(i == 0, errorCode.B_ORDER_illegalNumber, "The order number can
    * not be zero");</pre>
    * <p>
-   * This is more intuitive than isTure.
+   * This is more intuitive than isTrue.
    */
   public static void isFalse(boolean expression, String errorCode, String errMessage) {
     if (expression) {

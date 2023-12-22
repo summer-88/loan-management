@@ -12,7 +12,7 @@ import com.lipalater.loan.domain.organisation.repository.UserRoleRepository;
 import com.lipalater.loan.dto.organization.role.RoleChangeStatusCmd;
 import com.lipalater.loan.dto.organization.role.RolePermissionSaveCmd;
 import com.lipalater.loan.dto.organization.role.RoleSaveCmd;
-import com.lipalater.loan.infrastracture.organisation.mapper.RoleMapper;
+import com.lipalater.loan.infrastructure.organisation.mapper.RoleMapper;
 import java.util.Arrays;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

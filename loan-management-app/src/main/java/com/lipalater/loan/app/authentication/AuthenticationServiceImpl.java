@@ -7,7 +7,7 @@ import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.dto.organization.user.PostAuthenticationRequest;
 import com.lipalater.loan.dto.organization.user.PostAuthenticationResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.infrastracture.organisation.mapper.UserMapper;
+import com.lipalater.loan.infrastructure.organisation.mapper.UserMapper;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

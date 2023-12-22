@@ -7,7 +7,7 @@ import com.lipalater.loan.dto.organization.currency.GetCurrenciesResponse;
 import com.lipalater.loan.dto.organization.currency.PutCurrenciesRequest;
 import com.lipalater.loan.dto.shared.Response;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.infrastracture.organisation.mapper.CurrencyMapper;
+import com.lipalater.loan.infrastructure.organisation.mapper.CurrencyMapper;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

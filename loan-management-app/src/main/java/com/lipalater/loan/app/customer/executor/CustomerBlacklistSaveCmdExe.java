@@ -6,7 +6,7 @@ import com.lipalater.loan.domain.customer.repository.CustomerIdentificationRepos
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.dto.customer.blacklist.CustomerBlacklistSaveCmd;
-import com.lipalater.loan.infrastracture.customer.mapper.CustomerBlacklistMapper;
+import com.lipalater.loan.infrastructure.customer.mapper.CustomerBlacklistMapper;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

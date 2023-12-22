@@ -12,7 +12,7 @@ import com.lipalater.loan.dto.shared.CommonDeleteCommand;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.infrastracture.accounting.mapper.AccountingRuleMapper;
+import com.lipalater.loan.infrastructure.accounting.mapper.AccountingRuleMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

@@ -5,7 +5,7 @@ import com.lipalater.loan.domain.customer.model.Customer;
 import com.lipalater.loan.domain.customer.repository.CustomerRepository;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.dto.customer.info.CustomerSaveCmd;
-import com.lipalater.loan.infrastracture.customer.mapper.CustomerMapper;
+import com.lipalater.loan.infrastructure.customer.mapper.CustomerMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

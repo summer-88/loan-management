@@ -12,7 +12,7 @@ import com.lipalater.loan.dto.organization.staff.StaffSaveCmd;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.infrastracture.organisation.mapper.StaffMapper;
+import com.lipalater.loan.infrastructure.organisation.mapper.StaffMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

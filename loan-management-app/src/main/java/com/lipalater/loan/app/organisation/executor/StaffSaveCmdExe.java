@@ -5,7 +5,7 @@ import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.domain.organisation.model.Staff;
 import com.lipalater.loan.domain.organisation.repository.StaffRepository;
 import com.lipalater.loan.dto.organization.staff.StaffSaveCmd;
-import com.lipalater.loan.infrastracture.organisation.mapper.StaffMapper;
+import com.lipalater.loan.infrastructure.organisation.mapper.StaffMapper;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;

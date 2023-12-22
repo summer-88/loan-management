@@ -1,4 +1,4 @@
-package com.lipalater.loan.infrastracture.repository;
+package com.lipalater.loan.infrastructure.repository;
 
 
 public class CustomerMapperTest {

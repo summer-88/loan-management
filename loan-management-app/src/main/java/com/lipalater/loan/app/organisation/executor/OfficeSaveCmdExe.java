@@ -5,7 +5,7 @@ import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
 import com.lipalater.loan.dto.organization.office.OfficeSaveCmd;
-import com.lipalater.loan.infrastracture.organisation.mapper.OfficeMapper;
+import com.lipalater.loan.infrastructure.organisation.mapper.OfficeMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

@@ -15,7 +15,7 @@ import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.infrastracture.accounting.mapper.AccountingRuleMapper;
+import com.lipalater.loan.infrastructure.accounting.mapper.AccountingRuleMapper;
 import java.util.Arrays;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;

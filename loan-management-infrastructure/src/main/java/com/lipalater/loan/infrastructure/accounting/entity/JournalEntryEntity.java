@@ -1,0 +1,83 @@
+package com.lipalater.loan.infrastructure.accounting.entity;
+
+import com.lipalater.loan.infrastructure.common.entity.AuditableEntity;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.Size;
+import java.io.Serial;
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.ToString;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
+
+@Getter
+@Setter
+@ToString
+@DynamicInsert
+@DynamicUpdate
+@Entity
+@Table(name = "journal_entries")
+public class JournalEntryEntity extends AuditableEntity {
+
+  @Serial
+  private static final long serialVersionUID = -7793417087973587201L;
+
+  @Column(name = "office_id")
+  private Long officeId;
+
+  @Column(name = "gl_account_id")
+  private Long glAccountId;
+
+  @Size(max = 255)
+  @Column(name = "gl_account_code")
+  private String glAccountCode;
+
+  @Size(max = 255)
+  @Column(name = "gl_account_name")
+  private String glAccountName;
+
+  @Size(max = 32)
+  @Column(name = "gl_account_type", length = 32)
+  private String glAccountType;
+
+  @Column(name = "transaction_date")
+  private LocalDate transactionDate;
+
+  @Size(max = 32)
+  @Column(name = "journal_entry_type", length = 32)
+  private String journalEntryType;
+
+  @Column(name = "amount", precision = 16, scale = 6)
+  private BigDecimal amount;
+
+  @Size(max = 255)
+  @Column(name = "currency")
+  private String currency;
+
+  @Size(max = 255)
+  @Column(name = "transaction_id")
+  private String transactionId;
+
+  @Column(name = "manual_entry")
+  private Boolean manualEntry;
+
+  @Size(max = 32)
+  @Column(name = "entity_type", length = 32)
+  private String entityType;
+
+  @Column(name = "entity_id")
+  private Long entityId;
+
+  @Column(name = "reversed")
+  private Boolean reversed;
+
+  @Column(name = "is_reconciled")
+  private Boolean isReconciled;
+
+  @Column(name = "gl_closure_id")
+  private Long glClosureId;
+}

@@ -5,7 +5,7 @@ import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.loan.repository.ProductGroupRepository;
 import com.lipalater.loan.dto.loan.group.ProductGroupSaveCmd;
-import com.lipalater.loan.infrastracture.loan.mapper.ProductGroupMapper;
+import com.lipalater.loan.infrastructure.loan.mapper.ProductGroupMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

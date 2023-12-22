@@ -1,0 +1,39 @@
+package com.lipalater.loan.infrastructure.organisation.service;
+
+import com.lipalater.loan.domain.organisation.model.Permission;
+import com.lipalater.loan.domain.organisation.repository.PermissionRepository;
+import com.lipalater.loan.infrastructure.organisation.mapper.PermissionMapper;
+import com.lipalater.loan.infrastructure.organisation.repository.PermissionJpaRepository;
+import java.util.List;
+import java.util.Optional;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Repository;
+
+@RequiredArgsConstructor
+@Repository
+public class PermissionRepositoryImpl implements PermissionRepository {
+
+  private final PermissionJpaRepository permissionJpaRepository;
+
+  private final PermissionMapper permissionMapper;
+
+  @Override
+  public List<Permission> findAll() {
+    return permissionMapper.toDomainList(permissionJpaRepository.findAll());
+  }
+
+  @Override
+  public Permission save(Permission permission) {
+    throw new UnsupportedOperationException();
+  }
+
+  @Override
+  public Optional<Permission> find(Long id) {
+    return permissionJpaRepository.findById(id).map(permissionMapper::toDomain);
+  }
+
+  @Override
+  public Long delete(Long id) {
+    throw new UnsupportedOperationException();
+  }
+}

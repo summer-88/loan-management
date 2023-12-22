@@ -5,7 +5,7 @@ import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.domain.organisation.model.PaymentType;
 import com.lipalater.loan.domain.organisation.repository.PaymentTypeRepository;
 import com.lipalater.loan.dto.loan.paymenttype.PaymentTypeSaveCmd;
-import com.lipalater.loan.infrastracture.organisation.mapper.PaymentTypeMapper;
+import com.lipalater.loan.infrastructure.organisation.mapper.PaymentTypeMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 

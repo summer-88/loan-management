@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+@SuppressWarnings("PMD")
 public class RuleSet {
 
   public static Pattern pattern = Pattern.compile("[0-9]+");

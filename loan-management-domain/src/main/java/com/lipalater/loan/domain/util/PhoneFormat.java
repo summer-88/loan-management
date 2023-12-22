@@ -16,7 +16,7 @@ public class PhoneFormat {
   public HashMap<String, ArrayList<String>> callingCodeCountries;
   public HashMap<String, CallingCodeInfo> callingCodeData;
   public HashMap<String, String> countryCallingCode;
-  private boolean initialzed = false;
+  private boolean initialized = false;
 
   public PhoneFormat() {
     init(null);
@@ -84,7 +84,7 @@ public class PhoneFormat {
     countryCallingCode = new HashMap<>(255);
 
     parseDataHeader();
-    initialzed = true;
+    initialized = true;
   }
 
   public String defaultCallingCode() {
@@ -120,7 +120,7 @@ public class PhoneFormat {
   }
 
   public String format(String orig) {
-    if (!initialzed) {
+    if (!initialized) {
       return orig;
     }
     try {
@@ -166,7 +166,7 @@ public class PhoneFormat {
   }
 
   public boolean isPhoneNumberValid(String phoneNumber) {
-    if (!initialzed) {
+    if (!initialized) {
       return true;
     }
     String str = strip(phoneNumber);

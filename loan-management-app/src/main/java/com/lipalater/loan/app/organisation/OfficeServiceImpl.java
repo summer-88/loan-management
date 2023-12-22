@@ -11,7 +11,7 @@ import com.lipalater.loan.dto.organization.office.OfficeSaveCmd;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.infrastracture.organisation.mapper.OfficeMapper;
+import com.lipalater.loan.infrastructure.organisation.mapper.OfficeMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

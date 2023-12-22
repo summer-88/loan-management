@@ -9,7 +9,7 @@ import com.lipalater.loan.dto.loan.paymenttype.PaymentTypeDTO;
 import com.lipalater.loan.dto.loan.paymenttype.PaymentTypeSaveCmd;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.infrastracture.organisation.mapper.PaymentTypeMapper;
+import com.lipalater.loan.infrastructure.organisation.mapper.PaymentTypeMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

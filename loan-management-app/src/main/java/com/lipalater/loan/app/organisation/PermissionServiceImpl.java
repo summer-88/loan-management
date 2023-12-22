@@ -4,7 +4,7 @@ import com.lipalater.loan.api.organization.PermissionService;
 import com.lipalater.loan.app.organisation.executor.query.PermissionQueryExecutor;
 import com.lipalater.loan.dto.organization.permission.PermissionDTO;
 import com.lipalater.loan.dto.shared.MultiResponse;
-import com.lipalater.loan.infrastracture.organisation.mapper.PermissionMapper;
+import com.lipalater.loan.infrastructure.organisation.mapper.PermissionMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

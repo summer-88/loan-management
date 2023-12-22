@@ -33,7 +33,7 @@ import org.springframework.web.bind.annotation.RestController;
     closingDate
         The date for which the accounting closure is defined
     officeId
-        The identifer of the branch for which accounting has been closed
+        The identifier of the branch for which accounting has been closed
     comments
     Description associated with an Accounting closure")
     """)

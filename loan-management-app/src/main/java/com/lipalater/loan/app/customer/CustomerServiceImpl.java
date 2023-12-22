@@ -13,7 +13,7 @@ import com.lipalater.loan.dto.customer.info.CustomerSaveCmd;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.infrastracture.customer.mapper.CustomerMapper;
+import com.lipalater.loan.infrastructure.customer.mapper.CustomerMapper;
 import java.util.Arrays;
 import java.util.Optional;
 import java.util.stream.Collectors;

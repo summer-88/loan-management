@@ -12,7 +12,7 @@ import com.lipalater.loan.dto.loan.fund.PostFundRequest;
 import com.lipalater.loan.dto.loan.fund.PutFundRequest;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.infrastracture.loan.mapper.FundMapper;
+import com.lipalater.loan.infrastructure.loan.mapper.FundMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

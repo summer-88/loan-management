@@ -97,7 +97,7 @@ public class CatchLogAspect {
       }
     } catch (Exception e) {
       //swallow it
-      log.error("logReqeust error: {}", e.getMessage(), e);
+      log.error("logRequest error: {}", e.getMessage(), e);
     }
   }
 

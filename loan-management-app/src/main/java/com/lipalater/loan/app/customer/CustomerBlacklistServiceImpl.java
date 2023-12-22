@@ -11,7 +11,7 @@ import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.infrastracture.customer.mapper.CustomerBlacklistMapper;
+import com.lipalater.loan.infrastructure.customer.mapper.CustomerBlacklistMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

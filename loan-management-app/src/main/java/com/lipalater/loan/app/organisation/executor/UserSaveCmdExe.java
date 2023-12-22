@@ -18,7 +18,7 @@ import com.lipalater.loan.dto.organization.user.UserChangePasswordCmd;
 import com.lipalater.loan.dto.organization.user.UserCheckOTPCmd;
 import com.lipalater.loan.dto.organization.user.UserSaveCmd;
 import com.lipalater.loan.dto.organization.user.UserSendOTPCmd;
-import com.lipalater.loan.infrastracture.organisation.mapper.UserMapper;
+import com.lipalater.loan.infrastructure.organisation.mapper.UserMapper;
 import java.util.Arrays;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
