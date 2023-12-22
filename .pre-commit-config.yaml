@@ -1,0 +1,13 @@
+repos:
+  - repo: https://github.com/gherynos/pre-commit-java
+    rev: v0.2.14  # Use the ref you want to point at
+    hooks:
+      - id: cpd
+        args: ["--minimum-tokens", "150"]
+        exclude: ^loan-management-client/src/main/java/com/lipalater/loan/dto/.*$
+      - id: checkstyle
+        args: [ "-c", "/google_checks.xml" ]
+  - repo: https://github.com/crate-ci/typos
+    rev: v1.16.25
+    hooks:
+      - id: typos
