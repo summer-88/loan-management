@@ -29,7 +29,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 @ApiVersion("1")
 @RequestMapping(value = "/funds")
-public class FundController {
+public class FundsController {
 
   private final FundService fundService;
 

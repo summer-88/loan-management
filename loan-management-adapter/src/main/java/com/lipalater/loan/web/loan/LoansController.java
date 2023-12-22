@@ -103,7 +103,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 @ApiVersion("1")
 @RequestMapping(value = "/loans")
-public class LoanController {
+public class LoansController {
 //  public SingleResponse calculateLoanSchedule(@RequestBody LoanSaveCmd loanSaveCmd) {
 //    return null;
 //  }

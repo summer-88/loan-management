@@ -8,6 +8,7 @@ import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.charge.ChargeProductDto;
 import com.lipalater.loan.dto.loan.charge.PostChargeProductRequest;
 import com.lipalater.loan.dto.loan.charge.PutChargeProductRequest;
+import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -22,6 +23,11 @@ public class ChargeProductServiceImpl implements ChargeProductService {
 
   @Override
   public SingleResponse<ChargeProductDto> retrieveCharge(Long chargeId) {
+    return null;
+  }
+
+  @Override
+  public MultiResponse<ChargeProductDto> retrieveAllCharges() {
     return null;
   }
 

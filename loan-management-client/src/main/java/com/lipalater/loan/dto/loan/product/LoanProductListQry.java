@@ -12,7 +12,7 @@ public class LoanProductListQry extends PageQuery {
 
   private String interestType;
 
-  private String amorizationMethod;
+  private String amortizationMethod;
 
   private String repaymentFrequencyType;
 

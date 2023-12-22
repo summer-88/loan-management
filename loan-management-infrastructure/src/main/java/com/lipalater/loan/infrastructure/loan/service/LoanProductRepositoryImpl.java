@@ -59,9 +59,9 @@ public class LoanProductRepositoryImpl implements LoanProductRepository {
             InterestType.valueOf(loanProductListQry.getInterestType())));
       }
 
-      if (StringUtils.hasText(loanProductListQry.getAmorizationMethod())) {
-        predicates.add(cb.equal(root.get("amorizationMethod"),
-            AmortizationType.valueOf(loanProductListQry.getAmorizationMethod())
+      if (StringUtils.hasText(loanProductListQry.getAmortizationMethod())) {
+        predicates.add(cb.equal(root.get("amortizationMethod"),
+            AmortizationType.valueOf(loanProductListQry.getAmortizationMethod())
         ));
       }
 

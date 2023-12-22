@@ -8,6 +8,7 @@ import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.charge.ChargeProductDto;
 import com.lipalater.loan.dto.loan.charge.PostChargeProductRequest;
 import com.lipalater.loan.dto.loan.charge.PutChargeProductRequest;
+import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -34,18 +35,32 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 @ApiVersion("1")
 @RequestMapping(value = "/charges")
-public class ChargeProductController {
+public class ChargeProductsController {
 
   private final ChargeProductService chargeProductService;
 
   @Operation(summary = "Retrieve a Charge", description = """
       Returns the details of a defined Charge.
+      
       Example Requests:
+      
       charges/1""")
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE)
   public SingleResponse<ChargeProductDto> retrieveCharge(@PathVariable("id") Long id) {
     return chargeProductService.retrieveCharge(id);
+  }
+
+  @Operation(summary = "Retrieve Charges", description = """
+      Returns the list of defined charges.
+      
+      Example Requests:
+      
+      charges""")
+  @ApiResponse(responseCode = "200", description = "OK")
+  @GetMapping(produces = APPLICATION_JSON_VALUE)
+  public MultiResponse<ChargeProductDto> retrieveAllCharges() {
+    return chargeProductService.retrieveAllCharges();
   }
 
   @Operation(summary = "Create/Define a Charge", description = "Define a new charge that can later be associated with loans and savings through their respective product definitions or directly on each account instance.")
