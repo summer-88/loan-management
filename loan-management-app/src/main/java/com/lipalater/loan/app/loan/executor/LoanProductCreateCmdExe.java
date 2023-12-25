@@ -64,6 +64,9 @@ public class LoanProductCreateCmdExe extends
         postLoanProductsRequest, aprCalculator, floatingRate, rates);
     loanProduct.updateLoanProductInRelatedClasses();
     loanProduct = loanProductRepository.save(loanProduct);
+
+
+
     return null;
   }
 

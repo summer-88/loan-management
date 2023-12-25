@@ -22,7 +22,7 @@ public class FloatingRateRepositoryImpl implements FloatingRateRepository {
   public FloatingRate save(FloatingRate floatingRate) {
     FloatingRateEntity floatingRateEntity = floatingRateJpaRepository.save(
         floatingRateMapper.toEntity(floatingRate));
-    floatingRateMapper.update(floatingRateEntity, floatingRate);
+    floatingRateMapper.updateDomain(floatingRateEntity, floatingRate);
     return floatingRate;
   }
 

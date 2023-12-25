@@ -9,7 +9,7 @@ import org.mapstruct.MappingTarget;
 @Mapper(config = MapstructMapperConfig.class)
 public interface FloatingRateMapper {
 
-  void update(FloatingRateEntity floatingRateEntity, @MappingTarget FloatingRate floatingRate);
+  void updateDomain(FloatingRateEntity floatingRateEntity, @MappingTarget FloatingRate floatingRate);
 
   FloatingRate toDomain(FloatingRateEntity floatingRateEntity);
 
