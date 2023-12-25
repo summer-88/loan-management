@@ -20,7 +20,8 @@ import lombok.ToString;
 @NoArgsConstructor
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
-public class ProductToGLAccountMapping extends BaseModel implements Entity<ProductToGLAccountMapping,Long> {
+public class ProductToGLAccountMapping extends BaseModel implements
+    Entity<ProductToGLAccountMapping, Long> {
 
   @Serial
   private static final long serialVersionUID = 5635062147561295447L;

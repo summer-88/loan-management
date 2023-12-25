@@ -6,10 +6,11 @@ import com.lipalater.loan.infrastructure.loan.entity.FloatingRateEntity;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingTarget;
 
-@Mapper(config = MapstructMapperConfig.class)
+@Mapper(config = MapstructMapperConfig.class, uses = {FloatingRatePeriodMapper.class})
 public interface FloatingRateMapper {
 
-  void updateDomain(FloatingRateEntity floatingRateEntity, @MappingTarget FloatingRate floatingRate);
+  void updateDomain(FloatingRateEntity floatingRateEntity,
+      @MappingTarget FloatingRate floatingRate);
 
   FloatingRate toDomain(FloatingRateEntity floatingRateEntity);
 

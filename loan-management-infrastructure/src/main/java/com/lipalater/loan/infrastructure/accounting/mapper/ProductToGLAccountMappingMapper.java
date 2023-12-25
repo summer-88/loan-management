@@ -16,7 +16,7 @@ public interface ProductToGLAccountMappingMapper {
   @Mapping(target = "glAccount", ignore = true)
   void updateDomain(ProductToGLAccountMappingEntity productToGLAccountMappingEntity,
       @MappingTarget ProductToGLAccountMapping productToGLAccountMapping);
-  
+
   @Mapping(target = "glAccount", ignore = true)
   ProductToGLAccountMappingEntity toEntity(ProductToGLAccountMapping productToGLAccountMapping);
 

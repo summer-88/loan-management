@@ -3,6 +3,7 @@ package com.lipalater.loan.domain.loan.model;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -10,6 +11,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
+@AllArgsConstructor
 public class LoanProductTrancheDetails implements Serializable {
 
   @Serial
@@ -20,12 +22,5 @@ public class LoanProductTrancheDetails implements Serializable {
   private Integer maxTrancheCount;
 
   private BigDecimal outstandingLoanBalance;
-
-  public LoanProductTrancheDetails(final boolean multiDisburseLoan, final Integer maxTrancheCount,
-      final BigDecimal outstandingLoanBalance) {
-    this.multiDisburseLoan = multiDisburseLoan;
-    this.maxTrancheCount = maxTrancheCount;
-    this.outstandingLoanBalance = outstandingLoanBalance;
-  }
 
 }

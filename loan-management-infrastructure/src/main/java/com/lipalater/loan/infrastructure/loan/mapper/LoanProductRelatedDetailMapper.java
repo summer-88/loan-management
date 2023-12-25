@@ -5,7 +5,7 @@ import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
 import com.lipalater.loan.infrastructure.loan.entity.LoanProductRelatedDetailEntity;
 import org.mapstruct.Mapper;
 
-@Mapper(config = MapstructMapperConfig.class)
+@Mapper(config = MapstructMapperConfig.class, uses = {MonetaryCurrencyMapper.class})
 public interface LoanProductRelatedDetailMapper {
 
   LoanProductRelatedDetail toDomain(LoanProductRelatedDetailEntity loanProductRelatedDetailEntity);

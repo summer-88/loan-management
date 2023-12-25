@@ -3,6 +3,7 @@ package com.lipalater.loan.domain.loan.model;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -14,6 +15,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
+@AllArgsConstructor
 public class LoanProductMinMaxConstraints implements Serializable {
 
   @Serial
@@ -30,19 +32,6 @@ public class LoanProductMinMaxConstraints implements Serializable {
   private Integer minNumberOfRepayments;
 
   private Integer maxNumberOfRepayments;
-
-  public LoanProductMinMaxConstraints(final BigDecimal defaultMinPrincipal,
-      final BigDecimal defaultMaxPrincipal,
-      final BigDecimal defaultMinNominalInterestRatePerPeriod,
-      final BigDecimal defaultMaxNominalInterestRatePerPeriod,
-      final Integer defaultMinNumberOfRepayments, final Integer defaultMaxNumberOfRepayments) {
-    this.minPrincipal = defaultMinPrincipal;
-    this.maxPrincipal = defaultMaxPrincipal;
-    this.minNominalInterestRatePerPeriod = defaultMinNominalInterestRatePerPeriod;
-    this.maxNominalInterestRatePerPeriod = defaultMaxNominalInterestRatePerPeriod;
-    this.minNumberOfRepayments = defaultMinNumberOfRepayments;
-    this.maxNumberOfRepayments = defaultMaxNumberOfRepayments;
-  }
 
   public static LoanProductMinMaxConstraints createFrom(final BigDecimal minPrincipal,
       final BigDecimal maxPrincipal,

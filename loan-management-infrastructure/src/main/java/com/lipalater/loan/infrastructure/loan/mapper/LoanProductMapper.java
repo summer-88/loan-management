@@ -9,7 +9,8 @@ import org.mapstruct.MappingTarget;
 
 @Mapper(config = MapstructMapperConfig.class, uses = {FundMapper.class, RateMapper.class,
     ChargeProductMapper.class, FloatingRateMapper.class, LoanProductRelatedDetailMapper.class,
-    LoanProductGuaranteeDetailsMapper.class, LoanProductBorrowerCycleVariationsMapper.class})
+    LoanProductMinMaxConstraintsMapper.class, LoanProductTrancheDetailsMapper.class,
+})
 public interface LoanProductMapper {
 
   void updateDomain(LoanProductEntity loanProductEntity,

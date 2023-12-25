@@ -5,7 +5,7 @@ import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
 import com.lipalater.loan.infrastructure.loan.entity.LoanProductGuaranteeDetailsEntity;
 import org.mapstruct.Mapper;
 
-@Mapper(config = MapstructMapperConfig.class)
+@Mapper(config = MapstructMapperConfig.class, uses = {LoanProductMapper.class})
 public interface LoanProductGuaranteeDetailsMapper {
 
   LoanProductGuaranteeDetails toDomain(

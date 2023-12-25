@@ -65,8 +65,6 @@ public class LoanProductCreateCmdExe extends
     loanProduct.updateLoanProductInRelatedClasses();
     loanProduct = loanProductRepository.save(loanProduct);
 
-
-
     return null;
   }
 
