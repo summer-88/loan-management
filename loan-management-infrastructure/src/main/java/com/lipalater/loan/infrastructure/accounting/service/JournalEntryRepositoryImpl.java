@@ -23,7 +23,7 @@ public class JournalEntryRepositoryImpl implements JournalEntryRepository {
   @Transactional
   public JournalEntry save(JournalEntry journalEntry) {
     JournalEntryEntity entity = journalEntryMapper.toEntity(journalEntry);
-    entity = journalEntryJpaRepository.saveAndFlush(entity);
+    entity = journalEntryJpaRepository.save(entity);
     return journalEntryMapper.toDomain(entity);
   }
 

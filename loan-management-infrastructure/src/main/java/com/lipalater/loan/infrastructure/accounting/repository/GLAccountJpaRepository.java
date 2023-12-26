@@ -9,4 +9,6 @@ public interface GLAccountJpaRepository extends
     JpaRepository<GLAccountEntity, Long>, JpaSpecificationExecutor<GLAccountEntity> {
 
   List<GLAccountEntity> findByGlCodeOrNameIgnoreCase(String glCode, String name);
+
+  List<GLAccountEntity> findByTagIdIn(List<Long> idList);
 }

@@ -6,10 +6,13 @@ import com.google.common.collect.Lists;
 import com.lipalater.loan.app.SynchronousCommandExecutor;
 import com.lipalater.loan.app.authentication.CustomUser;
 import com.lipalater.loan.app.authentication.SecurityUtils;
+import com.lipalater.loan.domain.accounting.model.AccountingRule;
+import com.lipalater.loan.domain.accounting.model.AccountingRuleTag;
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.accounting.model.GLClosure;
 import com.lipalater.loan.domain.accounting.model.JournalEntry;
 import com.lipalater.loan.domain.accounting.model.PaymentDetail;
+import com.lipalater.loan.domain.accounting.repository.AccountingRuleRepository;
 import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
 import com.lipalater.loan.domain.accounting.repository.GLClosureRepository;
 import com.lipalater.loan.domain.accounting.repository.JournalEntryRepository;
@@ -30,13 +33,15 @@ import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastructure.accounting.mapper.JournalEntryMapper;
-import com.lipalater.loan.infrastructure.accounting.mapper.PaymentDetailMapper;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 @Component
 @RequiredArgsConstructor
@@ -59,10 +64,10 @@ public class JournalEntrySaveCmdExe extends
 
   private final GLAccountRepository glAccountRepository;
 
-  private final PaymentDetailMapper paymentDetailMapper;
+  private final AccountingRuleRepository accountingRuleRepository;
 
   @Override
-  // @Transactional(rollbackFor = Exception.class)
+  @Transactional(rollbackFor = Exception.class)
   public SingleResponse<Result> handler(JournalEntrySaveCommand cmd) {
     Office office = officeRepository.find(cmd.getOfficeId()).orElse(null);
     Assert.isTrue(office != null, "office does not exist");
@@ -70,7 +75,8 @@ public class JournalEntrySaveCmdExe extends
     Assert.isTrue(CollUtil.isNotEmpty(cmd.getCredits()) && CollUtil.isNotEmpty(cmd.getDebits()),
         "Journal Entry must have at least one Debit and one Credit");
 
-    Currency currency = currencyRepository.findAll().stream().filter(c -> c.getCode().equals(cmd.getCurrencyCode()))
+    Currency currency = currencyRepository.findAll().stream()
+        .filter(c -> c.getCode().equals(cmd.getCurrencyCode()))
         .findAny().orElse(null);
     Assert.isTrue(currency != null, "currency does not exist");
 
@@ -98,25 +104,82 @@ public class JournalEntrySaveCmdExe extends
       PaymentType paymentType = paymentTypeRepository.find(cmd.getPaymentTypeId())
           .orElseThrow(() -> ExceptionFactory.notFound("PaymentType", cmd.getPaymentTypeId()));
 
-      paymentDetail = paymentDetailRepository.save(
-          PaymentDetail.builder().paymentType(paymentType).accountNumber(cmd.getAccountNumber())
-              .bankNumber(cmd.getBankNumber()).checkNumber(cmd.getCheckNumber())
-              .receiptNumber(cmd.getReceiptNumber())
-              .routingCode(cmd.getRoutingCode()).build());
+      paymentDetail = new PaymentDetail();
+      paymentDetail.setPaymentType(paymentType);
+      paymentDetail.setAccountNumber(cmd.getAccountNumber());
+      paymentDetail.setBankNumber(cmd.getBankNumber());
+      paymentDetail.setCheckNumber(cmd.getCheckNumber());
+      paymentDetail.setReceiptNumber(cmd.getReceiptNumber());
+      paymentDetail.setRoutingCode(cmd.getRoutingCode());
+
+      paymentDetail = paymentDetailRepository.save(paymentDetail);
     }
 
     cmd.setTransactionId(generateTransactionId(cmd.getOfficeId()));
 
-    if (cmd.getAccountingRuleId() == null) {
-      saveJournalEntry(cmd, office, paymentDetail);
-    } else {
+    if (cmd.getAccountingRuleId() != null) {
+      AccountingRule accountingRule = accountingRuleRepository.find(cmd.getAccountingRuleId())
+          .orElseThrow(() -> ExceptionFactory
+              .notFound("AccountingRule", cmd.getAccountingRuleId()));
 
+      if (accountingRule.getAccountToCredit() == null
+          || accountingRule.getAccountToDebit() == null) {
+        Map<JournalType, List<AccountingRuleTag>> ruleTagMap = accountingRule.getAccountingRuleTags()
+            .stream().collect(
+                Collectors.groupingBy(AccountingRuleTag::getJournalType));
+
+        if (accountingRule.getAccountToCredit() == null) {
+          List<Long> creditTagIds = ruleTagMap.get(JournalType.CREDIT).stream()
+              .map(AccountingRuleTag::getTagId).distinct()
+              .toList();
+          List<GLAccount> creditGLAccountList = glAccountRepository.findByTagIdIn(creditTagIds);
+          cmd.getCredits().forEach(c ->
+              Assert.isTrue(
+                  creditGLAccountList.stream().anyMatch(g -> g.getId().equals(c.getGlAccountId())),
+                  "Invalid Credits")
+          );
+        }
+
+        if (accountingRule.getAccountToDebit() == null) {
+          List<Long> debitTagIds = ruleTagMap.get(JournalType.DEBIT).stream()
+              .map(AccountingRuleTag::getTagId).distinct()
+              .toList();
+          List<GLAccount> debitGLAccountList = glAccountRepository.findByTagIdIn(debitTagIds);
+          cmd.getDebits().forEach(c ->
+              Assert.isTrue(
+                  debitGLAccountList.stream().anyMatch(g -> g.getId().equals(c.getGlAccountId())),
+                  "Invalid Debits")
+          );
+        }
+      }
+
+      if (accountingRule.getAccountToCredit() != null
+          || accountingRule.getAccountToDebit() != null) {
+        if (accountingRule.getAccountToCredit() != null) {
+          checkGLAccount(accountingRule.getAccountToCredit(), cmd.getCredits());
+        }
+
+        if (accountingRule.getAccountToDebit() != null) {
+          checkGLAccount(accountingRule.getAccountToDebit(), cmd.getDebits());
+        }
+      }
     }
+
+    saveJournalEntry(cmd, office, paymentDetail);
 
     return SingleResponse.of(
         Result.builder()
-            .resourceId(1l)
+            .resourceId(paymentDetail.getId())
             .build());
+  }
+
+  private void checkGLAccount(GLAccount glAccount,
+      List<SingleDebitOrCreditEntrySaveCommand> singleDebitOrCreditEntrySaveCommandList) {
+    Assert.isTrue(singleDebitOrCreditEntrySaveCommandList.size() == 1,
+        "Debit or credit accounts size should be one");
+    Assert.isTrue(
+        glAccount.getId().equals(singleDebitOrCreditEntrySaveCommandList.get(0).getGlAccountId()),
+        "Invalid debit or credit accounts are passed");
   }
 
   private void saveJournalEntry(JournalEntrySaveCommand cmd, Office office,
@@ -136,7 +199,7 @@ public class JournalEntrySaveCmdExe extends
           .orElseThrow(() -> ExceptionFactory.notFound("GL Account", c.getGlAccountId()));
       Assert.isFalse(glAccount.getDisabled(), "Target account has been disabled");
       Assert.isTrue(glAccount.getManualEntriesAllowed(),
-          "Target account does not allow maual adjustments");
+          "Target account does not allow manual adjustments");
 
       JournalEntry journalEntry = journalEntryMapper.cmdToDomain(cmd);
       journalEntry.setOffice(office);

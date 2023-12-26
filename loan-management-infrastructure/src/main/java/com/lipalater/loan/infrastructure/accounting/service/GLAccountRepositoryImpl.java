@@ -74,6 +74,11 @@ public class GLAccountRepositoryImpl implements GLAccountRepository {
     return pageUtils.getPageResponse(page, glAccountMapper.toDomainList(page.getContent()));
   }
 
+  @Override
+  public List<GLAccount> findByTagIdIn(List<Long> tagIdList) {
+    return glAccountMapper.toDomainList(glAccountJpaRepository.findByTagIdIn(tagIdList));
+  }
+
   private Specification<GLAccountEntity> getConditionSpecification(
       GLAccountListQry glAccountListQry) {
     return (root, query, cb) -> {

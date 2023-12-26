@@ -2,7 +2,6 @@ package com.lipalater.loan.infrastructure.customer.service;
 
 import com.lipalater.loan.domain.customer.model.Customer;
 import com.lipalater.loan.domain.customer.repository.CustomerRepository;
-import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.dto.customer.info.CustomerListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastructure.customer.entity.CustomerEntity;

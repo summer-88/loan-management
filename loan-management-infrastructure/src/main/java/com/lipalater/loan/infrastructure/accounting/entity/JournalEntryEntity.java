@@ -3,7 +3,6 @@ package com.lipalater.loan.infrastructure.accounting.entity;
 import com.lipalater.loan.dto.accounting.enums.JournalType;
 import com.lipalater.loan.infrastructure.common.entity.AuditableEntity;
 import com.lipalater.loan.infrastructure.organisation.entity.OfficeEntity;
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -39,7 +38,7 @@ public class JournalEntryEntity extends AuditableEntity {
   @NotNull
   private OfficeEntity office;
 
-  @ManyToOne(cascade = CascadeType.PERSIST)
+  @ManyToOne
   @JoinColumn(name = "payment_details_id", nullable = true)
   @ToString.Exclude
   private PaymentDetailEntity paymentDetail;

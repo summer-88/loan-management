@@ -13,4 +13,6 @@ public interface GLAccountRepository extends BaseRepository<GLAccount, Long> {
   List<GLAccount> findAll(GLAccountListQry glAccountListQry);
 
   PageResponse<GLAccount> getPage(GLAccountListQry glAccountListQry);
+
+  List<GLAccount> findByTagIdIn(List<Long> tagIdList);
 }
