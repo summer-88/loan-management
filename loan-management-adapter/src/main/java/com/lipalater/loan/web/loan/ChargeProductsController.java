@@ -18,6 +18,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -46,7 +47,7 @@ public class ChargeProductsController {
             
       charges/1""")
   @ApiResponse(responseCode = "200", description = "OK")
-  @GetMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE)
+  @GetMapping(value = "/{id}", consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
   public SingleResponse<ChargeProductDto> retrieveCharge(@PathVariable("id") Long id) {
     return chargeProductService.retrieveCharge(id);
   }
@@ -58,7 +59,7 @@ public class ChargeProductsController {
             
       charges""")
   @ApiResponse(responseCode = "200", description = "OK")
-  @GetMapping(produces = APPLICATION_JSON_VALUE)
+  @GetMapping(consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
   public MultiResponse<ChargeProductDto> retrieveAllCharges() {
     return chargeProductService.retrieveAllCharges();
   }
@@ -82,7 +83,7 @@ public class ChargeProductsController {
 
   @Operation(summary = "Delete a Charge", description = "Deletes a Charge.")
   @ApiResponse(responseCode = "200", description = "OK")
-  @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE)
+  @DeleteMapping(value = "/{id}", consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
   public SingleResponse<Result> deleteCharge(@PathVariable("id") Long id) {
     return chargeProductService.deleteCharge(id);
   }
