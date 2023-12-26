@@ -70,5 +70,5 @@ public class AccountingRuleEntity extends AuditableEntity {
   private Boolean allowMultipleDebits;
 
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "accountingRule", orphanRemoval = true, fetch = FetchType.EAGER)
-  private List<com.lipalater.loan.infrastructure.accounting.entity.AccountingRuleTagEntity> accountingRuleTags = new ArrayList<>();
+  private List<AccountingRuleTagEntity> accountingRuleTags = new ArrayList<>();
 }

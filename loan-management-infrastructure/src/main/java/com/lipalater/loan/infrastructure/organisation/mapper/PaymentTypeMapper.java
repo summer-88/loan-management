@@ -10,6 +10,7 @@ import com.lipalater.loan.infrastructure.organisation.entity.PaymentTypeEntity;
 import java.util.List;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
+import org.mapstruct.Named;
 
 @Mapper(config = MapstructMapperConfig.class, uses = {UserIdNameHandler.class})
 public abstract class PaymentTypeMapper extends
@@ -29,6 +30,7 @@ public abstract class PaymentTypeMapper extends
   public abstract List<PaymentType> toDomainList(List<PaymentTypeEntity> entities);
 
   @Override
+  @Named("toEntity")
   public abstract PaymentTypeEntity toEntity(PaymentType domain);
 
   @Override

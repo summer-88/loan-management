@@ -29,6 +29,9 @@ public abstract class BaseMapper<T extends Entity, D extends DTO, E extends Base
   @Named("toEntity")
   public abstract E toEntity(T domain);
 
+  @IterableMapping(qualifiedByName = "toEntity")
+  public abstract List<E> toEntityList(List<T> domains);
+
   @Named("toDTO")
   public abstract D toDTO(T domain);
 

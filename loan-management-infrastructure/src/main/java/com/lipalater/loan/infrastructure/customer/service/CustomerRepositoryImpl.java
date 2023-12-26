@@ -48,7 +48,7 @@ public class CustomerRepositoryImpl implements CustomerRepository {
   @Override
   @Transactional
   public Long delete(Long id) {
-    throw new BizException("not support");
+    throw new UnsupportedOperationException();
   }
 
   @Override
