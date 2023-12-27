@@ -38,7 +38,10 @@ public class PostChargeProductRequest implements Serializable {
   private BigDecimal amount;
 
   @NotNull
-  @Schema(example = "DISBURSEMENT")
+  @Schema(example = "DISBURSEMENT", allowableValues = {"DISBURSEMENT", "SPECIFIED_DUE_DATE",
+      "INSTALMENT_FEE", "OVERDUE_INSTALLMENT", "DISBURSEMENT_PAID_WITH_REPAYMENT",
+      "LOAN_RESCHEDULING_FEE", "OVERDUE_ON_MATURITY", "LAST_INSTALLMENT_FEE",
+      "DISBURSEMENT_ADDED_TO_PRINCIPAL"})
   private ChargeTimeType chargeTimeType;
 
   @NotNull
