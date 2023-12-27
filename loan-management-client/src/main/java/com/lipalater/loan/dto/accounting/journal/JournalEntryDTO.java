@@ -2,6 +2,7 @@ package com.lipalater.loan.dto.accounting.journal;
 
 import com.lipalater.loan.dto.accounting.enums.AccountType;
 import com.lipalater.loan.dto.accounting.enums.JournalType;
+import com.lipalater.loan.dto.accounting.enums.PortfolioProductType;
 import com.lipalater.loan.dto.shared.DTO;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -30,33 +31,13 @@ public class JournalEntryDTO extends DTO {
 
   private BigDecimal amount;
 
-  private String currency;
-
   private String transactionId;
 
   private Boolean manualEntry;
 
-  private String entityType;
-
-  private Long entityId;
-
-  private String comments;
-
   private Boolean reversed;
 
-  private String referenceNumber;
+  private PortfolioProductType entityType;
 
-  private Long paymentTypeId;
-
-  private String currencyCode;
-
-  private String accountNumber;
-
-  private String checkNumber;
-
-  private String routingCode;
-
-  private String receiptNumber;
-
-  private String bankNumber;
+  private Long entityId;
 }

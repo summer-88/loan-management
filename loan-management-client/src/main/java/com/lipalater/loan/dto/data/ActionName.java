@@ -5,5 +5,5 @@ public enum ActionName {
   UPDATE,
   DELETE,
   RESET_PASSWORD,
-
+  REVERSE
 }

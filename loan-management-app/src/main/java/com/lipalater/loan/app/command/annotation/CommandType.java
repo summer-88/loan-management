@@ -22,13 +22,13 @@ import java.lang.annotation.Target;
 @Documented
 public @interface CommandType {
 
-    /**
-     * Returns the name of the entity for this {@link CommandType}.
-     */
-    EntityName entity();
+  /**
+   * Returns the name of the entity for this {@link CommandType}.
+   */
+  EntityName entity();
 
-    /**
-     * Return the name of the action for this {@link CommandType}.
-     */
-    ActionName action();
+  /**
+   * Return the name of the action for this {@link CommandType}.
+   */
+  ActionName action();
 }

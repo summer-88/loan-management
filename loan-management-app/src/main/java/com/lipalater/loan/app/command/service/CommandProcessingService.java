@@ -4,12 +4,12 @@ import com.lipalater.loan.dto.shared.Command;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import java.io.Serializable;
 
-public interface CommandProcessingService<C extends Command,R extends Serializable> {
+public interface CommandProcessingService<C extends Command, R extends Serializable> {
 
-    SingleResponse<R> processAndLogCommand(C c);
+  SingleResponse<R> processAndLogCommand(C c);
 
-    SingleResponse<R> logCommand(C c);
+  SingleResponse<R> logCommand(C c);
 
-    boolean validateCommand(C c);
+  boolean validateCommand(C c);
 
 }

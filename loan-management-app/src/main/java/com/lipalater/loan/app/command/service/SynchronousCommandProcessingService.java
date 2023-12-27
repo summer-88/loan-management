@@ -9,14 +9,16 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-public class SynchronousCommandProcessingService<C extends Command,R extends Serializable> implements CommandProcessingService<C,R>{
+public class SynchronousCommandProcessingService<C extends Command, R extends Serializable> implements
+    CommandProcessingService<C, R> {
 
-  private final CommandHandlerProvider<C,R> commandHandlerProvider;
+  private final CommandHandlerProvider<C, R> commandHandlerProvider;
 
   @Override
   public SingleResponse<R> processAndLogCommand(C c) {
 
-    return commandHandlerProvider.getHandler(c.getEntityName(),c.getActionName()).processCommand(c);
+    return commandHandlerProvider.getHandler(c.getEntityName(), c.getActionName())
+        .processCommand(c);
   }
 
   @Override

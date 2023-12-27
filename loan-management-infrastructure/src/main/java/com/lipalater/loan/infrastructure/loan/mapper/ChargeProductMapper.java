@@ -18,5 +18,6 @@ public interface ChargeProductMapper {
 
   List<ChargeProductEntity> toEntityList(List<ChargeProduct> chargeProducts);
 
-  void updateDomain(ChargeProductEntity chargeProductEntity, @MappingTarget ChargeProduct chargeProduct);
+  void updateDomain(ChargeProductEntity chargeProductEntity,
+      @MappingTarget ChargeProduct chargeProduct);
 }

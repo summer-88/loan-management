@@ -1,13 +1,22 @@
 package com.lipalater.loan.infrastructure.accounting.service;
 
+import cn.hutool.core.date.LocalDateTimeUtil;
+import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.domain.accounting.model.JournalEntry;
 import com.lipalater.loan.domain.accounting.repository.JournalEntryRepository;
+import com.lipalater.loan.dto.accounting.journal.JournalEntryListQry;
+import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastructure.accounting.entity.JournalEntryEntity;
 import com.lipalater.loan.infrastructure.accounting.mapper.JournalEntryMapper;
 import com.lipalater.loan.infrastructure.accounting.repository.JournalEntryJpaRepository;
+import com.lipalater.loan.infrastructure.util.PageUtils;
+import jakarta.persistence.criteria.Predicate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,6 +27,8 @@ public class JournalEntryRepositoryImpl implements JournalEntryRepository {
   private final JournalEntryMapper journalEntryMapper;
 
   private final JournalEntryJpaRepository journalEntryJpaRepository;
+
+  private final PageUtils pageUtils;
 
   @Override
   @Transactional
@@ -43,5 +54,53 @@ public class JournalEntryRepositoryImpl implements JournalEntryRepository {
   public List<JournalEntry> saveAll(List<JournalEntry> journalEntries) {
     return journalEntryMapper.toDomainList(
         journalEntryJpaRepository.saveAll(journalEntryMapper.toEntityList(journalEntries)));
+  }
+
+  @Override
+  @Transactional
+  public PageResponse<JournalEntry> getPage(JournalEntryListQry journalEntryListQry) {
+    Page<JournalEntryEntity> page = journalEntryJpaRepository.findAll(
+        getConditionSpecification(journalEntryListQry),
+        pageUtils.getPageRequest(journalEntryListQry));
+    return pageUtils.getPageResponse(page, journalEntryMapper.toDomainList(page.getContent()));
+  }
+
+  @Override
+  public List<JournalEntry> findByTransactionIdAndReversedAndManualEntry(String transactionId,
+      Boolean reversed, Boolean manualEntry) {
+    return journalEntryMapper.toDomainList(journalEntryJpaRepository
+        .findByTransactionIdAndReversedAndManualEntry(transactionId, reversed, manualEntry));
+  }
+
+  private Specification<JournalEntryEntity> getConditionSpecification(
+      JournalEntryListQry journalEntryListQry) {
+    return (root, query, cb) -> {
+      List<Predicate> predicates = new ArrayList<>();
+
+      if (journalEntryListQry.getOfficeId() != null) {
+        predicates.add(cb.equal(root.get("office").get("id"), journalEntryListQry.getOfficeId()));
+      }
+
+      if (journalEntryListQry.getGlAccountId() != null) {
+        predicates.add(
+            cb.equal(root.get("glAccount").get("id"), journalEntryListQry.getGlAccountId()));
+      }
+
+      if (CharSequenceUtil.isNotBlank(journalEntryListQry.getTransactionId())) {
+        predicates.add(cb.equal(root.get("transactionId"), journalEntryListQry.getTransactionId()));
+      }
+
+      if (CharSequenceUtil.isNotBlank(journalEntryListQry.getFromDate())) {
+        predicates.add(cb.greaterThanOrEqualTo(root.get("transactionDate"),
+            LocalDateTimeUtil.parseDate(journalEntryListQry.getFromDate())));
+      }
+
+      if (CharSequenceUtil.isNotBlank(journalEntryListQry.getEndDate())) {
+        predicates.add(cb.lessThanOrEqualTo(root.get("transactionDate"),
+            LocalDateTimeUtil.parseDate(journalEntryListQry.getEndDate())));
+      }
+
+      return cb.and(predicates.toArray(new Predicate[0]));
+    };
   }
 }

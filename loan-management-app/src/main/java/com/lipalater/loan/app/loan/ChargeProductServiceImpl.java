@@ -18,7 +18,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class ChargeProductServiceImpl implements ChargeProductService {
 
-  private final SynchronousCommandProcessingService<ChargeProductCreateCommand,Result> synchronousCommandProcessingService;
+  private final SynchronousCommandProcessingService<ChargeProductCreateCommand, Result> synchronousCommandProcessingService;
 
   private final LoanChargeProductMapper loanChargeProductMapper;
 

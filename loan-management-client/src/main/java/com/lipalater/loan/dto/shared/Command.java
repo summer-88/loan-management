@@ -18,13 +18,13 @@ public abstract class Command implements Serializable {
 
   @JsonIgnore
   @Schema(hidden = true)
-  public ActionName getActionName(){
+  public ActionName getActionName() {
     return ActionName.CREATE;
   }
 
   @JsonIgnore
   @Schema(hidden = true)
-  public EntityName getEntityName(){
+  public EntityName getEntityName() {
     return EntityName.FUND;
   }
 

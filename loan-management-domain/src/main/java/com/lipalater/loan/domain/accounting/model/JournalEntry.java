@@ -4,6 +4,7 @@ import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.dto.accounting.enums.JournalType;
+import com.lipalater.loan.dto.accounting.enums.PortfolioProductType;
 import java.io.Serial;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -39,13 +40,15 @@ public class JournalEntry extends AuditableModel implements Entity<JournalEntry,
 
   private Boolean manualEntry = false;
 
-  private String entityType;
+  private PortfolioProductType entityType;
 
   private Long entityId;
 
   private String comments;
 
   private Boolean reversed = false;
+
+  private JournalEntry reversalJournalEntry;
 
   private String referenceNumber;
 

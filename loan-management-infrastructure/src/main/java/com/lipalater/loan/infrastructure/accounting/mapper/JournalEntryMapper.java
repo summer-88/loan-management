@@ -7,11 +7,21 @@ import com.lipalater.loan.dto.accounting.journal.JournalEntrySaveCommand;
 import com.lipalater.loan.infrastructure.accounting.entity.JournalEntryEntity;
 import com.lipalater.loan.infrastructure.common.mapper.BaseMapper;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import org.mapstruct.MappingConstants;
+import org.mapstruct.Named;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
 public abstract class JournalEntryMapper extends
     BaseMapper<JournalEntry, JournalEntryDTO, JournalEntryEntity, JournalEntrySaveCommand> {
 
-
+  @Override
+  @Named("toDTO")
+  @Mapping(target = "officeName", source = "office.name")
+  @Mapping(target = "officeId", source = "office.id")
+  @Mapping(target = "glAccountName", source = "glAccount.name")
+  @Mapping(target = "glAccountId", source = "glAccount.id")
+  @Mapping(target = "glAccountCode", source = "glAccount.glCode")
+  @Mapping(target = "glAccountType", source = "glAccount.type")
+  public abstract JournalEntryDTO toDTO(JournalEntry domain);
 }

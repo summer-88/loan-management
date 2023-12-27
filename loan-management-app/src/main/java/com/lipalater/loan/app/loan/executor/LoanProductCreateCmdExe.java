@@ -6,9 +6,9 @@ import com.lipalater.loan.app.SynchronousCommandExecutor;
 import com.lipalater.loan.app.loan.command.LoanProductCreateCommand;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.comp.AprCalculator;
+import com.lipalater.loan.domain.loan.model.ChargeProduct;
 import com.lipalater.loan.domain.loan.model.FloatingRate;
 import com.lipalater.loan.domain.loan.model.Fund;
-import com.lipalater.loan.domain.loan.model.ChargeProduct;
 import com.lipalater.loan.domain.loan.model.LoanProduct;
 import com.lipalater.loan.domain.loan.model.Rate;
 import com.lipalater.loan.domain.loan.repository.FloatingRateRepository;
@@ -53,7 +53,8 @@ public class LoanProductCreateCmdExe extends
     List<ChargeProduct> chargeProducts = assembleListOfProductCharges(
         postLoanProductsRequest.getCharges());
     List<Rate> rates = assembleListOfProductRates(postLoanProductsRequest.getRates());
-    FloatingRate floatingRate = findFloatingRateByIdIfProvided(postLoanProductsRequest.getFloatingRatesId());
+    FloatingRate floatingRate = findFloatingRateByIdIfProvided(
+        postLoanProductsRequest.getFloatingRatesId());
     LoanProduct loanProduct = LoanProduct.assembleFromJson(fund, chargeProducts,
         postLoanProductsRequest, aprCalculator, floatingRate, rates);
     loanProduct.updateLoanProductInRelatedClasses();

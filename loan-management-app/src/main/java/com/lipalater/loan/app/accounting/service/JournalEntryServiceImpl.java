@@ -1,10 +1,18 @@
 package com.lipalater.loan.app.accounting.service;
 
 import com.lipalater.loan.api.accounting.JournalEntryService;
+import com.lipalater.loan.app.accounting.executor.JournalEntryReversalCmdExe;
 import com.lipalater.loan.app.accounting.executor.JournalEntrySaveCmdExe;
+import com.lipalater.loan.app.accounting.executor.query.JournalEntryQueryExecutor;
+import com.lipalater.loan.domain.accounting.model.JournalEntry;
+import com.lipalater.loan.dto.accounting.journal.JournalEntryDTO;
+import com.lipalater.loan.dto.accounting.journal.JournalEntryListQry;
+import com.lipalater.loan.dto.accounting.journal.JournalEntryReversalCommand;
 import com.lipalater.loan.dto.accounting.journal.JournalEntrySaveCommand;
-import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.accounting.pojo.JournalResult;
+import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.infrastructure.accounting.mapper.JournalEntryMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -14,9 +22,35 @@ public class JournalEntryServiceImpl implements JournalEntryService {
 
   private final JournalEntrySaveCmdExe journalEntrySaveCmdExe;
 
+  private final JournalEntryQueryExecutor journalEntryQueryExecutor;
+
+  private final JournalEntryMapper glAccountMapper;
+
+  private final JournalEntryReversalCmdExe journalEntryReversalCmdExe;
+
   @Override
-  public SingleResponse<Result> saveGLJournalEntry(
+  public SingleResponse<JournalResult> saveGLJournalEntry(
       JournalEntrySaveCommand journalEntrySaveCommand) {
     return journalEntrySaveCmdExe.handler(journalEntrySaveCommand);
+  }
+
+  @Override
+  public SingleResponse<JournalEntryDTO> retrieveJournalEntry(Long id) {
+    return SingleResponse.of(glAccountMapper.toDTO(journalEntryQueryExecutor.find(id)));
+  }
+
+  @Override
+  public PageResponse<JournalEntryDTO> retrieveAllJournalEntry(
+      JournalEntryListQry journalEntryListQry) {
+    PageResponse<JournalEntry> pageResponse = journalEntryQueryExecutor.page(journalEntryListQry);
+
+    return PageResponse.of(glAccountMapper.toDTOList(pageResponse.getData()),
+        pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
+  }
+
+  @Override
+  public SingleResponse<JournalResult> saveReversalJournalEntry(
+      JournalEntryReversalCommand journalEntryReversalCommand) {
+    return journalEntryReversalCmdExe.handler(journalEntryReversalCommand);
   }
 }

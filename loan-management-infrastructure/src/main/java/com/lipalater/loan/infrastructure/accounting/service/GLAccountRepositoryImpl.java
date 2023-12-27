@@ -93,7 +93,7 @@ public class GLAccountRepositoryImpl implements GLAccountRepository {
       }
 
       if (glAccountListQry.getManualEntriesAllowed() != null) {
-        predicates.add(cb.equal(root.get("manual_entries_allowed"),
+        predicates.add(cb.equal(root.get("manualEntriesAllowed"),
             glAccountListQry.getManualEntriesAllowed()));
       }
 

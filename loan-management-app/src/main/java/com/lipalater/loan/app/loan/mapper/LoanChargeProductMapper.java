@@ -13,6 +13,7 @@ public interface LoanChargeProductMapper {
 
   ChargeProductCreateCommand postRequestToCommand(
       PostChargeProductRequest postChargeProductRequest);
+
   @Mapping(target = "currency", ignore = true)
   ChargeProductDto domainToDto(ChargeProduct chargeProduct);
 }

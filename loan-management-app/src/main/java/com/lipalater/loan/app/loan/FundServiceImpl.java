@@ -22,7 +22,7 @@ public class FundServiceImpl implements FundService {
 
   private final FundQueryExecutor fundQueryExecutor;
 
-  private final SynchronousCommandProcessingService<FundCreateCommand,Result> synchronousCommandProcessingService;
+  private final SynchronousCommandProcessingService<FundCreateCommand, Result> synchronousCommandProcessingService;
 
   private final FundUpdateCmdExe fundUpdateCmdExe;
 
@@ -40,7 +40,8 @@ public class FundServiceImpl implements FundService {
 
   @Override
   public SingleResponse<Result> createFund(PostFundRequest postFundRequest) {
-    return synchronousCommandProcessingService.processAndLogCommand(new FundCreateCommand(postFundRequest));
+    return synchronousCommandProcessingService.processAndLogCommand(
+        new FundCreateCommand(postFundRequest));
   }
 
   @Override

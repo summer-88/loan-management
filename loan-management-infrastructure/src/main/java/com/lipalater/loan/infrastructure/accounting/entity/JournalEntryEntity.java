@@ -1,12 +1,14 @@
 package com.lipalater.loan.infrastructure.accounting.entity;
 
 import com.lipalater.loan.dto.accounting.enums.JournalType;
+import com.lipalater.loan.dto.accounting.enums.PortfolioProductType;
 import com.lipalater.loan.infrastructure.common.entity.AuditableEntity;
 import com.lipalater.loan.infrastructure.organisation.entity.OfficeEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
@@ -56,8 +58,9 @@ public class JournalEntryEntity extends AuditableEntity {
   @Column(name = "currency_code")
   private String currencyCode;
 
-  @Column(name = "reversal_id")
-  private Long reversalId;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "reversal_id")
+  private JournalEntryEntity reversalJournalEntry;
 
   @Column(name = "transaction_id", nullable = false, length = 64)
   private String transactionId;
@@ -92,10 +95,11 @@ public class JournalEntryEntity extends AuditableEntity {
   private BigDecimal amount;
 
   @Column(name = "description", length = 512)
-  private String description;
+  private String comments;
 
   @Column(name = "entity_type", length = 32)
-  private String entityType;
+  @Enumerated(EnumType.STRING)
+  private PortfolioProductType entityType;
 
   @Column(name = "entity_id")
   private Long entityId;
