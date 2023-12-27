@@ -1,26 +1,22 @@
 package com.lipalater.loan.infrastructure.loan.mapper;
 
-import com.lipalater.loan.domain.loan.model.LoanChargeProduct;
+import com.lipalater.loan.domain.loan.model.ChargeProduct;
 import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
-import com.lipalater.loan.infrastructure.loan.entity.LoanChargeProductEntity;
+import com.lipalater.loan.infrastructure.loan.entity.ChargeProductEntity;
 import java.util.List;
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 
 @Mapper(config = MapstructMapperConfig.class)
 public interface ChargeProductMapper {
 
-  @Mapping(target = "currency", ignore = true)
-  LoanChargeProduct toDomain(LoanChargeProductEntity chargeEntity);
+  ChargeProduct toDomain(ChargeProductEntity chargeProductEntity);
 
-  List<LoanChargeProduct> toDomainList(List<LoanChargeProductEntity> entities);
+  List<ChargeProduct> toDomainList(List<ChargeProductEntity> chargeProductEntities);
 
-  @Mapping(target = "currencyCode", ignore = true)
-  LoanChargeProductEntity toEntity(LoanChargeProduct charge);
+  ChargeProductEntity toEntity(ChargeProduct chargeProduct);
 
-  List<LoanChargeProductEntity> toEntityList(List<LoanChargeProduct> charges);
+  List<ChargeProductEntity> toEntityList(List<ChargeProduct> chargeProducts);
 
-  @Mapping(target = "currency", ignore = true)
-  void updateDomain(LoanChargeProductEntity chargeEntity, @MappingTarget LoanChargeProduct charge);
+  void updateDomain(ChargeProductEntity chargeProductEntity, @MappingTarget ChargeProduct chargeProduct);
 }

@@ -2,7 +2,6 @@ package com.lipalater.loan.domain.loan.model;
 
 import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.exception.BizException;
-import com.lipalater.loan.domain.organisation.model.Currency;
 import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.dto.loan.product.enums.ChargeAppliesTo;
 import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
@@ -22,7 +21,7 @@ import lombok.ToString;
 @Getter
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
-public class LoanChargeProduct extends AuditableModel implements Entity<LoanChargeProduct, Long> {
+public class ChargeProduct extends AuditableModel implements Entity<ChargeProduct, Long> {
 
   @Serial
   private static final long serialVersionUID = 2968417989949994230L;
@@ -36,7 +35,7 @@ public class LoanChargeProduct extends AuditableModel implements Entity<LoanChar
 
   @Size(max = 16)
   @NotBlank
-  private Currency currency;
+  private String currencyCode;
 
   @Size(max = 64)
   private ChargeAppliesTo chargeAppliesTo;
@@ -63,16 +62,16 @@ public class LoanChargeProduct extends AuditableModel implements Entity<LoanChar
 
   private BigDecimal maxCap;
 
-  public LoanChargeProduct() {
+  public ChargeProduct() {
   }
 
-  private LoanChargeProduct(String name, BigDecimal amount, Currency currency,
+  private ChargeProduct(String name, BigDecimal amount, String currencyCode,
       ChargeAppliesTo chargeAppliesTo, ChargeTimeType chargeTimeType,
       ChargeCalculationType chargeCalculationType, ChargePaymentMode chargePaymentMode,
       boolean active, boolean penalty, boolean allowedOverride) {
     this.name = name;
     this.amount = amount;
-    this.currency = currency;
+    this.currencyCode = currencyCode;
     this.chargeAppliesTo = chargeAppliesTo;
     this.chargeTimeType = chargeTimeType;
     this.chargeCalculationType = chargeCalculationType;
@@ -94,12 +93,12 @@ public class LoanChargeProduct extends AuditableModel implements Entity<LoanChar
 
   }
 
-  public static LoanChargeProduct loanChargeProduct(
-      String name, BigDecimal amount, Currency currency,
+  public static ChargeProduct loanChargeProduct(
+      String name, BigDecimal amount, String currencyCode,
       ChargeAppliesTo chargeAppliesTo, ChargeTimeType chargeTimeType,
       ChargeCalculationType chargeCalculationType, ChargePaymentMode chargePaymentMode,
       boolean active, boolean penalty, boolean allowedOverride) {
-    return new LoanChargeProduct(name, amount, currency, chargeAppliesTo, chargeTimeType,
+    return new ChargeProduct(name, amount, currencyCode, chargeAppliesTo, chargeTimeType,
         chargeCalculationType, chargePaymentMode, active, penalty, allowedOverride);
   }
 

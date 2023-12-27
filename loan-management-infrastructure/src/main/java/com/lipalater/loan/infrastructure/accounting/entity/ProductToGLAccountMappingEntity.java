@@ -2,7 +2,7 @@ package com.lipalater.loan.infrastructure.accounting.entity;
 
 import com.lipalater.loan.dto.accounting.enums.PortfolioProductType;
 import com.lipalater.loan.infrastructure.common.entity.BaseEntity;
-import com.lipalater.loan.infrastructure.loan.entity.LoanChargeProductEntity;
+import com.lipalater.loan.infrastructure.loan.entity.ChargeProductEntity;
 import com.lipalater.loan.infrastructure.organisation.entity.PaymentTypeEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -46,7 +46,7 @@ public class ProductToGLAccountMappingEntity extends BaseEntity {
 
   @ManyToOne
   @JoinColumn(name = "charge_id", nullable = true)
-  private LoanChargeProductEntity charge;
+  private ChargeProductEntity charge;
 
   @Enumerated(EnumType.STRING)
   @Column(name = "product_type", nullable = true)

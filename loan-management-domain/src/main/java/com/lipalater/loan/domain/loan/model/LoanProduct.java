@@ -56,7 +56,7 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
 
   private String description;
 
-  private List<LoanChargeProduct> charges;
+  private List<ChargeProduct> charges;
 
   private List<Rate> rates;
 
@@ -146,7 +146,7 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
       final Integer graceOnPrincipalPayment, final Integer recurringMoratoriumOnPrincipalPeriods,
       final Integer graceOnInterestPayment, final Integer graceOnInterestCharged,
       final AmortizationType amortizationType,
-      final BigDecimal inArrearsTolerance, final List<LoanChargeProduct> charges,
+      final BigDecimal inArrearsTolerance, final List<ChargeProduct> charges,
       final AccountingRuleType accountingRuleType,
       final boolean includeInBorrowerCycle, final LocalDate startDate, final LocalDate closeDate,
       final String externalId,
@@ -272,7 +272,7 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
   }
 
   public static LoanProduct assembleFromJson(final Fund fund,
-      final List<LoanChargeProduct> productCharges,
+      final List<ChargeProduct> productCharges,
       final PostLoanProductsRequest postLoanProductsRequest,
       final AprCalculator aprCalculator, FloatingRate floatingRate,
       final List<Rate> productRates) {
@@ -569,15 +569,15 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
     return this.loanProductRelatedDetail.hasCurrencyCodeOf(currencyCode);
   }
 
-  public boolean update(final List<LoanChargeProduct> newProductCharges) {
+  public boolean update(final List<ChargeProduct> newProductCharges) {
     if (newProductCharges == null) {
       return false;
     }
 
     boolean updated = false;
     if (this.charges != null) {
-      final Set<LoanChargeProduct> currentSetOfCharges = new HashSet<>(this.charges);
-      final Set<LoanChargeProduct> newSetOfCharges = new HashSet<>(newProductCharges);
+      final Set<ChargeProduct> currentSetOfCharges = new HashSet<>(this.charges);
+      final Set<ChargeProduct> newSetOfCharges = new HashSet<>(newProductCharges);
 
       if (!currentSetOfCharges.equals(newSetOfCharges)) {
         updated = true;

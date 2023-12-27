@@ -1,12 +1,12 @@
 package com.lipalater.loan.infrastructure.loan.service;
 
-import com.lipalater.loan.domain.loan.model.LoanChargeProduct;
+import com.lipalater.loan.domain.loan.model.ChargeProduct;
 import com.lipalater.loan.domain.loan.repository.LoanChargeProductRepository;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
-import com.lipalater.loan.infrastructure.loan.entity.LoanChargeProductEntity;
+import com.lipalater.loan.infrastructure.loan.entity.ChargeProductEntity;
 import com.lipalater.loan.infrastructure.loan.mapper.ChargeProductMapper;
-import com.lipalater.loan.infrastructure.loan.repository.LoanChargeProductJpaRepository;
+import com.lipalater.loan.infrastructure.loan.repository.ChargeProductJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
@@ -18,41 +18,41 @@ import org.springframework.util.StringUtils;
 @Repository
 public class LoanChargeProductRepositoryImpl implements LoanChargeProductRepository {
 
-  private final LoanChargeProductJpaRepository loanChargeProductJpaRepository;
+  private final ChargeProductJpaRepository chargeProductJpaRepository;
 
   private final ChargeProductMapper chargeProductMapper;
 
   private final PageUtils pageUtils;
 
   @Override
-  public PageResponse<LoanChargeProduct> findByName(String name, PageQuery pageQuery) {
-    Page<LoanChargeProductEntity> page;
+  public PageResponse<ChargeProduct> findByName(String name, PageQuery pageQuery) {
+    Page<ChargeProductEntity> page;
 
     if (StringUtils.hasText(name)) {
-      page = loanChargeProductJpaRepository.findAll(pageUtils.getPageRequest(pageQuery));
+      page = chargeProductJpaRepository.findAll(pageUtils.getPageRequest(pageQuery));
     } else {
-      page = loanChargeProductJpaRepository.findByName(name, pageUtils.getPageRequest(pageQuery));
+      page = chargeProductJpaRepository.findByName(name, pageUtils.getPageRequest(pageQuery));
     }
 
     return pageUtils.getPageResponse(page, chargeProductMapper.toDomainList(page.getContent()));
   }
 
   @Override
-  public LoanChargeProduct save(LoanChargeProduct productCharge) {
-    LoanChargeProductEntity entity = chargeProductMapper.toEntity(productCharge);
-    entity = loanChargeProductJpaRepository.save(entity);
+  public ChargeProduct save(ChargeProduct productCharge) {
+    ChargeProductEntity entity = chargeProductMapper.toEntity(productCharge);
+    entity = chargeProductJpaRepository.save(entity);
     chargeProductMapper.updateDomain(entity, productCharge);
     return productCharge;
   }
 
   @Override
-  public Optional<LoanChargeProduct> find(Long id) {
-    return loanChargeProductJpaRepository.findById(id).map(chargeProductMapper::toDomain);
+  public Optional<ChargeProduct> find(Long id) {
+    return chargeProductJpaRepository.findById(id).map(chargeProductMapper::toDomain);
   }
 
   @Override
   public Long delete(Long id) {
-    loanChargeProductJpaRepository.deleteById(id);
+    chargeProductJpaRepository.deleteById(id);
 
     return id;
   }

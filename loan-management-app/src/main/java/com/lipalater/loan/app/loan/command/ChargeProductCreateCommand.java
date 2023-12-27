@@ -14,7 +14,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class LoanChargeProductCreateCommand extends Command {
+public class ChargeProductCreateCommand extends Command {
 
   @Serial
   private static final long serialVersionUID = 7054735572254915937L;

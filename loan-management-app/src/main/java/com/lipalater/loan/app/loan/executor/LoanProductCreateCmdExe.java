@@ -8,7 +8,7 @@ import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.comp.AprCalculator;
 import com.lipalater.loan.domain.loan.model.FloatingRate;
 import com.lipalater.loan.domain.loan.model.Fund;
-import com.lipalater.loan.domain.loan.model.LoanChargeProduct;
+import com.lipalater.loan.domain.loan.model.ChargeProduct;
 import com.lipalater.loan.domain.loan.model.LoanProduct;
 import com.lipalater.loan.domain.loan.model.Rate;
 import com.lipalater.loan.domain.loan.repository.FloatingRateRepository;
@@ -50,11 +50,11 @@ public class LoanProductCreateCmdExe extends
   public SingleResponse<Result> handler(LoanProductCreateCommand cmd) {
     PostLoanProductsRequest postLoanProductsRequest = cmd.getPostLoanProductsRequest();
     Fund fund = findFundByIdIfProvided(postLoanProductsRequest.getFundId());
-    List<LoanChargeProduct> loanChargeProducts = assembleListOfProductCharges(
+    List<ChargeProduct> chargeProducts = assembleListOfProductCharges(
         postLoanProductsRequest.getCharges());
     List<Rate> rates = assembleListOfProductRates(postLoanProductsRequest.getRates());
     FloatingRate floatingRate = findFloatingRateByIdIfProvided(postLoanProductsRequest.getFloatingRatesId());
-    LoanProduct loanProduct = LoanProduct.assembleFromJson(fund, loanChargeProducts,
+    LoanProduct loanProduct = LoanProduct.assembleFromJson(fund, chargeProducts,
         postLoanProductsRequest, aprCalculator, floatingRate, rates);
     loanProduct.updateLoanProductInRelatedClasses();
     loanProduct = loanProductRepository.save(loanProduct);
@@ -80,17 +80,17 @@ public class LoanProductCreateCmdExe extends
     return fund;
   }
 
-  private List<LoanChargeProduct> assembleListOfProductCharges(List<Long> chargeIds) {
+  private List<ChargeProduct> assembleListOfProductCharges(List<Long> chargeIds) {
     if (isEmpty(chargeIds)) {
       return Collections.emptyList();
     }
-    List<LoanChargeProduct> loanChargeProducts = new ArrayList<>(chargeIds.size());
+    List<ChargeProduct> chargeProducts = new ArrayList<>(chargeIds.size());
     for (Long chargeId : chargeIds) {
-      LoanChargeProduct loanChargeProduct = loanChargeProductRepository.find(chargeId)
-          .orElseThrow(() -> ExceptionFactory.notFound("LoanChargeProduct", chargeId));
-      loanChargeProducts.add(loanChargeProduct);
+      ChargeProduct chargeProduct = loanChargeProductRepository.find(chargeId)
+          .orElseThrow(() -> ExceptionFactory.notFound("ChargeProduct", chargeId));
+      chargeProducts.add(chargeProduct);
     }
-    return loanChargeProducts;
+    return chargeProducts;
   }
 
 

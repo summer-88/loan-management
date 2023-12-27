@@ -1,7 +1,7 @@
 package com.lipalater.loan.domain.accounting.model;
 
 import com.lipalater.loan.domain.common.model.BaseModel;
-import com.lipalater.loan.domain.loan.model.LoanChargeProduct;
+import com.lipalater.loan.domain.loan.model.ChargeProduct;
 import com.lipalater.loan.domain.organisation.model.PaymentType;
 import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.dto.accounting.enums.PortfolioProductType;
@@ -32,7 +32,7 @@ public class ProductToGLAccountMapping extends BaseModel implements
 
   private PaymentType paymentType;
 
-  private LoanChargeProduct charge;
+  private ChargeProduct charge;
 
   private PortfolioProductType productType;
 
@@ -46,7 +46,7 @@ public class ProductToGLAccountMapping extends BaseModel implements
 
   public ProductToGLAccountMapping(final GLAccount glAccount, final Long productId,
       final PortfolioProductType productType, final int financialAccountType,
-      final LoanChargeProduct charge) {
+      final ChargeProduct charge) {
     this(glAccount, productId, null, charge, productType, financialAccountType);
   }
 

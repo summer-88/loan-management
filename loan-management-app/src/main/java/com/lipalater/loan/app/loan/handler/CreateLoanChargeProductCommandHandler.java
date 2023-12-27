@@ -2,8 +2,8 @@ package com.lipalater.loan.app.loan.handler;
 
 import com.lipalater.loan.app.command.annotation.CommandType;
 import com.lipalater.loan.app.command.handler.CommandSourceHandler;
-import com.lipalater.loan.app.loan.command.LoanChargeProductCreateCommand;
-import com.lipalater.loan.domain.loan.model.LoanChargeProduct;
+import com.lipalater.loan.app.loan.command.ChargeProductCreateCommand;
+import com.lipalater.loan.domain.loan.model.ChargeProduct;
 import com.lipalater.loan.domain.loan.repository.LoanChargeProductRepository;
 import com.lipalater.loan.domain.organisation.model.Currency;
 import com.lipalater.loan.domain.organisation.repository.CurrencyRepository;
@@ -18,23 +18,23 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 @CommandType(entity = EntityName.LOAN_CHARGE_PRODUCT, action = ActionName.CREATE)
 public class CreateLoanChargeProductCommandHandler implements
-    CommandSourceHandler<LoanChargeProductCreateCommand, Result> {
+    CommandSourceHandler<ChargeProductCreateCommand, Result> {
 
   private final LoanChargeProductRepository loanChargeProductRepository;
 
   private final CurrencyRepository currencyRepository;
 
   @Override
-  public SingleResponse<Result> processCommand(LoanChargeProductCreateCommand cmd) {
+  public SingleResponse<Result> processCommand(ChargeProductCreateCommand cmd) {
     String currencyCode = cmd.getCurrencyCode();
     Currency currency = currencyRepository.findByCode(currencyCode)
         .orElseThrow(() -> new IllegalArgumentException("Currency not found"));
-    LoanChargeProduct loanChargeProduct = LoanChargeProduct.loanChargeProduct(cmd.getName(),
-        cmd.getAmount(), currency, cmd.getChargeAppliesTo(), cmd.getChargeTimeType(),
+    ChargeProduct chargeProduct = ChargeProduct.loanChargeProduct(cmd.getName(),
+        cmd.getAmount(), currency.getCode(), cmd.getChargeAppliesTo(), cmd.getChargeTimeType(),
         cmd.getChargeCalculationType(),
         cmd.getChargePaymentMode(), cmd.isActive(), cmd.isPenalty(), false);
-    loanChargeProduct = loanChargeProductRepository.save(loanChargeProduct);
-    return SingleResponse.of(Result.builder().resourceId(loanChargeProduct.getId()).build());
+    chargeProduct = loanChargeProductRepository.save(chargeProduct);
+    return SingleResponse.of(Result.builder().resourceId(chargeProduct.getId()).build());
   }
 
 

@@ -28,7 +28,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "loan_charge_product")
-public class LoanChargeProductEntity extends AuditableEntity {
+public class ChargeProductEntity extends AuditableEntity {
 
   @Serial
   private static final long serialVersionUID = 5744048395274163515L;

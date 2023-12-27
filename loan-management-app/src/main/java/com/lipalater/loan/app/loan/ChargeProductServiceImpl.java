@@ -2,7 +2,7 @@ package com.lipalater.loan.app.loan;
 
 import com.lipalater.loan.api.loan.ChargeProductService;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
-import com.lipalater.loan.app.loan.command.LoanChargeProductCreateCommand;
+import com.lipalater.loan.app.loan.command.ChargeProductCreateCommand;
 import com.lipalater.loan.app.loan.mapper.LoanChargeProductMapper;
 import com.lipalater.loan.domain.loan.repository.LoanChargeProductRepository;
 import com.lipalater.loan.dto.data.Result;
@@ -18,7 +18,7 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class ChargeProductServiceImpl implements ChargeProductService {
 
-  private final SynchronousCommandProcessingService<LoanChargeProductCreateCommand,Result> synchronousCommandProcessingService;
+  private final SynchronousCommandProcessingService<ChargeProductCreateCommand,Result> synchronousCommandProcessingService;
 
   private final LoanChargeProductMapper loanChargeProductMapper;
 
@@ -39,9 +39,9 @@ public class ChargeProductServiceImpl implements ChargeProductService {
 
   @Override
   public SingleResponse<Result> createCharge(PostChargeProductRequest postChargeProductRequest) {
-    LoanChargeProductCreateCommand loanChargeProductCreateCommand = loanChargeProductMapper.postRequestToCommand(
+    ChargeProductCreateCommand chargeProductCreateCommand = loanChargeProductMapper.postRequestToCommand(
         postChargeProductRequest);
-    return synchronousCommandProcessingService.processAndLogCommand(loanChargeProductCreateCommand);
+    return synchronousCommandProcessingService.processAndLogCommand(chargeProductCreateCommand);
   }
 
   @Override

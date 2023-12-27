@@ -170,6 +170,6 @@ public class LoanProductEntity extends AuditableEntity {
 
   @ManyToMany
   @JoinTable(name = "loan_product_related_charge", joinColumns = @JoinColumn(name = "loan_product_id"), inverseJoinColumns = @JoinColumn(name = "loan_charge_product_id"))
-  private List<LoanChargeProductEntity> charges = new ArrayList<>();
+  private List<ChargeProductEntity> charges = new ArrayList<>();
 
 }
