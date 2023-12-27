@@ -21,6 +21,12 @@ public class CurrencyRepositoryImpl implements CurrencyRepository {
   private final CurrencyMapper currencyMapper;
 
   @Override
+  public Optional<Currency> findByCode(String code) {
+    return allCurrencyRepository.findByCode(code)
+        .map(currencyMapper::toDomain);
+  }
+
+  @Override
   public List<Currency> findAll() {
     return currencyMapper.allToDomainList(allCurrencyRepository.findAll());
   }

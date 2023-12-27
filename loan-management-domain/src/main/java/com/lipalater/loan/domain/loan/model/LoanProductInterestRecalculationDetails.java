@@ -176,7 +176,4 @@ public class LoanProductInterestRecalculationDetails extends BaseModel {
     return this.isArrearsBasedOnOriginalSchedule;
   }
 
-  public Boolean allowCompoundingOnEod() {
-    return this.allowCompoundingOnEod;
-  }
 }

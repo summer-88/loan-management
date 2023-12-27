@@ -4,6 +4,7 @@ import com.lipalater.loan.api.loan.ChargeProductService;
 import com.lipalater.loan.app.loan.command.LoanChargeProductCreateCommand;
 import com.lipalater.loan.app.loan.executor.LoanChargeProductCreateCmdExe;
 import com.lipalater.loan.app.loan.mapper.LoanChargeProductMapper;
+import com.lipalater.loan.domain.loan.repository.LoanChargeProductRepository;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.charge.ChargeProductDto;
 import com.lipalater.loan.dto.loan.charge.PostChargeProductRequest;
@@ -21,9 +22,14 @@ public class ChargeProductServiceImpl implements ChargeProductService {
 
   private final LoanChargeProductMapper loanChargeProductMapper;
 
+  private final LoanChargeProductRepository loanChargeProductRepository;
+
   @Override
   public SingleResponse<ChargeProductDto> retrieveCharge(Long chargeId) {
-    return null;
+    return loanChargeProductRepository.find(chargeId)
+        .map(loanChargeProductMapper::domainToDto)
+        .map(SingleResponse::of)
+        .orElseThrow();
   }
 
   @Override

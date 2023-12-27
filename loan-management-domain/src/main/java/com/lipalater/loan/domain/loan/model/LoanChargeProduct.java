@@ -2,6 +2,7 @@ package com.lipalater.loan.domain.loan.model;
 
 import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.exception.BizException;
+import com.lipalater.loan.domain.organisation.model.Currency;
 import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.dto.loan.product.enums.ChargeAppliesTo;
 import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
@@ -35,7 +36,7 @@ public class LoanChargeProduct extends AuditableModel implements Entity<LoanChar
 
   @Size(max = 16)
   @NotBlank
-  private String currencyCode;
+  private Currency currency;
 
   @Size(max = 64)
   private ChargeAppliesTo chargeAppliesTo;
@@ -61,13 +62,13 @@ public class LoanChargeProduct extends AuditableModel implements Entity<LoanChar
   public LoanChargeProduct() {
   }
 
-  private LoanChargeProduct(String name, BigDecimal amount, String currencyCode,
+  private LoanChargeProduct(String name, BigDecimal amount, Currency currency,
       ChargeAppliesTo chargeAppliesTo, ChargeTimeType chargeTimeType,
       ChargeCalculationType chargeCalculationType, ChargePaymentMode chargePaymentMode,
       boolean active, boolean penalty, boolean allowedOverride) {
     this.name = name;
     this.amount = amount;
-    this.currencyCode = currencyCode;
+    this.currency = currency;
     this.chargeAppliesTo = chargeAppliesTo;
     this.chargeTimeType = chargeTimeType;
     this.chargeCalculationType = chargeCalculationType;
@@ -90,11 +91,11 @@ public class LoanChargeProduct extends AuditableModel implements Entity<LoanChar
   }
 
   public static LoanChargeProduct loanChargeProduct(
-      String name, BigDecimal amount, String currencyCode,
+      String name, BigDecimal amount, Currency currency,
       ChargeAppliesTo chargeAppliesTo, ChargeTimeType chargeTimeType,
       ChargeCalculationType chargeCalculationType, ChargePaymentMode chargePaymentMode,
       boolean active, boolean penalty, boolean allowedOverride) {
-    return new LoanChargeProduct(name, amount, currencyCode, chargeAppliesTo, chargeTimeType,
+    return new LoanChargeProduct(name, amount, currency, chargeAppliesTo, chargeTimeType,
         chargeCalculationType, chargePaymentMode, active, penalty, allowedOverride);
   }
 

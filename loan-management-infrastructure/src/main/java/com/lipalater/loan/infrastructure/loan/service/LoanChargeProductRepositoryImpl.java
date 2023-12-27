@@ -41,7 +41,8 @@ public class LoanChargeProductRepositoryImpl implements LoanChargeProductReposit
   public LoanChargeProduct save(LoanChargeProduct productCharge) {
     LoanChargeProductEntity entity = chargeProductMapper.toEntity(productCharge);
     entity = loanChargeProductJpaRepository.save(entity);
-    return chargeProductMapper.toDomain(entity);
+    chargeProductMapper.updateDomain(entity, productCharge);
+    return productCharge;
   }
 
   @Override

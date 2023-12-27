@@ -7,11 +7,13 @@ import java.io.Serial;
 import java.math.BigDecimal;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
 @Getter
 @Setter
+@NoArgsConstructor
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
 public class LoanProductBorrowerCycleVariations extends BaseModel {
@@ -32,9 +34,6 @@ public class LoanProductBorrowerCycleVariations extends BaseModel {
   private BigDecimal maxValue;
 
   private BigDecimal defaultValue;
-
-  protected LoanProductBorrowerCycleVariations() {
-  }
 
   public LoanProductBorrowerCycleVariations(final Integer borrowerCycleNumber,
       final LoanProductParamType paramType, final LoanProductValueConditionType valueConditionType,

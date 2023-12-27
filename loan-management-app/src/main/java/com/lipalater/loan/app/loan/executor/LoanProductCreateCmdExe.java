@@ -24,7 +24,6 @@ import com.lipalater.loan.dto.shared.SingleResponse;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Objects;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
@@ -54,18 +53,22 @@ public class LoanProductCreateCmdExe extends
     List<LoanChargeProduct> loanChargeProducts = assembleListOfProductCharges(
         postLoanProductsRequest.getCharges());
     List<Rate> rates = assembleListOfProductRates(postLoanProductsRequest.getRates());
-    FloatingRate floatingRate = null;
-    Long floatingRatesId = postLoanProductsRequest.getFloatingRatesId();
-    if (Objects.nonNull(floatingRatesId)) {
-      floatingRate = floatingRateRepository.find(floatingRatesId)
-          .orElseThrow(() -> ExceptionFactory.notFound("FloatingRate", floatingRatesId));
-    }
+    FloatingRate floatingRate = findFloatingRateByIdIfProvided(postLoanProductsRequest.getFloatingRatesId());
     LoanProduct loanProduct = LoanProduct.assembleFromJson(fund, loanChargeProducts,
         postLoanProductsRequest, aprCalculator, floatingRate, rates);
     loanProduct.updateLoanProductInRelatedClasses();
     loanProduct = loanProductRepository.save(loanProduct);
 
     return null;
+  }
+
+  private FloatingRate findFloatingRateByIdIfProvided(final Long floatingRatesId) {
+    FloatingRate floatingRate = null;
+    if (floatingRatesId != null) {
+      floatingRate = this.floatingRateRepository.find(floatingRatesId)
+          .orElseThrow(() -> ExceptionFactory.notFound("FloatingRate", floatingRatesId));
+    }
+    return floatingRate;
   }
 
   private Fund findFundByIdIfProvided(final Long fundId) {

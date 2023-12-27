@@ -2,6 +2,9 @@ package com.lipalater.loan.app;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.lipalater.loan.app.authentication.SecurityUtils;
+import com.lipalater.loan.domain.exception.ExceptionFactory;
+import com.lipalater.loan.domain.organisation.model.Currency;
+import com.lipalater.loan.domain.organisation.repository.CurrencyRepository;
 import com.lipalater.loan.domain.system.model.Audit;
 import com.lipalater.loan.domain.system.repository.AuditRepository;
 import com.lipalater.loan.dto.data.ActionName;
@@ -21,6 +24,8 @@ public abstract class SynchronousCommandExecutor<C extends Command, R extends Se
 
   @Resource
   private AuditRepository auditRepository;
+  @Resource
+  private CurrencyRepository currencyRepository;
   @Resource
   private ObjectMapper objectMapper;
 
@@ -60,6 +65,11 @@ public abstract class SynchronousCommandExecutor<C extends Command, R extends Se
       pushErrorEvent(cmd);
       return SingleResponse.failure("500", e.getMessage());
     }
+  }
+
+  protected Currency getCurrency(String currencyCode) {
+    return currencyRepository.findByCode(currencyCode).orElseThrow(() -> ExceptionFactory
+        .notFound("Currency", currencyCode));
   }
 
   public abstract SingleResponse<R> handler(C cmd);
