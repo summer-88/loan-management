@@ -5,6 +5,7 @@ import com.lipalater.loan.dto.organization.currency.CurrencyDto;
 import com.lipalater.loan.infrastructure.organisation.entity.AllCurrencyEntity;
 import com.lipalater.loan.infrastructure.organisation.entity.CurrencyEntity;
 import java.util.List;
+import java.util.Set;
 import org.mapstruct.IterableMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;
@@ -32,5 +33,5 @@ public interface CurrencyMapper {
   List<Currency> allToDomainList(List<AllCurrencyEntity> entities);
 
   @IterableMapping(qualifiedByName = "toEntity")
-  List<CurrencyEntity> toEntityList(List<Currency> currencies);
+  Set<CurrencyEntity> toEntitySet(Set<Currency> currencies);
 }
