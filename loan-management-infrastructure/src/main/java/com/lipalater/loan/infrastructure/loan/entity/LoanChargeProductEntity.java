@@ -75,4 +75,10 @@ public class LoanChargeProductEntity extends AuditableEntity {
   @Column(name = "allowed_override", nullable = false)
   private Boolean allowedOverride;
 
+  @Column(name = "min_cap", scale = 6, precision = 19, nullable = true)
+  private BigDecimal minCap;
+
+  @Column(name = "max_cap", scale = 6, precision = 19, nullable = true)
+  private BigDecimal maxCap;
+
 }

@@ -60,11 +60,6 @@
     </dependency>
 
     <dependency>
-      <artifactId>vavr</artifactId>
-      <groupId>io.vavr</groupId>
-    </dependency>
-
-    <dependency>
       <artifactId>spring-boot-starter-data-redis</artifactId>
       <exclusions>
         <exclusion>

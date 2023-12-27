@@ -5,8 +5,8 @@ import lombok.Getter;
 @Getter
 public enum ChargePaymentMode {
 
-  REGULAR(0, "chargepaymentmode.regular"), //
-  ACCOUNT_TRANSFER(1, "chargepaymentmode.accounttransfer");
+  REGULAR(0, "chargePaymentMode.regular"), //
+  ACCOUNT_TRANSFER(1, "chargePaymentMode.accountTransfer");
 
   private final Integer value;
   private final String code;
@@ -19,13 +19,6 @@ public enum ChargePaymentMode {
   public static Object[] validValues() {
     return new Integer[]{ChargePaymentMode.REGULAR.getValue(),
         ChargePaymentMode.ACCOUNT_TRANSFER.getValue()};
-  }
-
-  public static ChargePaymentMode fromInt(final Integer paymentMode) {
-    return switch (paymentMode) {
-      case 1 -> ACCOUNT_TRANSFER;
-      default -> REGULAR;
-    };
   }
 
   public boolean isPaymentModeAccountTransfer() {

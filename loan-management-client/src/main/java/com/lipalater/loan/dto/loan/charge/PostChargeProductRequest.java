@@ -58,4 +58,10 @@ public class PostChargeProductRequest implements Serializable {
   @Schema(example = "false")
   private boolean penalty;
 
+  @Schema(example = "1")
+  private BigDecimal minCap;
+
+  @Schema(example = "10")
+  private BigDecimal maxCap;
+
 }

@@ -7,8 +7,8 @@ public enum ChargeTimeType {
 
   INVALID(0, "chargeTimeType.invalid"), //
   DISBURSEMENT(1, "chargeTimeType.disbursement"), // only for loan charges
-  SPECIFIED_DUE_DATE(2, "chargeTimeType.specifiedDueDate"), // for loan and
-  SAVINGS_ACTIVATION(3, "chargeTimeType.savingsActivation"), // only for
+  SPECIFIED_DUE_DATE(2, "chargeTimeType.specifiedDueDate"), // for loan and loan charges
+  SAVINGS_ACTIVATION(3, "chargeTimeType.savingsActivation"), // only for savings
   SAVINGS_CLOSURE(4, "chargeTimeType.savingsClosure"), // only for savings
   WITHDRAWAL_FEE(5, "chargeTimeType.withdrawalFee"), // only for savings
   ANNUAL_FEE(6, "chargeTimeType.annualFee"), // only for savings

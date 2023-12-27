@@ -1,5 +1,7 @@
 package com.lipalater.loan.app.loan.command;
 
+import com.lipalater.loan.dto.data.ActionName;
+import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.loan.product.enums.ChargeAppliesTo;
 import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
 import com.lipalater.loan.dto.loan.product.enums.ChargePaymentMode;
@@ -35,4 +37,13 @@ public class LoanChargeProductCreateCommand extends Command {
 
   private boolean penalty;
 
+  @Override
+  public ActionName getActionName() {
+    return ActionName.CREATE;
+  }
+
+  @Override
+  public EntityName getEntityName() {
+    return EntityName.LOAN_CHARGE_PRODUCT;
+  }
 }

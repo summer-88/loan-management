@@ -11,18 +11,17 @@ import com.lipalater.loan.dto.loan.charge.PutChargeProductRequest;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.media.Content;
-import io.swagger.v3.oas.annotations.media.Schema;
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -65,19 +64,18 @@ public class ChargeProductsController {
   }
 
   @Operation(summary = "Create/Define a Charge", description = "Define a new charge that can later be associated with loans and savings through their respective product definitions or directly on each account instance.")
-  @RequestBody(required = true, content = @Content(schema = @Schema(implementation = PostChargeProductRequest.class)))
   @ApiResponse(responseCode = "200", description = "OK")
   @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
-  public SingleResponse<Result> createCharge(PostChargeProductRequest postChargeProductRequest) {
+  public SingleResponse<Result> createCharge(
+      @RequestBody @Validated PostChargeProductRequest postChargeProductRequest) {
     return chargeProductService.createCharge(postChargeProductRequest);
   }
 
   @Operation(summary = "Update a Charge", description = "Updates the details of a Charge.")
-  @RequestBody(required = true, content = @Content(schema = @Schema(implementation = PutChargeProductRequest.class)))
   @ApiResponse(responseCode = "200", description = "OK")
   @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
   public SingleResponse<Result> updateCharge(@PathVariable("id") Long id,
-      PutChargeProductRequest putChargeProductRequest) {
+      @RequestBody @Validated PutChargeProductRequest putChargeProductRequest) {
     return chargeProductService.updateCharge(id, putChargeProductRequest);
   }
 

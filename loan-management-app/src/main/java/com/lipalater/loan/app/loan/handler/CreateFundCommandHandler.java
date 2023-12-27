@@ -1,4 +1,4 @@
-package com.lipalater.loan.app.loan.executor;
+package com.lipalater.loan.app.loan.handler;
 
 import com.lipalater.loan.app.command.annotation.CommandType;
 import com.lipalater.loan.app.command.handler.CommandSourceHandler;

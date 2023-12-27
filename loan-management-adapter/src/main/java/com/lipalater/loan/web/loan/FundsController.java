@@ -11,16 +11,15 @@ import com.lipalater.loan.dto.loan.fund.PutFundRequest;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
-import io.swagger.v3.oas.annotations.media.Content;
-import io.swagger.v3.oas.annotations.media.Schema;
-import io.swagger.v3.oas.annotations.parameters.RequestBody;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -48,18 +47,18 @@ public class FundsController {
   }
 
   @Operation(summary = "Create a Fund", description = "Create a new Fund.")
-  @RequestBody(required = true, content = @Content(schema = @Schema(implementation = PostFundRequest.class)))
   @ApiResponse(responseCode = "200", description = "OK")
   @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
-  public SingleResponse<Result> createFund(PostFundRequest postFundRequest) {
+  public SingleResponse<Result> createFund(
+      @RequestBody @Validated PostFundRequest postFundRequest) {
     return fundService.createFund(postFundRequest);
   }
 
   @Operation(summary = "Update a Fund", description = "Updates the details of a Fund.")
-  @RequestBody(required = true, content = @Content(schema = @Schema(implementation = PutFundRequest.class)))
   @ApiResponse(responseCode = "200", description = "OK")
   @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
-  public SingleResponse<Result> updateFund(@PathVariable Long id, PutFundRequest putFundRequest) {
+  public SingleResponse<Result> updateFund(@PathVariable Long id,
+      @RequestBody @Validated PutFundRequest putFundRequest) {
     return fundService.updateFund(id, putFundRequest);
   }
 

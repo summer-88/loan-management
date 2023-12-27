@@ -59,6 +59,10 @@ public class LoanChargeProduct extends AuditableModel implements Entity<LoanChar
   @NotNull
   private boolean allowedOverride;
 
+  private BigDecimal minCap;
+
+  private BigDecimal maxCap;
+
   public LoanChargeProduct() {
   }
 
