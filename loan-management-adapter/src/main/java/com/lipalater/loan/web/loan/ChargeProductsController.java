@@ -46,7 +46,7 @@ public class ChargeProductsController {
             
       charges/1""")
   @ApiResponse(responseCode = "200", description = "OK")
-  @GetMapping(value = "/{id}", consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
+  @GetMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE)
   public SingleResponse<ChargeProductDto> retrieveCharge(@PathVariable("id") Long id) {
     return chargeProductService.retrieveCharge(id);
   }
@@ -58,7 +58,7 @@ public class ChargeProductsController {
             
       charges""")
   @ApiResponse(responseCode = "200", description = "OK")
-  @GetMapping(consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
+  @GetMapping(produces = APPLICATION_JSON_VALUE)
   public MultiResponse<ChargeProductDto> retrieveAllCharges() {
     return chargeProductService.retrieveAllCharges();
   }
@@ -81,7 +81,7 @@ public class ChargeProductsController {
 
   @Operation(summary = "Delete a Charge", description = "Deletes a Charge.")
   @ApiResponse(responseCode = "200", description = "OK")
-  @DeleteMapping(value = "/{id}", consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
+  @DeleteMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE)
   public SingleResponse<Result> deleteCharge(@PathVariable("id") Long id) {
     return chargeProductService.deleteCharge(id);
   }

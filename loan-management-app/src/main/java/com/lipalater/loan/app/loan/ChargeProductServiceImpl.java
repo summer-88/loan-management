@@ -2,8 +2,9 @@ package com.lipalater.loan.app.loan;
 
 import com.lipalater.loan.api.loan.ChargeProductService;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
-import com.lipalater.loan.app.loan.command.ChargeProductCreateCommand;
-import com.lipalater.loan.app.loan.mapper.LoanChargeProductMapper;
+import com.lipalater.loan.app.loan.command.CreateChargeProductCommand;
+import com.lipalater.loan.app.loan.command.DeleteChargeProductCommand;
+import com.lipalater.loan.app.loan.command.UpdateChargeProductCommand;
 import com.lipalater.loan.domain.loan.repository.LoanChargeProductRepository;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.charge.ChargeProductDto;
@@ -11,6 +12,7 @@ import com.lipalater.loan.dto.loan.charge.PostChargeProductRequest;
 import com.lipalater.loan.dto.loan.charge.PutChargeProductRequest;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.infrastructure.loan.mapper.ChargeProductMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -18,40 +20,50 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class ChargeProductServiceImpl implements ChargeProductService {
 
-  private final SynchronousCommandProcessingService<ChargeProductCreateCommand, Result> synchronousCommandProcessingService;
+  private final SynchronousCommandProcessingService<CreateChargeProductCommand, Result> create;
 
-  private final LoanChargeProductMapper loanChargeProductMapper;
+  private final SynchronousCommandProcessingService<UpdateChargeProductCommand, Result> update;
+
+  private final SynchronousCommandProcessingService<DeleteChargeProductCommand, Result> delete;
+
+
+  private final ChargeProductMapper chargeProductMapper;
 
   private final LoanChargeProductRepository loanChargeProductRepository;
 
   @Override
   public SingleResponse<ChargeProductDto> retrieveCharge(Long chargeId) {
     return loanChargeProductRepository.find(chargeId)
-        .map(loanChargeProductMapper::domainToDto)
+        .map(chargeProductMapper::domainToDto)
         .map(SingleResponse::of)
         .orElseThrow();
   }
 
   @Override
   public MultiResponse<ChargeProductDto> retrieveAllCharges() {
-    return null;
+    return MultiResponse.of(
+        chargeProductMapper.domainToDtoList(loanChargeProductRepository.findAll()));
   }
 
   @Override
   public SingleResponse<Result> createCharge(PostChargeProductRequest postChargeProductRequest) {
-    ChargeProductCreateCommand chargeProductCreateCommand = loanChargeProductMapper.postRequestToCommand(
+    CreateChargeProductCommand createChargeProductCommand = new CreateChargeProductCommand(
         postChargeProductRequest);
-    return synchronousCommandProcessingService.processAndLogCommand(chargeProductCreateCommand);
+    return create.processAndLogCommand(createChargeProductCommand);
   }
 
   @Override
   public SingleResponse<Result> updateCharge(Long chargeId,
       PutChargeProductRequest putChargeProductRequest) {
-    return null;
+    UpdateChargeProductCommand updateChargeProductCommand = new UpdateChargeProductCommand(chargeId,
+        putChargeProductRequest);
+    return update.processAndLogCommand(updateChargeProductCommand);
   }
 
   @Override
   public SingleResponse<Result> deleteCharge(Long chargeId) {
-    return null;
+    DeleteChargeProductCommand deleteChargeProductCommand = new DeleteChargeProductCommand(
+        chargeId);
+    return delete.processAndLogCommand(deleteChargeProductCommand);
   }
 }

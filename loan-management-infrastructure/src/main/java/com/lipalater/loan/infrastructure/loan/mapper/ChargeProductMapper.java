@@ -1,6 +1,7 @@
 package com.lipalater.loan.infrastructure.loan.mapper;
 
 import com.lipalater.loan.domain.loan.model.ChargeProduct;
+import com.lipalater.loan.dto.loan.charge.ChargeProductDto;
 import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
 import com.lipalater.loan.infrastructure.loan.entity.ChargeProductEntity;
 import java.util.List;
@@ -20,4 +21,9 @@ public interface ChargeProductMapper {
 
   void updateDomain(ChargeProductEntity chargeProductEntity,
       @MappingTarget ChargeProduct chargeProduct);
+
+  ChargeProductDto domainToDto(ChargeProduct chargeProduct);
+
+  List<ChargeProductDto> domainToDtoList(List<ChargeProduct> chargeProductList);
+
 }

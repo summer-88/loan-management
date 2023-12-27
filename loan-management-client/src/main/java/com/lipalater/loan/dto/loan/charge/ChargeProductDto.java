@@ -4,7 +4,6 @@ import com.lipalater.loan.dto.loan.product.enums.ChargeAppliesTo;
 import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
 import com.lipalater.loan.dto.loan.product.enums.ChargePaymentMode;
 import com.lipalater.loan.dto.loan.product.enums.ChargeTimeType;
-import com.lipalater.loan.dto.organization.currency.CurrencyDto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;
@@ -27,7 +26,7 @@ public class ChargeProductDto implements Serializable {
   private boolean active;
   @Schema(example = "false")
   private boolean penalty;
-  private CurrencyDto currency;
+  private String currencyCode;
   @Schema(example = "230.56")
   private BigDecimal amount;
   @Schema(example = "DISBURSEMENT")

@@ -8,6 +8,7 @@ import com.lipalater.loan.infrastructure.loan.entity.ChargeProductEntity;
 import com.lipalater.loan.infrastructure.loan.mapper.ChargeProductMapper;
 import com.lipalater.loan.infrastructure.loan.repository.ChargeProductJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;
+import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -35,6 +36,11 @@ public class LoanChargeProductRepositoryImpl implements LoanChargeProductReposit
     }
 
     return pageUtils.getPageResponse(page, chargeProductMapper.toDomainList(page.getContent()));
+  }
+
+  @Override
+  public List<ChargeProduct> findAll() {
+    return chargeProductMapper.toDomainList(chargeProductJpaRepository.findAll());
   }
 
   @Override

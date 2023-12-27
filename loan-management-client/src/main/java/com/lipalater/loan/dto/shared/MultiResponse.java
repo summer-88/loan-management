@@ -1,5 +1,6 @@
 package com.lipalater.loan.dto.shared;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;
@@ -43,11 +44,13 @@ public class MultiResponse<T extends Serializable> extends Response {
     return data;
   }
 
+  @JsonIgnore
   @Schema(hidden = true)
   public boolean isEmpty() {
     return data == null || data.isEmpty();
   }
 
+  @JsonIgnore
   @Schema(hidden = true)
   public boolean isNotEmpty() {
     return !isEmpty();

@@ -2,7 +2,7 @@ package com.lipalater.loan.app.loan.handler;
 
 import com.lipalater.loan.app.command.annotation.CommandType;
 import com.lipalater.loan.app.command.handler.CommandSourceHandler;
-import com.lipalater.loan.app.loan.command.ChargeProductCreateCommand;
+import com.lipalater.loan.app.loan.command.CreateChargeProductCommand;
 import com.lipalater.loan.domain.loan.model.ChargeProduct;
 import com.lipalater.loan.domain.loan.repository.LoanChargeProductRepository;
 import com.lipalater.loan.domain.organisation.model.Currency;
@@ -10,29 +10,34 @@ import com.lipalater.loan.domain.organisation.repository.CurrencyRepository;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.loan.charge.PostChargeProductRequest;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-@CommandType(entity = EntityName.LOAN_CHARGE_PRODUCT, action = ActionName.CREATE)
-public class CreateLoanChargeProductCommandHandler implements
-    CommandSourceHandler<ChargeProductCreateCommand, Result> {
+@CommandType(entity = EntityName.CHARGE_PRODUCT, action = ActionName.CREATE)
+public class CreateChargeProductCommandHandler implements
+    CommandSourceHandler<CreateChargeProductCommand, Result> {
 
   private final LoanChargeProductRepository loanChargeProductRepository;
 
   private final CurrencyRepository currencyRepository;
 
   @Override
-  public SingleResponse<Result> processCommand(ChargeProductCreateCommand cmd) {
-    String currencyCode = cmd.getCurrencyCode();
+  public SingleResponse<Result> processCommand(CreateChargeProductCommand cmd) {
+    PostChargeProductRequest postChargeProductRequest = cmd.getPostChargeProductRequest();
+    String currencyCode = postChargeProductRequest.getCurrencyCode();
     Currency currency = currencyRepository.findByCode(currencyCode)
         .orElseThrow(() -> new IllegalArgumentException("Currency not found"));
-    ChargeProduct chargeProduct = ChargeProduct.loanChargeProduct(cmd.getName(),
-        cmd.getAmount(), currency.getCode(), cmd.getChargeAppliesTo(), cmd.getChargeTimeType(),
-        cmd.getChargeCalculationType(),
-        cmd.getChargePaymentMode(), cmd.isActive(), cmd.isPenalty(), false);
+    ChargeProduct chargeProduct = ChargeProduct.loanChargeProduct(
+        postChargeProductRequest.getName(),
+        postChargeProductRequest.getAmount(), currency.getCode(),
+        postChargeProductRequest.getChargeAppliesTo(), postChargeProductRequest.getChargeTimeType(),
+        postChargeProductRequest.getChargeCalculationType(),
+        postChargeProductRequest.getChargePaymentMode(), postChargeProductRequest.isActive(),
+        postChargeProductRequest.isPenalty(), false);
     chargeProduct = loanChargeProductRepository.save(chargeProduct);
     return SingleResponse.of(Result.builder().resourceId(chargeProduct.getId()).build());
   }

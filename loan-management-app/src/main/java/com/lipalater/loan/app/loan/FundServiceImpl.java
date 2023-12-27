@@ -2,7 +2,7 @@ package com.lipalater.loan.app.loan;
 
 import com.lipalater.loan.api.loan.FundService;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
-import com.lipalater.loan.app.loan.command.FundCreateCommand;
+import com.lipalater.loan.app.loan.command.CreateFundCommand;
 import com.lipalater.loan.app.loan.command.FundUpdateCommand;
 import com.lipalater.loan.app.loan.executor.FundUpdateCmdExe;
 import com.lipalater.loan.app.loan.executor.query.FundQueryExecutor;
@@ -22,7 +22,7 @@ public class FundServiceImpl implements FundService {
 
   private final FundQueryExecutor fundQueryExecutor;
 
-  private final SynchronousCommandProcessingService<FundCreateCommand, Result> synchronousCommandProcessingService;
+  private final SynchronousCommandProcessingService<CreateFundCommand, Result> synchronousCommandProcessingService;
 
   private final FundUpdateCmdExe fundUpdateCmdExe;
 
@@ -41,7 +41,7 @@ public class FundServiceImpl implements FundService {
   @Override
   public SingleResponse<Result> createFund(PostFundRequest postFundRequest) {
     return synchronousCommandProcessingService.processAndLogCommand(
-        new FundCreateCommand(postFundRequest));
+        new CreateFundCommand(postFundRequest));
   }
 
   @Override
