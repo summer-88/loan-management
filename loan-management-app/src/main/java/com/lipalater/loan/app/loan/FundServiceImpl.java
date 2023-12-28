@@ -3,8 +3,7 @@ package com.lipalater.loan.app.loan;
 import com.lipalater.loan.api.loan.FundService;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
 import com.lipalater.loan.app.loan.command.CreateFundCommand;
-import com.lipalater.loan.app.loan.command.FundUpdateCommand;
-import com.lipalater.loan.app.loan.executor.FundUpdateCmdExe;
+import com.lipalater.loan.app.loan.command.UpdateFundCommand;
 import com.lipalater.loan.app.loan.executor.query.FundQueryExecutor;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.fund.FundDto;
@@ -22,9 +21,9 @@ public class FundServiceImpl implements FundService {
 
   private final FundQueryExecutor fundQueryExecutor;
 
-  private final SynchronousCommandProcessingService<CreateFundCommand, Result> synchronousCommandProcessingService;
+  private final SynchronousCommandProcessingService<CreateFundCommand, Result> create;
 
-  private final FundUpdateCmdExe fundUpdateCmdExe;
+  private final SynchronousCommandProcessingService<UpdateFundCommand, Result> update;
 
   private final FundMapper fundMapper;
 
@@ -40,12 +39,12 @@ public class FundServiceImpl implements FundService {
 
   @Override
   public SingleResponse<Result> createFund(PostFundRequest postFundRequest) {
-    return synchronousCommandProcessingService.processAndLogCommand(
+    return create.processAndLogCommand(
         new CreateFundCommand(postFundRequest));
   }
 
   @Override
   public SingleResponse<Result> updateFund(Long fundId, PutFundRequest putFundRequest) {
-    return fundUpdateCmdExe.execute(new FundUpdateCommand(fundId, putFundRequest));
+    return update.processAndLogCommand(new UpdateFundCommand(fundId, putFundRequest));
   }
 }

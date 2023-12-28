@@ -3,6 +3,7 @@ package com.lipalater.loan.domain.loan.model;
 import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.dto.loan.charge.PutChargeProductRequest;
 import com.lipalater.loan.dto.loan.product.enums.ChargeAppliesTo;
 import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
 import com.lipalater.loan.dto.loan.product.enums.ChargePaymentMode;
@@ -100,6 +101,30 @@ public class ChargeProduct extends AuditableModel implements Entity<ChargeProduc
       boolean active, boolean penalty, boolean allowedOverride) {
     return new ChargeProduct(name, amount, currencyCode, chargeAppliesTo, chargeTimeType,
         chargeCalculationType, chargePaymentMode, active, penalty, allowedOverride);
+  }
+
+  public void updateChargeProduct(PutChargeProductRequest putChargeProductRequest) {
+    this.name = putChargeProductRequest.getName();
+    this.amount = putChargeProductRequest.getAmount();
+    this.currencyCode = putChargeProductRequest.getCurrencyCode();
+    this.chargeAppliesTo = putChargeProductRequest.getChargeAppliesTo();
+    this.chargeTimeType = putChargeProductRequest.getChargeTimeType();
+    this.chargeCalculationType = putChargeProductRequest.getChargeCalculationType();
+    this.chargePaymentMode = putChargeProductRequest.getChargePaymentMode();
+    this.active = putChargeProductRequest.isActive();
+    this.penalty = putChargeProductRequest.isPenalty();
+    if (isLoanCharge()) {
+      if (penalty && chargeTimeType.isTimeOfDisbursement()) {
+        throw new BizException("error.msg.charge.due.at.disbursement.cannot.be.penalty");
+      }
+      if (!penalty && chargeTimeType.isOverdueInstallment()) {
+        throw new BizException("error.msg.charge.must.be.penalty");
+      }
+      if (!isAllowedLoanChargeTime()) {
+        throw new BizException("error.msg.charge.time.type.not.allowed");
+      }
+    }
+
   }
 
   public boolean isLoanCharge() {
