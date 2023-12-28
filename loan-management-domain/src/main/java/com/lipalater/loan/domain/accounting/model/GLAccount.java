@@ -2,7 +2,7 @@ package com.lipalater.loan.domain.accounting.model;
 
 import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.shared.Entity;
-import com.lipalater.loan.dto.accounting.enums.AccountType;
+import com.lipalater.loan.dto.accounting.enums.GLAccountType;
 import com.lipalater.loan.dto.accounting.enums.AccountUsage;
 import java.io.Serial;
 import java.util.List;
@@ -38,7 +38,7 @@ public class GLAccount extends AuditableModel implements Entity<GLAccount, Long>
 
   private Long tagId;
 
-  private AccountType type;
+  private GLAccountType type;
 
   private AccountUsage usage;
 

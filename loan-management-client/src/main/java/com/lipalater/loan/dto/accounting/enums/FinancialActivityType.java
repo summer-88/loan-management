@@ -14,17 +14,17 @@ public enum FinancialActivityType {
   ASSET_FUND_SOURCE,
   PAYABLE_DIVIDENDS;
 
-  public static final Map<FinancialActivityType, AccountType> financialActivityTypeAccountTypeMap;
+  public static final Map<FinancialActivityType, GLAccountType> financialActivityTypeAccountTypeMap;
 
   static {
     financialActivityTypeAccountTypeMap = Map.ofEntries(
-        Map.entry(ASSET_TRANSFER, AccountType.ASSET),
-        Map.entry(LIABILITY_TRANSFER, AccountType.LIABILITY),
-        Map.entry(CASH_AT_MAINVAULT, AccountType.ASSET),
-        Map.entry(CASH_AT_TELLER, AccountType.ASSET),
-        Map.entry(OPENING_BALANCES_TRANSFER_CONTRA, AccountType.EQUITY),
-        Map.entry(ASSET_FUND_SOURCE, AccountType.ASSET),
-        Map.entry(PAYABLE_DIVIDENDS, AccountType.LIABILITY)
+        Map.entry(ASSET_TRANSFER, GLAccountType.ASSET),
+        Map.entry(LIABILITY_TRANSFER, GLAccountType.LIABILITY),
+        Map.entry(CASH_AT_MAINVAULT, GLAccountType.ASSET),
+        Map.entry(CASH_AT_TELLER, GLAccountType.ASSET),
+        Map.entry(OPENING_BALANCES_TRANSFER_CONTRA, GLAccountType.EQUITY),
+        Map.entry(ASSET_FUND_SOURCE, GLAccountType.ASSET),
+        Map.entry(PAYABLE_DIVIDENDS, GLAccountType.LIABILITY)
     );
   }
 }

@@ -1,6 +1,6 @@
 package com.lipalater.loan.dto.accounting.glaccount;
 
-import com.lipalater.loan.dto.accounting.enums.AccountType;
+import com.lipalater.loan.dto.accounting.enums.GLAccountType;
 import com.lipalater.loan.dto.accounting.enums.AccountUsage;
 import com.lipalater.loan.dto.shared.Command;
 import com.lipalater.loan.dto.shared.Update;
@@ -33,7 +33,7 @@ public class GLAccountSaveCommand extends Command {
   private Long tagId;
 
   @NotNull
-  private AccountType type;
+  private GLAccountType type;
 
   @NotNull
   private AccountUsage usage;

@@ -34,17 +34,17 @@ public class LoanProductRelatedDetailEntity implements Serializable {
   @Embedded
   private MonetaryCurrencyEntity currency;
 
-  @Column(name = "principal_amount", scale = 6, precision = 19)
+  @Column(name = "principal_amount", scale = 6, precision = 16)
   private BigDecimal principal;
 
-  @Column(name = "nominal_interest_rate_per_period", scale = 6, precision = 19)
+  @Column(name = "nominal_interest_rate_per_period", scale = 6, precision = 16)
   private BigDecimal nominalInterestRatePerPeriod;
 
   @Enumerated(EnumType.STRING)
   @Column(name = "interest_period_frequency")
   private PeriodFrequencyType interestPeriodFrequencyType;
 
-  @Column(name = "annual_nominal_interest_rate", scale = 6, precision = 19)
+  @Column(name = "annual_nominal_interest_rate", scale = 6, precision = 16)
   private BigDecimal annualNominalInterestRate;
 
   @Enumerated(EnumType.STRING)
@@ -84,7 +84,7 @@ public class LoanProductRelatedDetailEntity implements Serializable {
   @Column(name = "amortization_method", nullable = false)
   private AmortizationType amortizationType;
 
-  @Column(name = "arrearstolerance_amount", scale = 6, precision = 19)
+  @Column(name = "in_arrears_tolerance_amount", scale = 6, precision = 19)
   private BigDecimal inArrearsTolerance;
 
   @Column(name = "grace_on_arrears_ageing")

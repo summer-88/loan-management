@@ -134,19 +134,6 @@
         <version>${liquibase.version}</version>
       </dependency>
 
-      <!-- https://mvnrepository.com/artifact/com.ctrip.framework.apollo/apollo-client-config-data -->
-      <dependency>
-        <artifactId>apollo-client-config-data</artifactId>
-        <exclusions>
-          <exclusion>
-            <artifactId>snakeyaml</artifactId>
-            <groupId>org.yaml</groupId>
-          </exclusion>
-        </exclusions>
-        <groupId>com.ctrip.framework.apollo</groupId>
-        <version>${ctrip.apollo.version}</version>
-      </dependency>
-
       <dependency>
         <artifactId>swagger-annotations-jakarta</artifactId>
         <groupId>io.swagger.core.v3</groupId>
@@ -194,7 +181,6 @@
 
   <properties>
     <azure-email.version>1.0.9</azure-email.version>
-    <ctrip.apollo.version>2.2.0</ctrip.apollo.version>
     <easy-excel.version>3.3.3</easy-excel.version>
     <hutool.version>5.8.24</hutool.version>
     <java.version>21</java.version>

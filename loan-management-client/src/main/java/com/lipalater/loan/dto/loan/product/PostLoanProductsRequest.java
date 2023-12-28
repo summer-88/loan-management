@@ -300,10 +300,6 @@ public class PostLoanProductsRequest implements Serializable {
   private BigDecimal outstandingLoanBalance;
 
   private List<Long> charges;
-  @Schema(example = "en_GB")
-  private String locale;
-  @Schema(example = "dd MMMM yyyy")
-  private String dateFormat;
 
   private AllowAttributeOverrides allowAttributeOverrides;
   private List<Long> rates;

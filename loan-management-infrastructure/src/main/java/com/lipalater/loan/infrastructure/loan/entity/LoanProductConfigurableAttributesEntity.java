@@ -41,7 +41,7 @@ public class LoanProductConfigurableAttributesEntity extends BaseEntity {
   @Column(name = "interest_calculated_in_period_enum")
   private Boolean interestCalculationPeriodType;
 
-  @Column(name = "arrearstolerance_amount")
+  @Column(name = "in_arrears_tolerance_amount")
   private Boolean inArrearsTolerance;
 
   @Column(name = "repay_every")

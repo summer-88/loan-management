@@ -25,7 +25,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @Entity
-@Table(name = "loan_product_payment_allocation_rule", uniqueConstraints = {
+@Table(name = "m_loan_product_payment_allocation_rule", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"loan_product_id",
         "transaction_type"}, name = "uq_loan_product_payment_allocation_rule")})
 @AllArgsConstructor

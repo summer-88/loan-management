@@ -2,7 +2,6 @@ package com.lipalater.loan.app.accounting.executor;
 
 import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.date.LocalDateTimeUtil;
-import com.google.common.collect.Lists;
 import com.lipalater.loan.app.SynchronousCommandExecutor;
 import com.lipalater.loan.domain.accounting.model.AccountingRule;
 import com.lipalater.loan.domain.accounting.model.AccountingRuleTag;
@@ -33,6 +32,7 @@ import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastructure.accounting.mapper.JournalEntryMapper;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -191,7 +191,7 @@ public class JournalEntrySaveCmdExe extends
 
   private void saveJournalEntry(JournalEntrySaveCommand cmd, Office office,
       PaymentDetail paymentDetail) {
-    List<SingleDebitOrCreditEntrySaveCommand> singleDebitOrCreditEntrySaveCommandList = Lists.newArrayList();
+    List<SingleDebitOrCreditEntrySaveCommand> singleDebitOrCreditEntrySaveCommandList = new ArrayList<>();
     singleDebitOrCreditEntrySaveCommandList.addAll(cmd.getCredits().stream().map(c -> {
       c.setJournalType(JournalType.CREDIT);
       return c;
@@ -200,7 +200,7 @@ public class JournalEntrySaveCmdExe extends
       c.setJournalType(JournalType.DEBIT);
       return c;
     }).toList());
-    List<JournalEntry> journalEntries = Lists.newArrayList();
+    List<JournalEntry> journalEntries = new ArrayList<>();
     singleDebitOrCreditEntrySaveCommandList.forEach(c -> {
       GLAccount glAccount = glAccountRepository.find(c.getGlAccountId())
           .orElseThrow(() -> ExceptionFactory.notFound(EntityName.GL_ACCOUNT, c.getGlAccountId()));

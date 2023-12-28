@@ -1,6 +1,5 @@
 package com.lipalater.loan.security;
 
-import com.google.common.collect.Lists;
 import com.lipalater.loan.app.authentication.RequestDetail;
 import com.lipalater.loan.app.authentication.TokenProvider;
 import jakarta.servlet.FilterChain;
@@ -8,6 +7,7 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.util.stream.Stream;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.lang.NonNull;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -64,8 +64,8 @@ public class JWTFilter extends OncePerRequestFilter {
     String url = requestURI.substring(requestURI.indexOf("/",
         1)); // application.properties中定义了context-path，requestURI开头会带有/lms, 这里要去掉
     AntPathMatcher antPathMatcher = new AntPathMatcher();
-    return Lists.newArrayList("/v1/authenticate", "/v1/user/sendEmailOTP", "/v1/user/checkEmailOTP",
-            "/v1/user/changePassword").stream()
+    return Stream.of("/v1/authenticate", "/v1/user/sendEmailOTP", "/v1/user/checkEmailOTP",
+            "/v1/user/changePassword")
         .anyMatch(path -> antPathMatcher.match(path, url));
   }
 

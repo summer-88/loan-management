@@ -1,6 +1,6 @@
 package com.lipalater.loan.dto.accounting.journal;
 
-import com.lipalater.loan.dto.accounting.enums.AccountType;
+import com.lipalater.loan.dto.accounting.enums.GLAccountType;
 import com.lipalater.loan.dto.accounting.enums.JournalType;
 import com.lipalater.loan.dto.accounting.enums.PortfolioProductType;
 import com.lipalater.loan.dto.shared.DTO;
@@ -23,7 +23,7 @@ public class JournalEntryDTO extends DTO {
 
   private String glAccountCode;
 
-  private AccountType glAccountType;
+  private GLAccountType glAccountType;
 
   private LocalDate transactionDate;
 

@@ -27,7 +27,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Entity
-@Table(name = "loan_charge_product")
+@Table(name = "m_product_charge")
 public class ChargeProductEntity extends AuditableEntity {
 
   @Serial

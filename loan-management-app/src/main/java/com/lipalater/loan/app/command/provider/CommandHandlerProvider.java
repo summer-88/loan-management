@@ -1,6 +1,5 @@
 package com.lipalater.loan.app.command.provider;
 
-import com.google.common.base.Preconditions;
 import com.lipalater.loan.app.command.annotation.CommandType;
 import com.lipalater.loan.app.command.exception.UnsupportedCommandException;
 import com.lipalater.loan.app.command.handler.CommandSourceHandler;
@@ -54,9 +53,6 @@ public class CommandHandlerProvider<C extends Command, R extends Serializable> i
   }
 
   public String getHandlerKey(final EntityName entity, final ActionName action) {
-    Preconditions.checkArgument(entity != null, "An entity must be given!");
-    Preconditions.checkArgument(action != null, "An action must be given!");
-
     return entity + "|" + action;
   }
 

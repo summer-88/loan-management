@@ -1,5 +1,7 @@
 package com.lipalater.loan.dto.shared;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Collections;
@@ -19,7 +21,7 @@ public class PageResponse<T extends Serializable> extends Response {
   @Getter
   private int totalCount = 0;
 
-  private int pageSize = 1;
+  private int pageSize = 10;
 
   private int pageIndex = 1;
 
@@ -91,10 +93,14 @@ public class PageResponse<T extends Serializable> extends Response {
         / this.pageSize : (this.totalCount / this.pageSize) + 1;
   }
 
+  @JsonIgnore
+  @Schema(hidden = true)
   public boolean isEmpty() {
     return data == null || data.isEmpty();
   }
 
+  @JsonIgnore
+  @Schema(hidden = true)
   public boolean isNotEmpty() {
     return !isEmpty();
   }

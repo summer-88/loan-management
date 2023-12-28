@@ -23,7 +23,7 @@ import org.hibernate.annotations.DynamicUpdate;
 /**
  * Entity for capturing interest recalculation settings
  *
- * @author conflux
+ * @author Tony Xia
  */
 @Getter
 @Setter
@@ -42,15 +42,15 @@ public class LoanProductInterestRecalculationDetailsEntity extends BaseEntity {
   private LoanProductEntity loanProduct;
 
   @Enumerated(EnumType.STRING)
-  @Column(name = "compound_type_enum", nullable = false)
+  @Column(name = "compound_type", nullable = false)
   private InterestRecalculationCompoundingMethod interestRecalculationCompoundingMethod;
 
   @Enumerated(EnumType.STRING)
-  @Column(name = "reschedule_strategy_enum", nullable = false)
+  @Column(name = "reschedule_strategy", nullable = false)
   private LoanRescheduleStrategyMethod rescheduleStrategyMethod;
 
   @Enumerated(EnumType.STRING)
-  @Column(name = "rest_frequency_type_enum", nullable = false)
+  @Column(name = "rest_frequency_type", nullable = false)
   private RecalculationFrequencyType restFrequencyType;
 
   @Column(name = "rest_frequency_interval", nullable = false)
@@ -65,7 +65,8 @@ public class LoanProductInterestRecalculationDetailsEntity extends BaseEntity {
   @Column(name = "rest_frequency_on_day")
   private Integer restFrequencyOnDay;
 
-  @Column(name = "compounding_frequency_type_enum")
+  @Enumerated(EnumType.STRING)
+  @Column(name = "compounding_frequency_type")
   private RecalculationFrequencyType compoundingFrequencyType;
 
   @Column(name = "compounding_frequency_interval")
@@ -83,6 +84,7 @@ public class LoanProductInterestRecalculationDetailsEntity extends BaseEntity {
   @Column(name = "arrears_based_on_original_schedule")
   private boolean isArrearsBasedOnOriginalSchedule;
 
+  @Enumerated(EnumType.STRING)
   @Column(name = "pre_close_interest_calculation_strategy")
   private LoanPreClosureInterestCalculationStrategy preClosureInterestCalculationStrategy;
 

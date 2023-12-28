@@ -1,6 +1,6 @@
 package com.lipalater.loan.activemq;
 
-import com.google.common.collect.Lists;
+import java.util.Arrays;
 import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.activemq.ActiveMQConnectionFactory;
@@ -32,7 +32,7 @@ public class ActiveMqConfig {
   public ActiveMQConnectionFactory connectionFactory() {
     ActiveMQConnectionFactory factory = new ActiveMQConnectionFactory(userName, password,
         brokerUrl);
-    List<String> trustedPackages = Lists.newArrayList("org.apache.activemq", "java.lang",
+    List<String> trustedPackages = Arrays.asList("org.apache.activemq", "java.lang",
         "com.fasterxml.jackson", "cn.hutool", "com.lipalater.loan");
     factory.setTrustedPackages(trustedPackages);
     // 禁用对所有包的信任

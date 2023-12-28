@@ -27,7 +27,7 @@ public class MonetaryCurrencyEntity implements Serializable {
   @Column(name = "currency_digits", nullable = false)
   private int digitsAfterDecimal;
 
-  @Column(name = "currency_multiplesof")
+  @Column(name = "currency_multiples_of")
   private Integer inMultiplesOf;
 
 }

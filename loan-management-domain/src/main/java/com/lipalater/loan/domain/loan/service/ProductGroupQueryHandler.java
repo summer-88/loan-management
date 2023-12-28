@@ -1,4 +1,4 @@
-package com.lipalater.loan.domain.loan.handler;
+package com.lipalater.loan.domain.loan.service;
 
 import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.dto.loan.group.ProductGroupListQry;

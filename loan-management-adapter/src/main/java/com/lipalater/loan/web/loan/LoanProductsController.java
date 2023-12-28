@@ -5,7 +5,8 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 import com.lipalater.loan.api.loan.LoanProductService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.loan.product.LoanProductDTO;
+import com.lipalater.loan.dto.loan.product.GetLoanProductPageResponse;
+import com.lipalater.loan.dto.loan.product.GetLoanProductsResponse;
 import com.lipalater.loan.dto.loan.product.PostLoanProductsRequest;
 import com.lipalater.loan.dto.loan.product.PutLoanProductsRequest;
 import com.lipalater.loan.dto.shared.PageResponse;
@@ -77,7 +78,7 @@ public class LoanProductsController {
       """)
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(value = "{loanProductId}", produces = APPLICATION_JSON_VALUE)
-  public SingleResponse<LoanProductDTO> getProductDetail(
+  public SingleResponse<GetLoanProductsResponse> getProductDetail(
       @PathVariable("loanProductId") Long loanProductId) {
     return loanProductService.retrieveLoanProduct(loanProductId);
   }
@@ -100,7 +101,7 @@ public class LoanProductsController {
       loanProducts?fields=name,description,interestRateFrequencyType,amortizationType""")
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(value = "", produces = APPLICATION_JSON_VALUE)
-  public PageResponse<LoanProductDTO> getProductPage() {
+  public PageResponse<GetLoanProductPageResponse> getProductPage() {
     return loanProductService.retrieveAllLoanProducts();
   }
 }

@@ -1,13 +1,20 @@
 package com.lipalater.loan.app.loan;
 
 import com.lipalater.loan.api.loan.LoanProductService;
-import com.lipalater.loan.app.loan.executor.LoanProductQueryExecutor;
+import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
+import com.lipalater.loan.app.loan.command.CreateLoanProductCommand;
+import com.lipalater.loan.app.loan.command.UpdateLoanProductCommand;
+import com.lipalater.loan.domain.exception.ExceptionFactory;
+import com.lipalater.loan.domain.loan.repository.LoanProductRepository;
+import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.loan.product.LoanProductDTO;
+import com.lipalater.loan.dto.loan.product.GetLoanProductPageResponse;
+import com.lipalater.loan.dto.loan.product.GetLoanProductsResponse;
 import com.lipalater.loan.dto.loan.product.PostLoanProductsRequest;
 import com.lipalater.loan.dto.loan.product.PutLoanProductsRequest;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.infrastructure.loan.mapper.LoanProductMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,27 +22,34 @@ import org.springframework.stereotype.Service;
 @Service
 public class LoanProductServiceImpl implements LoanProductService {
 
-  private final LoanProductQueryExecutor loanProductQueryExecutor;
+  private final SynchronousCommandProcessingService<CreateLoanProductCommand,Result> create;
+
+  private final SynchronousCommandProcessingService<UpdateLoanProductCommand,Result> update;
+
+  private final LoanProductRepository loanProductRepository;
+
+  private final LoanProductMapper loanProductMapper;
 
   @Override
   public SingleResponse<Result> createLoanProduct(PostLoanProductsRequest postLoanProductsRequest) {
-
-    return null;
+    return create.processAndLogCommand(new CreateLoanProductCommand(postLoanProductsRequest));
   }
 
   @Override
   public SingleResponse<Result> updateLoanProduct(Long loanProductId,
       PutLoanProductsRequest putLoanProductsRequest) {
-    return null;
+    return update.processAndLogCommand(new UpdateLoanProductCommand(loanProductId, putLoanProductsRequest));
   }
 
   @Override
-  public SingleResponse<LoanProductDTO> retrieveLoanProduct(Long loanProductId) {
-    return null;
+  public SingleResponse<GetLoanProductsResponse> retrieveLoanProduct(Long loanProductId) {
+    return SingleResponse.of(
+        loanProductRepository.find(loanProductId).map(loanProductMapper::toGetLoanProductsResponse)
+            .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN_PRODUCT, loanProductId)));
   }
 
   @Override
-  public PageResponse<LoanProductDTO> retrieveAllLoanProducts() {
+  public PageResponse<GetLoanProductPageResponse> retrieveAllLoanProducts() {
     return null;
   }
 

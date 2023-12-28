@@ -1,10 +1,10 @@
 package com.lipalater.loan.activemq;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.google.common.collect.Maps;
 import jakarta.annotation.Resource;
 import jakarta.jms.Queue;
 import jakarta.jms.Topic;
+import java.util.HashMap;
 import java.util.Map;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.activemq.ScheduledMessage;
@@ -37,7 +37,7 @@ public class ActiveMqSendUtil {
   public void sendDelayQueueMq(MqQueueEnum mqQueueEnum, Message message, Long deploySeconds) {
     try {
       Queue queue = new ActiveMQQueue(mqQueueEnum.name());
-      Map<String, Object> headers = Maps.newHashMap();
+      Map<String, Object> headers = new HashMap<>();
       headers.put(ScheduledMessage.AMQ_SCHEDULED_DELAY, deploySeconds * 1000);
       jmsMessagingTemplate.convertAndSend(queue, message, headers);
       log.info("sendDelayQueue message success: {} ,deploySeconds :{} , queue:{}",
@@ -61,7 +61,7 @@ public class ActiveMqSendUtil {
   public void sendDelayTopicMq(MqTopicEnum mqTopicEnum, Message message, Long deploySeconds) {
     try {
       Topic topic = new ActiveMQTopic(mqTopicEnum.name());
-      Map<String, Object> headers = Maps.newHashMap();
+      Map<String, Object> headers = new HashMap<>();
       headers.put(ScheduledMessage.AMQ_SCHEDULED_DELAY, deploySeconds * 1000);
       jmsMessagingTemplate.convertAndSend(topic, message, headers);
       log.info("sendDelayTopic message success: {} ,deploySeconds :{} , queue:{}",

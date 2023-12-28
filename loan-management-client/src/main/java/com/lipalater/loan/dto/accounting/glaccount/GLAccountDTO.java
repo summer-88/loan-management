@@ -1,6 +1,6 @@
 package com.lipalater.loan.dto.accounting.glaccount;
 
-import com.lipalater.loan.dto.accounting.enums.AccountType;
+import com.lipalater.loan.dto.accounting.enums.GLAccountType;
 import com.lipalater.loan.dto.accounting.enums.AccountUsage;
 import com.lipalater.loan.dto.shared.DTO;
 import java.util.List;
@@ -31,7 +31,7 @@ public class GLAccountDTO extends DTO {
 
   private Long tagId;
 
-  private AccountType type;
+  private GLAccountType type;
 
   private AccountUsage usage;
 

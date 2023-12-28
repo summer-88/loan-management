@@ -4,6 +4,7 @@ public enum ActionName {
   CREATE,
   UPDATE,
   DELETE,
+  QUERY,
   RESET_PASSWORD,
   REVERSE
 }
