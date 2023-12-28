@@ -81,6 +81,6 @@ public class JournalEntryReversalCmdExe extends
 
   @Override
   public EntityName getEntityName() {
-    return EntityName.JOURNALENTRY;
+    return EntityName.JOURNAL_ENTRY;
   }
 }

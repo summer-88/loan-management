@@ -24,7 +24,7 @@ public class GLClosureDeleteCmdExe extends
   @Override
   public SingleResponse<Result> handler(CommonDeleteCommand cmd) {
     GLClosure glClosure = glClosureRepository.find(cmd.getId())
-        .orElseThrow(() -> ExceptionFactory.notFound("GL Closure", cmd.getId()));
+        .orElseThrow(() -> ExceptionFactory.notFound(EntityName.GL_CLOSURE, cmd.getId()));
 
     GLClosure latestGlclosure = glClosureRepository.findFirstByOfficeIdOrderByClosingDateDesc(
         glClosure.getOfficeId());
@@ -47,6 +47,6 @@ public class GLClosureDeleteCmdExe extends
 
   @Override
   public EntityName getEntityName() {
-    return EntityName.GLCLOSURE;
+    return EntityName.GL_CLOSURE;
   }
 }

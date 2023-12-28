@@ -4,6 +4,7 @@ import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountListQry;
+import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.shared.PageResponse;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -25,6 +26,6 @@ public class GLAccountQueryExecutor {
 
   public GLAccount find(Long id) {
     return glAccountRepository.find(id)
-        .orElseThrow(() -> ExceptionFactory.notFound("GL Account", id));
+        .orElseThrow(() -> ExceptionFactory.notFound(EntityName.GL_ACCOUNT, id));
   }
 }

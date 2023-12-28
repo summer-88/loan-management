@@ -92,9 +92,11 @@ public class JournalEntrySaveCmdExe extends
           "Journal entry cannot be made prior to last account closing date for the branch");
     }
 
-    BigDecimal totalDebit = cmd.getDebits().stream().map(e -> e.getAmount())
+    BigDecimal totalDebit = cmd.getDebits().stream()
+        .map(SingleDebitOrCreditEntrySaveCommand::getAmount)
         .reduce(BigDecimal.ZERO, BigDecimal::add);
-    BigDecimal totalCredit = cmd.getCredits().stream().map(e -> e.getAmount())
+    BigDecimal totalCredit = cmd.getCredits().stream()
+        .map(SingleDebitOrCreditEntrySaveCommand::getAmount)
         .reduce(BigDecimal.ZERO, BigDecimal::add);
     Assert.isTrue(totalDebit.compareTo(totalCredit) == 0,
         "Sum of All Debits must equal the sum of all Credits for a Journal Entry");
@@ -106,7 +108,7 @@ public class JournalEntrySaveCmdExe extends
     if (cmd.getAccountingRuleId() != null) {
       AccountingRule accountingRule = accountingRuleRepository.find(cmd.getAccountingRuleId())
           .orElseThrow(() -> ExceptionFactory
-              .notFound("AccountingRule", cmd.getAccountingRuleId()));
+              .notFound(EntityName.ACCOUNTING_RULE, cmd.getAccountingRuleId()));
 
       if (accountingRule.getAccountToCredit() == null
           || accountingRule.getAccountToDebit() == null) {
@@ -160,7 +162,8 @@ public class JournalEntrySaveCmdExe extends
     PaymentDetail paymentDetail = null;
     if (cmd.getPaymentTypeId() != null) {
       PaymentType paymentType = paymentTypeRepository.find(cmd.getPaymentTypeId())
-          .orElseThrow(() -> ExceptionFactory.notFound("PaymentType", cmd.getPaymentTypeId()));
+          .orElseThrow(
+              () -> ExceptionFactory.notFound(EntityName.PAYMENT_TYPE, cmd.getPaymentTypeId()));
 
       paymentDetail = new PaymentDetail();
       paymentDetail.setPaymentType(paymentType);
@@ -181,7 +184,8 @@ public class JournalEntrySaveCmdExe extends
     Assert.isTrue(singleDebitOrCreditEntrySaveCommandList.size() == 1,
         "Debit or credit accounts size should be one");
     Assert.isTrue(
-        glAccount.getId().equals(singleDebitOrCreditEntrySaveCommandList.get(0).getGlAccountId()),
+        glAccount.getId()
+            .equals(singleDebitOrCreditEntrySaveCommandList.getFirst().getGlAccountId()),
         "Invalid debit or credit accounts are passed");
   }
 
@@ -199,7 +203,7 @@ public class JournalEntrySaveCmdExe extends
     List<JournalEntry> journalEntries = Lists.newArrayList();
     singleDebitOrCreditEntrySaveCommandList.forEach(c -> {
       GLAccount glAccount = glAccountRepository.find(c.getGlAccountId())
-          .orElseThrow(() -> ExceptionFactory.notFound("GL Account", c.getGlAccountId()));
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.GL_ACCOUNT, c.getGlAccountId()));
       Assert.isFalse(glAccount.getDisabled(), "Target account has been disabled");
       Assert.isTrue(glAccount.getManualEntriesAllowed(),
           "Target account does not allow manual adjustments");
@@ -223,6 +227,6 @@ public class JournalEntrySaveCmdExe extends
 
   @Override
   public EntityName getEntityName() {
-    return EntityName.JOURNALENTRY;
+    return EntityName.JOURNAL_ENTRY;
   }
 }

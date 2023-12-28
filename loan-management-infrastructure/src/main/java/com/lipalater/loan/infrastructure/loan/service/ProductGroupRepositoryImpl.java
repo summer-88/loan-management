@@ -4,6 +4,7 @@ import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.loan.repository.ProductGroupRepository;
+import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.loan.enums.GroupType;
 import com.lipalater.loan.dto.loan.group.ProductGroupListQry;
 import com.lipalater.loan.infrastructure.loan.entity.ProductGroupEntity;
@@ -31,7 +32,7 @@ public class ProductGroupRepositoryImpl implements ProductGroupRepository {
       ProductGroupEntity productGroupEntity = productGroupJpaRepository.findById(
               productGroup.getParentId())
           .orElseThrow(
-              () -> ExceptionFactory.notFound("Product Group", productGroup.getParentId()));
+              () -> ExceptionFactory.notFound(EntityName.PRODUCT_GROUP, productGroup.getParentId()));
       productGroup.setHierarchy(productGroupEntity.getHierarchy() + 1);
     } else {
       productGroup.setHierarchy(1);

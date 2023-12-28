@@ -5,7 +5,9 @@ import com.lipalater.loan.app.command.service.SynchronousCommandProcessingServic
 import com.lipalater.loan.app.loan.command.CreateChargeProductCommand;
 import com.lipalater.loan.app.loan.command.DeleteChargeProductCommand;
 import com.lipalater.loan.app.loan.command.UpdateChargeProductCommand;
+import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.repository.LoanChargeProductRepository;
+import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.charge.ChargeProductDto;
 import com.lipalater.loan.dto.loan.charge.PostChargeProductRequest;
@@ -36,7 +38,7 @@ public class ChargeProductServiceImpl implements ChargeProductService {
     return loanChargeProductRepository.find(chargeId)
         .map(chargeProductMapper::domainToDto)
         .map(SingleResponse::of)
-        .orElseThrow();
+        .orElseThrow(()-> ExceptionFactory.notFound(EntityName.CHARGE_PRODUCT, chargeId));
   }
 
   @Override

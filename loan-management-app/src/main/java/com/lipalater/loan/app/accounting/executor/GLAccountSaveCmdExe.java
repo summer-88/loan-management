@@ -61,6 +61,6 @@ public class GLAccountSaveCmdExe extends SynchronousCommandExecutor<GLAccountSav
 
   @Override
   public EntityName getEntityName() {
-    return EntityName.GLACCOUNT;
+    return EntityName.GL_ACCOUNT;
   }
 }

@@ -21,7 +21,7 @@ public class FundUpdateCmdExe extends SynchronousCommandExecutor<FundUpdateComma
   @Override
   public SingleResponse<Result> handler(FundUpdateCommand cmd) {
     Fund fund = fundRepository.find(cmd.getId())
-        .orElseThrow(() -> ExceptionFactory.notFound("Fund", cmd.getId()));
+        .orElseThrow(() -> ExceptionFactory.notFound(EntityName.FUND, cmd.getId()));
     fund.setName(cmd.getName());
     return SingleResponse.of(Result.builder().resourceId(fund.getId()).build());
   }

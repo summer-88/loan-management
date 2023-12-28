@@ -69,7 +69,7 @@ public abstract class SynchronousCommandExecutor<C extends Command, R extends Se
 
   protected Currency getCurrency(String currencyCode) {
     return currencyRepository.findByCode(currencyCode).orElseThrow(() -> ExceptionFactory
-        .notFound("Currency", currencyCode));
+        .notFound(EntityName.CURRENCY, currencyCode));
   }
 
   public abstract SingleResponse<R> handler(C cmd);

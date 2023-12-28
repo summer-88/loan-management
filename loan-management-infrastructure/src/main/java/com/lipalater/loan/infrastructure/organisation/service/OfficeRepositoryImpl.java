@@ -3,6 +3,7 @@ package com.lipalater.loan.infrastructure.organisation.service;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
+import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.organization.office.OfficeListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastructure.organisation.entity.OfficeEntity;
@@ -35,7 +36,7 @@ public class OfficeRepositoryImpl implements OfficeRepository {
   public Office save(Office office) {
     if (office.getParentId() != null) {
       OfficeEntity officeEntity = officeJpaRepository.findById(office.getParentId())
-          .orElseThrow(() -> ExceptionFactory.notFound("Office", office.getParentId()));
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.OFFICE, office.getParentId()));
       office.setHierarchy(officeEntity.getHierarchy() + 1);
     } else {
       office.setHierarchy(1);

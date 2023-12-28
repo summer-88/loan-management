@@ -1,5 +1,7 @@
 package com.lipalater.loan.domain.exception;
 
+import com.lipalater.loan.dto.data.EntityName;
+
 /**
  * @ Description   :  异常工厂实现
  * @ Author        :  da.xue
@@ -12,8 +14,8 @@ public class ExceptionFactory {
     throw new IllegalStateException("Utility class");
   }
 
-  public static NotFoundException notFound(String domain, Object id) {
-    return new NotFoundException(String.format("%s with id %s not found", domain, id));
+  public static NotFoundException notFound(EntityName entityName, Object id) {
+    return new NotFoundException(String.format("%s with id %s not found", entityName.getName(), id));
   }
 
   public static BizException bizException(String errorMessage) {

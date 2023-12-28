@@ -24,7 +24,7 @@ public class GLAccountDeleteCmdExe extends
   @Override
   public SingleResponse<Result> handler(CommonDeleteCommand cmd) {
     GLAccount glAccount = glAccountRepository.find(cmd.getId())
-        .orElseThrow(() -> ExceptionFactory.notFound("GL Account", cmd.getId()));
+        .orElseThrow(() -> ExceptionFactory.notFound(EntityName.GL_ACCOUNT, cmd.getId()));
     Assert.isTrue(CollUtil.isEmpty(glAccount.getChildren()),
         "this account has children, please delete them first");
 
@@ -41,6 +41,6 @@ public class GLAccountDeleteCmdExe extends
 
   @Override
   public EntityName getEntityName() {
-    return EntityName.GLACCOUNT;
+    return EntityName.GL_ACCOUNT;
   }
 }

@@ -22,7 +22,7 @@ public class AccountingRuleDeleteCmdExe extends
   @Override
   public SingleResponse<Result> handler(CommonDeleteCommand cmd) {
     AccountingRule accountingRule = accountingRuleRepository.find(cmd.getId())
-        .orElseThrow(() -> ExceptionFactory.notFound("GL Account", cmd.getId()));
+        .orElseThrow(() -> ExceptionFactory.notFound(EntityName.GL_ACCOUNT, cmd.getId()));
 
     return SingleResponse.of(
         Result.builder()
@@ -37,6 +37,6 @@ public class AccountingRuleDeleteCmdExe extends
 
   @Override
   public EntityName getEntityName() {
-    return EntityName.ACCOUNTINGRULE;
+    return EntityName.ACCOUNTING_RULE;
   }
 }

@@ -66,7 +66,7 @@ public class CreateLoanProductCommandHandler implements CommandSourceHandler<Cre
     FloatingRate floatingRate = null;
     if (floatingRatesId != null) {
       floatingRate = this.floatingRateRepository.find(floatingRatesId)
-          .orElseThrow(() -> ExceptionFactory.notFound("FloatingRate", floatingRatesId));
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.FLOATING_RATE, floatingRatesId));
     }
     return floatingRate;
   }
@@ -75,7 +75,7 @@ public class CreateLoanProductCommandHandler implements CommandSourceHandler<Cre
     Fund fund = null;
     if (fundId != null) {
       fund = this.fundRepository.find(fundId)
-          .orElseThrow(() -> ExceptionFactory.notFound("Fund", fundId));
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.FUND, fundId));
     }
     return fund;
   }
@@ -87,7 +87,7 @@ public class CreateLoanProductCommandHandler implements CommandSourceHandler<Cre
     List<ChargeProduct> chargeProducts = new ArrayList<>(chargeIds.size());
     for (Long chargeId : chargeIds) {
       ChargeProduct chargeProduct = loanChargeProductRepository.find(chargeId)
-          .orElseThrow(() -> ExceptionFactory.notFound("ChargeProduct", chargeId));
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.CHARGE_PRODUCT, chargeId));
       chargeProducts.add(chargeProduct);
     }
     return chargeProducts;
@@ -102,7 +102,7 @@ public class CreateLoanProductCommandHandler implements CommandSourceHandler<Cre
     List<Rate> rates = new ArrayList<>(rateIds.size());
     for (Long rateId : rateIds) {
       Rate rate = this.rateRepository.find(rateId)
-          .orElseThrow(() -> ExceptionFactory.notFound("Rate", rateId));
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.RATE, rateId));
       rates.add(rate);
     }
 

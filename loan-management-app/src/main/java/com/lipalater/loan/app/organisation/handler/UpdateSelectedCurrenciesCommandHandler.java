@@ -29,7 +29,7 @@ public class UpdateSelectedCurrenciesCommandHandler implements
     Set<String> selectedCurrencyCodes = new HashSet<>();
     for (String currencyCode : currencyCodes) {
       Currency currency = currencyRepository.findAllByCode(currencyCode)
-          .orElseThrow(() -> ExceptionFactory.notFound("currency", currencyCode));
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.CURRENCY, currencyCode));
       selectedCurrencies.add(currency);
       selectedCurrencyCodes.add(currencyCode);
     }

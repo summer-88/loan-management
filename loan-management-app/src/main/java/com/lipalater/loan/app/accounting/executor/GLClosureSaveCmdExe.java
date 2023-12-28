@@ -64,6 +64,6 @@ public class GLClosureSaveCmdExe extends SynchronousCommandExecutor<GLClosureSav
 
   @Override
   public EntityName getEntityName() {
-    return EntityName.GLCLOSURE;
+    return EntityName.GL_CLOSURE;
   }
 }

@@ -5,6 +5,7 @@ import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.organisation.enums.UserStatus;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
+import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.organization.user.UserListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastructure.organisation.entity.UserEntity;
@@ -38,7 +39,7 @@ public class UserRepositoryImpl implements UserRepository {
   public User save(User user) {
     if (CharSequenceUtil.isBlank(user.getPassword())) {
       user.setPassword(userJpaRepository.findById(user.getId())
-          .orElseThrow(() -> ExceptionFactory.notFound("user", user.getId())).getPassword());
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.USER, user.getId())).getPassword());
     }
     UserEntity entity = userMapper.toEntity(user);
     entity = userJpaRepository.save(entity);

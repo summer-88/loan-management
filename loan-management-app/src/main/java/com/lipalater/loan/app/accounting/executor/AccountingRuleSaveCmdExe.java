@@ -102,6 +102,6 @@ public class AccountingRuleSaveCmdExe extends
 
   @Override
   public EntityName getEntityName() {
-    return EntityName.ACCOUNTINGRULE;
+    return EntityName.ACCOUNTING_RULE;
   }
 }

@@ -1,15 +1,30 @@
 package com.lipalater.loan.dto.data;
 
+import lombok.Getter;
+
+@Getter
 public enum EntityName {
-  USER,
-  FUND,
-  LOAN,
-  CURRENCY,
-  LOAN_CHARGE,
-  LOAN_PRODUCT,
-  CHARGE_PRODUCT,
-  GLACCOUNT,
-  GLCLOSURE,
-  ACCOUNTINGRULE,
-  JOURNALENTRY
+  USER("User"),
+  OFFICE("Office"),
+  FUND("Fund"),
+  LOAN("Loan"),
+  CURRENCY("Currency"),
+  LOAN_CHARGE("Loan Charge"),
+  LOAN_PRODUCT("Loan Product"),
+  CHARGE_PRODUCT("Charge Product"),
+  GL_ACCOUNT("GL Account"),
+  GL_CLOSURE("GL Closure"),
+  ACCOUNTING_RULE("Accounting Rule"),
+  JOURNAL_ENTRY("Journal Entry"),
+  PAYMENT_TYPE("Payment Type"),
+  FLOATING_RATE("Floating Rate"),
+  RATE("Rate"),
+  PRODUCT_GROUP("Product Group"),
+  ;
+
+  private final String name;
+
+  EntityName(String name) {
+    this.name = name;
+  }
 }

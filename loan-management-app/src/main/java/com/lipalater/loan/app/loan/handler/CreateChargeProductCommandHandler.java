@@ -31,7 +31,7 @@ public class CreateChargeProductCommandHandler implements
     PostChargeProductRequest postChargeProductRequest = cmd.getPostChargeProductRequest();
     String currencyCode = postChargeProductRequest.getCurrencyCode();
     Currency currency = currencyRepository.findByCode(currencyCode)
-        .orElseThrow(() -> ExceptionFactory.notFound("currency", currencyCode));
+        .orElseThrow(() -> ExceptionFactory.notFound(EntityName.CURRENCY, currencyCode));
     ChargeProduct chargeProduct = ChargeProduct.loanChargeProduct(
         postChargeProductRequest.getName(),
         postChargeProductRequest.getAmount(), currency.getCode(),
