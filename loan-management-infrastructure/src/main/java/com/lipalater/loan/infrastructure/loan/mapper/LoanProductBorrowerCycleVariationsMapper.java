@@ -6,6 +6,7 @@ import com.lipalater.loan.infrastructure.loan.entity.LoanProductBorrowerCycleVar
 import java.util.Set;
 import org.mapstruct.IterableMapping;
 import org.mapstruct.Mapper;
+import org.mapstruct.Mapping;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.Named;
 
@@ -13,6 +14,7 @@ import org.mapstruct.Named;
 public interface LoanProductBorrowerCycleVariationsMapper {
 
   @Named("toDomain")
+  @Mapping(target = "loanProduct.borrowerCycleVariations", ignore = true)
   LoanProductBorrowerCycleVariations toDomain(LoanProductBorrowerCycleVariationsEntity entity);
 
   @IterableMapping(qualifiedByName = "toDomain")
@@ -20,6 +22,7 @@ public interface LoanProductBorrowerCycleVariationsMapper {
       Set<LoanProductBorrowerCycleVariationsEntity> entities);
 
   @Named("toEntity")
+  @Mapping(target = "loanProduct.borrowerCycleVariations", ignore = true)
   LoanProductBorrowerCycleVariationsEntity toEntity(LoanProductBorrowerCycleVariations domain);
 
   @IterableMapping(qualifiedByName = "toEntity")
@@ -27,10 +30,13 @@ public interface LoanProductBorrowerCycleVariationsMapper {
       Set<LoanProductBorrowerCycleVariations> domains);
 
   @Named("updateDomain")
+  @Mapping(target = "loanProduct.borrowerCycleVariations", ignore = true)
   void updateDomain(LoanProductBorrowerCycleVariationsEntity entity,
       @MappingTarget LoanProductBorrowerCycleVariations domain);
 
   @Named("updateEntity")
+  @Mapping(target = "loanProduct.borrowerCycleVariations", ignore = true)
   void updateEntity(LoanProductBorrowerCycleVariations domain,
       @MappingTarget LoanProductBorrowerCycleVariationsEntity entity);
+
 }

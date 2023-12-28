@@ -1,9 +1,10 @@
-package com.lipalater.loan.app.loan.executor;
+package com.lipalater.loan.app.loan.handler;
 
 import static org.springframework.util.CollectionUtils.isEmpty;
 
-import com.lipalater.loan.app.SynchronousCommandExecutor;
-import com.lipalater.loan.app.loan.command.LoanProductCreateCommand;
+import com.lipalater.loan.app.command.annotation.CommandType;
+import com.lipalater.loan.app.command.handler.CommandSourceHandler;
+import com.lipalater.loan.app.loan.command.CreateLoanProductCommand;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.comp.AprCalculator;
 import com.lipalater.loan.domain.loan.model.ChargeProduct;
@@ -25,14 +26,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Slf4j
-@Component
+@Service
 @RequiredArgsConstructor
-public class LoanProductCreateCmdExe extends
-    SynchronousCommandExecutor<LoanProductCreateCommand, Result> {
+@CommandType(entity = EntityName.LOAN_PRODUCT, action = ActionName.CREATE)
+public class CreateLoanProductCommandHandler implements CommandSourceHandler<CreateLoanProductCommand, Result> {
 
   private final FundRepository fundRepository;
 
@@ -47,8 +46,8 @@ public class LoanProductCreateCmdExe extends
   private final LoanProductRepository loanProductRepository;
 
   @Override
-  public SingleResponse<Result> handler(LoanProductCreateCommand cmd) {
-    PostLoanProductsRequest postLoanProductsRequest = cmd.getPostLoanProductsRequest();
+  public SingleResponse<Result> processCommand(CreateLoanProductCommand command) {
+    PostLoanProductsRequest postLoanProductsRequest = command.getPostLoanProductsRequest();
     Fund fund = findFundByIdIfProvided(postLoanProductsRequest.getFundId());
     List<ChargeProduct> chargeProducts = assembleListOfProductCharges(
         postLoanProductsRequest.getCharges());
@@ -112,13 +111,4 @@ public class LoanProductCreateCmdExe extends
 
   }
 
-  @Override
-  public ActionName getActionName() {
-    return ActionName.CREATE;
-  }
-
-  @Override
-  public EntityName getEntityName() {
-    return EntityName.LOAN_PRODUCT;
-  }
 }

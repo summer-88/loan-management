@@ -18,6 +18,7 @@ public interface LoanProductMapper {
   void updateDomain(LoanProductEntity loanProductEntity,
       @MappingTarget LoanProduct loanProduct);
 
+  @Mapping(target = "borrowerCycleVariations.loanProduct", ignore = true)
   @Mapping(target = "loanProductInterestRecalculationDetails.loanProduct", ignore = true)
   LoanProduct toDomain(LoanProductEntity loanProductEntity);
 

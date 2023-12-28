@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 
-@Tag(name = "Loan Charge Products", description = """
+@Tag(name = "Charge Products", description = """
     At present we support defining charges for use with Client accounts and both loan and saving products.
     These are typically Fees or Penalties.
     """)

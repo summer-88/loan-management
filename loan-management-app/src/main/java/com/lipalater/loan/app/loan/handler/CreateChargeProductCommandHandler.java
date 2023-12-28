@@ -3,6 +3,7 @@ package com.lipalater.loan.app.loan.handler;
 import com.lipalater.loan.app.command.annotation.CommandType;
 import com.lipalater.loan.app.command.handler.CommandSourceHandler;
 import com.lipalater.loan.app.loan.command.CreateChargeProductCommand;
+import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.model.ChargeProduct;
 import com.lipalater.loan.domain.loan.repository.LoanChargeProductRepository;
 import com.lipalater.loan.domain.organisation.model.Currency;
@@ -30,7 +31,7 @@ public class CreateChargeProductCommandHandler implements
     PostChargeProductRequest postChargeProductRequest = cmd.getPostChargeProductRequest();
     String currencyCode = postChargeProductRequest.getCurrencyCode();
     Currency currency = currencyRepository.findByCode(currencyCode)
-        .orElseThrow(() -> new IllegalArgumentException("Currency not found"));
+        .orElseThrow(() -> ExceptionFactory.notFound("currency", currencyCode));
     ChargeProduct chargeProduct = ChargeProduct.loanChargeProduct(
         postChargeProductRequest.getName(),
         postChargeProductRequest.getAmount(), currency.getCode(),
