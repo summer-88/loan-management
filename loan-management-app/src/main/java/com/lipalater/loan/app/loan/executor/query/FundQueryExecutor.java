@@ -19,7 +19,8 @@ public class FundQueryExecutor {
   }
 
   public Fund find(Long id) {
-    return fundRepository.find(id).orElseThrow(() -> ExceptionFactory.notFound(EntityName.FUND, id));
+    return fundRepository.find(id)
+        .orElseThrow(() -> ExceptionFactory.notFound(EntityName.FUND, id));
   }
 
 }

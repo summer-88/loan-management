@@ -39,7 +39,8 @@ public class UserRepositoryImpl implements UserRepository {
   public User save(User user) {
     if (CharSequenceUtil.isBlank(user.getPassword())) {
       user.setPassword(userJpaRepository.findById(user.getId())
-          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.USER, user.getId())).getPassword());
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.USER, user.getId()))
+          .getPassword());
     }
     UserEntity entity = userMapper.toEntity(user);
     entity = userJpaRepository.save(entity);

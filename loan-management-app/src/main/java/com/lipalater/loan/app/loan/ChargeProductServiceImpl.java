@@ -38,7 +38,7 @@ public class ChargeProductServiceImpl implements ChargeProductService {
     return loanChargeProductRepository.find(chargeId)
         .map(chargeProductMapper::domainToDto)
         .map(SingleResponse::of)
-        .orElseThrow(()-> ExceptionFactory.notFound(EntityName.CHARGE_PRODUCT, chargeId));
+        .orElseThrow(() -> ExceptionFactory.notFound(EntityName.CHARGE_PRODUCT, chargeId));
   }
 
   @Override

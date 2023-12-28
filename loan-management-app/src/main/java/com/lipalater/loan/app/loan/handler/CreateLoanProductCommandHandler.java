@@ -31,7 +31,8 @@ import org.springframework.stereotype.Service;
 @Service
 @RequiredArgsConstructor
 @CommandType(entity = EntityName.LOAN_PRODUCT, action = ActionName.CREATE)
-public class CreateLoanProductCommandHandler implements CommandSourceHandler<CreateLoanProductCommand, Result> {
+public class CreateLoanProductCommandHandler implements
+    CommandSourceHandler<CreateLoanProductCommand, Result> {
 
   private final FundRepository fundRepository;
 

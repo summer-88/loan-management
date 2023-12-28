@@ -20,6 +20,7 @@ public enum EntityName {
   FLOATING_RATE("Floating Rate"),
   RATE("Rate"),
   PRODUCT_GROUP("Product Group"),
+  FINANCIAL_ACTIVITY_ACCOUNT("Financial Activity Account"),
   ;
 
   private final String name;

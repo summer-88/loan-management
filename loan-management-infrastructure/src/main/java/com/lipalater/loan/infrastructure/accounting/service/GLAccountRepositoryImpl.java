@@ -75,6 +75,7 @@ public class GLAccountRepositoryImpl implements GLAccountRepository {
   }
 
   @Override
+  @Transactional
   public List<GLAccount> findByTagIdIn(List<Long> tagIdList) {
     return glAccountMapper.toDomainList(glAccountJpaRepository.findByTagIdIn(tagIdList));
   }

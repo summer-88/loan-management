@@ -35,7 +35,8 @@ public class CurrencyServiceImpl implements CurrencyService {
 
   @Override
   public SingleResponse<String[]> updateCurrencies(PutCurrenciesRequest putCurrenciesRequest) {
-    UpdateSelectedCurrenciesCommand command = new UpdateSelectedCurrenciesCommand(putCurrenciesRequest);
+    UpdateSelectedCurrenciesCommand command = new UpdateSelectedCurrenciesCommand(
+        putCurrenciesRequest);
     return synchronousCommandProcessingService.processAndLogCommand(command);
   }
 }

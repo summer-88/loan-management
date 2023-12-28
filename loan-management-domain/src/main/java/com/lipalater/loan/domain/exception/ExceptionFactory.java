@@ -15,7 +15,8 @@ public class ExceptionFactory {
   }
 
   public static NotFoundException notFound(EntityName entityName, Object id) {
-    return new NotFoundException(String.format("%s with id %s not found", entityName.getName(), id));
+    return new NotFoundException(
+        String.format("%s with id %s not found", entityName.getName(), id));
   }
 
   public static BizException bizException(String errorMessage) {

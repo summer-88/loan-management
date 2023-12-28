@@ -43,7 +43,8 @@ public class CurrencyController {
   @Operation(summary = "Update Currency Configuration", description = "Updates the list of currencies permitted for use.")
   @ApiResponse(responseCode = "200", description = "OK")
   @PutMapping(consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
-  public SingleResponse<String []> updateCurrencies(@RequestBody @Validated PutCurrenciesRequest putCurrenciesRequest) {
+  public SingleResponse<String[]> updateCurrencies(
+      @RequestBody @Validated PutCurrenciesRequest putCurrenciesRequest) {
     return currencyService.updateCurrencies(putCurrenciesRequest);
   }
 

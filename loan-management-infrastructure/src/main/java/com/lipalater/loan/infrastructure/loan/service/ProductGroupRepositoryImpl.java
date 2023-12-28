@@ -32,7 +32,8 @@ public class ProductGroupRepositoryImpl implements ProductGroupRepository {
       ProductGroupEntity productGroupEntity = productGroupJpaRepository.findById(
               productGroup.getParentId())
           .orElseThrow(
-              () -> ExceptionFactory.notFound(EntityName.PRODUCT_GROUP, productGroup.getParentId()));
+              () -> ExceptionFactory.notFound(EntityName.PRODUCT_GROUP,
+                  productGroup.getParentId()));
       productGroup.setHierarchy(productGroupEntity.getHierarchy() + 1);
     } else {
       productGroup.setHierarchy(1);

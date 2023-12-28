@@ -8,6 +8,6 @@ public interface CurrencyService {
 
   SingleResponse<GetCurrenciesResponse> getCurrencies();
 
-  SingleResponse<String []> updateCurrencies(PutCurrenciesRequest putCurrenciesRequest);
+  SingleResponse<String[]> updateCurrencies(PutCurrenciesRequest putCurrenciesRequest);
 
 }
