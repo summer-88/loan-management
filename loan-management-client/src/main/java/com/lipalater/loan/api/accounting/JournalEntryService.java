@@ -18,4 +18,7 @@ public interface JournalEntryService {
 
   SingleResponse<JournalResult> saveReversalJournalEntry(
       JournalEntryReversalCommand journalEntryReversalCommand);
+
+  SingleResponse<JournalResult> defineOpeningBalance(
+      JournalEntrySaveCommand journalEntrySaveCommand);
 }

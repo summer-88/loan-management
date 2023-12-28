@@ -1,7 +1,7 @@
 package com.lipalater.loan.dto.accounting.glaccount;
 
-import com.lipalater.loan.dto.accounting.enums.GLAccountType;
 import com.lipalater.loan.dto.accounting.enums.AccountUsage;
+import com.lipalater.loan.dto.accounting.enums.GLAccountType;
 import com.lipalater.loan.dto.shared.Command;
 import com.lipalater.loan.dto.shared.Update;
 import jakarta.validation.constraints.NotBlank;

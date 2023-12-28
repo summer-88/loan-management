@@ -36,6 +36,13 @@ public class FinancialActivityAccountRepositoryImpl implements FinancialActivity
   }
 
   @Override
+  public FinancialActivityAccount findByFinancialActivityType(
+      FinancialActivityType financialActivityType) {
+    return financialActivityAccountMapper.toDomain(
+        financialActivityAccountJpaRepository.findByFinancialActivityType(financialActivityType));
+  }
+
+  @Override
   @Transactional
   public FinancialActivityAccount save(FinancialActivityAccount financialActivityAccount) {
     FinancialActivityAccountEntity entity = financialActivityAccountMapper.toEntity(

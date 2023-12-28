@@ -1,0 +1,89 @@
+package com.lipalater.loan.app.accounting.executor;
+
+import cn.hutool.core.bean.BeanUtil;
+import com.lipalater.loan.app.SynchronousCommandExecutor;
+import com.lipalater.loan.domain.accounting.model.FinancialActivityAccount;
+import com.lipalater.loan.domain.accounting.model.JournalEntry;
+import com.lipalater.loan.domain.accounting.repository.FinancialActivityAccountRepository;
+import com.lipalater.loan.domain.accounting.repository.JournalEntryRepository;
+import com.lipalater.loan.domain.exception.Assert;
+import com.lipalater.loan.domain.organisation.model.Office;
+import com.lipalater.loan.dto.accounting.enums.FinancialActivityType;
+import com.lipalater.loan.dto.accounting.enums.GLAccountType;
+import com.lipalater.loan.dto.accounting.enums.JournalType;
+import com.lipalater.loan.dto.accounting.journal.JournalEntrySaveCommand;
+import com.lipalater.loan.dto.accounting.pojo.JournalResult;
+import com.lipalater.loan.dto.data.ActionName;
+import com.lipalater.loan.dto.data.EntityName;
+import com.lipalater.loan.dto.shared.SingleResponse;
+import java.util.ArrayList;
+import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
+
+@Component
+@RequiredArgsConstructor
+public class JournalOpeningBalanceCmdExe extends
+    SynchronousCommandExecutor<JournalEntrySaveCommand, JournalResult> {
+
+  private final JournalEntryRepository journalEntryRepository;
+
+  private final JournalCommonExecutor journalCommonExecutor;
+
+  private final FinancialActivityAccountRepository financialActivityAccountRepository;
+
+  @Override
+  @Transactional(rollbackFor = Exception.class)
+  public SingleResponse<JournalResult> handler(JournalEntrySaveCommand cmd) {
+    Office office = journalCommonExecutor.checkJournal(cmd);
+
+    FinancialActivityAccount financialActivityAccount = financialActivityAccountRepository.findByFinancialActivityType(
+        FinancialActivityType.OPENING_BALANCES_TRANSFER_CONTRA);
+    Assert.isTrue(financialActivityAccount != null,
+        "Financial Activity account with for the financial Activity with opening balance transfer contra not found");
+    Assert.isFalse(
+        journalEntryRepository.existsByGlAccountNot(financialActivityAccount.getGlAccount()),
+        "Defining Opening balances not allowed after journal entries posted");
+    Assert.isTrue(financialActivityAccount.getGlAccount().getType().equals(GLAccountType.EQUITY),
+        "Global configuration 'office-opening-balances-contra-account' value is not an equity type account");
+
+    // 已存在的，生成reversal
+    List<JournalEntry> existJournalEntries = journalEntryRepository.findByOfficeAndGlAccountAndReversed(
+        office, financialActivityAccount.getGlAccount(), Boolean.FALSE);
+    journalCommonExecutor.saveReversal(existJournalEntries, cmd.getComments());
+    String transactionId = journalCommonExecutor.generateTransactionId(cmd.getOfficeId());
+    cmd.setTransactionId(transactionId);
+
+    // 先根据command生成journal entry，再根据financial activity account生成journal entry(type也要反过来)
+    List<JournalEntry> journalEntryList = journalCommonExecutor.saveJournalEntry(cmd, office, null);
+
+    List<JournalEntry> financialActivityJournalEntryList = new ArrayList<>();
+    journalEntryList.forEach(j -> {
+      JournalEntry financialActivityJournalEntry = new JournalEntry();
+      BeanUtil.copyProperties(j, financialActivityJournalEntry, "id");
+      financialActivityJournalEntry.setGlAccount(financialActivityAccount.getGlAccount());
+      financialActivityJournalEntry.setJournalEntryType(
+          j.getJournalEntryType().equals(JournalType.DEBIT) ? JournalType.CREDIT
+              : JournalType.DEBIT);
+      financialActivityJournalEntryList.add(financialActivityJournalEntry);
+    });
+    journalEntryRepository.saveAll(financialActivityJournalEntryList);
+
+    return SingleResponse.of(
+        JournalResult.builder()
+            .officeId(office.getId())
+            .transactionId(transactionId)
+            .build());
+  }
+
+  @Override
+  public ActionName getActionName() {
+    return ActionName.CREATE;
+  }
+
+  @Override
+  public EntityName getEntityName() {
+    return EntityName.DEFINE_OPENING_BALANCE;
+  }
+}

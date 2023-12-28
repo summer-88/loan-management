@@ -1,26 +1,17 @@
 package com.lipalater.loan.app.accounting.executor;
 
-import cn.hutool.core.collection.CollUtil;
-import cn.hutool.core.date.LocalDateTimeUtil;
 import com.lipalater.loan.app.SynchronousCommandExecutor;
 import com.lipalater.loan.domain.accounting.model.AccountingRule;
 import com.lipalater.loan.domain.accounting.model.AccountingRuleTag;
 import com.lipalater.loan.domain.accounting.model.GLAccount;
-import com.lipalater.loan.domain.accounting.model.GLClosure;
-import com.lipalater.loan.domain.accounting.model.JournalEntry;
 import com.lipalater.loan.domain.accounting.model.PaymentDetail;
 import com.lipalater.loan.domain.accounting.repository.AccountingRuleRepository;
 import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
-import com.lipalater.loan.domain.accounting.repository.GLClosureRepository;
-import com.lipalater.loan.domain.accounting.repository.JournalEntryRepository;
 import com.lipalater.loan.domain.accounting.repository.PaymentDetailRepository;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
-import com.lipalater.loan.domain.organisation.model.Currency;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.domain.organisation.model.PaymentType;
-import com.lipalater.loan.domain.organisation.repository.CurrencyRepository;
-import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
 import com.lipalater.loan.domain.organisation.repository.PaymentTypeRepository;
 import com.lipalater.loan.dto.accounting.enums.JournalType;
 import com.lipalater.loan.dto.accounting.journal.JournalEntrySaveCommand;
@@ -29,13 +20,8 @@ import com.lipalater.loan.dto.accounting.pojo.JournalResult;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.infrastructure.accounting.mapper.JournalEntryMapper;
-import java.math.BigDecimal;
-import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -46,19 +32,9 @@ import org.springframework.transaction.annotation.Transactional;
 public class JournalEntrySaveCmdExe extends
     SynchronousCommandExecutor<JournalEntrySaveCommand, JournalResult> {
 
-  private final JournalEntryRepository journalEntryRepository;
-
-  private final JournalEntryMapper journalEntryMapper;
-
-  private final OfficeRepository officeRepository;
-
-  private final GLClosureRepository glClosureRepository;
-
   private final PaymentDetailRepository paymentDetailRepository;
 
   private final PaymentTypeRepository paymentTypeRepository;
-
-  private final CurrencyRepository currencyRepository;
 
   private final GLAccountRepository glAccountRepository;
 
@@ -69,37 +45,7 @@ public class JournalEntrySaveCmdExe extends
   @Override
   @Transactional(rollbackFor = Exception.class)
   public SingleResponse<JournalResult> handler(JournalEntrySaveCommand cmd) {
-    Office office = officeRepository.find(cmd.getOfficeId()).orElse(null);
-    Assert.isTrue(office != null, "office does not exist");
-
-    Assert.isTrue(CollUtil.isNotEmpty(cmd.getCredits()) && CollUtil.isNotEmpty(cmd.getDebits()),
-        "Journal Entry must have at least one Debit and one Credit");
-
-    Currency currency = currencyRepository.findAll().stream()
-        .filter(c -> c.getCode().equals(cmd.getCurrencyCode()))
-        .findAny().orElse(null);
-    Assert.isTrue(currency != null, "currency does not exist");
-
-    LocalDate today = LocalDate.now();
-    Assert.isFalse(LocalDateTimeUtil.parseDate(cmd.getTransactionDate()).isAfter(today),
-        "The journal entry cannot be made for a future date");
-
-    GLClosure glClosure = glClosureRepository.findFirstByOfficeIdOrderByClosingDateDesc(
-        cmd.getOfficeId());
-    if (glClosure != null) {
-      Assert.isTrue(
-          LocalDateTimeUtil.parseDate(cmd.getTransactionDate()).isAfter(glClosure.getClosingDate()),
-          "Journal entry cannot be made prior to last account closing date for the branch");
-    }
-
-    BigDecimal totalDebit = cmd.getDebits().stream()
-        .map(SingleDebitOrCreditEntrySaveCommand::getAmount)
-        .reduce(BigDecimal.ZERO, BigDecimal::add);
-    BigDecimal totalCredit = cmd.getCredits().stream()
-        .map(SingleDebitOrCreditEntrySaveCommand::getAmount)
-        .reduce(BigDecimal.ZERO, BigDecimal::add);
-    Assert.isTrue(totalDebit.compareTo(totalCredit) == 0,
-        "Sum of All Debits must equal the sum of all Credits for a Journal Entry");
+    Office office = journalCommonExecutor.checkJournal(cmd);
 
     PaymentDetail paymentDetail = savePaymentDetail(cmd);
 
@@ -134,11 +80,11 @@ public class JournalEntrySaveCmdExe extends
       }
     }
 
-    saveJournalEntry(cmd, office, paymentDetail);
+    journalCommonExecutor.saveJournalEntry(cmd, office, paymentDetail);
 
     return SingleResponse.of(
         JournalResult.builder()
-            .officeId(cmd.getOfficeId())
+            .officeId(office.getId())
             .transactionId(cmd.getTransactionId())
             .build());
   }
@@ -187,37 +133,6 @@ public class JournalEntrySaveCmdExe extends
         glAccount.getId()
             .equals(singleDebitOrCreditEntrySaveCommandList.getFirst().getGlAccountId()),
         "Invalid debit or credit accounts are passed");
-  }
-
-  private void saveJournalEntry(JournalEntrySaveCommand cmd, Office office,
-      PaymentDetail paymentDetail) {
-    List<SingleDebitOrCreditEntrySaveCommand> singleDebitOrCreditEntrySaveCommandList = new ArrayList<>();
-    singleDebitOrCreditEntrySaveCommandList.addAll(cmd.getCredits().stream().map(c -> {
-      c.setJournalType(JournalType.CREDIT);
-      return c;
-    }).toList());
-    singleDebitOrCreditEntrySaveCommandList.addAll(cmd.getDebits().stream().map(c -> {
-      c.setJournalType(JournalType.DEBIT);
-      return c;
-    }).toList());
-    List<JournalEntry> journalEntries = new ArrayList<>();
-    singleDebitOrCreditEntrySaveCommandList.forEach(c -> {
-      GLAccount glAccount = glAccountRepository.find(c.getGlAccountId())
-          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.GL_ACCOUNT, c.getGlAccountId()));
-      Assert.isFalse(glAccount.getDisabled(), "Target account has been disabled");
-      Assert.isTrue(glAccount.getManualEntriesAllowed(),
-          "Target account does not allow manual adjustments");
-
-      JournalEntry journalEntry = journalEntryMapper.cmdToDomain(cmd);
-      journalEntry.setOffice(office);
-      journalEntry.setPaymentDetail(paymentDetail);
-      journalEntry.setGlAccount(glAccount);
-      journalEntry.setJournalEntryType(c.getJournalType());
-      journalEntry.setAmount(c.getAmount());
-      journalEntry.setComments(Optional.ofNullable(c.getComments()).orElse(cmd.getComments()));
-      journalEntries.add(journalEntry);
-    });
-    journalEntryRepository.saveAll(journalEntries);
   }
 
   @Override

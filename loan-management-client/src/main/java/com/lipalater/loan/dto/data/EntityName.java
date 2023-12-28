@@ -21,6 +21,7 @@ public enum EntityName {
   RATE("Rate"),
   PRODUCT_GROUP("Product Group"),
   FINANCIAL_ACTIVITY_ACCOUNT("Financial Activity Account"),
+  DEFINE_OPENING_BALANCE("Define Opening Balance"),
   ;
 
   private final String name;

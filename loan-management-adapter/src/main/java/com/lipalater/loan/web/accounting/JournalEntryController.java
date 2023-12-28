@@ -68,4 +68,12 @@ public class JournalEntryController {
       @RequestBody @Validated JournalEntryReversalCommand journalEntryReversalCommand) {
     return journalEntryService.saveReversalJournalEntry(journalEntryReversalCommand);
   }
+
+  @Operation(summary = "Define Opening Balance")
+  @ApiResponse(responseCode = "200", description = "OK")
+  @PostMapping(value = "defineOpeningBalance", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  public SingleResponse<JournalResult> defineOpeningBalance(
+      @RequestBody @Validated JournalEntrySaveCommand journalEntrySaveCommand) {
+    return journalEntryService.defineOpeningBalance(journalEntrySaveCommand);
+  }
 }

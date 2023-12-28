@@ -3,6 +3,7 @@ package com.lipalater.loan.app.accounting.service;
 import com.lipalater.loan.api.accounting.JournalEntryService;
 import com.lipalater.loan.app.accounting.executor.JournalEntryReversalCmdExe;
 import com.lipalater.loan.app.accounting.executor.JournalEntrySaveCmdExe;
+import com.lipalater.loan.app.accounting.executor.JournalOpeningBalanceCmdExe;
 import com.lipalater.loan.app.accounting.executor.query.JournalEntryQueryExecutor;
 import com.lipalater.loan.domain.accounting.model.JournalEntry;
 import com.lipalater.loan.dto.accounting.journal.JournalEntryDTO;
@@ -28,6 +29,8 @@ public class JournalEntryServiceImpl implements JournalEntryService {
 
   private final JournalEntryReversalCmdExe journalEntryReversalCmdExe;
 
+  private final JournalOpeningBalanceCmdExe journalOpeningBalanceCmdExe;
+
   @Override
   public SingleResponse<JournalResult> saveGLJournalEntry(
       JournalEntrySaveCommand journalEntrySaveCommand) {
@@ -52,5 +55,11 @@ public class JournalEntryServiceImpl implements JournalEntryService {
   public SingleResponse<JournalResult> saveReversalJournalEntry(
       JournalEntryReversalCommand journalEntryReversalCommand) {
     return journalEntryReversalCmdExe.handler(journalEntryReversalCommand);
+  }
+
+  @Override
+  public SingleResponse<JournalResult> defineOpeningBalance(
+      JournalEntrySaveCommand journalEntrySaveCommand) {
+    return journalOpeningBalanceCmdExe.handler(journalEntrySaveCommand);
   }
 }

@@ -1,8 +1,6 @@
 package com.lipalater.loan.app.accounting.executor;
 
-import cn.hutool.core.bean.BeanUtil;
 import com.lipalater.loan.app.SynchronousCommandExecutor;
-import com.lipalater.loan.domain.accounting.model.GLClosure;
 import com.lipalater.loan.domain.accounting.model.JournalEntry;
 import com.lipalater.loan.domain.accounting.repository.GLClosureRepository;
 import com.lipalater.loan.domain.accounting.repository.JournalEntryRepository;
@@ -12,10 +10,7 @@ import com.lipalater.loan.dto.accounting.pojo.JournalResult;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import java.time.LocalDate;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,36 +35,12 @@ public class JournalEntryReversalCmdExe extends
         "Journal Entries with transaction Identifier " + cmd.getTransactionId()
             + " does not exist or are not system generated/reversible");
 
-    Long officeId = journalEntries.getFirst().getOffice().getId();
-    LocalDate transactionDate = journalEntries.getFirst().getTransactionDate();
-    GLClosure glClosure = glClosureRepository.findFirstByOfficeIdOrderByClosingDateDesc(officeId);
-    if (glClosure != null) {
-      Assert.isTrue(
-          transactionDate.isAfter(glClosure.getClosingDate()),
-          "Journal entry cannot be made prior to last account closing date for the branch");
-    }
-
-    String reversalTransactionId = journalCommonExecutor.generateTransactionId(officeId);
-    List<JournalEntry> reversalEntries = new LinkedList<>();
-    journalEntries.forEach(j -> {
-      JournalEntry reversal = new JournalEntry();
-      BeanUtil.copyProperties(j, reversal, "id");
-      reversal.setTransactionId(reversalTransactionId);
-      reversal.setManualEntry(true);
-      reversal.setComments(Optional.ofNullable(cmd.getComments()).orElse(
-          "Reversal entry for Journal Entry with Entry Id  :" + j.getId() + " and transaction Id "
-              + j.getTransactionId()));
-      reversalEntries.add(reversal);
-
-      j.setReversed(true);
-      j.setReversalJournalEntry(reversal);
-    });
-    journalEntryRepository.saveAll(reversalEntries);
-    journalEntryRepository.saveAll(journalEntries);
+    String reversalTransactionId = journalCommonExecutor.saveReversal(journalEntries,
+        cmd.getComments());
 
     return SingleResponse.of(
         JournalResult.builder()
-            .officeId(officeId)
+            .officeId(journalEntries.getFirst().getOffice().getId())
             .transactionId(reversalTransactionId)
             .build());
   }

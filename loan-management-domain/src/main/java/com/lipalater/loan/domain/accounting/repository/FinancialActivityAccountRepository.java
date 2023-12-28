@@ -12,4 +12,6 @@ public interface FinancialActivityAccountRepository extends
       FinancialActivityType financialActivityType);
 
   List<FinancialActivityAccount> findAll();
+
+  FinancialActivityAccount findByFinancialActivityType(FinancialActivityType financialActivityType);
 }

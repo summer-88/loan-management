@@ -18,12 +18,12 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 @CommandType(entity = EntityName.CURRENCY, action = ActionName.UPDATE)
 public class UpdateSelectedCurrenciesCommandHandler implements
-    CommandSourceHandler<UpdateSelectedCurrenciesCommand, String []> {
+    CommandSourceHandler<UpdateSelectedCurrenciesCommand, String[]> {
 
   private final CurrencyRepository currencyRepository;
 
   @Override
-  public SingleResponse<String []> processCommand(UpdateSelectedCurrenciesCommand command) {
+  public SingleResponse<String[]> processCommand(UpdateSelectedCurrenciesCommand command) {
     String[] currencyCodes = command.getPutCurrenciesRequest().getCurrencies();
     Set<Currency> selectedCurrencies = new HashSet<>();
     Set<String> selectedCurrencyCodes = new HashSet<>();

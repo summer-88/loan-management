@@ -24,7 +24,8 @@ public class UpdateChargeProductCommandHandler implements
 
   @Override
   public SingleResponse<Result> processCommand(UpdateChargeProductCommand cmd) {
-    ChargeProduct chargeProduct = loanChargeProductRepository.find(cmd.getId()).orElseThrow(()-> ExceptionFactory.notFound(EntityName.CHARGE_PRODUCT, cmd.getId()));
+    ChargeProduct chargeProduct = loanChargeProductRepository.find(cmd.getId())
+        .orElseThrow(() -> ExceptionFactory.notFound(EntityName.CHARGE_PRODUCT, cmd.getId()));
     PutChargeProductRequest putChargeProductRequest = cmd.getPutChargeProductRequest();
     chargeProduct.updateChargeProduct(putChargeProductRequest);
     loanChargeProductRepository.save(chargeProduct);

@@ -22,9 +22,9 @@ import org.springframework.stereotype.Service;
 @Service
 public class LoanProductServiceImpl implements LoanProductService {
 
-  private final SynchronousCommandProcessingService<CreateLoanProductCommand,Result> create;
+  private final SynchronousCommandProcessingService<CreateLoanProductCommand, Result> create;
 
-  private final SynchronousCommandProcessingService<UpdateLoanProductCommand,Result> update;
+  private final SynchronousCommandProcessingService<UpdateLoanProductCommand, Result> update;
 
   private final LoanProductRepository loanProductRepository;
 
@@ -38,7 +38,8 @@ public class LoanProductServiceImpl implements LoanProductService {
   @Override
   public SingleResponse<Result> updateLoanProduct(Long loanProductId,
       PutLoanProductsRequest putLoanProductsRequest) {
-    return update.processAndLogCommand(new UpdateLoanProductCommand(loanProductId, putLoanProductsRequest));
+    return update.processAndLogCommand(
+        new UpdateLoanProductCommand(loanProductId, putLoanProductsRequest));
   }
 
   @Override

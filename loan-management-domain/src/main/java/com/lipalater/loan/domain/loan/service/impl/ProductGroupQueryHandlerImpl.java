@@ -1,8 +1,8 @@
 package com.lipalater.loan.domain.loan.service.impl;
 
-import com.lipalater.loan.domain.loan.service.ProductGroupQueryHandler;
 import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.loan.repository.ProductGroupRepository;
+import com.lipalater.loan.domain.loan.service.ProductGroupQueryHandler;
 import com.lipalater.loan.dto.loan.group.ProductGroupListQry;
 import java.util.List;
 import lombok.RequiredArgsConstructor;

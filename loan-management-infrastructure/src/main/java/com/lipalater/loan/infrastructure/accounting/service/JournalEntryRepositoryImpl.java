@@ -2,11 +2,14 @@ package com.lipalater.loan.infrastructure.accounting.service;
 
 import cn.hutool.core.date.LocalDateTimeUtil;
 import cn.hutool.core.text.CharSequenceUtil;
+import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.accounting.model.JournalEntry;
 import com.lipalater.loan.domain.accounting.repository.JournalEntryRepository;
+import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.dto.accounting.journal.JournalEntryListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastructure.accounting.entity.JournalEntryEntity;
+import com.lipalater.loan.infrastructure.accounting.mapper.GLAccountMapper;
 import com.lipalater.loan.infrastructure.accounting.mapper.JournalEntryMapper;
 import com.lipalater.loan.infrastructure.accounting.repository.JournalEntryJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;
@@ -25,6 +28,8 @@ import org.springframework.transaction.annotation.Transactional;
 public class JournalEntryRepositoryImpl implements JournalEntryRepository {
 
   private final JournalEntryMapper journalEntryMapper;
+
+  private final GLAccountMapper glAccountMapper;
 
   private final JournalEntryJpaRepository journalEntryJpaRepository;
 
@@ -70,6 +75,19 @@ public class JournalEntryRepositoryImpl implements JournalEntryRepository {
       Boolean reversed, Boolean manualEntry) {
     return journalEntryMapper.toDomainList(journalEntryJpaRepository
         .findByTransactionIdAndReversedAndManualEntry(transactionId, reversed, manualEntry));
+  }
+
+  @Override
+  public Boolean existsByGlAccountNot(GLAccount glAccount) {
+    return journalEntryJpaRepository.existsByGlAccountNot(glAccountMapper.toEntity(glAccount));
+  }
+
+  @Override
+  public List<JournalEntry> findByOfficeAndGlAccountAndReversed(Office office, GLAccount glAccount,
+      Boolean reversed) {
+    return journalEntryJpaRepository
+        .findByOfficeAndGlAccountAndReversed(office, glAccount, reversed).stream()
+        .map(journalEntryMapper::toDomain).toList();
   }
 
   private Specification<JournalEntryEntity> getConditionSpecification(
