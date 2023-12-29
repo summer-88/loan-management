@@ -21,4 +21,14 @@ public interface JournalEntryRepository extends BaseRepository<JournalEntry, Lon
 
   List<JournalEntry> findByOfficeAndGlAccountAndReversed(Office office, GLAccount glAccount,
       Boolean reversed);
+
+  JournalEntry findFirstByOfficeAndGlAccountAndCurrencyCodeOrderByIdDesc(Office office,
+      GLAccount glAccount, String currencyCode);
+
+  JournalEntry findFirstByOfficeAndGlAccountOrderByIdDesc(Office office, GLAccount glAccount);
+
+  List<JournalEntry> findByOfficeAndTransactionIdAndCurrencyCode(Office office,
+      String transactionId, String currencyCode);
+
+  List<JournalEntry> findByOfficeAndTransactionId(Office office, String transactionId);
 }

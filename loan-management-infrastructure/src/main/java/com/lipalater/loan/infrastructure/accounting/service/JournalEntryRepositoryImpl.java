@@ -12,6 +12,7 @@ import com.lipalater.loan.infrastructure.accounting.entity.JournalEntryEntity;
 import com.lipalater.loan.infrastructure.accounting.mapper.GLAccountMapper;
 import com.lipalater.loan.infrastructure.accounting.mapper.JournalEntryMapper;
 import com.lipalater.loan.infrastructure.accounting.repository.JournalEntryJpaRepository;
+import com.lipalater.loan.infrastructure.organisation.mapper.OfficeMapper;
 import com.lipalater.loan.infrastructure.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
 import java.util.ArrayList;
@@ -34,6 +35,8 @@ public class JournalEntryRepositoryImpl implements JournalEntryRepository {
   private final JournalEntryJpaRepository journalEntryJpaRepository;
 
   private final PageUtils pageUtils;
+
+  private final OfficeMapper officeMapper;
 
   @Override
   @Transactional
@@ -71,6 +74,7 @@ public class JournalEntryRepositoryImpl implements JournalEntryRepository {
   }
 
   @Override
+  @Transactional
   public List<JournalEntry> findByTransactionIdAndReversedAndManualEntry(String transactionId,
       Boolean reversed, Boolean manualEntry) {
     return journalEntryMapper.toDomainList(journalEntryJpaRepository
@@ -78,16 +82,54 @@ public class JournalEntryRepositoryImpl implements JournalEntryRepository {
   }
 
   @Override
+  @Transactional
   public Boolean existsByGlAccountNot(GLAccount glAccount) {
     return journalEntryJpaRepository.existsByGlAccountNot(glAccountMapper.toEntity(glAccount));
   }
 
   @Override
+  @Transactional
   public List<JournalEntry> findByOfficeAndGlAccountAndReversed(Office office, GLAccount glAccount,
       Boolean reversed) {
     return journalEntryJpaRepository
-        .findByOfficeAndGlAccountAndReversed(office, glAccount, reversed).stream()
+        .findByOfficeAndGlAccountAndReversed(officeMapper.toEntity(office),
+            glAccountMapper.toEntity(glAccount), reversed).stream()
         .map(journalEntryMapper::toDomain).toList();
+  }
+
+  @Override
+  @Transactional
+  public JournalEntry findFirstByOfficeAndGlAccountAndCurrencyCodeOrderByIdDesc(Office office,
+      GLAccount glAccount, String currencyCode) {
+    return journalEntryMapper.toDomain(journalEntryJpaRepository
+        .findFirstByOfficeAndGlAccountAndCurrencyCodeOrderByIdDesc(officeMapper.toEntity(office),
+            glAccountMapper.toEntity(glAccount), currencyCode));
+  }
+
+  @Override
+  @Transactional
+  public JournalEntry findFirstByOfficeAndGlAccountOrderByIdDesc(Office office,
+      GLAccount glAccount) {
+    return journalEntryMapper.toDomain(journalEntryJpaRepository
+        .findFirstByOfficeAndGlAccountOrderByIdDesc(officeMapper.toEntity(office),
+            glAccountMapper.toEntity(glAccount)));
+  }
+
+  @Override
+  @Transactional
+  public List<JournalEntry> findByOfficeAndTransactionIdAndCurrencyCode(Office office,
+      String transactionId, String currencyCode) {
+    return journalEntryMapper.toDomainList(
+        journalEntryJpaRepository.findByOfficeAndTransactionIdAndCurrencyCode(
+            officeMapper.toEntity(office), transactionId, currencyCode));
+  }
+
+  @Override
+  @Transactional
+  public List<JournalEntry> findByOfficeAndTransactionId(Office office, String transactionId) {
+    return journalEntryMapper.toDomainList(
+        journalEntryJpaRepository.findByOfficeAndTransactionId(officeMapper.toEntity(office),
+            transactionId));
   }
 
   private Specification<JournalEntryEntity> getConditionSpecification(

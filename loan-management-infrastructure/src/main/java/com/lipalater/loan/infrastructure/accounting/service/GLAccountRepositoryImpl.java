@@ -3,6 +3,7 @@ package com.lipalater.loan.infrastructure.accounting.service;
 import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
+import com.lipalater.loan.dto.accounting.enums.AccountUsage;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastructure.accounting.entity.GLAccountEntity;
@@ -78,6 +79,14 @@ public class GLAccountRepositoryImpl implements GLAccountRepository {
   @Transactional
   public List<GLAccount> findByTagIdIn(List<Long> tagIdList) {
     return glAccountMapper.toDomainList(glAccountJpaRepository.findByTagIdIn(tagIdList));
+  }
+
+  @Override
+  @Transactional
+  public List<GLAccount> findByDisabledAndUsageAndIdNot(Boolean disabled, AccountUsage usage,
+      Long id) {
+    return glAccountMapper.toDomainList(
+        glAccountJpaRepository.findByDisabledAndUsageAndIdNot(disabled, usage, id));
   }
 
   private Specification<GLAccountEntity> getConditionSpecification(

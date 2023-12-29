@@ -36,10 +36,12 @@ public class FinancialActivityAccountRepositoryImpl implements FinancialActivity
   }
 
   @Override
-  public FinancialActivityAccount findByFinancialActivityType(
+  @Transactional
+  public FinancialActivityAccount findFirstByFinancialActivityType(
       FinancialActivityType financialActivityType) {
     return financialActivityAccountMapper.toDomain(
-        financialActivityAccountJpaRepository.findByFinancialActivityType(financialActivityType));
+        financialActivityAccountJpaRepository.findFirstByFinancialActivityType(
+            financialActivityType));
   }
 
   @Override

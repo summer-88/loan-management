@@ -5,12 +5,14 @@ import com.lipalater.loan.app.accounting.executor.JournalEntryReversalCmdExe;
 import com.lipalater.loan.app.accounting.executor.JournalEntrySaveCmdExe;
 import com.lipalater.loan.app.accounting.executor.JournalOpeningBalanceCmdExe;
 import com.lipalater.loan.app.accounting.executor.query.JournalEntryQueryExecutor;
+import com.lipalater.loan.app.accounting.executor.query.JournalOpeningBalanceQueryExecutor;
 import com.lipalater.loan.domain.accounting.model.JournalEntry;
 import com.lipalater.loan.dto.accounting.journal.JournalEntryDTO;
 import com.lipalater.loan.dto.accounting.journal.JournalEntryListQry;
 import com.lipalater.loan.dto.accounting.journal.JournalEntryReversalCommand;
 import com.lipalater.loan.dto.accounting.journal.JournalEntrySaveCommand;
-import com.lipalater.loan.dto.accounting.pojo.JournalResult;
+import com.lipalater.loan.dto.accounting.journal.JournalResultDTO;
+import com.lipalater.loan.dto.accounting.journal.OpeningBalanceDTO;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastructure.accounting.mapper.JournalEntryMapper;
@@ -31,8 +33,10 @@ public class JournalEntryServiceImpl implements JournalEntryService {
 
   private final JournalOpeningBalanceCmdExe journalOpeningBalanceCmdExe;
 
+  private final JournalOpeningBalanceQueryExecutor journalOpeningBalanceQueryExecutor;
+
   @Override
-  public SingleResponse<JournalResult> saveGLJournalEntry(
+  public SingleResponse<JournalResultDTO> saveGLJournalEntry(
       JournalEntrySaveCommand journalEntrySaveCommand) {
     return journalEntrySaveCmdExe.handler(journalEntrySaveCommand);
   }
@@ -52,14 +56,21 @@ public class JournalEntryServiceImpl implements JournalEntryService {
   }
 
   @Override
-  public SingleResponse<JournalResult> saveReversalJournalEntry(
+  public SingleResponse<JournalResultDTO> saveReversalJournalEntry(
       JournalEntryReversalCommand journalEntryReversalCommand) {
     return journalEntryReversalCmdExe.handler(journalEntryReversalCommand);
   }
 
   @Override
-  public SingleResponse<JournalResult> defineOpeningBalance(
+  public SingleResponse<JournalResultDTO> defineOpeningBalance(
       JournalEntrySaveCommand journalEntrySaveCommand) {
     return journalOpeningBalanceCmdExe.handler(journalEntrySaveCommand);
+  }
+
+  @Override
+  public SingleResponse<OpeningBalanceDTO> retrieveOpeningBalance(Long officeId,
+      String currencyCode) {
+    return SingleResponse.of(glAccountMapper.toOpeningBalanceDTO(
+        journalOpeningBalanceQueryExecutor.find(officeId, currencyCode)));
   }
 }

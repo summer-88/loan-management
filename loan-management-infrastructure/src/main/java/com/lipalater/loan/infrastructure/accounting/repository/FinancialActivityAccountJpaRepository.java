@@ -12,6 +12,6 @@ public interface FinancialActivityAccountJpaRepository extends
   FinancialActivityAccountEntity findFirstByGlAccountIdAndFinancialActivityType(Long glAccountId,
       FinancialActivityType financialActivityType);
 
-  FinancialActivityAccountEntity findByFinancialActivityType(
+  FinancialActivityAccountEntity findFirstByFinancialActivityType(
       FinancialActivityType financialActivityType);
 }

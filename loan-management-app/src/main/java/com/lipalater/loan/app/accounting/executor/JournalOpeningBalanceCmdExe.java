@@ -1,6 +1,7 @@
 package com.lipalater.loan.app.accounting.executor;
 
 import cn.hutool.core.bean.BeanUtil;
+import cn.hutool.core.collection.CollUtil;
 import com.lipalater.loan.app.SynchronousCommandExecutor;
 import com.lipalater.loan.domain.accounting.model.FinancialActivityAccount;
 import com.lipalater.loan.domain.accounting.model.JournalEntry;
@@ -12,7 +13,7 @@ import com.lipalater.loan.dto.accounting.enums.FinancialActivityType;
 import com.lipalater.loan.dto.accounting.enums.GLAccountType;
 import com.lipalater.loan.dto.accounting.enums.JournalType;
 import com.lipalater.loan.dto.accounting.journal.JournalEntrySaveCommand;
-import com.lipalater.loan.dto.accounting.pojo.JournalResult;
+import com.lipalater.loan.dto.accounting.journal.JournalResultDTO;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.shared.SingleResponse;
@@ -25,7 +26,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Component
 @RequiredArgsConstructor
 public class JournalOpeningBalanceCmdExe extends
-    SynchronousCommandExecutor<JournalEntrySaveCommand, JournalResult> {
+    SynchronousCommandExecutor<JournalEntrySaveCommand, JournalResultDTO> {
 
   private final JournalEntryRepository journalEntryRepository;
 
@@ -35,29 +36,31 @@ public class JournalOpeningBalanceCmdExe extends
 
   @Override
   @Transactional(rollbackFor = Exception.class)
-  public SingleResponse<JournalResult> handler(JournalEntrySaveCommand cmd) {
+  public SingleResponse<JournalResultDTO> handler(JournalEntrySaveCommand cmd) {
     Office office = journalCommonExecutor.checkJournal(cmd);
 
-    FinancialActivityAccount financialActivityAccount = financialActivityAccountRepository.findByFinancialActivityType(
+    FinancialActivityAccount financialActivityAccount = financialActivityAccountRepository.findFirstByFinancialActivityType(
         FinancialActivityType.OPENING_BALANCES_TRANSFER_CONTRA);
     Assert.isTrue(financialActivityAccount != null,
         "Financial Activity account with for the financial Activity with opening balance transfer contra not found");
     Assert.isFalse(
         journalEntryRepository.existsByGlAccountNot(financialActivityAccount.getGlAccount()),
-        "Defining Opening balances not allowed after journal entries posted");
+        "Defining Opening balances is not allowed after journal entries posted");
     Assert.isTrue(financialActivityAccount.getGlAccount().getType().equals(GLAccountType.EQUITY),
         "Global configuration 'office-opening-balances-contra-account' value is not an equity type account");
 
     // 已存在的，生成reversal
     List<JournalEntry> existJournalEntries = journalEntryRepository.findByOfficeAndGlAccountAndReversed(
         office, financialActivityAccount.getGlAccount(), Boolean.FALSE);
-    journalCommonExecutor.saveReversal(existJournalEntries, cmd.getComments());
+    if (CollUtil.isNotEmpty(existJournalEntries)) {
+      journalCommonExecutor.saveReversal(existJournalEntries, cmd.getComments());
+    }
+
     String transactionId = journalCommonExecutor.generateTransactionId(cmd.getOfficeId());
     cmd.setTransactionId(transactionId);
 
-    // 先根据command生成journal entry，再根据financial activity account生成journal entry(type也要反过来)
+    // 先根据command生成journal entry，再根据financial activity 对应的gl account生成journal entry(type也要反过来)
     List<JournalEntry> journalEntryList = journalCommonExecutor.saveJournalEntry(cmd, office, null);
-
     List<JournalEntry> financialActivityJournalEntryList = new ArrayList<>();
     journalEntryList.forEach(j -> {
       JournalEntry financialActivityJournalEntry = new JournalEntry();
@@ -71,7 +74,7 @@ public class JournalOpeningBalanceCmdExe extends
     journalEntryRepository.saveAll(financialActivityJournalEntryList);
 
     return SingleResponse.of(
-        JournalResult.builder()
+        JournalResultDTO.builder()
             .officeId(office.getId())
             .transactionId(transactionId)
             .build());

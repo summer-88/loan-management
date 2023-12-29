@@ -101,7 +101,6 @@ public class JournalCommonExecutor {
     }
 
     String reversalTransactionId = generateTransactionId(officeId);
-    List<JournalEntry> reversalEntries = new ArrayList<>();
     journalEntries.forEach(j -> {
       JournalEntry reversal = new JournalEntry();
       BeanUtil.copyProperties(j, reversal, "id");
@@ -110,12 +109,12 @@ public class JournalCommonExecutor {
       reversal.setComments(Optional.ofNullable(comments).orElse(
           "Reversal entry for Journal Entry with Entry Id  :" + j.getId() + " and transaction Id "
               + j.getTransactionId()));
-      reversalEntries.add(reversal);
+      reversal = journalEntryRepository.save(reversal);
 
       j.setReversed(true);
       j.setReversalJournalEntry(reversal);
     });
-    journalEntryRepository.saveAll(reversalEntries);
+
     journalEntryRepository.saveAll(journalEntries);
 
     return reversalTransactionId;

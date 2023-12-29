@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.accounting.pojo;
+package com.lipalater.loan.dto.accounting.journal;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class JournalResult implements Serializable {
+public class JournalResultDTO implements Serializable {
 
   @Serial
   private static final long serialVersionUID = -8594116279924305399L;

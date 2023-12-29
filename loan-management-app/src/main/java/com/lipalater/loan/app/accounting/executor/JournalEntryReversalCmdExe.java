@@ -2,11 +2,10 @@ package com.lipalater.loan.app.accounting.executor;
 
 import com.lipalater.loan.app.SynchronousCommandExecutor;
 import com.lipalater.loan.domain.accounting.model.JournalEntry;
-import com.lipalater.loan.domain.accounting.repository.GLClosureRepository;
 import com.lipalater.loan.domain.accounting.repository.JournalEntryRepository;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.dto.accounting.journal.JournalEntryReversalCommand;
-import com.lipalater.loan.dto.accounting.pojo.JournalResult;
+import com.lipalater.loan.dto.accounting.journal.JournalResultDTO;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.shared.SingleResponse;
@@ -18,17 +17,15 @@ import org.springframework.transaction.annotation.Transactional;
 @Component
 @RequiredArgsConstructor
 public class JournalEntryReversalCmdExe extends
-    SynchronousCommandExecutor<JournalEntryReversalCommand, JournalResult> {
+    SynchronousCommandExecutor<JournalEntryReversalCommand, JournalResultDTO> {
 
   private final JournalEntryRepository journalEntryRepository;
-
-  private final GLClosureRepository glClosureRepository;
 
   private final JournalCommonExecutor journalCommonExecutor;
 
   @Override
   @Transactional(rollbackFor = Exception.class)
-  public SingleResponse<JournalResult> handler(JournalEntryReversalCommand cmd) {
+  public SingleResponse<JournalResultDTO> handler(JournalEntryReversalCommand cmd) {
     List<JournalEntry> journalEntries = journalEntryRepository.findByTransactionIdAndReversedAndManualEntry(
         cmd.getTransactionId(), Boolean.FALSE, Boolean.TRUE);
     Assert.isTrue(journalEntries.size() > 1,
@@ -39,7 +36,7 @@ public class JournalEntryReversalCmdExe extends
         cmd.getComments());
 
     return SingleResponse.of(
-        JournalResult.builder()
+        JournalResultDTO.builder()
             .officeId(journalEntries.getFirst().getOffice().getId())
             .transactionId(reversalTransactionId)
             .build());

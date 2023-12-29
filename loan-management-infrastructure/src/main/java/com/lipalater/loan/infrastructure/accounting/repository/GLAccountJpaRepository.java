@@ -1,5 +1,6 @@
 package com.lipalater.loan.infrastructure.accounting.repository;
 
+import com.lipalater.loan.dto.accounting.enums.AccountUsage;
 import com.lipalater.loan.infrastructure.accounting.entity.GLAccountEntity;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -11,4 +12,7 @@ public interface GLAccountJpaRepository extends
   List<GLAccountEntity> findByGlCodeOrNameIgnoreCase(String glCode, String name);
 
   List<GLAccountEntity> findByTagIdIn(List<Long> idList);
+
+  List<GLAccountEntity> findByDisabledAndUsageAndIdNot(Boolean disabled, AccountUsage usage,
+      Long id);
 }

@@ -15,8 +15,8 @@ import com.lipalater.loan.domain.organisation.model.PaymentType;
 import com.lipalater.loan.domain.organisation.repository.PaymentTypeRepository;
 import com.lipalater.loan.dto.accounting.enums.JournalType;
 import com.lipalater.loan.dto.accounting.journal.JournalEntrySaveCommand;
+import com.lipalater.loan.dto.accounting.journal.JournalResultDTO;
 import com.lipalater.loan.dto.accounting.journal.SingleDebitOrCreditEntrySaveCommand;
-import com.lipalater.loan.dto.accounting.pojo.JournalResult;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.shared.SingleResponse;
@@ -30,7 +30,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Component
 @RequiredArgsConstructor
 public class JournalEntrySaveCmdExe extends
-    SynchronousCommandExecutor<JournalEntrySaveCommand, JournalResult> {
+    SynchronousCommandExecutor<JournalEntrySaveCommand, JournalResultDTO> {
 
   private final PaymentDetailRepository paymentDetailRepository;
 
@@ -44,7 +44,7 @@ public class JournalEntrySaveCmdExe extends
 
   @Override
   @Transactional(rollbackFor = Exception.class)
-  public SingleResponse<JournalResult> handler(JournalEntrySaveCommand cmd) {
+  public SingleResponse<JournalResultDTO> handler(JournalEntrySaveCommand cmd) {
     Office office = journalCommonExecutor.checkJournal(cmd);
 
     PaymentDetail paymentDetail = savePaymentDetail(cmd);
@@ -83,7 +83,7 @@ public class JournalEntrySaveCmdExe extends
     journalCommonExecutor.saveJournalEntry(cmd, office, paymentDetail);
 
     return SingleResponse.of(
-        JournalResult.builder()
+        JournalResultDTO.builder()
             .officeId(office.getId())
             .transactionId(cmd.getTransactionId())
             .build());

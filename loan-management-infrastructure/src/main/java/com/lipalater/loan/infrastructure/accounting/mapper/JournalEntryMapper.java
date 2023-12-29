@@ -1,9 +1,11 @@
 package com.lipalater.loan.infrastructure.accounting.mapper;
 
 import com.lipalater.loan.domain.accounting.model.JournalEntry;
+import com.lipalater.loan.domain.accounting.model.OpeningBalance;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.accounting.journal.JournalEntryDTO;
 import com.lipalater.loan.dto.accounting.journal.JournalEntrySaveCommand;
+import com.lipalater.loan.dto.accounting.journal.OpeningBalanceDTO;
 import com.lipalater.loan.infrastructure.accounting.entity.JournalEntryEntity;
 import com.lipalater.loan.infrastructure.common.mapper.BaseMapper;
 import org.mapstruct.Mapper;
@@ -24,4 +26,8 @@ public abstract class JournalEntryMapper extends
   @Mapping(target = "glAccountCode", source = "glAccount.glCode")
   @Mapping(target = "glAccountType", source = "glAccount.type")
   public abstract JournalEntryDTO toDTO(JournalEntry domain);
+
+  @Mapping(target = "officeName", source = "office.name")
+  @Mapping(target = "officeId", source = "office.id")
+  public abstract OpeningBalanceDTO toOpeningBalanceDTO(OpeningBalance openingBalance);
 }
