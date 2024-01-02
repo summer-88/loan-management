@@ -4,6 +4,7 @@ import cn.hutool.core.collection.CollUtil;
 import com.lipalater.loan.app.SynchronousCommandExecutor;
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
+import com.lipalater.loan.domain.accounting.repository.JournalEntryRepository;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.dto.accounting.enums.AccountUsage;
@@ -25,6 +26,8 @@ public class GLAccountSaveCmdExe extends SynchronousCommandExecutor<GLAccountSav
 
   private final GLAccountMapper glAccountMapper;
 
+  private final JournalEntryRepository journalEntryRepository;
+
   @Override
   public SingleResponse<Result> handler(GLAccountSaveCommand cmd) {
     List<GLAccount> glAccounts = glAccountRepository.findByGlCodeOrNameIgnoreCase(cmd.getGlCode(),
@@ -39,6 +42,12 @@ public class GLAccountSaveCmdExe extends SynchronousCommandExecutor<GLAccountSav
           CollUtil.isEmpty(glAccounts) || glAccounts.size() == 1 && glAccounts.getFirst().getId()
               .equals(exist.getId()),
           "GL account already exists");
+
+      if (exist.getUsage().equals(AccountUsage.DETAIL) && cmd.getUsage()
+          .equals(AccountUsage.HEADER)) {
+        Assert.isFalse(journalEntryRepository.existsByGlAccount(exist),
+            "This Usage of this (detail) GL Account as it already has transactions logged against it");
+      }
     }
 
     if (cmd.getParentId() != null) {

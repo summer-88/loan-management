@@ -6,5 +6,6 @@ public enum ActionName {
   DELETE,
   QUERY,
   RESET_PASSWORD,
-  REVERSE
+  REVERSE,
+  EXECUTE
 }
