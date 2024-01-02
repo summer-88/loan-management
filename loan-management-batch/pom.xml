@@ -1,33 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xmlns="http://maven.apache.org/POM/4.0.0"
-  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-  <artifactId>loan-management-batch</artifactId>
-  <dependencies>
-    <dependency>
-      <artifactId>spring-boot-starter-batch</artifactId>
-      <groupId>org.springframework.boot</groupId>
-    </dependency>
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <artifactId>loan-management-batch</artifactId>
+    <modelVersion>4.0.0</modelVersion>
 
-    <dependency>
-      <artifactId>mysql-connector-j</artifactId>
-      <groupId>com.mysql</groupId>
-    </dependency>
-  </dependencies>
+    <parent>
+        <artifactId>loan-management-parent</artifactId>
+        <groupId>com.lipalater.loan</groupId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
 
-  <modelVersion>4.0.0</modelVersion>
+    <properties>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
 
-  <parent>
-    <artifactId>loan-management-parent</artifactId>
-    <groupId>com.lipalater.loan</groupId>
-    <version>1.0.0-SNAPSHOT</version>
-  </parent>
+    <dependencies>
+        <dependency>
+            <artifactId>spring-boot-starter-batch</artifactId>
+            <groupId>org.springframework.boot</groupId>
+        </dependency>
 
-  <properties>
-    <maven.compiler.source>17</maven.compiler.source>
-    <maven.compiler.target>17</maven.compiler.target>
-    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-  </properties>
+        <dependency>
+            <artifactId>mysql-connector-j</artifactId>
+            <groupId>com.mysql</groupId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.lipalater.loan</groupId>
+            <artifactId>loan-management-domain</artifactId>
+        </dependency>
+    </dependencies>
 
 </project>
