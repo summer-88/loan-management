@@ -19,6 +19,8 @@ public interface JournalEntryRepository extends BaseRepository<JournalEntry, Lon
 
   Boolean existsByGlAccountNot(GLAccount glAccount);
 
+  Boolean existsByGlAccount(GLAccount glAccount);
+
   List<JournalEntry> findByOfficeAndGlAccountAndReversed(Office office, GLAccount glAccount,
       Boolean reversed);
 

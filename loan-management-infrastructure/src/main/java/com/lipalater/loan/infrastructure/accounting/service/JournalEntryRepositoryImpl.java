@@ -89,6 +89,12 @@ public class JournalEntryRepositoryImpl implements JournalEntryRepository {
 
   @Override
   @Transactional
+  public Boolean existsByGlAccount(GLAccount glAccount) {
+    return journalEntryJpaRepository.existsByGlAccount(glAccountMapper.toEntity(glAccount));
+  }
+
+  @Override
+  @Transactional
   public List<JournalEntry> findByOfficeAndGlAccountAndReversed(Office office, GLAccount glAccount,
       Boolean reversed) {
     return journalEntryJpaRepository

@@ -15,6 +15,8 @@ public interface JournalEntryJpaRepository extends JpaRepository<JournalEntryEnt
 
   Boolean existsByGlAccountNot(GLAccountEntity glAccount);
 
+  Boolean existsByGlAccount(GLAccountEntity glAccount);
+
   List<JournalEntryEntity> findByOfficeAndGlAccountAndReversed(OfficeEntity office,
       GLAccountEntity glAccount,
       Boolean reversed);
