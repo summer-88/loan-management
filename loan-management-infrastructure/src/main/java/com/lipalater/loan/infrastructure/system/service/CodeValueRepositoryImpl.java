@@ -1,0 +1,47 @@
+package com.lipalater.loan.infrastructure.system.service;
+
+import com.lipalater.loan.domain.system.model.CodeValue;
+import com.lipalater.loan.domain.system.repository.CodeValueRepository;
+import com.lipalater.loan.infrastructure.system.entity.CodeValueEntity;
+import com.lipalater.loan.infrastructure.system.mapper.CodeValueMapper;
+import com.lipalater.loan.infrastructure.system.repository.CodeValueJpaRepository;
+import java.util.Optional;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+@Repository
+@RequiredArgsConstructor
+public class CodeValueRepositoryImpl implements CodeValueRepository {
+
+  private final CodeValueJpaRepository codeValueJpaRepository;
+
+  private final CodeValueMapper codeValueMapper;
+
+  @Override
+  @Transactional
+  public CodeValue save(CodeValue codeValue) {
+    CodeValueEntity entity = codeValueMapper.toEntity(codeValue);
+    entity = codeValueJpaRepository.save(entity);
+    return codeValueMapper.toDomain(entity);
+  }
+
+  @Override
+  @Transactional
+  public Optional<CodeValue> find(Long id) {
+    return codeValueJpaRepository.findById(id).map(codeValueMapper::toDomain);
+  }
+
+  @Override
+  @Transactional
+  public Long delete(Long id) {
+    codeValueJpaRepository.deleteById(id);
+    return id;
+  }
+
+  @Override
+  @Transactional
+  public CodeValue findByNameIgnoreCase(String name) {
+    return codeValueJpaRepository.findByNameIgnoreCase(name).map(codeValueMapper::toDomain).orElse(null);
+  }
+}

@@ -19,15 +19,15 @@ public class CodeValue extends BaseModel implements Entity<CodeValue, Long> {
   @Serial
   private static final long serialVersionUID = -6110782904086220344L;
 
-  private String label;
+  private String name;
 
-  private Integer position;
+  private Integer position = 0;
 
   private String description;
 
-  private Boolean isActive;
+  private Boolean isActive = true;
 
-  private Boolean isDefault;
+  private Boolean isDefault = false;
 
   @Override
   public Long id() {

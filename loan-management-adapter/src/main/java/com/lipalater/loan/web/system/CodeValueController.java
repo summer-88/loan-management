@@ -1,0 +1,39 @@
+package com.lipalater.loan.web.system;
+
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
+import com.lipalater.loan.api.system.CodeValueService;
+import com.lipalater.loan.api.version.ApiVersion;
+import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.dto.system.codevalue.CodeValueAddCommand;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import lombok.RequiredArgsConstructor;
+import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@Tag(name = "Code Values", description = """
+    Code and code values: Codes represent a specific category of data, their code values are a specific instance of that category.
+    Codes are mostly system defined which means the code itself comes out of the box and cannot be modified however its code values can be. e.g. 'Customer Identifier', it defaults to a code value of 'Passport' but could be 'Drivers License, National Id' etc
+    """)
+@RestController
+@RequiredArgsConstructor
+@ApiVersion("1")
+@RequestMapping(value = "/codevalues")
+public class CodeValueController {
+
+  private final CodeValueService codeValueService;
+
+  @Operation(summary = "Create a Code Value")
+  @ApiResponse(responseCode = "200", description = "OK")
+  @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  public SingleResponse<Result> createCodeValue(
+      @RequestBody @Validated CodeValueAddCommand codeValueAddCommand) {
+    return codeValueService.saveCodeValue(codeValueAddCommand);
+  }
+}

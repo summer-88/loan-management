@@ -23,7 +23,8 @@ public enum EntityName {
   FINANCIAL_ACTIVITY_ACCOUNT("Financial Activity Account"),
   DEFINE_OPENING_BALANCE("Define Opening Balance"),
   PERIODIC_ACCRUAL_ACCOUNTING("Periodic Accrual Accounting"),
-  CODE("Code");
+  CODE("Code"),
+  CODE_VALUE("Code Value");
 
   private final String name;
 

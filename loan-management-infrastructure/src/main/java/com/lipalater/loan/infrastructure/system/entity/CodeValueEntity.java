@@ -32,7 +32,7 @@ public class CodeValueEntity extends BaseEntity {
 
   @Column(name = "code_value", length = 128)
   @NotBlank
-  private String label;
+  private String name;
 
   @Column(name = "order_position")
   private int position;
