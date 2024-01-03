@@ -1,6 +1,7 @@
-package com.lipalater.loan.domain.loan.model;
+package com.lipalater.loan.domain.loan.product.model;
 
 import com.lipalater.loan.domain.common.model.BaseModel;
+import com.lipalater.loan.domain.loan.model.FloatingRate;
 import com.lipalater.loan.dto.loan.product.FloatingRateDTO;
 import com.lipalater.loan.dto.loan.product.FloatingRatePeriodData;
 import java.io.Serial;

@@ -1,4 +1,4 @@
-package com.lipalater.loan.domain.loan.model;
+package com.lipalater.loan.domain.loan.product.model;
 
 import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.exception.BizException;

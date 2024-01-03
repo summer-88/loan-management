@@ -6,7 +6,7 @@ import com.lipalater.loan.app.loan.command.CreateChargeProductCommand;
 import com.lipalater.loan.app.loan.command.DeleteChargeProductCommand;
 import com.lipalater.loan.app.loan.command.UpdateChargeProductCommand;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
-import com.lipalater.loan.domain.loan.repository.LoanChargeProductRepository;
+import com.lipalater.loan.domain.loan.product.repository.LoanChargeProductRepository;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.charge.ChargeProductDto;

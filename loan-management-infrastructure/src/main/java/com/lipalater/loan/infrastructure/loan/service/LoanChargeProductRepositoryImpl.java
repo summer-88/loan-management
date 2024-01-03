@@ -1,7 +1,7 @@
 package com.lipalater.loan.infrastructure.loan.service;
 
-import com.lipalater.loan.domain.loan.model.ChargeProduct;
-import com.lipalater.loan.domain.loan.repository.LoanChargeProductRepository;
+import com.lipalater.loan.domain.loan.product.model.ChargeProduct;
+import com.lipalater.loan.domain.loan.product.repository.LoanChargeProductRepository;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastructure.loan.entity.ChargeProductEntity;

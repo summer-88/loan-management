@@ -1,6 +1,8 @@
-package com.lipalater.loan.domain.loan.model;
+package com.lipalater.loan.domain.loan.product.model;
 
 import com.lipalater.loan.domain.loan.comp.AprCalculator;
+import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
+import com.lipalater.loan.domain.loan.model.Money;
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
 import com.lipalater.loan.dto.loan.product.enums.DaysInMonthType;
 import com.lipalater.loan.dto.loan.product.enums.DaysInYearType;

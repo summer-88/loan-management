@@ -1,4 +1,4 @@
-package com.lipalater.loan.domain.loan.model;
+package com.lipalater.loan.domain.loan.product.model;
 
 import java.io.Serial;
 import java.io.Serializable;

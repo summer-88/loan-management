@@ -1,4 +1,4 @@
-package com.lipalater.loan.domain.loan.model;
+package com.lipalater.loan.domain.loan.account.model;
 
 import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.shared.Entity;

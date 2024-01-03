@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastructure.loan.mapper;
 
-import com.lipalater.loan.domain.loan.model.LoanProductFloatingRates;
+import com.lipalater.loan.domain.loan.product.model.LoanProductFloatingRates;
 import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
 import com.lipalater.loan.infrastructure.loan.entity.LoanProductFloatingRatesEntity;
 import org.mapstruct.Mapper;

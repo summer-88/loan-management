@@ -3,7 +3,7 @@ package com.lipalater.loan.app.loan.handler;
 import com.lipalater.loan.app.command.annotation.CommandType;
 import com.lipalater.loan.app.command.handler.CommandSourceHandler;
 import com.lipalater.loan.app.loan.command.DeleteChargeProductCommand;
-import com.lipalater.loan.domain.loan.repository.LoanChargeProductRepository;
+import com.lipalater.loan.domain.loan.product.repository.LoanChargeProductRepository;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;

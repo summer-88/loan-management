@@ -1,6 +1,6 @@
-package com.lipalater.loan.domain.loan.repository;
+package com.lipalater.loan.domain.loan.product.repository;
 
-import com.lipalater.loan.domain.loan.model.LoanProduct;
+import com.lipalater.loan.domain.loan.product.model.LoanProduct;
 import com.lipalater.loan.domain.shared.BaseRepository;
 import com.lipalater.loan.dto.loan.product.LoanProductListQry;
 import com.lipalater.loan.dto.shared.PageResponse;

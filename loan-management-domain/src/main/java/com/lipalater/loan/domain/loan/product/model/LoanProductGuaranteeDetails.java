@@ -12,7 +12,7 @@
  * or implied. See the License for the specific language governing permissions and limitations under
  * the License.
  */
-package com.lipalater.loan.domain.loan.model;
+package com.lipalater.loan.domain.loan.product.model;
 
 import com.lipalater.loan.domain.common.model.BaseModel;
 import com.lipalater.loan.dto.loan.product.PostLoanProductsRequest;

@@ -1,4 +1,4 @@
-package com.lipalater.loan.domain.loan.model;
+package com.lipalater.loan.domain.loan.product.model;
 
 import static org.springframework.util.StringUtils.hasText;
 
@@ -6,6 +6,11 @@ import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.exception.LoanProductGeneralRuleException;
 import com.lipalater.loan.domain.loan.comp.AprCalculator;
 import com.lipalater.loan.domain.loan.constant.LoanProductConstants;
+import com.lipalater.loan.domain.loan.model.FloatingRate;
+import com.lipalater.loan.domain.loan.model.Fund;
+import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
+import com.lipalater.loan.domain.loan.model.Money;
+import com.lipalater.loan.domain.loan.model.Rate;
 import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.dto.loan.product.FloatingRateDTO;
 import com.lipalater.loan.dto.loan.product.FloatingRatePeriodData;

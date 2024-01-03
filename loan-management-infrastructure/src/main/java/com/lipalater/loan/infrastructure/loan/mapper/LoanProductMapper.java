@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastructure.loan.mapper;
 
-import com.lipalater.loan.domain.loan.model.LoanProduct;
+import com.lipalater.loan.domain.loan.product.model.LoanProduct;
 import com.lipalater.loan.dto.loan.product.GetLoanProductsResponse;
 import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
 import com.lipalater.loan.infrastructure.loan.entity.LoanProductEntity;

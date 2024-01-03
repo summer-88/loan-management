@@ -1,7 +1,7 @@
 package com.lipalater.loan.domain.accounting.model;
 
 import com.lipalater.loan.domain.common.model.BaseModel;
-import com.lipalater.loan.domain.loan.model.ChargeProduct;
+import com.lipalater.loan.domain.loan.product.model.ChargeProduct;
 import com.lipalater.loan.domain.organisation.model.PaymentType;
 import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.dto.accounting.enums.PortfolioProductType;
