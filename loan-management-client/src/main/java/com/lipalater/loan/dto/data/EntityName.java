@@ -22,7 +22,8 @@ public enum EntityName {
   PRODUCT_GROUP("Product Group"),
   FINANCIAL_ACTIVITY_ACCOUNT("Financial Activity Account"),
   DEFINE_OPENING_BALANCE("Define Opening Balance"),
-  PERIODIC_ACCRUAL_ACCOUNTING("Periodic Accrual Accounting");
+  PERIODIC_ACCRUAL_ACCOUNTING("Periodic Accrual Accounting"),
+  CODE("Code");
 
   private final String name;
 
