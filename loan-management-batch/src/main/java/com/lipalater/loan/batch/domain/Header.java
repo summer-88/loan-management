@@ -10,6 +10,7 @@ import lombok.experimental.Accessors;
 @Data
 @Accessors(chain = true)
 public class Header {
-    private String name;
-    private String value;
+
+  private String name;
+  private String value;
 }
