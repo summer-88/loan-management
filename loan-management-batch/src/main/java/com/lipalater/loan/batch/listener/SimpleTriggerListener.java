@@ -8,28 +8,29 @@ import org.springframework.stereotype.Component;
 @Component
 public class SimpleTriggerListener implements TriggerListener {
 
-    @Override
-    public String getName() {
-        return "SimpleTriggerListener";
-    }
+  @Override
+  public String getName() {
+    return "SimpleTriggerListener";
+  }
 
-    @Override
-    public void triggerFired(Trigger trigger, JobExecutionContext context) {
+  @Override
+  public void triggerFired(Trigger trigger, JobExecutionContext context) {
 
-    }
+  }
 
-    @Override
-    public boolean vetoJobExecution(Trigger trigger, JobExecutionContext context) {
-        return false;
-    }
+  @Override
+  public boolean vetoJobExecution(Trigger trigger, JobExecutionContext context) {
+    return false;
+  }
 
-    @Override
-    public void triggerMisfired(Trigger trigger) {
+  @Override
+  public void triggerMisfired(Trigger trigger) {
 
-    }
+  }
 
-    @Override
-    public void triggerComplete(Trigger trigger, JobExecutionContext context, Trigger.CompletedExecutionInstruction triggerInstructionCode) {
+  @Override
+  public void triggerComplete(Trigger trigger, JobExecutionContext context,
+      Trigger.CompletedExecutionInstruction triggerInstructionCode) {
 
-    }
+  }
 }

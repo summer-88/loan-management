@@ -19,23 +19,23 @@ import org.springframework.transaction.PlatformTransactionManager;
 @RequiredArgsConstructor
 public class ExecuteEmailJob {
 
-    private final Logger logger = LoggerFactory.getLogger(ExecuteEmailJob.class);
+  private final Logger logger = LoggerFactory.getLogger(ExecuteEmailJob.class);
 
-    @Bean(name = "executeEmail")
-    public Job job(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
-        return new JobBuilder(JobName.EXECUTE_EMAIL.name(), jobRepository).start(
-                        step(jobRepository, transactionManager))
-                .listener(new DemoChunkListener()).build();
-    }
+  @Bean(name = "executeEmail")
+  public Job job(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
+    return new JobBuilder(JobName.EXECUTE_EMAIL.name(), jobRepository).start(
+            step(jobRepository, transactionManager))
+        .listener(new DemoChunkListener()).build();
+  }
 
-    private Step step(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
-        return new StepBuilder(JobName.EXECUTE_EMAIL.name(), jobRepository)
-                .tasklet((contribution, chunkContext) -> {
-                    logger.info("===> execute step");
-                    return RepeatStatus.FINISHED;
-                }, transactionManager)
-                .exceptionHandler((context, throwable) -> logger.error("===> error: ", throwable))
-                .allowStartIfComplete(true)
-                .build();
-    }
+  private Step step(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
+    return new StepBuilder(JobName.EXECUTE_EMAIL.name(), jobRepository)
+        .tasklet((contribution, chunkContext) -> {
+          logger.info("===> execute step");
+          return RepeatStatus.FINISHED;
+        }, transactionManager)
+        .exceptionHandler((context, throwable) -> logger.error("===> error: ", throwable))
+        .allowStartIfComplete(true)
+        .build();
+  }
 }

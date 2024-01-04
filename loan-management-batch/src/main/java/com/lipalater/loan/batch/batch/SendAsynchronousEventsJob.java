@@ -19,23 +19,23 @@ import org.springframework.transaction.PlatformTransactionManager;
 @RequiredArgsConstructor
 public class SendAsynchronousEventsJob {
 
-    private final Logger logger = LoggerFactory.getLogger(SendAsynchronousEventsJob.class);
+  private final Logger logger = LoggerFactory.getLogger(SendAsynchronousEventsJob.class);
 
-    @Bean(name = "sendAsynchronousEvents")
-    public Job job(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
-        return new JobBuilder(JobName.SEND_ASYNCHRONOUS_EVENTS.name(), jobRepository).start(
-                        step(jobRepository, transactionManager))
-                .listener(new DemoChunkListener()).build();
-    }
+  @Bean(name = "sendAsynchronousEvents")
+  public Job job(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
+    return new JobBuilder(JobName.SEND_ASYNCHRONOUS_EVENTS.name(), jobRepository).start(
+            step(jobRepository, transactionManager))
+        .listener(new DemoChunkListener()).build();
+  }
 
-    private Step step(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
-        return new StepBuilder(JobName.SEND_ASYNCHRONOUS_EVENTS.name(), jobRepository)
-                .tasklet((contribution, chunkContext) -> {
-                    logger.info("===> execute step");
-                    return RepeatStatus.FINISHED;
-                }, transactionManager)
-                .exceptionHandler((context, throwable) -> logger.error("===> error: ", throwable))
-                .allowStartIfComplete(true)
-                .build();
-    }
+  private Step step(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
+    return new StepBuilder(JobName.SEND_ASYNCHRONOUS_EVENTS.name(), jobRepository)
+        .tasklet((contribution, chunkContext) -> {
+          logger.info("===> execute step");
+          return RepeatStatus.FINISHED;
+        }, transactionManager)
+        .exceptionHandler((context, throwable) -> logger.error("===> error: ", throwable))
+        .allowStartIfComplete(true)
+        .build();
+  }
 }
