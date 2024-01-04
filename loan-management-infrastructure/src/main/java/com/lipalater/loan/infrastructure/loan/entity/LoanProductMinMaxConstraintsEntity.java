@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastructure.loan.entity;
 
-import com.lipalater.loan.domain.loan.model.LoanProduct;
+import com.lipalater.loan.domain.loan.product.model.LoanProduct;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import java.io.Serial;

@@ -19,22 +19,23 @@ import org.springframework.transaction.PlatformTransactionManager;
 @RequiredArgsConstructor
 public class ApplyChargeToOverdueLoanInstallmentJob {
 
-    private final Logger logger = LoggerFactory.getLogger(ApplyHolidaysToLoansJob.class);
+  private final Logger logger = LoggerFactory.getLogger(ApplyHolidaysToLoansJob.class);
 
-    @Bean
-    public Job job(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
-        return new JobBuilder(JobName.APPLY_CHARGE_TO_OVERDUE_LOAN_INSTALLMENT.name(), jobRepository).start(step(jobRepository, transactionManager))
-                .listener(new DemoChunkListener()).build();
-    }
+  @Bean
+  public Job job(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
+    return new JobBuilder(JobName.APPLY_CHARGE_TO_OVERDUE_LOAN_INSTALLMENT.name(),
+        jobRepository).start(step(jobRepository, transactionManager))
+        .listener(new DemoChunkListener()).build();
+  }
 
-    private Step step(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
-        return new StepBuilder(JobName.APPLY_CHARGE_TO_OVERDUE_LOAN_INSTALLMENT.name(), jobRepository)
-                .tasklet((contribution, chunkContext) -> {
-                    logger.info("===> execute step");
-                    return RepeatStatus.FINISHED;
-                }, transactionManager)
-                .exceptionHandler((context, throwable) -> logger.error("===> error: ", throwable))
-                .allowStartIfComplete(true)
-                .build();
-    }
+  private Step step(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
+    return new StepBuilder(JobName.APPLY_CHARGE_TO_OVERDUE_LOAN_INSTALLMENT.name(), jobRepository)
+        .tasklet((contribution, chunkContext) -> {
+          logger.info("===> execute step");
+          return RepeatStatus.FINISHED;
+        }, transactionManager)
+        .exceptionHandler((context, throwable) -> logger.error("===> error: ", throwable))
+        .allowStartIfComplete(true)
+        .build();
+  }
 }

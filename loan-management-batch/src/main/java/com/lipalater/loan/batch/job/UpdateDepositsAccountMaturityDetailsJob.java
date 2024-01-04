@@ -19,22 +19,24 @@ import org.springframework.transaction.PlatformTransactionManager;
 @RequiredArgsConstructor
 public class UpdateDepositsAccountMaturityDetailsJob {
 
-    private final Logger logger = LoggerFactory.getLogger(UpdateDepositsAccountMaturityDetailsJob.class);
+  private final Logger logger = LoggerFactory.getLogger(
+      UpdateDepositsAccountMaturityDetailsJob.class);
 
-    @Bean
-    public Job job(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
-        return new JobBuilder(JobName.UPDATE_DEPOSITS_ACCOUNT_MATURITY_DETAILS.name(), jobRepository).start(step(jobRepository, transactionManager))
-                .listener(new DemoChunkListener()).build();
-    }
+  @Bean
+  public Job job(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
+    return new JobBuilder(JobName.UPDATE_DEPOSITS_ACCOUNT_MATURITY_DETAILS.name(),
+        jobRepository).start(step(jobRepository, transactionManager))
+        .listener(new DemoChunkListener()).build();
+  }
 
-    private Step step(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
-        return new StepBuilder(JobName.UPDATE_DEPOSITS_ACCOUNT_MATURITY_DETAILS.name(), jobRepository)
-                .tasklet((contribution, chunkContext) -> {
-                    logger.info("===> execute step");
-                    return RepeatStatus.FINISHED;
-                }, transactionManager)
-                .exceptionHandler((context, throwable) -> logger.error("===> error: ", throwable))
-                .allowStartIfComplete(true)
-                .build();
-    }
+  private Step step(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
+    return new StepBuilder(JobName.UPDATE_DEPOSITS_ACCOUNT_MATURITY_DETAILS.name(), jobRepository)
+        .tasklet((contribution, chunkContext) -> {
+          logger.info("===> execute step");
+          return RepeatStatus.FINISHED;
+        }, transactionManager)
+        .exceptionHandler((context, throwable) -> logger.error("===> error: ", throwable))
+        .allowStartIfComplete(true)
+        .build();
+  }
 }

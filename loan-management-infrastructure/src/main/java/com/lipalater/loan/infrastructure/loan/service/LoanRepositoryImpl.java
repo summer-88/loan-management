@@ -1,8 +1,8 @@
 package com.lipalater.loan.infrastructure.loan.service;
 
 import cn.hutool.core.date.DateUtil;
-import com.lipalater.loan.domain.loan.model.Loan;
-import com.lipalater.loan.domain.loan.repository.LoanRepository;
+import com.lipalater.loan.domain.loan.account.model.Loan;
+import com.lipalater.loan.domain.loan.account.repository.LoanRepository;
 import com.lipalater.loan.dto.loan.product.LoanListByStatusQry;
 import com.lipalater.loan.dto.loan.product.LoanListQry;
 import com.lipalater.loan.dto.shared.PageResponse;

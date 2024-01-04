@@ -5,7 +5,7 @@ import com.lipalater.loan.app.command.service.SynchronousCommandProcessingServic
 import com.lipalater.loan.app.loan.command.CreateLoanProductCommand;
 import com.lipalater.loan.app.loan.command.UpdateLoanProductCommand;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
-import com.lipalater.loan.domain.loan.repository.LoanProductRepository;
+import com.lipalater.loan.domain.loan.product.repository.LoanProductRepository;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.product.GetLoanProductPageResponse;

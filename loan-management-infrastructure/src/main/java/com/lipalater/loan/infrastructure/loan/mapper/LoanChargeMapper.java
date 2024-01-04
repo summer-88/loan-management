@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastructure.loan.mapper;
 
-import com.lipalater.loan.domain.loan.model.LoanCharge;
+import com.lipalater.loan.domain.loan.account.model.LoanCharge;
 import com.lipalater.loan.infrastructure.loan.entity.LoanChargeEntity;
 import java.util.List;
 import org.mapstruct.Mapper;

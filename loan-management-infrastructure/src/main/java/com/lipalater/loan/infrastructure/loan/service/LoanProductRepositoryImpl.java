@@ -1,8 +1,8 @@
 package com.lipalater.loan.infrastructure.loan.service;
 
 import com.lipalater.loan.domain.exception.ExceptionFactory;
-import com.lipalater.loan.domain.loan.model.LoanProduct;
-import com.lipalater.loan.domain.loan.repository.LoanProductRepository;
+import com.lipalater.loan.domain.loan.product.model.LoanProduct;
+import com.lipalater.loan.domain.loan.product.repository.LoanProductRepository;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.loan.product.LoanProductListQry;
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;

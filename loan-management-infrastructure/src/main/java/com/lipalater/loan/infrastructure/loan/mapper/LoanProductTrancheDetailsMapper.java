@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastructure.loan.mapper;
 
-import com.lipalater.loan.domain.loan.model.LoanProductTrancheDetails;
+import com.lipalater.loan.domain.loan.product.model.LoanProductTrancheDetails;
 import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
 import com.lipalater.loan.infrastructure.loan.entity.LoanProductTrancheDetailsEntity;
 import org.mapstruct.Mapper;
