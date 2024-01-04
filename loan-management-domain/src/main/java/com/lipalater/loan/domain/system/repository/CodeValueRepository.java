@@ -6,7 +6,9 @@ import java.util.List;
 
 public interface CodeValueRepository extends BaseRepository<CodeValue, Long> {
 
-  CodeValue findByNameIgnoreCase(String name);
+  CodeValue findByLabelIgnoreCase(String label);
 
   List<CodeValue> findByCodeId(Long codeId);
+
+  CodeValue findByCodeNameAndId(String codeName, Long id);
 }

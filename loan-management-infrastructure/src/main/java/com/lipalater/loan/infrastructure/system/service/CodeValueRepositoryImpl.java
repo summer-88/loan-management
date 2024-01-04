@@ -42,8 +42,8 @@ public class CodeValueRepositoryImpl implements CodeValueRepository {
 
   @Override
   @Transactional
-  public CodeValue findByNameIgnoreCase(String name) {
-    return codeValueJpaRepository.findByNameIgnoreCase(name).map(codeValueMapper::toDomain)
+  public CodeValue findByLabelIgnoreCase(String label) {
+    return codeValueJpaRepository.findByLabelIgnoreCase(label).map(codeValueMapper::toDomain)
         .orElse(null);
   }
 
@@ -51,5 +51,11 @@ public class CodeValueRepositoryImpl implements CodeValueRepository {
   @Transactional
   public List<CodeValue> findByCodeId(Long codeId) {
     return codeValueMapper.toDomainList(codeValueJpaRepository.findByCodeId(codeId));
+  }
+
+  @Override
+  @Transactional
+  public CodeValue findByCodeNameAndId(String codeName, Long id) {
+    return codeValueMapper.toDomain(codeValueJpaRepository.findByCodeNameAndId(codeName, id));
   }
 }

@@ -7,7 +7,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CodeValueJpaRepository extends JpaRepository<CodeValueEntity, Long> {
 
-  Optional<CodeValueEntity> findByNameIgnoreCase(String name);
+  Optional<CodeValueEntity> findByLabelIgnoreCase(String name);
 
   List<CodeValueEntity> findByCodeId(Long codeId);
+
+  CodeValueEntity findByCodeNameAndId(String codeName, Long id);
 }

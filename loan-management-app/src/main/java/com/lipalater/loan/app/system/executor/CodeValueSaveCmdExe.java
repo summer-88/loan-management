@@ -32,7 +32,7 @@ public class CodeValueSaveCmdExe extends
     Code code = codeRepository.find(cmd.getCodeId()).orElse(null);
     Assert.isTrue(code != null, "code does not exist");
 
-    CodeValue codeValue = codeValueRepository.findByNameIgnoreCase(cmd.getName());
+    CodeValue codeValue = codeValueRepository.findByLabelIgnoreCase(cmd.getName());
 
     if (cmd.getId() == null) {
       Assert.isTrue(codeValue == null, "Code value already exists");

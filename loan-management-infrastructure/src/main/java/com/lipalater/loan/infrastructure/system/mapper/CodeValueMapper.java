@@ -20,5 +20,12 @@ public abstract class CodeValueMapper extends
   @Override
   @Named("toEntity")
   @Mapping(target = "code", expression = "java(com.lipalater.loan.infrastructure.common.convert.IdToEntityConvert.handle(com.lipalater.loan.infrastructure.system.entity.CodeEntity.class, domain.getCodeId()))")
+  @Mapping(source = "name", target = "label")
   public abstract CodeValueEntity toEntity(CodeValue domain);
+
+  @Override
+  @Named("toDomain")
+  @Mapping(source = "label", target = "name")
+  @Mapping(source = "code.id", target = "codeId")
+  public abstract CodeValue toDomain(CodeValueEntity codeValueEntity);
 }

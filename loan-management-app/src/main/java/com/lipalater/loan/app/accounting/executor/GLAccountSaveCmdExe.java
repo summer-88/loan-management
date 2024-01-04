@@ -7,7 +7,10 @@ import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
 import com.lipalater.loan.domain.accounting.repository.JournalEntryRepository;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.NotFoundException;
+import com.lipalater.loan.domain.system.model.CodeValue;
+import com.lipalater.loan.domain.system.repository.CodeValueRepository;
 import com.lipalater.loan.dto.accounting.enums.AccountUsage;
+import com.lipalater.loan.dto.accounting.enums.GLAccountType;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountSaveCommand;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
@@ -27,6 +30,14 @@ public class GLAccountSaveCmdExe extends SynchronousCommandExecutor<GLAccountSav
   private final GLAccountMapper glAccountMapper;
 
   private final JournalEntryRepository journalEntryRepository;
+
+  private final CodeValueRepository codeValueRepository;
+
+  public static final String ASSET_TAG_OPTION_CODE_NAME = "AssetAccountTags";
+  public static final String LIABILITIES_TAG_OPTION_CODE_NAME = "LiabilityAccountTags";
+  public static final String EQUITY_TAG_OPTION_CODE_NAME = "EquityAccountTags";
+  public static final String INCOME_TAG_OPTION_CODE_NAME = "IncomeAccountTags";
+  public static final String EXPENSES_TAG_OPTION_CODE_NAME = "ExpenseAccountTags";
 
   @Override
   public SingleResponse<Result> handler(GLAccountSaveCommand cmd) {
@@ -57,10 +68,28 @@ public class GLAccountSaveCmdExe extends SynchronousCommandExecutor<GLAccountSav
           "Parent GL account usage must be a header account");
     }
 
+    if (cmd.getTagId() != null) {
+      String codeName = getCodeName(cmd.getType());
+      CodeValue codeValue = codeValueRepository.findByCodeNameAndId(codeName, cmd.getTagId());
+      Assert.isTrue(codeValue != null,
+          "Code value with identifier " + cmd.getTagId() + " does not exist for a code with name "
+              + codeName);
+    }
+
     return SingleResponse.of(
         Result.builder()
             .resourceId(glAccountRepository.save(glAccountMapper.cmdToDomain(cmd)).getId())
             .build());
+  }
+
+  private String getCodeName(GLAccountType type) {
+    return switch (type) {
+      case ASSET -> ASSET_TAG_OPTION_CODE_NAME;
+      case LIABILITY -> LIABILITIES_TAG_OPTION_CODE_NAME;
+      case EQUITY -> EQUITY_TAG_OPTION_CODE_NAME;
+      case INCOME -> INCOME_TAG_OPTION_CODE_NAME;
+      case EXPENSE -> EXPENSES_TAG_OPTION_CODE_NAME;
+    };
   }
 
   @Override
