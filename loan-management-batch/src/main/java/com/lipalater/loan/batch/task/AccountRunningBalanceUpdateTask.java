@@ -1,6 +1,8 @@
 package com.lipalater.loan.batch.task;
 
 import jakarta.annotation.Resource;
+import java.util.Date;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.batch.core.Job;
 import org.springframework.batch.core.JobParametersBuilder;
@@ -11,19 +13,18 @@ import org.springframework.batch.core.repository.JobInstanceAlreadyCompleteExcep
 import org.springframework.batch.core.repository.JobRestartException;
 import org.springframework.stereotype.Component;
 
-import java.util.Date;
-import java.util.Map;
-
 @Component
 @RequiredArgsConstructor
 public class AccountRunningBalanceUpdateTask {
 
-    private final JobLauncher jobLauncher;
+  private final JobLauncher jobLauncher;
 
-    @Resource(name = "accountRunningBalanceUpdate")
-    private Job targetJob;
+  @Resource(name = "accountRunningBalanceUpdate")
+  private Job targetJob;
 
-    public void run(Map<?, ?> map) throws JobInstanceAlreadyCompleteException, JobExecutionAlreadyRunningException, JobParametersInvalidException, JobRestartException {
-        jobLauncher.run(targetJob, new JobParametersBuilder().addDate("timestamp", new Date()).toJobParameters());
-    }
+  public void run(Map<?, ?> map)
+      throws JobInstanceAlreadyCompleteException, JobExecutionAlreadyRunningException, JobParametersInvalidException, JobRestartException {
+    jobLauncher.run(targetJob,
+        new JobParametersBuilder().addDate("timestamp", new Date()).toJobParameters());
+  }
 }

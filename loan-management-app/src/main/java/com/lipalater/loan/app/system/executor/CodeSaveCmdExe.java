@@ -29,6 +29,11 @@ public class CodeSaveCmdExe extends
 
     if (cmd.getId() == null) {
       Assert.isTrue(code == null, "Code already exists");
+
+      return SingleResponse.of(
+          Result.builder()
+              .resourceId(codeRepository.save(codeMapper.cmdToDomain(cmd)).getId())
+              .build());
     } else {
       Code exist = codeRepository.find(cmd.getId())
           .orElseThrow(() -> new NotFoundException("id not found"));
@@ -36,12 +41,15 @@ public class CodeSaveCmdExe extends
           "Code already exists");
       Assert.isFalse(exist.getSystemDefined(),
           "This code is system defined and cannot be modified or deleted");
+      exist.setName(cmd.getName());
+
+      return SingleResponse.of(
+          Result.builder()
+              .resourceId(codeRepository.save(exist).getId())
+              .build());
     }
 
-    return SingleResponse.of(
-        Result.builder()
-            .resourceId(codeRepository.save(codeMapper.cmdToDomain(cmd)).getId())
-            .build());
+
   }
 
   @Override

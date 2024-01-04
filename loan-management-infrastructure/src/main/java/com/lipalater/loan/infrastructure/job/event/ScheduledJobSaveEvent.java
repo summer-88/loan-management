@@ -7,11 +7,11 @@ import org.springframework.context.ApplicationEvent;
 @Getter
 public class ScheduledJobSaveEvent extends ApplicationEvent {
 
-    private final ScheduledJobDetail jobDetail;
+  private final ScheduledJobDetail jobDetail;
 
-    public ScheduledJobSaveEvent(Object source, ScheduledJobDetail jobDetail) {
-        super(source);
-        this.jobDetail = jobDetail;
-    }
+  public ScheduledJobSaveEvent(Object source, ScheduledJobDetail jobDetail) {
+    super(source);
+    this.jobDetail = jobDetail;
+  }
 
 }

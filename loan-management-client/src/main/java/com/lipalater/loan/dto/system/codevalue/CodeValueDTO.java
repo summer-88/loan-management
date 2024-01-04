@@ -13,4 +13,8 @@ public class CodeValueDTO extends DTO {
   private Integer position;
 
   private String description;
+
+  private Boolean isActive;
+
+  private Boolean isDefault;
 }

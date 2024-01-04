@@ -40,6 +40,6 @@ public class CodeEntity extends AuditableEntity {
   @Column(name = "is_system_defined")
   private Boolean systemDefined;
 
-  @OneToMany(fetch = FetchType.EAGER, cascade = CascadeType.ALL, mappedBy = "code", orphanRemoval = true)
+  @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.REMOVE, mappedBy = "code", orphanRemoval = true)
   private Set<CodeValueEntity> values = new HashSet<>();
 }

@@ -5,6 +5,7 @@ import com.lipalater.loan.domain.system.repository.CodeValueRepository;
 import com.lipalater.loan.infrastructure.system.entity.CodeValueEntity;
 import com.lipalater.loan.infrastructure.system.mapper.CodeValueMapper;
 import com.lipalater.loan.infrastructure.system.repository.CodeValueJpaRepository;
+import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -42,6 +43,13 @@ public class CodeValueRepositoryImpl implements CodeValueRepository {
   @Override
   @Transactional
   public CodeValue findByNameIgnoreCase(String name) {
-    return codeValueJpaRepository.findByNameIgnoreCase(name).map(codeValueMapper::toDomain).orElse(null);
+    return codeValueJpaRepository.findByNameIgnoreCase(name).map(codeValueMapper::toDomain)
+        .orElse(null);
+  }
+
+  @Override
+  @Transactional
+  public List<CodeValue> findByCodeId(Long codeId) {
+    return codeValueMapper.toDomainList(codeValueJpaRepository.findByCodeId(codeId));
   }
 }

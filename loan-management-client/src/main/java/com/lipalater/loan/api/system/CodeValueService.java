@@ -1,10 +1,18 @@
 package com.lipalater.loan.api.system;
 
 import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.dto.system.codevalue.CodeValueDTO;
 import com.lipalater.loan.dto.system.codevalue.CodeValueSaveCommand;
 
 public interface CodeValueService {
 
   SingleResponse<Result> saveCodeValue(CodeValueSaveCommand codeValueSaveCommands);
+
+  SingleResponse<CodeValueDTO> retrieveCodeValue(Long codeValueId);
+
+  MultiResponse<CodeValueDTO> retrieveCodeValues(Long codeId);
+
+  SingleResponse<Result> delete(Long codeValueId);
 }
