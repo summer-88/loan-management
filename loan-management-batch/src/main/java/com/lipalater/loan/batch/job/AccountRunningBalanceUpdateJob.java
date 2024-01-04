@@ -21,7 +21,7 @@ public class AccountRunningBalanceUpdateJob {
 
     private final Logger logger = LoggerFactory.getLogger(AccountRunningBalanceUpdateJob.class);
 
-    @Bean
+    @Bean(name = "accountRunningBalanceUpdate")
     public Job job(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
         return new JobBuilder(JobName.ACCOUNTING_RUNNING_BALANCE_UPDATE.name(), jobRepository).start(step(jobRepository, transactionManager))
                 .listener(new DemoChunkListener()).build();
