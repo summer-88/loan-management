@@ -1,15 +1,25 @@
 package com.lipalater.loan.infrastructure.loan.entity;
 
-import com.lipalater.loan.dto.loan.enums.TransactionType;
+import com.lipalater.loan.dto.loan.product.enums.LoanTransactionType;
+import com.lipalater.loan.infrastructure.accounting.entity.PaymentDetailEntity;
 import com.lipalater.loan.infrastructure.common.entity.AuditableEntity;
+import com.lipalater.loan.infrastructure.organisation.entity.OfficeEntity;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.persistence.UniqueConstraint;
 import java.io.Serial;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -22,117 +32,75 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Entity
-@Table(name = "loan_transaction")
+@Table(name = "m_loan_transaction", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"external_id"}, name = "external_id_UNIQUE")})
 public class LoanTransactionEntity extends AuditableEntity {
 
   @Serial
   private static final long serialVersionUID = -1306519835499260245L;
 
-  @NotNull
-  @Column(name = "loan_id", nullable = false)
-  private Long loanId;
+  @ManyToOne(optional = false)
+  @JoinColumn(name = "loan_id", nullable = false)
+  private LoanEntity loan;
 
-  @Size(max = 128)
-  @NotNull
-  @Column(name = "type", nullable = false, length = 128)
-  private TransactionType type;
+  @ManyToOne
+  @JoinColumn(name = "office_id", nullable = false)
+  private OfficeEntity office;
 
-  @Column(name = "type_disbursement")
-  private Boolean typeDisbursement;
+  @ManyToOne(optional = true)
+  @JoinColumn(name = "payment_detail_id", nullable = true)
+  private PaymentDetailEntity paymentDetail;
 
-  @Column(name = "type_repayment_at_disbursement")
-  private Boolean typeRepaymentAtDisbursement;
+  @Enumerated(EnumType.STRING)
+  @Column(name = "transaction_type_enum", nullable = false)
+  private LoanTransactionType typeOf;
 
-  @Column(name = "type_repayment")
-  private Boolean typeRepayment;
-
-  @Column(name = "type_contra")
-  private Boolean typeContra;
-
-  @Column(name = "type_waive_interest")
-  private Boolean typeWaiveInterest;
-
-  @Column(name = "type_waive_charges")
-  private Boolean typeWaiveCharges;
-
-  @Column(name = "type_accrual")
-  private Boolean typeAccrual;
-
-  @Column(name = "type_write_off")
-  private Boolean typeWriteOff;
-
-  @Column(name = "type_recovery_repayment")
-  private Boolean typeRecoveryRepayment;
-
-  @Column(name = "type_initiate_transfer")
-  private Boolean typeInitiateTransfer;
-
-  @Column(name = "type_approve_transfer")
-  private Boolean typeApproveTransfer;
-
-  @Column(name = "type_withdraw_transfer")
-  private Boolean typeWithdrawTransfer;
-
-  @Column(name = "type_reject_transfer")
-  private Boolean typeRejectTransfer;
-
-  @Column(name = "type_charge_payment")
-  private Boolean typeChargePayment;
-
-  @Column(name = "type_refund")
-  private Boolean typeRefund;
-
-  @Column(name = "type_refund_for_active_loans")
-  private Boolean typeRefundForActiveLoans;
-
-  @Column(name = "type_suspended_income")
-  private Boolean typeSuspendedIncome;
-
-  @Column(name = "type_reverse_suspended_income")
-  private Boolean typeReverseSuspendedIncome;
-
-  @NotNull
   @Column(name = "transaction_date", nullable = false)
-  private LocalDate transactionDate;
+  private LocalDate dateOf;
 
-  @Size(max = 32)
-  @Column(name = "currency", length = 32)
-  private String currency;
-
-  @NotNull
-  @Column(name = "amount", nullable = false, precision = 16, scale = 6)
-  private BigDecimal amount;
-
-  @Column(name = "principal_portion", precision = 16, scale = 6)
-  private BigDecimal principalPortion;
-
-  @Column(name = "interest_portion", precision = 16, scale = 6)
-  private BigDecimal interestPortion;
-
-  @Column(name = "fee_charges_portion", precision = 16, scale = 6)
-  private BigDecimal feeChargesPortion;
-
-  @Column(name = "penalty_charges_portion", precision = 16, scale = 6)
-  private BigDecimal penaltyChargesPortion;
-
-  @Column(name = "overpayment_portion", precision = 16, scale = 6)
-  private BigDecimal overpaymentPortion;
-
-  @Column(name = "unrecognized_income_portion", precision = 16, scale = 6)
-  private BigDecimal unrecognizedIncomePortion;
-
-  @Column(name = "outstanding_loan_balance", precision = 16, scale = 6)
-  private BigDecimal outstandingLoanBalance;
-
-  @Column(name = "submitted_on_date")
+  @Column(name = "submitted_on_date", nullable = false)
   private LocalDate submittedOnDate;
 
-  @Column(name = "manually_reversed")
-  private Boolean manuallyReversed;
+  @Column(name = "amount", scale = 6, precision = 19, nullable = false)
+  private BigDecimal amount;
 
-  @Column(name = "is_reversed")
-  private Boolean isReversed;
+  @Column(name = "principal_portion_derived", scale = 6, precision = 19, nullable = true)
+  private BigDecimal principalPortion;
 
-  @Column(name = "is_prepayment")
-  private Boolean isPrepayment;
+  @Column(name = "interest_portion_derived", scale = 6, precision = 19, nullable = true)
+  private BigDecimal interestPortion;
+
+  @Column(name = "fee_charges_portion_derived", scale = 6, precision = 19, nullable = true)
+  private BigDecimal feeChargesPortion;
+
+  @Column(name = "penalty_charges_portion_derived", scale = 6, precision = 19, nullable = true)
+  private BigDecimal penaltyChargesPortion;
+
+  @Column(name = "overpayment_portion_derived", scale = 6, precision = 19, nullable = true)
+  private BigDecimal overPaymentPortion;
+
+  @Column(name = "unrecognized_income_portion", scale = 6, precision = 19, nullable = true)
+  private BigDecimal unrecognizedIncomePortion;
+
+  @Column(name = "is_reversed", nullable = false)
+  private boolean reversed;
+
+  @Column(name = "external_id", length = 100, nullable = true, unique = true)
+  private String externalId;
+
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "loanTransaction", orphanRemoval = true, fetch = FetchType.EAGER)
+  private Set<LoanChargePaidByEntity> loanChargesPaid = new HashSet<>();
+
+  @Column(name = "outstanding_loan_balance_derived", scale = 6, precision = 19, nullable = true)
+  private BigDecimal outstandingLoanBalance;
+
+  @Column(name = "manually_adjusted_or_reversed", nullable = false)
+  private boolean manuallyAdjustedOrReversed;
+
+  @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY, mappedBy = "loanTransaction")
+  private Set<LoanCollateralManagementEntity> loanCollateralManagementSet = new HashSet<>();
+
+  @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER, mappedBy = "loanTransaction")
+  private Set<LoanTransactionToRepaymentScheduleMappingEntity> loanTransactionToRepaymentScheduleMappings = new HashSet<>();
+
 }

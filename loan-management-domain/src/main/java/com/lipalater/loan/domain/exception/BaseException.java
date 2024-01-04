@@ -16,12 +16,12 @@ public abstract class BaseException extends RuntimeException {
 
   private final String errCode;
 
-  BaseException(String errCode, String errMessage) {
+  protected BaseException(String errCode, String errMessage) {
     super(errMessage);
     this.errCode = errCode;
   }
 
-  BaseException(String errCode, String errMessage, Throwable e) {
+  protected BaseException(String errCode, String errMessage, Throwable e) {
     super(errMessage, e);
     this.errCode = errCode;
   }

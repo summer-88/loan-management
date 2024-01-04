@@ -9,7 +9,7 @@ import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
-import com.lipalater.loan.dto.accounting.enums.JournalType;
+import com.lipalater.loan.dto.accounting.enums.JournalEntryType;
 import com.lipalater.loan.dto.accounting.rule.AccountingRuleSaveCommand;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
@@ -78,15 +78,15 @@ public class AccountingRuleSaveCmdExe extends
     if (CharSequenceUtil.isNotBlank(cmd.getCreditTags())) {
       domain.getAccountingRuleTags().addAll(
           Arrays.stream(cmd.getCreditTags().split(","))
-              .map(t -> AccountingRuleTag.builder().tagId(Long.parseLong(t)).journalType(
-                  JournalType.CREDIT).build()).toList());
+              .map(t -> AccountingRuleTag.builder().tagId(Long.parseLong(t)).journalEntryType(
+                  JournalEntryType.CREDIT).build()).toList());
     }
 
     if (CharSequenceUtil.isNotBlank(cmd.getDebitTags())) {
       domain.getAccountingRuleTags().addAll(
           Arrays.stream(cmd.getDebitTags().split(","))
-              .map(t -> AccountingRuleTag.builder().tagId(Long.parseLong(t)).journalType(
-                  JournalType.DEBIT).build()).toList());
+              .map(t -> AccountingRuleTag.builder().tagId(Long.parseLong(t)).journalEntryType(
+                  JournalEntryType.DEBIT).build()).toList());
     }
 
     return SingleResponse.of(

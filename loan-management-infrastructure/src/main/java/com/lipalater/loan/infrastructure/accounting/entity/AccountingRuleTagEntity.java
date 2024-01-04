@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastructure.accounting.entity;
 
-import com.lipalater.loan.dto.accounting.enums.JournalType;
+import com.lipalater.loan.dto.accounting.enums.JournalEntryType;
 import com.lipalater.loan.infrastructure.common.entity.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -45,5 +45,5 @@ public class AccountingRuleTagEntity extends BaseEntity {
   @Column(name = "journal_type", nullable = false)
   @Enumerated(EnumType.STRING)
   @NotNull
-  private JournalType journalType;
+  private JournalEntryType journalEntryType;
 }

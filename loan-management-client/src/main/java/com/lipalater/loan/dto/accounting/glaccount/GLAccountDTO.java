@@ -1,7 +1,7 @@
 package com.lipalater.loan.dto.accounting.glaccount;
 
-import com.lipalater.loan.dto.accounting.enums.AccountUsage;
 import com.lipalater.loan.dto.accounting.enums.GLAccountType;
+import com.lipalater.loan.dto.accounting.enums.GLAccountUsage;
 import com.lipalater.loan.dto.shared.DTO;
 import java.util.List;
 import lombok.Getter;
@@ -33,7 +33,7 @@ public class GLAccountDTO extends DTO {
 
   private GLAccountType type;
 
-  private AccountUsage usage;
+  private GLAccountUsage usage;
 
   private String description;
 

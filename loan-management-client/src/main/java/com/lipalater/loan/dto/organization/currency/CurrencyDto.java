@@ -3,6 +3,7 @@ package com.lipalater.loan.dto.organization.currency;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -10,6 +11,7 @@ import lombok.ToString;
 @Getter
 @Setter
 @ToString
+@AllArgsConstructor
 @Schema(description = "CurrencyDto")
 public class CurrencyDto implements Serializable {
 

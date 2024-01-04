@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastructure.accounting.entity;
 
-import com.lipalater.loan.dto.accounting.enums.JournalType;
+import com.lipalater.loan.dto.accounting.enums.JournalEntryType;
 import com.lipalater.loan.dto.accounting.enums.PortfolioProductType;
 import com.lipalater.loan.infrastructure.common.entity.AuditableEntity;
 import com.lipalater.loan.infrastructure.organisation.entity.OfficeEntity;
@@ -88,7 +88,7 @@ public class JournalEntryEntity extends AuditableEntity {
   @Column(name = "journal_entry_type", length = 32)
   @Enumerated(EnumType.STRING)
   @NotNull
-  private JournalType journalEntryType;
+  private JournalEntryType journalEntryType;
 
   @Column(name = "amount", precision = 16, scale = 6)
   @NotNull

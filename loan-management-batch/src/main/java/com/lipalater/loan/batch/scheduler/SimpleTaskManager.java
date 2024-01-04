@@ -21,10 +21,8 @@ import org.springframework.util.StringUtils;
 public class SimpleTaskManager implements ApplicationContextAware {
 
   private final Logger logger = LoggerFactory.getLogger(SimpleTaskManager.class);
-
-  private ApplicationContext applicationContext;
-
   private final Gson gson = new Gson();
+  private ApplicationContext applicationContext;
 
   @Override
   public void setApplicationContext(@NonNull ApplicationContext applicationContext)

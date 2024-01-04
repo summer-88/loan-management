@@ -2,6 +2,7 @@ package com.lipalater.loan.domain.customer.model;
 
 
 import com.lipalater.loan.domain.common.model.AuditableModel;
+import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.dto.customer.enums.CustomerStatus;
 import com.lipalater.loan.dto.customer.enums.CustomerType;
@@ -111,5 +112,15 @@ public class Customer extends AuditableModel implements Entity<Customer, Long> {
   @Override
   public Long id() {
     return getId();
+  }
+
+  public boolean isActivatedAfter(final LocalDate submittedOn) {
+    return getActivationDate().isAfter(submittedOn);
+  }
+
+  public Office getOffice() {
+    Office office = new Office();
+    office.setId(getOfficeId());
+    return office;
   }
 }

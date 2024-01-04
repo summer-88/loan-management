@@ -4,16 +4,23 @@ import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
 import com.lipalater.loan.dto.loan.product.enums.ChargePaymentMode;
 import com.lipalater.loan.dto.loan.product.enums.ChargeTimeType;
 import com.lipalater.loan.infrastructure.common.entity.AuditableEntity;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.persistence.UniqueConstraint;
 import java.io.Serial;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -26,69 +33,91 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Entity
-@Table(name = "loan_charge")
+@Table(name = "m_loan_charge", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"external_id"}, name = "external_id")})
 public class LoanChargeEntity extends AuditableEntity {
 
   @Serial
   private static final long serialVersionUID = -8235184225339239181L;
 
-  @NotNull
-  @Column(name = "loan_id", nullable = false)
-  private Long loanId;
+  @ManyToOne(optional = false)
+  @JoinColumn(name = "loan_id", referencedColumnName = "id", nullable = false)
+  private LoanEntity loan;
 
-  @NotNull
-  @Column(name = "charge_id", nullable = false)
-  private Long chargeId;
-
-  @Size(max = 8)
-  @Column(name = "charge_name", length = 8)
-  private String chargeName;
-
-  @Column(name = "amount", precision = 16, scale = 6)
-  private BigDecimal amount;
-
-  @Column(name = "amount_paid", precision = 16, scale = 6)
-  private BigDecimal amountPaid;
-
-  @Column(name = "amount_waived", precision = 16, scale = 6)
-  private BigDecimal amountWaived;
-
-  @Column(name = "amount_written_off", precision = 16, scale = 6)
-  private BigDecimal amountWrittenOff;
-
-  @Column(name = "amount_outstanding", precision = 16, scale = 6)
-  private BigDecimal amountOutstanding;
-
-  @Column(name = "amount_or_percentage", precision = 16, scale = 6)
-  private BigDecimal amountOrPercentage;
-
-  @Column(name = "penalty")
-  private Boolean penalty;
+  @ManyToOne(optional = false)
+  @JoinColumn(name = "charge_id", referencedColumnName = "id", nullable = false)
+  private ChargeProductEntity charge;
 
   @Enumerated(EnumType.STRING)
-  @Column(name = "charge_time_type", length = 64)
-  private ChargeTimeType chargeTimeType;
+  @Column(name = "charge_time_enum", nullable = false)
+  private ChargeTimeType chargeTime;
+
+  @Column(name = "due_for_collection_as_of_date")
+  private LocalDate dueDate;
 
   @Enumerated(EnumType.STRING)
-  @Column(name = "charge_calculation_type", length = 64)
-  private ChargeCalculationType chargeCalculationType;
+  @Column(name = "charge_calculation_enum")
+  private ChargeCalculationType chargeCalculation;
 
   @Enumerated(EnumType.STRING)
-  @Column(name = "charge_payment_mode", length = 64)
-  private ChargePaymentMode chargepaymentmode;
+  @Column(name = "charge_payment_mode_enum")
+  private ChargePaymentMode chargePaymentMode;
 
-  @NotNull
-  @Column(name = "percentage", nullable = false)
-  private Integer percentage;
+  @Column(name = "calculation_percentage", scale = 6, precision = 19, nullable = true)
+  private BigDecimal percentage;
 
-  @Column(name = "amount_percentage_applied_to", precision = 16, scale = 6)
+  @Column(name = "calculation_on_amount", scale = 6, precision = 19, nullable = true)
   private BigDecimal amountPercentageAppliedTo;
 
-  @Size(max = 8)
-  @Column(name = "currency_code", length = 16)
-  private String currencyCode;
+  @Column(name = "charge_amount_or_percentage", scale = 6, precision = 19, nullable = false)
+  private BigDecimal amountOrPercentage;
 
-  @Column(name = "due_date")
-  private LocalDate dueDate;
+  @Column(name = "amount", scale = 6, precision = 19, nullable = false)
+  private BigDecimal amount;
+
+  @Column(name = "amount_paid_derived", scale = 6, precision = 19, nullable = true)
+  private BigDecimal amountPaid;
+
+  @Column(name = "amount_waived_derived", scale = 6, precision = 19, nullable = true)
+  private BigDecimal amountWaived;
+
+  @Column(name = "amount_writtenoff_derived", scale = 6, precision = 19, nullable = true)
+  private BigDecimal amountWrittenOff;
+
+  @Column(name = "amount_outstanding_derived", scale = 6, precision = 19, nullable = false)
+  private BigDecimal amountOutstanding;
+
+  @Column(name = "is_penalty", nullable = false)
+  private boolean penaltyCharge = false;
+
+  @Column(name = "is_paid_derived", nullable = false)
+  private boolean paid = false;
+
+  @Column(name = "waived", nullable = false)
+  private boolean waived = false;
+
+  @Column(name = "min_cap", scale = 6, precision = 19, nullable = true)
+  private BigDecimal minCap;
+
+  @Column(name = "max_cap", scale = 6, precision = 19, nullable = true)
+  private BigDecimal maxCap;
+
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "loanCharge", orphanRemoval = true, fetch = FetchType.EAGER)
+  private Set<LoanInstallmentChargeEntity> loanInstallmentCharge = new HashSet<>();
+
+  @Column(name = "is_active", nullable = false)
+  private boolean active = true;
+
+  @Column(name = "external_id")
+  private String externalId;
+
+  @OneToOne(mappedBy = "loanCharge", cascade = CascadeType.ALL, optional = true, orphanRemoval = true, fetch = FetchType.EAGER)
+  private LoanOverdueInstallmentChargeEntity overdueInstallmentCharge;
+
+  @OneToOne(mappedBy = "loanCharge", cascade = CascadeType.ALL, optional = true, orphanRemoval = true, fetch = FetchType.EAGER)
+  private LoanTrancheDisbursementChargeEntity loanTrancheDisbursementCharge;
+
+  @OneToMany(mappedBy = "loanCharge", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+  private Set<LoanChargePaidByEntity> loanChargePaidBySet;
 
 }

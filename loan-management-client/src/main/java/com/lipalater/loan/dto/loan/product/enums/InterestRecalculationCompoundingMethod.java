@@ -28,6 +28,16 @@ public enum InterestRecalculationCompoundingMethod {
     this.code = code;
   }
 
+  public static InterestRecalculationCompoundingMethod fromInt(final Integer value) {
+    return switch (value) {
+      case 0 -> NONE;
+      case 1 -> INTEREST;
+      case 2 -> FEE;
+      case 3 -> INTEREST_AND_FEE;
+      default -> throw new IllegalArgumentException("Invalid value: " + value);
+    };
+  }
+
 
   public boolean isFeeCompoundingEnabled() {
     return this.getValue().equals(InterestRecalculationCompoundingMethod.FEE.getValue())

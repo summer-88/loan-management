@@ -7,7 +7,6 @@ import com.lipalater.loan.dto.loan.product.LoanListByStatusQry;
 import com.lipalater.loan.dto.loan.product.LoanListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastructure.loan.entity.LoanEntity;
-import com.lipalater.loan.infrastructure.loan.mapper.LoanMapper;
 import com.lipalater.loan.infrastructure.loan.repository.LoanJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
@@ -28,21 +27,19 @@ public class LoanRepositoryImpl implements LoanRepository {
 
   private final LoanJpaRepository loanJpaRepository;
 
-  private final LoanMapper loanMapper;
 
   private final PageUtils pageUtils;
 
   @Override
   @Transactional(rollbackFor = Exception.class)
   public Loan save(Loan loan) {
-    LoanEntity loanEntity = loanMapper.toEntity(loan);
-    loanEntity = loanJpaRepository.save(loanEntity);
-    return loanMapper.toDomain(loanEntity);
+
+    return loan;
   }
 
   @Override
   public Optional<Loan> find(Long id) {
-    return loanJpaRepository.findById(id).map(loanMapper::toDomain);
+    return Optional.empty();
   }
 
   @Override
@@ -55,14 +52,14 @@ public class LoanRepositoryImpl implements LoanRepository {
     Page<LoanEntity> page = loanJpaRepository.findAll(
         getStatusConditionSpecification(loanListByStatusQry),
         pageUtils.getPageRequest(loanListByStatusQry));
-    return pageUtils.getPageResponse(page, loanMapper.toDomainList(page.getContent()));
+    return pageUtils.getPageResponse(page, null);
   }
 
   @Override
   public PageResponse<Loan> findAll(LoanListQry loanListQry) {
     Page<LoanEntity> page = loanJpaRepository.findAll(getConditionSpecification(loanListQry),
         pageUtils.getPageRequest(loanListQry));
-    return pageUtils.getPageResponse(page, loanMapper.toDomainList(page.getContent()));
+    return pageUtils.getPageResponse(page, null);
   }
 
   private Specification<LoanEntity> getStatusConditionSpecification(

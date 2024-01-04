@@ -72,6 +72,12 @@
       <artifactId>spring-data-redis</artifactId>
       <groupId>org.springframework.data</groupId>
     </dependency>
+    <!-- https://mvnrepository.com/artifact/org.mnode.ical4j/ical4j -->
+    <dependency>
+      <groupId>org.mnode.ical4j</groupId>
+      <artifactId>ical4j</artifactId>
+      <version>3.2.14</version>
+    </dependency>
   </dependencies>
   <modelVersion>4.0.0</modelVersion>
   <name>loan-management-domain</name>

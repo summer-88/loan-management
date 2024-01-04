@@ -16,6 +16,13 @@ public enum ChargePaymentMode {
     this.code = code;
   }
 
+  public static ChargePaymentMode fromInt(final Integer paymentMode) {
+    return switch (paymentMode) {
+      case 1 -> ACCOUNT_TRANSFER;
+      default -> REGULAR;
+    };
+  }
+
   public static Object[] validValues() {
     return new Integer[]{ChargePaymentMode.REGULAR.getValue(),
         ChargePaymentMode.ACCOUNT_TRANSFER.getValue()};

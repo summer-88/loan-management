@@ -1,6 +1,7 @@
 package com.lipalater.loan.domain.organisation.model;
 
 import com.lipalater.loan.domain.common.model.AuditableModel;
+import com.lipalater.loan.domain.loan.paymenttype.data.PaymentTypeData;
 import com.lipalater.loan.domain.shared.Entity;
 import java.io.Serial;
 import lombok.EqualsAndHashCode;
@@ -24,6 +25,11 @@ public class PaymentType extends AuditableModel implements Entity<PaymentType, L
   private Boolean isCashPayment;
 
   private Integer position;
+
+  public PaymentTypeData toData() {
+    return PaymentTypeData.instance(getId(), this.name, this.description, this.isCashPayment,
+        this.position);
+  }
 
   @Override
   public Long id() {

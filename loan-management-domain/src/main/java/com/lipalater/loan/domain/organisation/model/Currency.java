@@ -2,6 +2,7 @@ package com.lipalater.loan.domain.organisation.model;
 
 import com.lipalater.loan.domain.common.model.BaseModel;
 import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.dto.organization.currency.CurrencyDto;
 import java.io.Serial;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -30,6 +31,16 @@ public class Currency extends BaseModel implements Entity<Currency, Long> {
   private String nameCode;
 
   private String displayLabel;
+
+  public CurrencyDto toData() {
+    return new CurrencyDto(this.code, this.name, this.decimalPlaces, this.inMultiplesOf,
+        this.displaySymbol, this.nameCode, this.displayLabel);
+  }
+
+  public CurrencyDto toData(final int digitsAfterDecimalSupported, final Integer inMultiplesOf) {
+    return new CurrencyDto(this.code, this.name, digitsAfterDecimalSupported, inMultiplesOf,
+        this.displaySymbol, this.nameCode, this.displayLabel);
+  }
 
   @Override
   public Long id() {

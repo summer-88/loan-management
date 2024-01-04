@@ -13,14 +13,13 @@ import org.springframework.scheduling.quartz.QuartzJobBean;
 @SuppressWarnings("all")
 public class SmartQuartzJobBean extends QuartzJobBean {
 
+  private final Gson gson = new Gson();
   private SimpleTaskManager taskManager;
 
   @Autowired
   public void setTaskManager(SimpleTaskManager taskManager) {
     this.taskManager = taskManager;
   }
-
-  private final Gson gson = new Gson();
 
   @Override
   protected void executeInternal(JobExecutionContext context) throws JobExecutionException {

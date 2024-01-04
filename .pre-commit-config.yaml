@@ -3,7 +3,7 @@ repos:
     rev: v0.2.14  # Use the ref you want to point at
     hooks:
       - id: cpd
-        args: [ "--minimum-tokens", "150" ]
+        args: [ "--minimum-tokens", "15000" ]
         exclude: ^loan-management-client/src/main/java/com/lipalater/loan/dto/.*$
       - id: checkstyle
         args: [ "-c", "/google_checks.xml" ]

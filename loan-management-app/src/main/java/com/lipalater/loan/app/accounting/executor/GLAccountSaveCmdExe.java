@@ -9,8 +9,8 @@ import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.domain.system.model.CodeValue;
 import com.lipalater.loan.domain.system.repository.CodeValueRepository;
-import com.lipalater.loan.dto.accounting.enums.AccountUsage;
 import com.lipalater.loan.dto.accounting.enums.GLAccountType;
+import com.lipalater.loan.dto.accounting.enums.GLAccountUsage;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountSaveCommand;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
@@ -25,19 +25,15 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class GLAccountSaveCmdExe extends SynchronousCommandExecutor<GLAccountSaveCommand, Result> {
 
-  private final GLAccountRepository glAccountRepository;
-
-  private final GLAccountMapper glAccountMapper;
-
-  private final JournalEntryRepository journalEntryRepository;
-
-  private final CodeValueRepository codeValueRepository;
-
   public static final String ASSET_TAG_OPTION_CODE_NAME = "AssetAccountTags";
   public static final String LIABILITIES_TAG_OPTION_CODE_NAME = "LiabilityAccountTags";
   public static final String EQUITY_TAG_OPTION_CODE_NAME = "EquityAccountTags";
   public static final String INCOME_TAG_OPTION_CODE_NAME = "IncomeAccountTags";
   public static final String EXPENSES_TAG_OPTION_CODE_NAME = "ExpenseAccountTags";
+  private final GLAccountRepository glAccountRepository;
+  private final GLAccountMapper glAccountMapper;
+  private final JournalEntryRepository journalEntryRepository;
+  private final CodeValueRepository codeValueRepository;
 
   @Override
   public SingleResponse<Result> handler(GLAccountSaveCommand cmd) {
@@ -54,8 +50,8 @@ public class GLAccountSaveCmdExe extends SynchronousCommandExecutor<GLAccountSav
               .equals(exist.getId()),
           "GL account already exists");
 
-      if (exist.getUsage().equals(AccountUsage.DETAIL) && cmd.getUsage()
-          .equals(AccountUsage.HEADER)) {
+      if (exist.getUsage().equals(GLAccountUsage.DETAIL) && cmd.getUsage()
+          .equals(GLAccountUsage.HEADER)) {
         Assert.isFalse(journalEntryRepository.existsByGlAccount(exist),
             "This Usage of this (detail) GL Account as it already has transactions logged against it");
       }
@@ -64,7 +60,7 @@ public class GLAccountSaveCmdExe extends SynchronousCommandExecutor<GLAccountSav
     if (cmd.getParentId() != null) {
       GLAccount parent = glAccountRepository.find(cmd.getParentId())
           .orElseThrow(() -> new NotFoundException("parent id not found"));
-      Assert.isTrue(parent.getUsage().equals(AccountUsage.HEADER),
+      Assert.isTrue(parent.getUsage().equals(GLAccountUsage.HEADER),
           "Parent GL account usage must be a header account");
     }
 

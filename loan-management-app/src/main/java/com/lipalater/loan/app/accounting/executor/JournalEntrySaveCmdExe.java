@@ -13,7 +13,7 @@ import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.domain.organisation.model.PaymentType;
 import com.lipalater.loan.domain.organisation.repository.PaymentTypeRepository;
-import com.lipalater.loan.dto.accounting.enums.JournalType;
+import com.lipalater.loan.dto.accounting.enums.JournalEntryType;
 import com.lipalater.loan.dto.accounting.journal.JournalEntrySaveCommand;
 import com.lipalater.loan.dto.accounting.journal.JournalResultDTO;
 import com.lipalater.loan.dto.accounting.journal.SingleDebitOrCreditEntrySaveCommand;
@@ -58,14 +58,16 @@ public class JournalEntrySaveCmdExe extends
 
       if (accountingRule.getAccountToCredit() == null
           || accountingRule.getAccountToDebit() == null) {
-        Map<JournalType, List<AccountingRuleTag>> ruleTagMap = accountingRule.getAccountingRuleTags()
+        Map<JournalEntryType, List<AccountingRuleTag>> ruleTagMap = accountingRule.getAccountingRuleTags()
             .stream().collect(
-                Collectors.groupingBy(AccountingRuleTag::getJournalType));
+                Collectors.groupingBy(AccountingRuleTag::getJournalEntryType));
 
-        checkCreditOrDebit(accountingRule.getAccountToCredit(), ruleTagMap.get(JournalType.CREDIT),
-            cmd.getCredits(), JournalType.CREDIT);
-        checkCreditOrDebit(accountingRule.getAccountToDebit(), ruleTagMap.get(JournalType.DEBIT),
-            cmd.getDebits(), JournalType.DEBIT);
+        checkCreditOrDebit(accountingRule.getAccountToCredit(),
+            ruleTagMap.get(JournalEntryType.CREDIT),
+            cmd.getCredits(), JournalEntryType.CREDIT);
+        checkCreditOrDebit(accountingRule.getAccountToDebit(),
+            ruleTagMap.get(JournalEntryType.DEBIT),
+            cmd.getDebits(), JournalEntryType.DEBIT);
       }
 
       if (accountingRule.getAccountToCredit() != null
@@ -90,7 +92,7 @@ public class JournalEntrySaveCmdExe extends
   }
 
   private void checkCreditOrDebit(GLAccount glAccount, List<AccountingRuleTag> tagList,
-      List<SingleDebitOrCreditEntrySaveCommand> entryList, JournalType journalType) {
+      List<SingleDebitOrCreditEntrySaveCommand> entryList, JournalEntryType journalEntryType) {
     if (glAccount == null) {
       List<Long> tagIds = tagList.stream()
           .map(AccountingRuleTag::getTagId).distinct()
@@ -99,7 +101,7 @@ public class JournalEntrySaveCmdExe extends
       entryList.forEach(c ->
           Assert.isTrue(
               gLAccountList.stream().anyMatch(g -> g.getId().equals(c.getGlAccountId())),
-              "Invalid " + journalType.name())
+              "Invalid " + journalEntryType.name())
       );
     }
   }

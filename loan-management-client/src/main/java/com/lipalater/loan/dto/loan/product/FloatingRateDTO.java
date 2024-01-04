@@ -46,4 +46,8 @@ public class FloatingRateDTO {
     return this.isFloatingInterestRate;
   }
 
+  public void resetInterestRateDiff() {
+    this.interestRateDiff = this.actualInterestRateDiff;
+  }
+
 }

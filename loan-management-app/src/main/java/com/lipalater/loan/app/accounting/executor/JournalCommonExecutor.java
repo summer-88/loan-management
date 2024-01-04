@@ -18,7 +18,7 @@ import com.lipalater.loan.domain.organisation.model.Currency;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.domain.organisation.repository.CurrencyRepository;
 import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
-import com.lipalater.loan.dto.accounting.enums.JournalType;
+import com.lipalater.loan.dto.accounting.enums.JournalEntryType;
 import com.lipalater.loan.dto.accounting.journal.JournalEntrySaveCommand;
 import com.lipalater.loan.dto.accounting.journal.SingleDebitOrCreditEntrySaveCommand;
 import com.lipalater.loan.dto.data.EntityName;
@@ -124,11 +124,11 @@ public class JournalCommonExecutor {
       PaymentDetail paymentDetail) {
     List<SingleDebitOrCreditEntrySaveCommand> singleDebitOrCreditEntrySaveCommandList = new ArrayList<>();
     singleDebitOrCreditEntrySaveCommandList.addAll(cmd.getCredits().stream().map(c -> {
-      c.setJournalType(JournalType.CREDIT);
+      c.setJournalEntryType(JournalEntryType.CREDIT);
       return c;
     }).toList());
     singleDebitOrCreditEntrySaveCommandList.addAll(cmd.getDebits().stream().map(c -> {
-      c.setJournalType(JournalType.DEBIT);
+      c.setJournalEntryType(JournalEntryType.DEBIT);
       return c;
     }).toList());
     List<JournalEntry> journalEntries = new ArrayList<>();
@@ -143,7 +143,7 @@ public class JournalCommonExecutor {
       journalEntry.setOffice(office);
       journalEntry.setPaymentDetail(paymentDetail);
       journalEntry.setGlAccount(glAccount);
-      journalEntry.setJournalEntryType(c.getJournalType());
+      journalEntry.setJournalEntryType(c.getJournalEntryType());
       journalEntry.setAmount(c.getAmount());
       journalEntry.setComments(Optional.ofNullable(c.getComments()).orElse(cmd.getComments()));
       journalEntries.add(journalEntry);

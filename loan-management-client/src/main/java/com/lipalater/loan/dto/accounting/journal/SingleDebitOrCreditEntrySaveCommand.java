@@ -1,6 +1,6 @@
 package com.lipalater.loan.dto.accounting.journal;
 
-import com.lipalater.loan.dto.accounting.enums.JournalType;
+import com.lipalater.loan.dto.accounting.enums.JournalEntryType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
 import java.math.BigDecimal;
@@ -20,5 +20,5 @@ public class SingleDebitOrCreditEntrySaveCommand {
   private String comments;
 
   @Schema(hidden = true)
-  private JournalType journalType;
+  private JournalEntryType journalEntryType;
 }

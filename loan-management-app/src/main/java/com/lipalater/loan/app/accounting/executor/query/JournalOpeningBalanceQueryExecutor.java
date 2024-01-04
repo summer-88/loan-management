@@ -11,9 +11,9 @@ import com.lipalater.loan.domain.accounting.repository.JournalEntryRepository;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
-import com.lipalater.loan.dto.accounting.enums.AccountUsage;
 import com.lipalater.loan.dto.accounting.enums.FinancialActivityType;
 import com.lipalater.loan.dto.accounting.enums.GLAccountType;
+import com.lipalater.loan.dto.accounting.enums.GLAccountUsage;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -46,7 +46,7 @@ public class JournalOpeningBalanceQueryExecutor {
     Long contraId = financialActivityAccount.getGlAccount().getId();
     // 取出所有可用的，类型为Detail且id不等于contraId的GL账户，完后作为一个字段，写入JournalEntry中的GL账户字段，得到一个allOpeningTransactions列表（只有GL账户字段的值，其它值都是null)
     List<GLAccount> glAccounts = glAccountRepository.findByDisabledAndUsageAndIdNot(Boolean.FALSE,
-        AccountUsage.DETAIL, contraId);
+        GLAccountUsage.DETAIL, contraId);
     List<JournalEntry> allOpeningTransactions = glAccounts.stream().map(g -> {
       JournalEntry journalEntry = new JournalEntry();
       journalEntry.setGlAccount(g);

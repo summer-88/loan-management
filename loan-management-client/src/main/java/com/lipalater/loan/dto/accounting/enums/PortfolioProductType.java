@@ -20,6 +20,17 @@ public enum PortfolioProductType {
     this.code = code;
   }
 
+  public static PortfolioProductType fromInt(final Integer type) {
+    return switch (type) {
+      case 1 -> LOAN;
+      case 2 -> SAVING;
+      case 3 -> PROVISIONING;
+      case 4 -> SHARES;
+      case 5 -> CLIENT;
+      default -> throw new IllegalArgumentException("Unknown PortfolioProductType: " + type);
+    };
+  }
+
   @Override
   public String toString() {
     return name().replace("_", " ");

@@ -2,7 +2,7 @@ package com.lipalater.loan.domain.accounting.model;
 
 import com.lipalater.loan.domain.common.model.BaseModel;
 import com.lipalater.loan.domain.shared.Entity;
-import com.lipalater.loan.dto.accounting.enums.JournalType;
+import com.lipalater.loan.dto.accounting.enums.JournalEntryType;
 import java.io.Serial;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -26,7 +26,7 @@ public class AccountingRuleTag extends BaseModel implements Entity<AccountingRul
 
   private Long tagId;
 
-  private JournalType journalType;
+  private JournalEntryType journalEntryType;
 
   @Override
   public Long id() {

@@ -1,6 +1,8 @@
 package com.lipalater.loan.domain.accounting.model;
 
 import com.lipalater.loan.domain.common.model.AuditableModel;
+import com.lipalater.loan.domain.loan.paymentdetail.data.PaymentDetailData;
+import com.lipalater.loan.domain.loan.paymenttype.data.PaymentTypeData;
 import com.lipalater.loan.domain.organisation.model.PaymentType;
 import com.lipalater.loan.domain.shared.Entity;
 import java.io.Serial;
@@ -31,6 +33,14 @@ public class PaymentDetail extends AuditableModel implements Entity<PaymentDetai
   private String receiptNumber;
 
   private String bankNumber;
+
+  public PaymentDetailData toData() {
+    final PaymentTypeData paymentTypeData = this.paymentType.toData();
+    final PaymentDetailData paymentDetailData = new PaymentDetailData(getId(), paymentTypeData,
+        this.accountNumber, this.checkNumber,
+        this.routingCode, this.receiptNumber, this.bankNumber);
+    return paymentDetailData;
+  }
 
   @Override
   public Long id() {

@@ -11,7 +11,7 @@ import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.dto.accounting.enums.FinancialActivityType;
 import com.lipalater.loan.dto.accounting.enums.GLAccountType;
-import com.lipalater.loan.dto.accounting.enums.JournalType;
+import com.lipalater.loan.dto.accounting.enums.JournalEntryType;
 import com.lipalater.loan.dto.accounting.journal.JournalEntrySaveCommand;
 import com.lipalater.loan.dto.accounting.journal.JournalResultDTO;
 import com.lipalater.loan.dto.data.ActionName;
@@ -67,8 +67,8 @@ public class JournalOpeningBalanceCmdExe extends
       BeanUtil.copyProperties(j, financialActivityJournalEntry, "id");
       financialActivityJournalEntry.setGlAccount(financialActivityAccount.getGlAccount());
       financialActivityJournalEntry.setJournalEntryType(
-          j.getJournalEntryType().equals(JournalType.DEBIT) ? JournalType.CREDIT
-              : JournalType.DEBIT);
+          j.getJournalEntryType().equals(JournalEntryType.DEBIT) ? JournalEntryType.CREDIT
+              : JournalEntryType.DEBIT);
       financialActivityJournalEntryList.add(financialActivityJournalEntry);
     });
     journalEntryRepository.saveAll(financialActivityJournalEntryList);

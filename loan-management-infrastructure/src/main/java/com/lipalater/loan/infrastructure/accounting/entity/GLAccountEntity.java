@@ -1,7 +1,7 @@
 package com.lipalater.loan.infrastructure.accounting.entity;
 
-import com.lipalater.loan.dto.accounting.enums.AccountUsage;
 import com.lipalater.loan.dto.accounting.enums.GLAccountType;
+import com.lipalater.loan.dto.accounting.enums.GLAccountUsage;
 import com.lipalater.loan.infrastructure.common.entity.AuditableEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -73,7 +73,7 @@ public class GLAccountEntity extends AuditableEntity {
   @Column(name = "account_usage")
   @Enumerated(EnumType.STRING)
   @NotNull
-  private AccountUsage usage;
+  private GLAccountUsage usage;
 
   @Size(max = 255)
   @Column(name = "description")

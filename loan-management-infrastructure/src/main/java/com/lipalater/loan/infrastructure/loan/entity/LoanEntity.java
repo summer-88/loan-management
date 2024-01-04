@@ -1,26 +1,33 @@
 package com.lipalater.loan.infrastructure.loan.entity;
 
-import com.lipalater.loan.dto.loan.enums.FrequencyDayOfWeekType;
-import com.lipalater.loan.dto.loan.enums.FrequencyNthDayType;
-import com.lipalater.loan.dto.loan.enums.LoanStatus;
-import com.lipalater.loan.dto.loan.enums.LoanType;
-import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
-import com.lipalater.loan.dto.loan.product.enums.FrequencyType;
-import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
-import com.lipalater.loan.dto.loan.product.enums.InterestType;
 import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
 import com.lipalater.loan.infrastructure.common.entity.AuditableEntity;
+import com.lipalater.loan.infrastructure.customer.entity.CustomerEntity;
+import com.lipalater.loan.infrastructure.organisation.entity.StaffEntity;
+import com.lipalater.loan.infrastructure.organisation.entity.UserEntity;
+import com.lipalater.loan.infrastructure.system.entity.CodeValueEntity;
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.Table;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.persistence.UniqueConstraint;
 import java.io.Serial;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -33,148 +40,235 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Entity
-@Table(name = "loan")
+@Table(name = "m_loan", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"account_no"}, name = "loan_account_no_UNIQUE"),
+    @UniqueConstraint(columnNames = {"external_id"}, name = "loan_external_id_UNIQUE")})
 public class LoanEntity extends AuditableEntity {
 
   @Serial
   private static final long serialVersionUID = 4968380345976081608L;
 
-  @Size(max = 64)
-  @Column(name = "account_no", length = 64)
-  private String accountNo;
+  @Column(name = "account_no", length = 20, unique = true, nullable = false)
+  private String accountNumber;
 
-  @Size(max = 128)
-  @Column(name = "external_id", length = 128)
+  @Column(name = "external_id")
   private String externalId;
 
-  @NotNull
-  @Column(name = "status")
+  @ManyToOne
+  @JoinColumn(name = "client_id", nullable = true)
+  private CustomerEntity client;
+
+  @ManyToOne
+  @JoinColumn(name = "glim_id", nullable = true)
+  private GroupLoanIndividualMonitoringAccountEntity glim;
+
+  @Column(name = "loan_type_enum", nullable = false)
+  private Integer loanType;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "product_id", nullable = false)
+  private LoanProductEntity loanProduct;
+
+  @ManyToOne(optional = true, fetch = FetchType.EAGER)
+  @JoinColumn(name = "fund_id", nullable = true)
+  private FundEntity fund;
+
+  @ManyToOne(fetch = FetchType.EAGER)
+  @JoinColumn(name = "loan_officer_id", nullable = true)
+  private StaffEntity loanOfficer;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "loanpurpose_cv_id", nullable = true)
+  private CodeValueEntity loanPurpose;
+
   @Enumerated(EnumType.STRING)
-  private LoanStatus status;
-
-  @Column(name = "customer_id")
-  private Long customerId;
-
-  @NotNull
-  @Column(name = "loan_product_id", nullable = false)
-  private Long loanProductId;
-
-  @Column(name = "fund_id")
-  private Long fundId;
-
-  @NotNull
-  @Column(name = "loan_type", nullable = false, length = 32)
-  @Enumerated(EnumType.STRING)
-  private LoanType loanType;
-
-  @NotBlank
-  @Size(max = 16)
-  @Column(name = "currency_code", nullable = false, length = 16)
-  private String currencyCode;
-
-  @NotNull
-  @Column(name = "principal", nullable = false, precision = 16, scale = 6)
-  private BigDecimal principal;
-
-  @NotNull
-  @Column(name = "approved_principal", nullable = false, precision = 16, scale = 6)
-  private BigDecimal approvedPrincipal;
-
-  @NotNull
-  @Column(name = "loan_term_frequency", nullable = false)
-  private Integer loanTermFrequency;
-
-  @NotNull
-  @Column(name = "loan_term_frequency_type", nullable = false, length = 32)
-  @Enumerated(EnumType.STRING)
-  private FrequencyType loanTermFrequencyType;
-
-  @NotNull
-  @Column(name = "number_of_repayments", nullable = false)
-  private Integer numberOfRepayments;
-
-  @NotNull
-  @Column(name = "repayment_every", nullable = false)
-  private Integer repaymentEvery;
-
-  @NotNull
-  @Column(name = "repayment_frequency_type", nullable = false, length = 32)
-  @Enumerated(EnumType.STRING)
-  private FrequencyType repaymentFrequencyType;
-
-  @Column(name = "repayment_frequency_nth_day_type", length = 32)
-  @Enumerated(EnumType.STRING)
-  private FrequencyNthDayType repaymentFrequencyNthDayType;
-
-  @Column(name = "repayment_frequency_day_of_week_type", length = 32)
-  @Enumerated(EnumType.STRING)
-  private FrequencyDayOfWeekType repaymentFrequencyDayOfWeekType;
-
-  @NotNull
-  @Column(name = "interest_type", nullable = false, length = 32)
-  @Enumerated(EnumType.STRING)
-  private InterestType interestType;
-
-  @Column(name = "interest_calculation_period_type", length = 64)
-  @Enumerated(EnumType.STRING)
-  private InterestCalculationPeriodType interestCalculationPeriodType;
-
-  @NotNull
-  @Column(name = "amortization_type", nullable = false, length = 32)
-  @Enumerated(EnumType.STRING)
-  private AmortizationType amortizationType;
-
-  @NotNull
-  @Column(name = "transaction_processing_strategy_id", nullable = false, length = 128)
-  @Enumerated(EnumType.STRING)
+  @Column(name = "loan_transaction_strategy_id", nullable = true)
   private TransactionProcessingStrategy transactionProcessingStrategy;
 
-  @NotNull
-  @Column(name = "expected_disbursement_date", nullable = false)
+  @Embedded
+  private LoanProductRelatedDetailEntity loanRepaymentScheduleDetail;
+
+  @Column(name = "term_frequency", nullable = false)
+  private Integer termFrequency;
+
+  @Column(name = "term_period_frequency_enum", nullable = false)
+  private Integer termPeriodFrequencyType;
+
+  @Column(name = "loan_status_id", nullable = false)
+  private Integer loanStatus;
+
+  @Column(name = "sync_disbursement_with_meeting", nullable = true)
+  private Boolean syncDisbursementWithMeeting;
+
+  // loan application states
+  @Column(name = "submittedon_date")
+  private LocalDate submittedOnDate;
+  @Column(name = "rejectedon_date")
+  private LocalDate rejectedOnDate;
+
+  @ManyToOne(optional = true, fetch = FetchType.LAZY)
+  @JoinColumn(name = "rejectedon_userid", nullable = true)
+  private UserEntity rejectedBy;
+
+  @Column(name = "withdrawnon_date")
+  private LocalDate withdrawnOnDate;
+
+  @ManyToOne(optional = true, fetch = FetchType.LAZY)
+  @JoinColumn(name = "withdrawnon_userid", nullable = true)
+  private UserEntity withdrawnBy;
+
+  @Column(name = "approvedon_date")
+  private LocalDate approvedOnDate;
+
+  @ManyToOne(optional = true, fetch = FetchType.LAZY)
+  @JoinColumn(name = "approvedon_userid", nullable = true)
+  private UserEntity approvedBy;
+
+  @Column(name = "expected_disbursedon_date")
   private LocalDate expectedDisbursementDate;
 
-  @NotNull
-  @Column(name = "submitted_on_date", nullable = false)
-  private LocalDate submittedOnDate;
+  @Column(name = "disbursedon_date")
+  private LocalDate actualDisbursementDate;
 
-  @Size(max = 512)
-  @Column(name = "submitted_on_note", length = 512)
-  private String submittedOnNote;
+  @ManyToOne(optional = true, fetch = FetchType.LAZY)
+  @JoinColumn(name = "disbursedon_userid", nullable = true)
+  private UserEntity disbursedBy;
 
-  @Column(name = "repayments_starting_from_date")
-  private LocalDate repaymentsStartingFromDate;
+  @Column(name = "closedon_date")
+  private LocalDate closedOnDate;
 
-  @Column(name = "grace_on_principal_payment")
-  private Integer graceOnPrincipalPayment;
+  @ManyToOne(optional = true, fetch = FetchType.LAZY)
+  @JoinColumn(name = "closedon_userid", nullable = true)
+  private UserEntity closedBy;
 
-  @Column(name = "grace_on_interest_payment")
-  private Integer graceOnInterestPayment;
+  @Column(name = "writtenoffon_date")
+  private LocalDate writtenOffOnDate;
 
-  @Column(name = "grace_on_interest_charged")
-  private Integer graceOnInterestCharged;
+  @Column(name = "rescheduledon_date")
+  private LocalDate rescheduledOnDate;
 
-  @Column(name = "office_id")
-  private Long officeId;
+  @ManyToOne(optional = true, fetch = FetchType.LAZY)
+  @JoinColumn(name = "rescheduledon_userid", nullable = true)
+  private UserEntity rescheduledByUser;
 
-  @Column(name = "loan_officer_id")
-  private Long loanOfficerId;
+  @Column(name = "expected_maturedon_date")
+  private LocalDate expectedMaturityDate;
 
-  @Column(name = "loan_purpose_id")
-  private Integer loanPurposeId;
+  @Column(name = "maturedon_date")
+  private LocalDate actualMaturityDate;
 
-  @Column(name = "link_account_id")
-  private Integer linkAccountId;
+  @Column(name = "expected_firstrepaymenton_date")
+  private LocalDate expectedFirstRepaymentOnDate;
 
-  @NotNull
-  @Column(name = "allow_partial_period_interest_calculation", nullable = false)
-  private Boolean allowPartialPeriodInterestCalculation = false;
+  @Column(name = "interest_calculated_from_date")
+  private LocalDate interestChargedFromDate;
 
-  @NotNull
-  @Column(name = "create_standing_instruction_at_disbursement", nullable = false)
-  private Boolean createStandingInstructionAtDisbursement = false;
+  @Column(name = "total_overpaid_derived", scale = 6, precision = 19)
+  private BigDecimal totalOverpaid;
 
+  @Column(name = "loan_counter")
+  private Integer loanCounter;
 
-  @Column(name = "disbursement_date")
-  private LocalDate disbursementDate;
+  @Column(name = "loan_product_counter")
+  private Integer loanProductCounter;
+
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "loan", orphanRemoval = true, fetch = FetchType.LAZY)
+  private Set<LoanChargeEntity> charges = new HashSet<>();
+
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "loan", orphanRemoval = true, fetch = FetchType.LAZY)
+  private Set<LoanTrancheChargeEntity> trancheCharges = new HashSet<>();
+
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "loan", orphanRemoval = true, fetch = FetchType.LAZY)
+  private Set<LoanCollateralEntity> collateral = new HashSet<>();
+
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "loan", orphanRemoval = true, fetch = FetchType.LAZY)
+  private Set<LoanCollateralManagementEntity> loanCollateralManagements = new HashSet<>();
+
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "loan", orphanRemoval = true, fetch = FetchType.LAZY)
+  private Set<LoanOfficerAssignmentHistoryEntity> loanOfficerHistory = new HashSet<>();
+
+  @OrderBy(value = "installmentNumber")
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "loan", orphanRemoval = true, fetch = FetchType.LAZY)
+  private List<LoanRepaymentScheduleInstallmentEntity> repaymentScheduleInstallments = new ArrayList<>();
+
+  @OrderBy(value = "dateOf, id")
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "loan", orphanRemoval = true, fetch = FetchType.LAZY)
+  private List<LoanTransactionEntity> loanTransactions = new ArrayList<>();
+
+  @Embedded
+  private LoanSummaryEntity summary;
+
+  @Column(name = "principal_amount_proposed", scale = 6, precision = 19, nullable = false)
+  private BigDecimal proposedPrincipal;
+
+  @Column(name = "approved_principal", scale = 6, precision = 19, nullable = false)
+  private BigDecimal approvedPrincipal;
+
+  @Column(name = "net_disbursal_amount", scale = 6, precision = 19, nullable = false)
+  private BigDecimal netDisbursalAmount;
+
+  @Column(name = "fixed_emi_amount", scale = 6, precision = 19, nullable = true)
+  private BigDecimal fixedEmiAmount;
+
+  @Column(name = "max_outstanding_loan_balance", scale = 6, precision = 19, nullable = true)
+  private BigDecimal maxOutstandingLoanBalance;
+
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "loan", orphanRemoval = true, fetch = FetchType.LAZY)
+  @OrderBy(value = "expectedDisbursementDate, id")
+  private List<LoanDisbursementDetailsEntity> disbursementDetails = new ArrayList<>();
+
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "loan", orphanRemoval = true, fetch = FetchType.LAZY)
+  private List<PostDatedChecksEntity> postDatedChecks = new ArrayList<>();
+
+  @OrderBy(value = "termApplicableFrom, id")
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "loan", orphanRemoval = true, fetch = FetchType.LAZY)
+  private List<LoanTermVariationsEntity> loanTermVariations = new ArrayList<>();
+
+  @Column(name = "total_recovered_derived", scale = 6, precision = 19)
+  private BigDecimal totalRecovered;
+
+  @OneToOne(cascade = CascadeType.ALL, mappedBy = "loan", optional = true, orphanRemoval = true)
+  private LoanInterestRecalculationDetailsEntity loanInterestRecalculationDetails;
+
+  @Column(name = "is_npa", nullable = false)
+  private boolean isNpa;
+
+  @Column(name = "accrued_till")
+  private LocalDate accruedTill;
+
+  @Column(name = "create_standing_instruction_at_disbursement", nullable = true)
+  private Boolean createStandingInstructionAtDisbursement;
+
+  @Column(name = "guarantee_amount_derived", scale = 6, precision = 19, nullable = true)
+  private BigDecimal guaranteeAmountDerived;
+
+  @Column(name = "interest_recalcualated_on")
+  private LocalDate interestRecalculatedOn;
+
+  @Column(name = "is_floating_interest_rate", nullable = true)
+  private Boolean isFloatingInterestRate;
+
+  @Column(name = "interest_rate_differential", scale = 6, precision = 19, nullable = true)
+  private BigDecimal interestRateDifferential;
+
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "writeoff_reason_cv_id", nullable = true)
+  private CodeValueEntity writeOffReason;
+
+  @Column(name = "loan_sub_status_id", nullable = true)
+  private Integer loanSubStatus;
+
+  @Column(name = "is_topup", nullable = false)
+  private boolean isTopup = false;
+
+  @OneToOne(cascade = CascadeType.ALL, mappedBy = "loan", optional = true, orphanRemoval = true, fetch = FetchType.LAZY)
+  private LoanTopupDetailsEntity loanTopupDetails;
+
+  @OneToMany(fetch = FetchType.LAZY)
+  @JoinTable(name = "m_loan_rate", joinColumns = @JoinColumn(name = "loan_id"), inverseJoinColumns = @JoinColumn(name = "rate_id"))
+  private List<RateEntity> rates;
+
+  @Column(name = "fixed_principal_percentage_per_installment", scale = 2, precision = 5, nullable = true)
+  private BigDecimal fixedPrincipalPercentagePerInstallment;
 
 }

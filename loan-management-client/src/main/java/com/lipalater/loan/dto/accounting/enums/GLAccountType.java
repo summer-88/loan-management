@@ -20,6 +20,17 @@ public enum GLAccountType {
     this.code = code;
   }
 
+  public static GLAccountType fromInt(int id) {
+    return switch (id) {
+      case 1 -> ASSET;
+      case 2 -> LIABILITY;
+      case 3 -> EQUITY;
+      case 4 -> INCOME;
+      case 5 -> EXPENSE;
+      default -> throw new IllegalArgumentException("Unknown GLAccountType id: " + id);
+    };
+  }
+
   public boolean isAssetType() {
     return this.value.equals(GLAccountType.ASSET.getValue());
   }

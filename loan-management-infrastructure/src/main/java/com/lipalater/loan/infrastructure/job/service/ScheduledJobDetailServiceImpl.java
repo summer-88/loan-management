@@ -21,8 +21,8 @@ import org.springframework.stereotype.Service;
 public class ScheduledJobDetailServiceImpl implements ScheduledJobDetailService,
     ApplicationContextAware {
 
-  private ApplicationContext applicationContext;
   private final ScheduledJobDetailJpaRepository scheduledJobDetailJpaRepository;
+  private ApplicationContext applicationContext;
 
   @Override
   public void setApplicationContext(@NonNull ApplicationContext applicationContext)
