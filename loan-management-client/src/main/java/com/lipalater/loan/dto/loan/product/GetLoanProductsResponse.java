@@ -4,9 +4,9 @@ import com.lipalater.loan.dto.loan.product.enums.AccountingRuleType;
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
 import com.lipalater.loan.dto.loan.product.enums.DaysInMonthType;
 import com.lipalater.loan.dto.loan.product.enums.DaysInYearType;
-import com.lipalater.loan.dto.loan.product.enums.FrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
 import com.lipalater.loan.dto.loan.product.enums.InterestType;
+import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.RepaymentStartDateType;
 import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
@@ -60,10 +60,10 @@ public class GetLoanProductsResponse implements Serializable {
   private Integer maxNumberOfRepayments;
   @Schema(example = "7")
   private Integer repaymentEvery;
-  private FrequencyType repaymentFrequencyType;
+  private PeriodFrequencyType repaymentFrequencyType;
   @Schema(example = "15.000000")
   private BigDecimal interestRatePerPeriod;
-  private FrequencyType interestRateFrequencyType;
+  private PeriodFrequencyType interestRateFrequencyType;
   @Schema(example = "15.000000")
   private BigDecimal annualInterestRate;
   private AmortizationType amortizationType;

@@ -9,7 +9,7 @@ public enum TransactionProcessingStrategy {
     return this.equals(PENALTIES_FEES_INTEREST_PRINCIPAL);
   }
 
-  public boolean isHeavensfamilyStrategy() {
+  public boolean isHeavensFamilyStrategy() {
     return this.equals(PENALTIES_FEES_INTEREST_PRINCIPAL);
   }
 

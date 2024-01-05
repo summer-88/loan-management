@@ -1,8 +1,8 @@
-package com.lipalater.loan.app.loan.handler;
+package com.lipalater.loan.app.product.loan.handler;
 
 import com.lipalater.loan.app.command.annotation.CommandType;
 import com.lipalater.loan.app.command.handler.CommandSourceHandler;
-import com.lipalater.loan.app.loan.command.UpdateLoanProductCommand;
+import com.lipalater.loan.app.product.loan.command.UpdateLoanProductCommand;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.product.model.LoanProduct;
 import com.lipalater.loan.domain.loan.product.repository.LoanProductRepository;

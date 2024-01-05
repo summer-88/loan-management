@@ -1,8 +1,11 @@
 package com.lipalater.loan.dto.loan.enums;
 
+import lombok.Getter;
+
 /**
  * Enum representation of loan status states.
  */
+@Getter
 public enum LoanStatus {
 
   INVALID(0, "loanStatusType.invalid"), //
@@ -48,14 +51,6 @@ public enum LoanStatus {
     return this.value.equals(state.getValue());
   }
 
-  public Integer getValue() {
-    return this.value;
-  }
-
-  public String getCode() {
-    return this.code;
-  }
-
   public boolean isSubmittedAndPendingApproval() {
     return this.value.equals(LoanStatus.SUBMITTED_AND_PENDING_APPROVAL.getValue());
   }
@@ -70,7 +65,7 @@ public enum LoanStatus {
 
   public boolean isClosed() {
     return isClosedObligationsMet() || isClosedWrittenOff()
-        || isClosedWithOutsandingAmountMarkedForReschedule();
+        || isClosedWithOutstandingAmountMarkedForReschedule();
   }
 
   public boolean isClosedObligationsMet() {
@@ -81,7 +76,7 @@ public enum LoanStatus {
     return this.value.equals(LoanStatus.CLOSED_WRITTEN_OFF.getValue());
   }
 
-  public boolean isClosedWithOutsandingAmountMarkedForReschedule() {
+  public boolean isClosedWithOutstandingAmountMarkedForReschedule() {
     return this.value.equals(LoanStatus.CLOSED_RESCHEDULE_OUTSTANDING_AMOUNT.getValue());
   }
 

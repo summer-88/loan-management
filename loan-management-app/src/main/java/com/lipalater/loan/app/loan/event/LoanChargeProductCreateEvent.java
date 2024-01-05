@@ -1,6 +1,6 @@
 package com.lipalater.loan.app.loan.event;
 
-import com.lipalater.loan.app.loan.command.CreateChargeProductCommand;
+import com.lipalater.loan.app.product.charge.command.CreateChargeProductCommand;
 import java.io.Serial;
 import org.springframework.context.ApplicationEvent;
 

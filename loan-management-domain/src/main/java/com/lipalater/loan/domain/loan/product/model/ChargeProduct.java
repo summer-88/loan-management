@@ -3,6 +3,7 @@ package com.lipalater.loan.domain.loan.product.model;
 import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.dto.loan.charge.PostChargeProductRequest;
 import com.lipalater.loan.dto.loan.charge.PutChargeProductRequest;
 import com.lipalater.loan.dto.loan.product.enums.ChargeAppliesTo;
 import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
@@ -101,6 +102,22 @@ public class ChargeProduct extends AuditableModel implements Entity<ChargeProduc
       boolean active, boolean penalty, boolean allowedOverride) {
     return new ChargeProduct(name, amount, currencyCode, chargeAppliesTo, chargeTimeType,
         chargeCalculationType, chargePaymentMode, active, penalty, allowedOverride);
+  }
+
+  public static ChargeProduct create(PostChargeProductRequest postChargeProductRequest) {
+     String name = postChargeProductRequest.getName();
+     ChargeAppliesTo chargeAppliesTo = postChargeProductRequest.getChargeAppliesTo();
+     String currencyCode = postChargeProductRequest.getCurrencyCode();
+     BigDecimal amount = postChargeProductRequest.getAmount();
+     ChargeTimeType chargeTimeType = postChargeProductRequest.getChargeTimeType();
+     ChargeCalculationType chargeCalculationType = postChargeProductRequest.getChargeCalculationType();
+     ChargePaymentMode chargePaymentMode = postChargeProductRequest.getChargePaymentMode();
+     boolean isActive = postChargeProductRequest.isActive();
+     boolean isPenalty = postChargeProductRequest.isPenalty();
+     BigDecimal minCap = postChargeProductRequest.getMinCap();
+     BigDecimal maxCap = postChargeProductRequest.getMaxCap();
+
+    return null;
   }
 
   public void updateChargeProduct(PutChargeProductRequest putChargeProductRequest) {

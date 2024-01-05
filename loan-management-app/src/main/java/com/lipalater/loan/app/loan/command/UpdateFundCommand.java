@@ -14,8 +14,6 @@ public class UpdateFundCommand extends UpdateCommand {
   @Serial
   private static final long serialVersionUID = -610385069366512515L;
 
-  private Long id;
-
   private String name;
 
   public UpdateFundCommand(Long id, PutFundRequest putFundRequest) {

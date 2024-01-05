@@ -58,10 +58,6 @@ public class LoanEntity extends AuditableEntity {
   @JoinColumn(name = "client_id", nullable = true)
   private CustomerEntity client;
 
-  @ManyToOne
-  @JoinColumn(name = "glim_id", nullable = true)
-  private GroupLoanIndividualMonitoringAccountEntity glim;
-
   @Column(name = "loan_type_enum", nullable = false)
   private Integer loanType;
 

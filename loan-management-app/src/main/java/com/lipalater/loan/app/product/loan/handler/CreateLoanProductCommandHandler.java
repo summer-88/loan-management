@@ -1,10 +1,10 @@
-package com.lipalater.loan.app.loan.handler;
+package com.lipalater.loan.app.product.loan.handler;
 
 import static org.springframework.util.CollectionUtils.isEmpty;
 
 import com.lipalater.loan.app.command.annotation.CommandType;
 import com.lipalater.loan.app.command.handler.CommandSourceHandler;
-import com.lipalater.loan.app.loan.command.CreateLoanProductCommand;
+import com.lipalater.loan.app.product.loan.command.CreateLoanProductCommand;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.comp.AprCalculator;
 import com.lipalater.loan.domain.loan.model.FloatingRate;

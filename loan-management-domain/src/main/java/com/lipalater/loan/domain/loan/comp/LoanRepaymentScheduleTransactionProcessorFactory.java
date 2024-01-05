@@ -25,7 +25,7 @@ public class LoanRepaymentScheduleTransactionProcessorFactory {
         processor = new FineractStyleLoanRepaymentScheduleTransactionProcessor();
       }
 
-      if (transactionProcessingStrategy.isHeavensfamilyStrategy()) {
+      if (transactionProcessingStrategy.isHeavensFamilyStrategy()) {
         processor = new HeavensFamilyLoanRepaymentScheduleTransactionProcessor();
       }
 

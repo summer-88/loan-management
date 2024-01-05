@@ -3,6 +3,8 @@ package com.lipalater.loan.domain.loan.account.model;
 import com.lipalater.loan.domain.loan.comp.LoanSummaryWrapper;
 import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
 import com.lipalater.loan.domain.loan.model.Money;
+import java.io.Serial;
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Set;
@@ -14,7 +16,10 @@ import java.util.Set;
  * {@link LoanSummary} fields are updated through a scheduled job. see -
  */
 
-public final class LoanSummary {
+public final class LoanSummary implements Serializable {
+
+  @Serial
+  private static final long serialVersionUID = 1415945961663717488L;
 
   // derived totals fields
   private BigDecimal totalPrincipalDisbursed;

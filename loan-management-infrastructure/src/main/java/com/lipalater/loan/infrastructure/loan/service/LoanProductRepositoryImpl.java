@@ -6,8 +6,8 @@ import com.lipalater.loan.domain.loan.product.repository.LoanProductRepository;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.loan.product.LoanProductListQry;
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
-import com.lipalater.loan.dto.loan.product.enums.FrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.InterestType;
+import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastructure.loan.entity.LoanProductEntity;
 import com.lipalater.loan.infrastructure.loan.mapper.LoanProductMapper;
@@ -68,13 +68,13 @@ public class LoanProductRepositoryImpl implements LoanProductRepository {
 
       if (StringUtils.hasText(loanProductListQry.getRepaymentFrequencyType())) {
         predicates.add(cb.equal(root.get("repaymentFrequencyType"),
-            FrequencyType.valueOf(loanProductListQry.getRepaymentFrequencyType())
+            PeriodFrequencyType.valueOf(loanProductListQry.getRepaymentFrequencyType())
         ));
       }
 
       if (StringUtils.hasText(loanProductListQry.getInterestRateFrequencyType())) {
         predicates.add(cb.equal(root.get("interestRateFrequencyType"),
-            FrequencyType.valueOf(loanProductListQry.getInterestRateFrequencyType())
+            PeriodFrequencyType.valueOf(loanProductListQry.getInterestRateFrequencyType())
         ));
       }
 

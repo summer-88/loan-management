@@ -2,8 +2,8 @@ package com.lipalater.loan.app.loan;
 
 import com.lipalater.loan.api.loan.LoanProductService;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
-import com.lipalater.loan.app.loan.command.CreateLoanProductCommand;
-import com.lipalater.loan.app.loan.command.UpdateLoanProductCommand;
+import com.lipalater.loan.app.product.loan.command.CreateLoanProductCommand;
+import com.lipalater.loan.app.product.loan.command.UpdateLoanProductCommand;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.product.repository.LoanProductRepository;
 import com.lipalater.loan.dto.data.EntityName;

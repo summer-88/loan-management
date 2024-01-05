@@ -74,6 +74,7 @@ import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.RecalculationFrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
+import java.io.Serial;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
@@ -106,6 +107,9 @@ import org.springframework.util.StringUtils;
 @Component
 public class Loan extends AuditableModel implements Entity<Loan, Long> {
 
+  @Serial
+  private static final long serialVersionUID = -4390868445107164703L;
+
   /**
    * Disable optimistic locking till batch jobs failures can be fixed
    **/
@@ -117,8 +121,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
   private String externalId;
 
   private Customer client;
-
-  private GroupLoanIndividualMonitoringAccount glim;
 
   private Integer loanType;
 
@@ -982,14 +984,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
 
   public Customer client() {
     return this.client;
-  }
-
-  public GroupLoanIndividualMonitoringAccount getGlim() {
-    return glim;
-  }
-
-  public void setGlim(GroupLoanIndividualMonitoringAccount glim) {
-    this.glim = glim;
   }
 
   public LoanProduct loanProduct() {
@@ -3176,7 +3170,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
   }
 
   private boolean isClosedWithOutsandingAmountMarkedForReschedule() {
-    return status().isClosedWithOutsandingAmountMarkedForReschedule();
+    return status().isClosedWithOutstandingAmountMarkedForReschedule();
   }
 
   private boolean isCancelled() {
@@ -3535,14 +3529,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
       clientId = this.client.getId();
     }
     return clientId;
-  }
-
-  public Long getGlimId() {
-    Long glimId = null;
-    if (this.glim != null) {
-      glimId = this.glim.getId();
-    }
-    return glimId;
   }
 
   public Long getOfficeId() {
