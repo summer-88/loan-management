@@ -42,6 +42,12 @@ public class CodeValueServiceImpl implements CodeValueService {
   }
 
   @Override
+  public MultiResponse<CodeValueDTO> retrieveCodeValuesByName(String codeName) {
+    return MultiResponse.of(
+        codeValueMapper.toDTOList(codeValueQueryExecutor.findByCodeName(codeName)));
+  }
+
+  @Override
   public SingleResponse<Result> delete(Long codeValueId) {
     return codeValueDeleteCmdExe.execute(CommonDeleteCommand.builder().id(codeValueId).build());
   }

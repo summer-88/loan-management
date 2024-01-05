@@ -11,4 +11,6 @@ public interface CodeValueRepository extends BaseRepository<CodeValue, Long> {
   List<CodeValue> findByCodeId(Long codeId);
 
   CodeValue findByCodeNameAndId(String codeName, Long id);
+
+  List<CodeValue> findByCodeName(String codeName);
 }

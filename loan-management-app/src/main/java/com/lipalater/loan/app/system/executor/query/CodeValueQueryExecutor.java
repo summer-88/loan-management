@@ -22,4 +22,8 @@ public class CodeValueQueryExecutor {
   public List<CodeValue> findByCodeId(Long codeId) {
     return codeValueRepository.findByCodeId(codeId);
   }
+
+  public List<CodeValue> findByCodeName(String codeName) {
+    return codeValueRepository.findByCodeName(codeName);
+  }
 }

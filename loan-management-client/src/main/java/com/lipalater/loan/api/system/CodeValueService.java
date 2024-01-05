@@ -14,5 +14,7 @@ public interface CodeValueService {
 
   MultiResponse<CodeValueDTO> retrieveCodeValues(Long codeId);
 
+  MultiResponse<CodeValueDTO> retrieveCodeValuesByName(String codeName);
+
   SingleResponse<Result> delete(Long codeValueId);
 }

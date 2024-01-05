@@ -61,9 +61,9 @@ public class CodeValueController {
     return codeValueService.retrieveCodeValue(codeValueId);
   }
 
-  @Operation(summary = "Retrieve Code Values")
+  @Operation(summary = "Retrieve Code Values By Code Id")
   @ApiResponse(responseCode = "200", description = "OK")
-  @GetMapping(value = "/code/{codeId}", produces = APPLICATION_JSON_VALUE)
+  @GetMapping(value = "/codeId/{codeId}", produces = APPLICATION_JSON_VALUE)
   public MultiResponse<CodeValueDTO> retrieveCodeValues(@PathVariable("codeId") Long codeId) {
     return codeValueService.retrieveCodeValues(codeId);
   }
@@ -73,5 +73,13 @@ public class CodeValueController {
   @DeleteMapping(value = "/{codeValueId}")
   public SingleResponse<Result> deleteCodeValue(@PathVariable("codeValueId") Long codeValueId) {
     return codeValueService.delete(codeValueId);
+  }
+
+  @Operation(summary = "Retrieve Code Values By Code Name")
+  @ApiResponse(responseCode = "200", description = "OK")
+  @GetMapping(value = "/codeName/{codeName}", produces = APPLICATION_JSON_VALUE)
+  public MultiResponse<CodeValueDTO> retrieveCodeValuesByName(
+      @PathVariable("codeName") String codeName) {
+    return codeValueService.retrieveCodeValuesByName(codeName);
   }
 }

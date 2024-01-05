@@ -12,4 +12,6 @@ public interface CodeValueJpaRepository extends JpaRepository<CodeValueEntity, L
   List<CodeValueEntity> findByCodeId(Long codeId);
 
   CodeValueEntity findByCodeNameAndId(String codeName, Long id);
+
+  List<CodeValueEntity> findByCodeName(String codeName);
 }

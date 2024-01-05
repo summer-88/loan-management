@@ -58,4 +58,10 @@ public class CodeValueRepositoryImpl implements CodeValueRepository {
   public CodeValue findByCodeNameAndId(String codeName, Long id) {
     return codeValueMapper.toDomain(codeValueJpaRepository.findByCodeNameAndId(codeName, id));
   }
+
+  @Override
+  @Transactional
+  public List<CodeValue> findByCodeName(String codeName) {
+    return codeValueMapper.toDomainList(codeValueJpaRepository.findByCodeName(codeName));
+  }
 }
