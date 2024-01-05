@@ -24,7 +24,7 @@ public class PageQuery extends Query {
 
   private int pageIndex = 0;
 
-  private String orderBy;
+  private String orderBy = "updatedAt";
 
   private String orderDirection = DESC;
 
