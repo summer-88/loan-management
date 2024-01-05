@@ -340,7 +340,8 @@ public class LoanTransactionData {
         principalPortion, interestPortion,
         feeChargesPortion, penaltyChargesPortion, overpaymentPortion, unrecognizedIncomePortion,
         paymentOptions,
-        externalId, retrieveLastEmiAmount, outstandingLoanBalance, submittedOnDate, manuallyReversed,
+        externalId, retrieveLastEmiAmount, outstandingLoanBalance, submittedOnDate,
+        manuallyReversed,
         possibleNextRepaymentDate);
 
   }

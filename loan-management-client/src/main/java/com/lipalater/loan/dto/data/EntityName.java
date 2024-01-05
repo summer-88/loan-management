@@ -24,7 +24,8 @@ public enum EntityName {
   DEFINE_OPENING_BALANCE("Define Opening Balance"),
   PERIODIC_ACCRUAL_ACCOUNTING("Periodic Accrual Accounting"),
   CODE("Code"),
-  CODE_VALUE("Code Value");
+  CODE_VALUE("Code Value"),
+  CONFIGURATION("Configuration");
 
   private final String name;
 
