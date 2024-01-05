@@ -38,7 +38,7 @@ public class JournalEntryServiceImpl implements JournalEntryService {
   @Override
   public SingleResponse<JournalResultDTO> saveGLJournalEntry(
       JournalEntrySaveCommand journalEntrySaveCommand) {
-    return journalEntrySaveCmdExe.handler(journalEntrySaveCommand);
+    return journalEntrySaveCmdExe.execute(journalEntrySaveCommand);
   }
 
   @Override
@@ -58,13 +58,13 @@ public class JournalEntryServiceImpl implements JournalEntryService {
   @Override
   public SingleResponse<JournalResultDTO> saveReversalJournalEntry(
       JournalEntryReversalCommand journalEntryReversalCommand) {
-    return journalEntryReversalCmdExe.handler(journalEntryReversalCommand);
+    return journalEntryReversalCmdExe.execute(journalEntryReversalCommand);
   }
 
   @Override
   public SingleResponse<JournalResultDTO> defineOpeningBalance(
       JournalEntrySaveCommand journalEntrySaveCommand) {
-    return journalOpeningBalanceCmdExe.handler(journalEntrySaveCommand);
+    return journalOpeningBalanceCmdExe.execute(journalEntrySaveCommand);
   }
 
   @Override
