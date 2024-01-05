@@ -1,9 +1,7 @@
 package com.lipalater.loan.infrastructure.loan.service;
 
-import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.product.model.LoanProduct;
 import com.lipalater.loan.domain.loan.product.repository.LoanProductRepository;
-import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.loan.product.LoanProductListQry;
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
 import com.lipalater.loan.dto.loan.product.enums.InterestType;
@@ -21,6 +19,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 
 @RequiredArgsConstructor
@@ -33,6 +32,7 @@ public class LoanProductRepositoryImpl implements LoanProductRepository {
 
   private final PageUtils pageUtils;
 
+  @Transactional
   @Override
   public PageResponse<LoanProduct> findAll(LoanProductListQry loanProductListQry) {
     Page<LoanProductEntity> page = loanProductJpaRepository.findAll(
@@ -83,18 +83,14 @@ public class LoanProductRepositoryImpl implements LoanProductRepository {
   }
 
   @Override
-  public LoanProduct changeStatus(Long id, String status) {
-    LoanProductEntity loanProductEntity = loanProductJpaRepository.findById(id)
-        .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN_PRODUCT, id));
-    return null;
-  }
-
-  @Override
   public LoanProduct save(LoanProduct loanProduct) {
-
-    return null;
+    LoanProductEntity loanProductEntity = loanProductMapper.toEntity(loanProduct);
+    loanProductEntity = loanProductJpaRepository.saveAndFlush(loanProductEntity);
+    loanProductMapper.updateDomain(loanProductEntity, loanProduct);
+    return loanProduct;
   }
 
+  @Transactional
   @Override
   public Optional<LoanProduct> find(Long id) {
     return loanProductJpaRepository.findById(id).map(loanProductMapper::toDomain);

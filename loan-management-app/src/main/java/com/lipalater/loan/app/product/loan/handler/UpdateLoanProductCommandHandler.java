@@ -16,7 +16,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-@CommandType(entity = EntityName.LOAN_PRODUCT, action = ActionName.CREATE)
+@CommandType(entity = EntityName.LOAN_PRODUCT, action = ActionName.UPDATE)
 public class UpdateLoanProductCommandHandler implements
     CommandSourceHandler<UpdateLoanProductCommand, Result> {
 

@@ -10,6 +10,4 @@ public interface LoanProductRepository extends BaseRepository<LoanProduct, Long>
 
   PageResponse<LoanProduct> findAll(LoanProductListQry loanProductListQry);
 
-  LoanProduct changeStatus(Long id, String status);
-
 }
