@@ -1,11 +1,10 @@
 package com.lipalater.loan.dto.shared;
 
-import cn.hutool.core.collection.CollUtil;
 import cn.hutool.core.text.CharSequenceUtil;
+import cn.hutool.json.JSONArray;
+import cn.hutool.json.JSONObject;
+import cn.hutool.json.JSONUtil;
 import java.io.Serial;
-import java.io.Serializable;
-import java.util.ArrayList;
-import java.util.List;
 
 /**
  * Page Query Param
@@ -28,7 +27,7 @@ public class PageQuery extends Query {
 
   private String orderDirection = DESC;
 
-  private List<OrderObject> orderObjectList = new ArrayList<>();
+  private String orderByList;
 
   public int getPageIndex() {
     return Math.max(pageIndex - 1, 0);
@@ -54,19 +53,28 @@ public class PageQuery extends Query {
     return this;
   }
 
-  public List<OrderObject> getOrderObjectList() {
-    if (CollUtil.isEmpty(orderObjectList) && CharSequenceUtil.isNotBlank(orderBy)) {
-      OrderObject orderObject = new OrderObject();
-      orderObject.orderBy = orderBy;
-      orderObject.orderDirection = orderDirection;
-      orderObjectList.add(orderObject);
-    }
-
-    return orderObjectList;
+  public String getOrderByList() {
+    return orderByList;
   }
 
-  public PageQuery setOrderObjectList(List<OrderObject> orderObjectList) {
-    this.orderObjectList = orderObjectList;
+  public JSONArray getOrderByJSONArray() {
+    JSONArray jsonArray = new JSONArray();
+    if (CharSequenceUtil.isBlank(orderByList) && CharSequenceUtil.isNotBlank(orderBy)) {
+      JSONObject orderObject = new JSONObject();
+      orderObject.set("orderBy", orderBy);
+      orderObject.set("orderDirection", orderDirection);
+      jsonArray.add(orderObject);
+    }
+
+    if (CharSequenceUtil.isNotBlank(orderByList)) {
+      jsonArray = JSONUtil.parseArray(orderByList);
+    }
+
+    return jsonArray;
+  }
+
+  public PageQuery setOrderByList(String orderByList) {
+    this.orderByList = orderByList;
     return this;
   }
 
@@ -96,28 +104,5 @@ public class PageQuery extends Query {
 
   public boolean isAsc() {
     return ASC.equalsIgnoreCase(orderDirection);
-  }
-
-  public static class OrderObject implements Serializable {
-
-    private String orderBy;
-
-    private String orderDirection;
-
-    public String getOrderBy() {
-      return orderBy;
-    }
-
-    public void setOrderBy(String orderBy) {
-      this.orderBy = orderBy;
-    }
-
-    public String getOrderDirection() {
-      return orderDirection;
-    }
-
-    public void setOrderDirection(String orderDirection) {
-      this.orderDirection = orderDirection;
-    }
   }
 }

@@ -1,6 +1,8 @@
 package com.lipalater.loan.infrastructure.util;
 
 import cn.hutool.core.collection.CollUtil;
+import cn.hutool.json.JSONArray;
+import cn.hutool.json.JSONObject;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
 import java.io.Serializable;
@@ -17,12 +19,15 @@ public class PageUtils {
   public PageRequest getPageRequest(PageQuery pageQuery) {
     PageRequest pageRequest;
 
-    if (CollUtil.isNotEmpty(pageQuery.getOrderObjectList())) {
+    if (CollUtil.isNotEmpty(pageQuery.getOrderByJSONArray())) {
       List<Sort.Order> sortList = new ArrayList<>();
-      pageQuery.getOrderObjectList().forEach(o ->
-          sortList.add(
-              new Sort.Order(Sort.Direction.fromString(o.getOrderDirection()), o.getOrderBy()))
-      );
+      JSONArray jsonArray = pageQuery.getOrderByJSONArray();
+      for (int i = 0; i < jsonArray.size(); i++) {
+        JSONObject jsonObject = jsonArray.getJSONObject(i);
+        sortList.add(
+            new Sort.Order(Sort.Direction.fromString(jsonObject.getStr("orderDirection")),
+                jsonObject.getStr("orderBy")));
+      }
 
       pageRequest = PageRequest.of(pageQuery.getPageIndex(), pageQuery.getPageSize(),
           Sort.by(sortList));

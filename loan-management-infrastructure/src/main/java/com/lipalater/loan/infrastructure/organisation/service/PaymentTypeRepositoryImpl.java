@@ -8,6 +8,7 @@ import com.lipalater.loan.infrastructure.organisation.repository.PaymentTypeJpaR
 import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Repository;
 
 @RequiredArgsConstructor
@@ -26,7 +27,8 @@ public class PaymentTypeRepositoryImpl implements PaymentTypeRepository {
 
   @Override
   public List<PaymentType> findList() {
-    return paymentTypeMapper.toDomainList(paymentTypeJpaRepository.findAll());
+    Sort sort = Sort.by(Sort.Direction.DESC, "updatedAt");
+    return paymentTypeMapper.toDomainList(paymentTypeJpaRepository.findAll(sort));
   }
 
   @Override
