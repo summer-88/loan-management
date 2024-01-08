@@ -1,8 +1,8 @@
-package com.lipalater.loan.app.loan.handler;
+package com.lipalater.loan.app.loan.fund.handler;
 
 import com.lipalater.loan.app.command.annotation.CommandType;
 import com.lipalater.loan.app.command.handler.CommandSourceHandler;
-import com.lipalater.loan.app.loan.command.CreateFundCommand;
+import com.lipalater.loan.app.loan.fund.command.CreateFundCommand;
 import com.lipalater.loan.domain.loan.model.Fund;
 import com.lipalater.loan.domain.loan.repository.FundRepository;
 import com.lipalater.loan.dto.data.ActionName;

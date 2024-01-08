@@ -1,16 +1,17 @@
 package com.lipalater.loan.web.organization;
 
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
 import com.lipalater.loan.api.organization.OfficeService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.organization.office.OfficeAddCmd;
 import com.lipalater.loan.dto.organization.office.OfficeDTO;
 import com.lipalater.loan.dto.organization.office.OfficeListQry;
-import com.lipalater.loan.dto.organization.office.OfficeSaveCmd;
+import com.lipalater.loan.dto.organization.office.PostOfficeRequest;
+import com.lipalater.loan.dto.organization.office.PutOfficeRequest;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -32,17 +33,18 @@ public class OfficeController {
 
   private final OfficeService officeService;
 
-  @PostMapping(value = "")
-  @Operation(summary = "addOffice")
-  public SingleResponse<Result> addOffice(@RequestBody @Validated OfficeAddCmd officeAddCmd) {
-    return officeService.saveOffice(officeAddCmd);
+  @PostMapping(value = "", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  @Operation(summary = "createOffice")
+  public SingleResponse<Result> createOffice(
+      @RequestBody @Validated PostOfficeRequest postOfficeRequest) {
+    return officeService.createOffice(postOfficeRequest);
   }
 
-  @PutMapping(value = "")
-  @Operation(summary = "editOffice")
-  public SingleResponse<Result> editOffice(@RequestBody @Validated({
-      Update.class}) OfficeSaveCmd officeSaveCmd) {
-    return officeService.saveOffice(officeSaveCmd);
+  @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  @Operation(summary = "updateOffice")
+  public SingleResponse<Result> updateOffice(@PathVariable("id") Long id,
+      @RequestBody @Validated PutOfficeRequest putOfficeRequest) {
+    return officeService.updateOffice(id, putOfficeRequest);
   }
 
   @GetMapping(value = "/{id}")

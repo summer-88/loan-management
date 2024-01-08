@@ -1,13 +1,16 @@
 package com.lipalater.loan.app.organisation;
 
 import com.lipalater.loan.api.organization.OfficeService;
-import com.lipalater.loan.app.organisation.executor.OfficeSaveCmdExe;
+import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
+import com.lipalater.loan.app.organisation.command.CreateOfficeCommand;
+import com.lipalater.loan.app.organisation.command.UpdateOfficeCommand;
 import com.lipalater.loan.app.organisation.executor.query.OfficeQueryExecutor;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.office.OfficeDTO;
 import com.lipalater.loan.dto.organization.office.OfficeListQry;
-import com.lipalater.loan.dto.organization.office.OfficeSaveCmd;
+import com.lipalater.loan.dto.organization.office.PostOfficeRequest;
+import com.lipalater.loan.dto.organization.office.PutOfficeRequest;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
@@ -19,17 +22,24 @@ import org.springframework.stereotype.Service;
 @Service
 public class OfficeServiceImpl implements OfficeService {
 
-  private final OfficeSaveCmdExe officeSaveCmdExe;
+  private final SynchronousCommandProcessingService<CreateOfficeCommand, Result> create;
+
+  private final SynchronousCommandProcessingService<UpdateOfficeCommand, Result> update;
 
   private final OfficeQueryExecutor officeQueryExecutor;
 
   private final OfficeMapper officeMapper;
 
   @Override
-  public SingleResponse<Result> saveOffice(OfficeSaveCmd officeSaveCmd) {
-    return SingleResponse.of(Result.builder()
-        .resourceId(officeSaveCmdExe.execute(officeSaveCmd).getId())
-        .build());
+  public SingleResponse<Result> createOffice(PostOfficeRequest postOfficeRequest) {
+    return create.processAndLogCommand(
+        new CreateOfficeCommand(postOfficeRequest));
+  }
+
+  @Override
+  public SingleResponse<Result> updateOffice(Long id, PutOfficeRequest putOfficeRequest) {
+    return update.processAndLogCommand(
+        new UpdateOfficeCommand(id, putOfficeRequest));
   }
 
   @Override

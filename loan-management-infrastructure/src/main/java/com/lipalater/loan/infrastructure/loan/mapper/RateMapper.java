@@ -1,6 +1,7 @@
 package com.lipalater.loan.infrastructure.loan.mapper;
 
 import com.lipalater.loan.domain.loan.model.Rate;
+import com.lipalater.loan.dto.loan.rate.RateDto;
 import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
 import com.lipalater.loan.infrastructure.loan.entity.RateEntity;
 import java.util.List;
@@ -19,4 +20,8 @@ public interface RateMapper {
   List<Rate> toDomainList(List<RateEntity> rateEntities);
 
   List<RateEntity> toEntityList(List<Rate> rates);
+
+  RateDto toDto(Rate rate);
+
+  List<RateDto> toDtoList(List<Rate> rates);
 }

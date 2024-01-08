@@ -1,6 +1,8 @@
 package com.lipalater.loan.dto.loan.account;
 
+import com.lipalater.loan.dto.loan.enums.DayOfWeekType;
 import com.lipalater.loan.dto.loan.enums.LoanType;
+import com.lipalater.loan.dto.loan.enums.NthDayType;
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
 import com.lipalater.loan.dto.loan.product.enums.DaysInYearType;
 import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
@@ -8,7 +10,11 @@ import com.lipalater.loan.dto.loan.product.enums.InterestType;
 import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
 import io.swagger.v3.oas.annotations.media.Schema;
-import io.swagger.v3.oas.annotations.media.Schema.RequiredMode;
+import jakarta.validation.constraints.DecimalMax;
+import jakarta.validation.constraints.DecimalMin;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -23,43 +29,83 @@ public class PostLoansRequest implements Serializable {
 
   @Serial
   private static final long serialVersionUID = 9031983025575413549L;
-  
-  @Schema(requiredMode= RequiredMode.REQUIRED, example = "1")
+
+  @NotNull
+  @Min(1)
+  @Schema(example = "1")
   private Long clientId;
-  @Schema(requiredMode= RequiredMode.REQUIRED, example = "1")
+  @NotNull
+  @Min(1)
+  @Schema(example = "1")
   private Long productId;
+  @NotNull
+  @DecimalMin(value = "0", inclusive = false)
   @Schema(example = "100,000.00")
   private BigDecimal principal;
+  @NotNull
+  @Min(1)
   @Schema(example = "12")
   private Integer loanTermFrequency;
+  @NotNull
   @Schema(example = "MONTHS")
   private PeriodFrequencyType loanTermFrequencyType;
+  @NotNull
+  @Min(1)
   @Schema(example = "12")
   private Integer numberOfRepayments;
+  @NotNull
+  @Min(1)
   @Schema(example = "1")
   private Integer repaymentEvery;
+  @NotNull
   @Schema(example = "MONTHS")
   private PeriodFrequencyType repaymentFrequencyType;
+  @NotNull
+  @DecimalMin(value = "0")
   @Schema(example = "2")
   private BigDecimal interestRatePerPeriod;
+  @NotNull
   @Schema(example = "EQUAL_PRINCIPAL")
   private AmortizationType amortizationType;
+  @DecimalMin(value = "0")
+  @DecimalMax(value = "100")
   @Schema(example = "5.5")
   private BigDecimal fixedPrincipalPercentagePerInstallment;
+  @NotNull
   @Schema(example = "FLAT")
   private InterestType interestType;
+  @NotNull
   @Schema(example = "SAME_AS_REPAYMENT_PERIOD")
   private InterestCalculationPeriodType interestCalculationPeriodType;
+  @NotNull
   @Schema(example = "2024-01-01")
   private LocalDate expectedDisbursementDate;
+  @NotNull
   @Schema(example = "PENALTIES_FEES_INTEREST_PRINCIPAL")
   private TransactionProcessingStrategy transactionProcessingStrategy;
-  @Schema(example = "DAYS_360", allowableValues = "ACTUAL, DAYS_360, DAYS_364, DAYS_365")
+  @Schema(example = "DAYS_360")
   private DaysInYearType daysInYearType;
+  @NotNull
   @Schema(example = "INDIVIDUAL")
   private LoanType loanType;
+  @NotNull
   @Schema(example = "2024-01-01")
   private LocalDate submittedOnDate;
+  @Size(max = 100)
   @Schema(example = "7864448671727")
   private String externalId;
+  @Schema(example = "ONE")
+  private NthDayType repaymentFrequencyNthDayType;
+  @Schema(example = "MONDAY")
+  private DayOfWeekType repaymentFrequencyDayOfWeekType;
+  @Size(max = 500)
+  private String submittedOnNote;
+  @Min(1)
+  private Long fundId;
+  @Min(1)
+  private Long loanOfficerId;
+  @Min(1)
+  private Long loanPurposeId;
+  @Min(1)
+  private Long loanCollateralId;
 }

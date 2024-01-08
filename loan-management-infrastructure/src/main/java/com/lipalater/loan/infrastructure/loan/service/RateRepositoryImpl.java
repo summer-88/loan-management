@@ -4,6 +4,7 @@ import com.lipalater.loan.domain.loan.model.Rate;
 import com.lipalater.loan.domain.loan.repository.RateRepository;
 import com.lipalater.loan.infrastructure.loan.mapper.RateMapper;
 import com.lipalater.loan.infrastructure.loan.repository.RateJpaRepository;
+import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -30,5 +31,10 @@ public class RateRepositoryImpl implements RateRepository {
   public Long delete(Long id) {
     rateJpaRepository.deleteById(id);
     return id;
+  }
+
+  @Override
+  public List<Rate> findAll() {
+    return rateMapper.toDomainList(rateJpaRepository.findAll());
   }
 }

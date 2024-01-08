@@ -62,6 +62,11 @@ public class LoanRepositoryImpl implements LoanRepository {
     return pageUtils.getPageResponse(page, null);
   }
 
+  @Override
+  public Optional<Loan> findByExternalId(String externalId) {
+    return Optional.empty();
+  }
+
   private Specification<LoanEntity> getStatusConditionSpecification(
       LoanListByStatusQry loanListByStatusQry) {
     return (root, query, cb) -> {

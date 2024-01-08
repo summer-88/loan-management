@@ -7,6 +7,7 @@ public enum EntityName {
   USER("User"),
   OFFICE("Office"),
   FUND("Fund"),
+  CUSTOMER("Customer"),
   LOAN("Loan"),
   CURRENCY("Currency"),
   LOAN_CHARGE("Loan Charge"),

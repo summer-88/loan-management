@@ -29,5 +29,5 @@ public class PutRateRequest implements Serializable {
   private RateAppliesTo productApply;
   @NotNull
   @Schema(example = "false")
-  private boolean active;
+  private Boolean active;
 }

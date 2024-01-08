@@ -1,0 +1,88 @@
+package com.lipalater.loan.app.loan.account;
+
+import com.lipalater.loan.api.loan.LoanService;
+import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
+import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
+import com.lipalater.loan.dto.loan.account.LoanDTO;
+import com.lipalater.loan.dto.loan.account.PostLoansRequest;
+import com.lipalater.loan.dto.loan.account.RejectLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoApproveLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoDisburseLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoRejectLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoWithdrawnByApplicantLoanRequest;
+import com.lipalater.loan.dto.loan.account.WithdrawnByApplicantLoanRequest;
+import com.lipalater.loan.dto.loan.product.LoanListByStatusQry;
+import com.lipalater.loan.dto.shared.MultiResponse;
+import com.lipalater.loan.dto.shared.SingleResponse;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class LoanServiceImpl implements LoanService {
+
+  @Override
+  public MultiResponse<LoanDTO> listByStatus(LoanListByStatusQry loanListByStatusQry) {
+    return null;
+  }
+
+  @Override
+  public SingleResponse<LoanDTO> calculateLoanSchedule(PostLoansRequest postLoansRequest) {
+    return null;
+  }
+
+  @Override
+  public SingleResponse<Result> submitLoanApplication(PostLoansRequest postLoansRequest) {
+    return null;
+  }
+
+  @Override
+  public SingleResponse<Result> approveLoanApplication(Long id,
+      ApproveLoanRequest approveLoanRequest) {
+    return null;
+  }
+
+  @Override
+  public SingleResponse<Result> undoApproveLoanApplication(Long id,
+      UndoApproveLoanRequest undoApproveLoanRequest) {
+    return null;
+  }
+
+  @Override
+  public SingleResponse<Result> rejectLoanApplication(Long id,
+      RejectLoanRequest rejectLoanRequest) {
+    return null;
+  }
+
+  @Override
+  public SingleResponse<Result> undoRejectLoanApplication(Long id,
+      UndoRejectLoanRequest undoRejectLoanRequest) {
+    return null;
+  }
+
+  @Override
+  public SingleResponse<Result> withdrawnByApplicant(Long id,
+      WithdrawnByApplicantLoanRequest withdrawnByApplicantLoanRequest) {
+    return null;
+  }
+
+  @Override
+  public SingleResponse<Result> undoWithdrawnByApplicant(Long id,
+      UndoWithdrawnByApplicantLoanRequest undoWithdrawnByApplicantLoanRequest) {
+    return null;
+  }
+
+  @Override
+  public SingleResponse<Result> disburseLoan(Long id, DisburseLoanRequest disburseLoanRequest) {
+    return null;
+  }
+
+  @Override
+  public SingleResponse<Result> undoDisburseLoan(Long id,
+      UndoDisburseLoanRequest undoDisburseLoanRequest) {
+    return null;
+  }
+
+
+}

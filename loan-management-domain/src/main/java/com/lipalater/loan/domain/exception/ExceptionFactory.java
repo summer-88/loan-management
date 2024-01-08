@@ -46,4 +46,8 @@ public class ExceptionFactory {
   public static void throwSysException(String errorMessage) {
     throw new SysException(errorMessage);
   }
+
+  public static void conflict(EntityName entityName, String externalId) {
+    throw new BizException(String.format("%s with externalId %s already exists", entityName.getName(), externalId));
+  }
 }
