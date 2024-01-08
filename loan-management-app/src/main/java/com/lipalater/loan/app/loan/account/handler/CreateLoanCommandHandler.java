@@ -25,7 +25,8 @@ public class CreateLoanCommandHandler implements CommandSourceHandler<CreateLoan
   public SingleResponse<Result> processCommand(CreateLoanCommand command) {
     PostLoansRequest postLoansRequest = command.getPostLoansRequest();
     LoanProduct loanProduct = loanProductRepository.find(postLoansRequest.getProductId())
-        .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN_PRODUCT, postLoansRequest.getProductId()));
+        .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN_PRODUCT,
+            postLoansRequest.getProductId()));
 
     return null;
   }

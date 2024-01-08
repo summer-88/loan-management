@@ -23,10 +23,10 @@ public class PostLoansRequest implements Serializable {
 
   @Serial
   private static final long serialVersionUID = 9031983025575413549L;
-  
-  @Schema(requiredMode= RequiredMode.REQUIRED, example = "1")
+
+  @Schema(requiredMode = RequiredMode.REQUIRED, example = "1")
   private Long clientId;
-  @Schema(requiredMode= RequiredMode.REQUIRED, example = "1")
+  @Schema(requiredMode = RequiredMode.REQUIRED, example = "1")
   private Long productId;
   @Schema(example = "100,000.00")
   private BigDecimal principal;
