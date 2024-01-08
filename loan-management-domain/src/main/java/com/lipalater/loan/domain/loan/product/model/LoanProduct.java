@@ -669,6 +669,14 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
         loanProductMinMaxConstraints().getMinPrincipal());
   }
 
+  public BigDecimal getMinPrincipal() {
+    return loanProductMinMaxConstraints().getMinPrincipal();
+  }
+
+  public BigDecimal getMaxPrincipal() {
+    return loanProductMinMaxConstraints().getMaxPrincipal();
+  }
+
   public Money getMaxPrincipalAmount() {
     return Money.of(this.loanProductRelatedDetail.getCurrency(),
         loanProductMinMaxConstraints().getMaxPrincipal());
