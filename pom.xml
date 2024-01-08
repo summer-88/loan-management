@@ -172,6 +172,7 @@
     <module>loan-management-domain</module>
     <module>loan-management-infrastructure</module>
     <module>loan-management-batch</module>
+    <module>loan-data-migration</module>
     <module>start</module>
   </modules>
 

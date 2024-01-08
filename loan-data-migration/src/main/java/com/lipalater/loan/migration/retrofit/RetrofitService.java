@@ -1,0 +1,26 @@
+package com.lipalater.loan.migration.retrofit;
+
+import com.github.lianjiatech.retrofit.spring.boot.core.RetrofitClient;
+import com.github.lianjiatech.retrofit.spring.boot.interceptor.Intercept;
+import com.lipalater.loan.migration.core.APIS;
+import com.lipalater.loan.migration.intercept.SimpleInterceptor;
+import org.springframework.stereotype.Component;
+import retrofit2.http.GET;
+import retrofit2.http.Query;
+
+@Component
+@RetrofitClient(baseUrl = APIS.MUSONI_DEV_URL_PREFIX, sourceOkHttpClient = "simple")
+@Intercept(handler = SimpleInterceptor.class)
+public interface RetrofitService {
+
+    @GET(APIS.CLIENT_LIST_API)
+    String queryClientList(@Query("offset") int offset, @Query("limit") int limit);
+
+    @GET(APIS.GROUP_LIST_API)
+    String queryGroupList();
+
+    @GET(APIS.SAVINGSACCOUNTS_LIST_API)
+    String querySavingsAccountsList(@Query("offset") int offset, @Query("limit") int limit);
+
+
+}
