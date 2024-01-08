@@ -1,10 +1,46 @@
 package com.lipalater.loan.api.loan;
 
+import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
+import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
 import com.lipalater.loan.dto.loan.account.LoanDTO;
+import com.lipalater.loan.dto.loan.account.PostLoansRequest;
+import com.lipalater.loan.dto.loan.account.RejectLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoApproveLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoDisburseLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoRejectLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoWithdrawnByApplicantLoanRequest;
+import com.lipalater.loan.dto.loan.account.WithdrawnByApplicantLoanRequest;
 import com.lipalater.loan.dto.loan.product.LoanListByStatusQry;
 import com.lipalater.loan.dto.shared.MultiResponse;
+import com.lipalater.loan.dto.shared.SingleResponse;
 
 public interface LoanService {
 
   MultiResponse<LoanDTO> listByStatus(LoanListByStatusQry loanListByStatusQry);
+
+  SingleResponse<LoanDTO> calculateLoanSchedule(PostLoansRequest postLoansRequest);
+
+  SingleResponse<Result> submitLoanApplication(PostLoansRequest postLoansRequest);
+
+  SingleResponse<Result> approveLoanApplication(Long id, ApproveLoanRequest approveLoanRequest);
+
+  SingleResponse<Result> undoApproveLoanApplication(Long id,
+      UndoApproveLoanRequest undoApproveLoanRequest);
+
+  SingleResponse<Result> rejectLoanApplication(Long id, RejectLoanRequest rejectLoanRequest);
+
+  SingleResponse<Result> undoRejectLoanApplication(Long id,
+      UndoRejectLoanRequest undoRejectLoanRequest);
+
+  SingleResponse<Result> withdrawnByApplicant(Long id,
+      WithdrawnByApplicantLoanRequest withdrawnByApplicantLoanRequest);
+
+  SingleResponse<Result> undoWithdrawnByApplicant(Long id,
+      UndoWithdrawnByApplicantLoanRequest undoWithdrawnByApplicantLoanRequest);
+
+  SingleResponse<Result> disburseLoan(Long id, DisburseLoanRequest disburseLoanRequest);
+
+  SingleResponse<Result> undoDisburseLoan(Long id,
+      UndoDisburseLoanRequest undoDisburseLoanRequest);
 }

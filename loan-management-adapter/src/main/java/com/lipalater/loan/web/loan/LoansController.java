@@ -1,8 +1,27 @@
 package com.lipalater.loan.web.loan;
 
+import com.lipalater.loan.api.loan.LoanService;
 import com.lipalater.loan.api.version.ApiVersion;
+import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
+import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
+import com.lipalater.loan.dto.loan.account.LoanDTO;
+import com.lipalater.loan.dto.loan.account.PostLoansRequest;
+import com.lipalater.loan.dto.loan.account.RejectLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoApproveLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoDisburseLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoRejectLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoWithdrawnByApplicantLoanRequest;
+import com.lipalater.loan.dto.loan.account.WithdrawnByApplicantLoanRequest;
+import com.lipalater.loan.dto.shared.SingleResponse;
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -104,7 +123,76 @@ import org.springframework.web.bind.annotation.RestController;
 @ApiVersion("1")
 @RequestMapping(value = "/loans")
 public class LoansController {
-//  public SingleResponse calculateLoanSchedule(@RequestBody LoanSaveCmd loanSaveCmd) {
-//    return null;
-//  }
+
+  private final LoanService loanService;
+
+  @Operation(summary = "Calculate loan repayment schedule", description = "Returns the loan schedule for a given loan application.")
+  @PostMapping(value = "/calculateLoanSchedule")
+  public SingleResponse<LoanDTO> calculateLoanSchedule(@RequestBody @Valid PostLoansRequest postLoansRequest) {
+    return loanService.calculateLoanSchedule(postLoansRequest);
+  }
+
+  @Operation(summary = "Submit a new Loan Application", description = "Submits a loan application for processing.")
+  @PostMapping
+  public SingleResponse<Result> submitLoanApplication(@RequestBody @Valid PostLoansRequest postLoansRequest) {
+    return loanService.submitLoanApplication(postLoansRequest);
+  }
+
+  @Operation(summary = "Approve a Loan Application", description = "Approves a loan application.")
+  @PutMapping(value = "/{id}/approve")
+  public SingleResponse<Result> approveLoanApplication(@PathVariable("id") Long id,
+      @RequestBody @Valid ApproveLoanRequest approveLoanRequest) {
+    return loanService.approveLoanApplication(id,approveLoanRequest);
+  }
+
+  @Operation(summary = "Undo Approve a Loan Application", description = "Undo Approves a loan application.")
+  @PutMapping(value = "/{id}/undoApprove")
+  public SingleResponse<Result> undoApproveLoanApplication(@PathVariable("id") Long id,
+      @RequestBody @Valid UndoApproveLoanRequest undoApproveLoanRequest) {
+    return loanService.undoApproveLoanApplication(id,undoApproveLoanRequest);
+  }
+
+  @Operation(summary = "Reject a Loan Application", description = "Rejects a loan application.")
+  @PutMapping(value = "/{id}/reject")
+  public SingleResponse<Result> rejectLoanApplication(@PathVariable("id") Long id,
+      @RequestBody @Valid RejectLoanRequest rejectLoanRequest) {
+    return loanService.rejectLoanApplication(id,rejectLoanRequest);
+  }
+
+  @Operation(summary = "Undo Reject a Loan Application", description = "Undo Rejects a loan application.")
+  @PutMapping(value = "/{id}/undoReject")
+  public SingleResponse<Result> undoRejectLoanApplication(@PathVariable("id") Long id,
+      @RequestBody @Valid UndoRejectLoanRequest undoRejectLoanRequest) {
+    return loanService.undoRejectLoanApplication(id,undoRejectLoanRequest);
+  }
+
+  @Operation(summary = "Withdrawn By Applicant a Loan Application", description = "Withdrawn By Applicant a loan application.")
+  @PutMapping(value = "/{id}/withdrawnByApplicant")
+  public SingleResponse<Result> withdrawnByApplicant(@PathVariable("id") Long id,
+      @RequestBody @Valid WithdrawnByApplicantLoanRequest withdrawnByApplicantLoanRequest) {
+    return loanService.withdrawnByApplicant(id,withdrawnByApplicantLoanRequest);
+  }
+
+  @Operation(summary = "Undo Withdrawn By Applicant a Loan Application", description = "Undo Withdrawn By Applicant a loan application.")
+  @PutMapping(value = "/{id}/undoWithdrawnByApplicant")
+  public SingleResponse<Result> undoWithdrawnByApplicant(@PathVariable("id") Long id,
+      @RequestBody @Valid UndoWithdrawnByApplicantLoanRequest undoWithdrawnByApplicantLoanRequest) {
+    return loanService.undoWithdrawnByApplicant(id,undoWithdrawnByApplicantLoanRequest);
+  }
+
+  @Operation(summary = "Disburse a Loan", description = "Disburses a loan.")
+  @PutMapping(value = "/{id}/disburse")
+  public SingleResponse<Result> disburseLoan(@PathVariable("id") Long id,
+      @RequestBody @Valid DisburseLoanRequest disburseLoanRequest) {
+    return loanService.disburseLoan(id,disburseLoanRequest);
+  }
+
+  @Operation(summary = "Undo Disburse a Loan", description = "Undo Disburses a loan.")
+  @PutMapping(value = "/{id}/undoDisburse")
+  public SingleResponse<Result> undoDisburseLoan(@PathVariable("id") Long id,
+      @RequestBody @Valid UndoDisburseLoanRequest undoDisburseLoanRequest) {
+    return loanService.undoDisburseLoan(id,undoDisburseLoanRequest);
+  }
+
+
 }

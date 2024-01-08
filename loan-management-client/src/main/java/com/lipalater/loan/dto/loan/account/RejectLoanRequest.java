@@ -1,0 +1,23 @@
+package com.lipalater.loan.dto.loan.account;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.NotNull;
+import java.io.Serial;
+import java.io.Serializable;
+import java.time.LocalDate;
+import lombok.Getter;
+import lombok.Setter;
+
+@Getter
+@Setter
+public class RejectLoanRequest implements Serializable {
+
+  @Serial
+  private static final long serialVersionUID = 4293590198497785585L;
+
+  @NotNull
+  @Schema(example = "2024-01-01")
+  private LocalDate rejectedOnDate;
+
+  private String notes;
+}
