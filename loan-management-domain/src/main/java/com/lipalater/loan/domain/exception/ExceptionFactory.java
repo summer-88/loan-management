@@ -1,6 +1,7 @@
 package com.lipalater.loan.domain.exception;
 
 import com.lipalater.loan.dto.data.EntityName;
+import jakarta.validation.ValidationException;
 
 /**
  * @ Description   :  异常工厂实现
@@ -17,6 +18,10 @@ public class ExceptionFactory {
   public static NotFoundException notFound(EntityName entityName, Object id) {
     return new NotFoundException(
         String.format("%s with id %s not found", entityName.getName(), id));
+  }
+
+  public static ValidationException validationFailed(String errorMessage) {
+    return new ValidationException(errorMessage);
   }
 
   public static BizException bizException(String errorMessage) {

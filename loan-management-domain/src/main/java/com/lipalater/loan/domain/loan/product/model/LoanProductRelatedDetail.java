@@ -163,8 +163,7 @@ public class LoanProductRelatedDetail implements Serializable {
 
   public BigDecimal getNominalInterestRatePerPeriod() {
     return this.nominalInterestRatePerPeriod == null ? null
-        : BigDecimal.valueOf(
-            Double.parseDouble(this.nominalInterestRatePerPeriod.stripTrailingZeros().toString()));
+        : this.nominalInterestRatePerPeriod.stripTrailingZeros();
   }
 
   public PeriodFrequencyType getInterestPeriodFrequencyType() {
