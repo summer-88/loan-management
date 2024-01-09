@@ -1,6 +1,5 @@
 package com.lipalater.loan.infrastructure.accounting.service;
 
-import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
 import com.lipalater.loan.dto.accounting.enums.GLAccountUsage;
@@ -94,11 +93,11 @@ public class GLAccountRepositoryImpl implements GLAccountRepository {
     return (root, query, cb) -> {
       List<Predicate> predicates = new ArrayList<>();
 
-      if (CharSequenceUtil.isNotBlank(glAccountListQry.getType())) {
+      if (glAccountListQry.getType() != null) {
         predicates.add(cb.equal(root.get("type"), glAccountListQry.getType()));
       }
 
-      if (CharSequenceUtil.isNotBlank(glAccountListQry.getUsage())) {
+      if (glAccountListQry.getUsage() != null) {
         predicates.add(cb.equal(root.get("usage"), glAccountListQry.getUsage()));
       }
 
