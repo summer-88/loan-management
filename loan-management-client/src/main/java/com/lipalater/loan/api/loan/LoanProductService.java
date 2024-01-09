@@ -17,5 +17,5 @@ public interface LoanProductService {
   SingleResponse<Result> updateLoanProduct(Long loanProductId,
       PutLoanProductsRequest putLoanProductsRequest);
 
-  PageResponse<GetLoanProductPageResponse> retrieveAllLoanProducts();
+  PageResponse<GetLoanProductPageResponse> retrieveAllLoanProducts(int pageSize, int pageIndex);
 }

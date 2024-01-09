@@ -42,4 +42,9 @@ public class PageUtils {
     return PageResponse.of(data, Integer.parseInt(String.valueOf(page.getTotalElements())),
         page.getSize(), page.getNumber() + 1);
   }
+
+  public <T extends Serializable> PageResponse<T> getPageResponse(Page<T> page) {
+    return PageResponse.of(page.getContent(), (int)page.getTotalElements(),
+        page.getSize(), page.getNumber() + 1);
+  }
 }

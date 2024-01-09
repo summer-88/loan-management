@@ -101,7 +101,7 @@ public class LoanProductsController {
       loanProducts?fields=name,description,interestRateFrequencyType,amortizationType""")
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(value = "", produces = APPLICATION_JSON_VALUE)
-  public PageResponse<GetLoanProductPageResponse> getProductPage() {
-    return loanProductService.retrieveAllLoanProducts();
+  public PageResponse<GetLoanProductPageResponse> getProductPage(int pageSize, int pageIndex) {
+    return loanProductService.retrieveAllLoanProducts(pageSize, pageIndex);
   }
 }

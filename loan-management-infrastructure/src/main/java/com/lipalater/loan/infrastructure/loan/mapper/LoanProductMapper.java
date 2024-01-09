@@ -1,6 +1,7 @@
 package com.lipalater.loan.infrastructure.loan.mapper;
 
 import com.lipalater.loan.domain.loan.product.model.LoanProduct;
+import com.lipalater.loan.dto.loan.product.GetLoanProductPageResponse;
 import com.lipalater.loan.dto.loan.product.GetLoanProductsResponse;
 import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
 import com.lipalater.loan.infrastructure.loan.entity.LoanProductEntity;
@@ -62,6 +63,9 @@ public interface LoanProductMapper {
   @Mapping(target = "amortizationType", ignore = true)
   @Mapping(target = "currency", ignore = true)
   GetLoanProductsResponse toGetLoanProductsResponse(LoanProduct loanProduct);
+
+  @Mapping(target = "productGroup", ignore = true)
+  GetLoanProductPageResponse toGetLoanProductPageResponse(LoanProduct loanProduct);
 
   @AfterMapping
   default void setLoanProduct(@MappingTarget LoanProduct loanProduct) {

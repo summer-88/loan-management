@@ -16,6 +16,8 @@ import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastructure.loan.mapper.LoanProductMapper;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 @RequiredArgsConstructor
@@ -50,8 +52,11 @@ public class LoanProductServiceImpl implements LoanProductService {
   }
 
   @Override
-  public PageResponse<GetLoanProductPageResponse> retrieveAllLoanProducts() {
-    return null;
+  public PageResponse<GetLoanProductPageResponse> retrieveAllLoanProducts(int pageSize,int pageIndex) {
+    Page<GetLoanProductPageResponse> map = loanProductRepository.findAll(
+            Pageable.ofSize(pageSize).withPage(pageIndex))
+        .map(loanProductMapper::toGetLoanProductPageResponse);
+    return PageResponse.of(map.getContent(), (int)map.getTotalElements(), map.getSize(), map.getNumber());
   }
 
 }
