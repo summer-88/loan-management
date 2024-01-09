@@ -76,8 +76,7 @@ public class LoanRepositoryImpl implements LoanRepository {
   public PageResponse<Loan> findPage(LoanQry loanQry) {
     Page<LoanEntity> page = loanJpaRepository.findAll(getConditionSpecification(loanQry),
         pageUtils.getPageRequest(loanQry));
-    //return pageUtils.getPageResponse(page, loanMapper.toDomainList(page.getContent()));
-    return null;
+    return pageUtils.getPageResponse(page, loanMapper.toDomainList(page.getContent()));
   }
 
   private Specification<LoanEntity> getStatusConditionSpecification(

@@ -58,7 +58,7 @@ public final class LoanRepaymentScheduleInstallment extends AuditableModel
   private Set<PostDatedChecks> postDatedChecks;
   private Set<LoanInstallmentCharge> installmentCharges = new HashSet<>();
 
-  LoanRepaymentScheduleInstallment() {
+  public LoanRepaymentScheduleInstallment() {
     this.installmentNumber = null;
     this.fromDate = null;
     this.dueDate = null;

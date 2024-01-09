@@ -260,7 +260,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
 
   private BigDecimal fixedPrincipalPercentagePerInstallment;
 
-  protected Loan() {
+  public Loan() {
     this.client = null;
   }
 

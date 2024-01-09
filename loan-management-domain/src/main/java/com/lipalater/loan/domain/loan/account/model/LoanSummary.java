@@ -76,7 +76,7 @@ public final class LoanSummary implements Serializable {
 
   private BigDecimal totalOutstanding;
 
-  LoanSummary() {
+  public LoanSummary() {
     //
   }
 

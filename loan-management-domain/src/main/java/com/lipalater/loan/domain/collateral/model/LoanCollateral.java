@@ -20,7 +20,7 @@ public class LoanCollateral extends BaseModel {
 
   private String description;
 
-  protected LoanCollateral() {
+  public LoanCollateral() {
     //
   }
 

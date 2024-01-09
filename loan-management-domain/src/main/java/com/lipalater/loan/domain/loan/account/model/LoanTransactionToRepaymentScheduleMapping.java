@@ -25,7 +25,7 @@ public class LoanTransactionToRepaymentScheduleMapping extends AuditableModel {
 
   private BigDecimal amount;
 
-  protected LoanTransactionToRepaymentScheduleMapping() {
+  public LoanTransactionToRepaymentScheduleMapping() {
 
   }
 

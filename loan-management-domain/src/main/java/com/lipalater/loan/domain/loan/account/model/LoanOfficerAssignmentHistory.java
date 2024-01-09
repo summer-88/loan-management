@@ -14,7 +14,7 @@ public class LoanOfficerAssignmentHistory extends AuditableModel {
 
   private LocalDate endDate;
 
-  protected LoanOfficerAssignmentHistory() {
+  public LoanOfficerAssignmentHistory() {
     //
   }
 

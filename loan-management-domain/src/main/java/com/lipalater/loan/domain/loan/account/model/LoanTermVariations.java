@@ -77,7 +77,7 @@ public class LoanTermVariations extends BaseModel {
     this.parent = parent;
   }
 
-  protected LoanTermVariations() {
+  public LoanTermVariations() {
 
   }
 

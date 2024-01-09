@@ -73,7 +73,7 @@ public class LoanTransaction extends AuditableModel {
 
   private Set<LoanTransactionToRepaymentScheduleMapping> loanTransactionToRepaymentScheduleMappings = new HashSet<>();
 
-  protected LoanTransaction() {
+  public LoanTransaction() {
   }
 
   private LoanTransaction(final Loan loan, final Office office, final Integer typeOf,

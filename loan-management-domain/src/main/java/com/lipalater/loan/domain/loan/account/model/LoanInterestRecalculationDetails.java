@@ -49,7 +49,7 @@ public class LoanInterestRecalculationDetails extends BaseModel {
   private Boolean isCompoundingToBePostedAsTransaction;
   private Boolean allowCompoundingOnEod;
 
-  protected LoanInterestRecalculationDetails() {
+  public LoanInterestRecalculationDetails() {
     // Default constructor for jpa repository
   }
 
