@@ -67,6 +67,16 @@ public class BizService {
                 break;
             }
 
+            case "client-identifier-validation": {
+                doQuery("queryClientIdentifierValidationList", false, ClientIdentifierValidationDTO.class, callbackFactory.getCallback(entity));
+                break;
+            }
+
+            case "client-identifier-type": {
+                doQuery("queryClientIdentifierTypeList", false, ClientIdentifierTypeDTO.class, callbackFactory.getCallback(entity));
+                break;
+            }
+
             default: {
                 logger.warn("===> 找不到对应的Entity");
                 processing.set(false);
