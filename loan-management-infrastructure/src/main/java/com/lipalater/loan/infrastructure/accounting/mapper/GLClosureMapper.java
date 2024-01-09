@@ -4,6 +4,8 @@ import com.lipalater.loan.domain.accounting.model.GLClosure;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.accounting.glclosure.GLClosureDTO;
 import com.lipalater.loan.dto.accounting.glclosure.GLClosureSaveCommand;
+import com.lipalater.loan.dto.accounting.glclosure.PostGLClosureRequest;
+import com.lipalater.loan.dto.accounting.glclosure.PutGLClosureRequest;
 import com.lipalater.loan.infrastructure.accounting.entity.GLClosureEntity;
 import com.lipalater.loan.infrastructure.common.mapper.BaseMapper;
 import org.mapstruct.Mapper;
@@ -25,4 +27,8 @@ public abstract class GLClosureMapper extends
   @Named("toEntity")
   @Mapping(target = "office", expression = "java(com.lipalater.loan.infrastructure.common.convert.IdToEntityConvert.handle(com.lipalater.loan.infrastructure.organisation.entity.OfficeEntity.class, domain.getOfficeId()))")
   public abstract GLClosureEntity toEntity(GLClosure domain);
+
+  public abstract GLClosure postRequestToDomain(PostGLClosureRequest request);
+
+  public abstract GLClosure putRequestToDomain(PutGLClosureRequest request);
 }

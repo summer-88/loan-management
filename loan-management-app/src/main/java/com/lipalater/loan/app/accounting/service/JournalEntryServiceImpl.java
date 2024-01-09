@@ -1,20 +1,19 @@
 package com.lipalater.loan.app.accounting.service;
 
 import com.lipalater.loan.api.accounting.JournalEntryService;
+import com.lipalater.loan.app.accounting.command.CreateJournalBalanceEntryCommand;
 import com.lipalater.loan.app.accounting.command.CreateJournalEntryCommand;
-import com.lipalater.loan.app.accounting.executor.JournalEntryReversalCmdExe;
-import com.lipalater.loan.app.accounting.executor.JournalOpeningBalanceCmdExe;
+import com.lipalater.loan.app.accounting.command.CreateJournalReversalEntryCommand;
 import com.lipalater.loan.app.accounting.executor.query.JournalEntryQueryExecutor;
 import com.lipalater.loan.app.accounting.executor.query.JournalOpeningBalanceQueryExecutor;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
 import com.lipalater.loan.domain.accounting.model.JournalEntry;
 import com.lipalater.loan.dto.accounting.journal.JournalEntryDTO;
 import com.lipalater.loan.dto.accounting.journal.JournalEntryListQry;
-import com.lipalater.loan.dto.accounting.journal.JournalEntryReversalCommand;
-import com.lipalater.loan.dto.accounting.journal.JournalEntrySaveCommand;
 import com.lipalater.loan.dto.accounting.journal.JournalResultDTO;
 import com.lipalater.loan.dto.accounting.journal.OpeningBalanceDTO;
 import com.lipalater.loan.dto.accounting.journal.PostJournalEntryRequest;
+import com.lipalater.loan.dto.accounting.journal.PostJournalEntryReversalRequest;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastructure.accounting.mapper.JournalEntryMapper;
@@ -27,13 +26,13 @@ public class JournalEntryServiceImpl implements JournalEntryService {
 
   private final SynchronousCommandProcessingService<CreateJournalEntryCommand, JournalResultDTO> create;
 
+  private final SynchronousCommandProcessingService<CreateJournalReversalEntryCommand, JournalResultDTO> createReversal;
+
+  private final SynchronousCommandProcessingService<CreateJournalBalanceEntryCommand, JournalResultDTO> createBalance;
+
   private final JournalEntryQueryExecutor journalEntryQueryExecutor;
 
   private final JournalEntryMapper glAccountMapper;
-
-  private final JournalEntryReversalCmdExe journalEntryReversalCmdExe;
-
-  private final JournalOpeningBalanceCmdExe journalOpeningBalanceCmdExe;
 
   private final JournalOpeningBalanceQueryExecutor journalOpeningBalanceQueryExecutor;
 
@@ -60,14 +59,16 @@ public class JournalEntryServiceImpl implements JournalEntryService {
 
   @Override
   public SingleResponse<JournalResultDTO> saveReversalJournalEntry(
-      JournalEntryReversalCommand journalEntryReversalCommand) {
-    return journalEntryReversalCmdExe.execute(journalEntryReversalCommand);
+      PostJournalEntryReversalRequest postJournalEntryReversalRequest) {
+    return createReversal.processAndLogCommand(
+        new CreateJournalReversalEntryCommand(postJournalEntryReversalRequest));
   }
 
   @Override
   public SingleResponse<JournalResultDTO> defineOpeningBalance(
-      JournalEntrySaveCommand journalEntrySaveCommand) {
-    return journalOpeningBalanceCmdExe.execute(journalEntrySaveCommand);
+      PostJournalEntryRequest postJournalEntryRequest) {
+    return createBalance.processAndLogCommand(
+        new CreateJournalBalanceEntryCommand(postJournalEntryRequest));
   }
 
   @Override

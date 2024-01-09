@@ -4,13 +4,12 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 import com.lipalater.loan.api.accounting.FinancialActivityAccountService;
 import com.lipalater.loan.api.version.ApiVersion;
-import com.lipalater.loan.dto.accounting.journal.FinancialActivityAccountAddCommand;
+import com.lipalater.loan.dto.accounting.financial.PostFinancialActivityAccountRequest;
+import com.lipalater.loan.dto.accounting.financial.PutFinancialActivityAccountRequest;
 import com.lipalater.loan.dto.accounting.journal.FinancialActivityAccountDTO;
-import com.lipalater.loan.dto.accounting.journal.FinancialActivityAccountSaveCommand;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -43,18 +42,18 @@ public class FinancialActivityAccountController {
   @ApiResponse(responseCode = "200", description = "OK")
   @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
   public SingleResponse<Result> createFinancialActivityAccount(
-      @RequestBody @Validated FinancialActivityAccountAddCommand financialActivityAccountAddCommand) {
-    return financialActivityAccountService.saveFinancialActivityAccount(
-        financialActivityAccountAddCommand);
+      @RequestBody @Validated PostFinancialActivityAccountRequest postFinancialActivityAccountRequest) {
+    return financialActivityAccountService.createFinancialActivityAccount(
+        postFinancialActivityAccountRequest);
   }
 
   @Operation(summary = "Update a Financial Activity to Account Mapping", description = "the API updates the Ledger account linked to a Financial Activity")
   @ApiResponse(responseCode = "200", description = "OK")
-  @PutMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
-  public SingleResponse<Result> updateFinancialActivityAccount(@RequestBody @Validated({
-      Update.class}) FinancialActivityAccountSaveCommand financialActivityAccountSaveCommand) {
-    return financialActivityAccountService.saveFinancialActivityAccount(
-        financialActivityAccountSaveCommand);
+  @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  public SingleResponse<Result> updateFinancialActivityAccount(@PathVariable("id") Long id,
+      @RequestBody @Validated PutFinancialActivityAccountRequest putFinancialActivityAccountRequest) {
+    return financialActivityAccountService.updateFinancialActivityAccount(id,
+        putFinancialActivityAccountRequest);
   }
 
   @Operation(summary = "Retrieve a Financial Activity to Account Mapping")

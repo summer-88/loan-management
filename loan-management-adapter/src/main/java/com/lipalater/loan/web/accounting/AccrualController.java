@@ -4,7 +4,7 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 import com.lipalater.loan.api.accounting.AccrualService;
 import com.lipalater.loan.api.version.ApiVersion;
-import com.lipalater.loan.dto.accounting.accrual.PeriodicAccrualCommand;
+import com.lipalater.loan.dto.accounting.accrual.PostPeriodicAccrualRequest;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -30,7 +30,7 @@ public class AccrualController {
   @ApiResponse(responseCode = "200", description = "OK")
   @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
   public SingleResponse<Result> executePeriodicAccrualAccounting(
-      @RequestBody @Validated PeriodicAccrualCommand periodicAccrualCommand) {
-    return accrualService.executePeriodicAccrualAccounting(periodicAccrualCommand);
+      @RequestBody @Validated PostPeriodicAccrualRequest postPeriodicAccrualRequest) {
+    return accrualService.executePeriodicAccrualAccounting(postPeriodicAccrualRequest);
   }
 }

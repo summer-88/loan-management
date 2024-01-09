@@ -4,15 +4,13 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 import com.lipalater.loan.api.accounting.GLClosureService;
 import com.lipalater.loan.api.version.ApiVersion;
-import com.lipalater.loan.dto.accounting.glclosure.GLClosureAddCommand;
 import com.lipalater.loan.dto.accounting.glclosure.GLClosureDTO;
 import com.lipalater.loan.dto.accounting.glclosure.GLClosureListQry;
-import com.lipalater.loan.dto.accounting.glclosure.GLClosureUpdateCommand;
+import com.lipalater.loan.dto.accounting.glclosure.PostGLClosureRequest;
+import com.lipalater.loan.dto.accounting.glclosure.PutGLClosureRequest;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.shared.Add;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -50,17 +48,16 @@ public class GLClosureController {
   @ApiResponse(responseCode = "200", description = "OK")
   @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
   public SingleResponse<Result> createGLClosure(
-      @RequestBody @Validated({
-          Add.class}) GLClosureAddCommand glClosureAddCommand) {
-    return glClosureService.saveGLClosure(glClosureAddCommand);
+      @RequestBody @Validated PostGLClosureRequest postGLClosureRequest) {
+    return glClosureService.createGLClosure(postGLClosureRequest);
   }
 
   @Operation(summary = "Update an Accounting Closure", description = "Once an accounting closure is created, only the comments associated with it may be edited")
   @ApiResponse(responseCode = "200", description = "OK")
-  @PutMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
-  public SingleResponse<Result> updateGLClosure(@RequestBody @Validated({
-      Update.class}) GLClosureUpdateCommand glClosureUpdateCommand) {
-    return glClosureService.saveGLClosure(glClosureUpdateCommand);
+  @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  public SingleResponse<Result> updateGLClosure(@PathVariable("id") Long id,
+      @RequestBody @Validated PutGLClosureRequest putGLClosureRequest) {
+    return glClosureService.updateGLClosure(id, putGLClosureRequest);
   }
 
   @Operation(summary = "Retrieve an Accounting Closure")

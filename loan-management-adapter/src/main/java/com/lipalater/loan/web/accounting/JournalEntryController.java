@@ -6,11 +6,10 @@ import com.lipalater.loan.api.accounting.JournalEntryService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.accounting.journal.JournalEntryDTO;
 import com.lipalater.loan.dto.accounting.journal.JournalEntryListQry;
-import com.lipalater.loan.dto.accounting.journal.JournalEntryReversalCommand;
-import com.lipalater.loan.dto.accounting.journal.JournalEntrySaveCommand;
 import com.lipalater.loan.dto.accounting.journal.JournalResultDTO;
 import com.lipalater.loan.dto.accounting.journal.OpeningBalanceDTO;
 import com.lipalater.loan.dto.accounting.journal.PostJournalEntryRequest;
+import com.lipalater.loan.dto.accounting.journal.PostJournalEntryReversalRequest;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -70,16 +69,16 @@ public class JournalEntryController {
   @ApiResponse(responseCode = "200", description = "OK")
   @PostMapping(value = "/reversal", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
   public SingleResponse<JournalResultDTO> createReversalJournalEntry(
-      @RequestBody @Validated JournalEntryReversalCommand journalEntryReversalCommand) {
-    return journalEntryService.saveReversalJournalEntry(journalEntryReversalCommand);
+      @RequestBody @Validated PostJournalEntryReversalRequest postJournalEntryReversalRequest) {
+    return journalEntryService.saveReversalJournalEntry(postJournalEntryReversalRequest);
   }
 
   @Operation(summary = "Define Opening Balance")
   @ApiResponse(responseCode = "200", description = "OK")
   @PostMapping(value = "/openingBalance", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
   public SingleResponse<JournalResultDTO> defineOpeningBalance(
-      @RequestBody @Validated JournalEntrySaveCommand journalEntrySaveCommand) {
-    return journalEntryService.defineOpeningBalance(journalEntrySaveCommand);
+      @RequestBody @Validated PostJournalEntryRequest postJournalEntryRequest) {
+    return journalEntryService.defineOpeningBalance(postJournalEntryRequest);
   }
 
   @Operation(summary = "Retrieve Opening Balance")

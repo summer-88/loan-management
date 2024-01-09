@@ -4,6 +4,8 @@ import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountDTO;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountSaveCommand;
+import com.lipalater.loan.dto.accounting.glaccount.PostGLAccountRequest;
+import com.lipalater.loan.dto.accounting.glaccount.PutGLAccountRequest;
 import com.lipalater.loan.infrastructure.accounting.entity.GLAccountEntity;
 import com.lipalater.loan.infrastructure.common.mapper.BaseMapper;
 import org.mapstruct.Mapper;
@@ -26,4 +28,8 @@ public abstract class GLAccountMapper extends
   @Named("toEntity")
   @Mapping(target = "parent", expression = "java(com.lipalater.loan.infrastructure.common.convert.IdToEntityConvert.handle(com.lipalater.loan.infrastructure.accounting.entity.GLAccountEntity.class, domain.getParentId()))")
   public abstract GLAccountEntity toEntity(GLAccount domain);
+
+  public abstract GLAccount postRequestToDomain(PostGLAccountRequest request);
+
+  public abstract GLAccount putRequestToDomain(PutGLAccountRequest request);
 }

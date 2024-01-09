@@ -20,5 +20,5 @@ public enum ActionName {
   UPDATE_STATUS,
   SEND_OTP,
   CHECK_EMAIL_OTP,
-  CHANGE_PASSWORD
+  CHANGE_PASSWORD,
 }

@@ -4,14 +4,13 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 import com.lipalater.loan.api.accounting.AccountingRuleService;
 import com.lipalater.loan.api.version.ApiVersion;
-import com.lipalater.loan.dto.accounting.rule.AccountingRuleAddCommand;
 import com.lipalater.loan.dto.accounting.rule.AccountingRuleDTO;
-import com.lipalater.loan.dto.accounting.rule.AccountingRuleSaveCommand;
+import com.lipalater.loan.dto.accounting.rule.PostAccountingRuleRequest;
+import com.lipalater.loan.dto.accounting.rule.PutAccountingRuleRequest;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -50,16 +49,16 @@ public class AccountingRuleController {
   @ApiResponse(responseCode = "200", description = "OK")
   @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
   public SingleResponse<Result> createAccountingRule(
-      @RequestBody @Validated AccountingRuleAddCommand accountingRuleAddCommand) {
-    return accountingRuleService.saveAccountingRule(accountingRuleAddCommand);
+      @RequestBody @Validated PostAccountingRuleRequest postAccountingRuleRequest) {
+    return accountingRuleService.createAccountingRule(postAccountingRuleRequest);
   }
 
   @Operation(summary = "Update a Accounting Rule")
   @ApiResponse(responseCode = "200", description = "OK")
-  @PutMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
-  public SingleResponse<Result> updateAccountingRule(@RequestBody @Validated({
-      Update.class}) AccountingRuleSaveCommand accountingRuleSaveCommand) {
-    return accountingRuleService.saveAccountingRule(accountingRuleSaveCommand);
+  @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  public SingleResponse<Result> updateAccountingRule(@PathVariable("id") Long id,
+      @RequestBody @Validated PutAccountingRuleRequest putAccountingRuleRequest) {
+    return accountingRuleService.updateAccountingRule(id, putAccountingRuleRequest);
   }
 
   @Operation(summary = "Returns the details of a defined Accounting rule")

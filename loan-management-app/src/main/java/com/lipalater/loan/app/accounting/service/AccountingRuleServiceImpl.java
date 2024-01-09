@@ -1,14 +1,17 @@
 package com.lipalater.loan.app.accounting.service;
 
 import com.lipalater.loan.api.accounting.AccountingRuleService;
+import com.lipalater.loan.app.accounting.command.CreateAccountingRuleCommand;
+import com.lipalater.loan.app.accounting.command.DeleteAccountingRuleCommand;
+import com.lipalater.loan.app.accounting.command.UpdateAccountingRuleCommand;
 import com.lipalater.loan.app.accounting.executor.AccountingRuleDeleteCmdExe;
-import com.lipalater.loan.app.accounting.executor.AccountingRuleSaveCmdExe;
 import com.lipalater.loan.app.accounting.executor.query.AccountingRuleQueryExecutor;
+import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
 import com.lipalater.loan.domain.accounting.model.AccountingRule;
 import com.lipalater.loan.dto.accounting.rule.AccountingRuleDTO;
-import com.lipalater.loan.dto.accounting.rule.AccountingRuleSaveCommand;
+import com.lipalater.loan.dto.accounting.rule.PostAccountingRuleRequest;
+import com.lipalater.loan.dto.accounting.rule.PutAccountingRuleRequest;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.shared.CommonDeleteCommand;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
@@ -20,18 +23,30 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class AccountingRuleServiceImpl implements AccountingRuleService {
 
-  private final AccountingRuleSaveCmdExe accountingRuleSaveCmdExe;
-
   private final AccountingRuleMapper accountingRuleMapper;
 
   private final AccountingRuleQueryExecutor accountingRuleQueryExecutor;
 
   private final AccountingRuleDeleteCmdExe accountingRuleDeleteCmdExe;
 
+  private final SynchronousCommandProcessingService<CreateAccountingRuleCommand, Result> create;
+
+  private final SynchronousCommandProcessingService<UpdateAccountingRuleCommand, Result> update;
+
+  private final SynchronousCommandProcessingService<DeleteAccountingRuleCommand, Result> delete;
+
   @Override
-  public SingleResponse<Result> saveAccountingRule(
-      AccountingRuleSaveCommand accountingRuleSaveCommand) {
-    return accountingRuleSaveCmdExe.execute(accountingRuleSaveCommand);
+  public SingleResponse<Result> createAccountingRule(
+      PostAccountingRuleRequest postAccountingRuleRequest) {
+    return create.processAndLogCommand(
+        new CreateAccountingRuleCommand(postAccountingRuleRequest));
+  }
+
+  @Override
+  public SingleResponse<Result> updateAccountingRule(Long id,
+      PutAccountingRuleRequest putAccountingRuleRequest) {
+    return update.processAndLogCommand(
+        new UpdateAccountingRuleCommand(id, putAccountingRuleRequest));
   }
 
   @Override
@@ -49,6 +64,7 @@ public class AccountingRuleServiceImpl implements AccountingRuleService {
 
   @Override
   public SingleResponse<Result> delete(Long id) {
-    return accountingRuleDeleteCmdExe.execute(CommonDeleteCommand.builder().id(id).build());
+    return delete.processAndLogCommand(
+        new DeleteAccountingRuleCommand(id));
   }
 }

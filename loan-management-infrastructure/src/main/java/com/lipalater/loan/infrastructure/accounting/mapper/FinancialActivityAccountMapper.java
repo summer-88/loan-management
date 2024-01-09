@@ -2,6 +2,8 @@ package com.lipalater.loan.infrastructure.accounting.mapper;
 
 import com.lipalater.loan.domain.accounting.model.FinancialActivityAccount;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
+import com.lipalater.loan.dto.accounting.financial.PostFinancialActivityAccountRequest;
+import com.lipalater.loan.dto.accounting.financial.PutFinancialActivityAccountRequest;
 import com.lipalater.loan.dto.accounting.journal.FinancialActivityAccountDTO;
 import com.lipalater.loan.dto.accounting.journal.FinancialActivityAccountSaveCommand;
 import com.lipalater.loan.infrastructure.accounting.entity.FinancialActivityAccountEntity;
@@ -20,6 +22,14 @@ public abstract class FinancialActivityAccountMapper extends
   @Mapping(target = "glAccount", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.accounting.model.GLAccount.class, financialActivityAccountSaveCommand.getGlAccountId()))")
   public abstract FinancialActivityAccount cmdToDomain(
       FinancialActivityAccountSaveCommand financialActivityAccountSaveCommand);
+
+  @Mapping(target = "glAccount", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.accounting.model.GLAccount.class, request.getGlAccountId()))")
+  public abstract FinancialActivityAccount postRequestToDomain(
+      PostFinancialActivityAccountRequest request);
+
+  @Mapping(target = "glAccount", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.accounting.model.GLAccount.class, request.getGlAccountId()))")
+  public abstract FinancialActivityAccount putRequestToDomain(
+      PutFinancialActivityAccountRequest request);
 
   @Override
   @Named("toDTO")

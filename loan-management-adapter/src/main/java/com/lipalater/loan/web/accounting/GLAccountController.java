@@ -4,14 +4,13 @@ import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
 import com.lipalater.loan.api.accounting.GLAccountService;
 import com.lipalater.loan.api.version.ApiVersion;
-import com.lipalater.loan.dto.accounting.glaccount.GLAccountAddCommand;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountDTO;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountListQry;
-import com.lipalater.loan.dto.accounting.glaccount.GLAccountSaveCommand;
+import com.lipalater.loan.dto.accounting.glaccount.PostGLAccountRequest;
+import com.lipalater.loan.dto.accounting.glaccount.PutGLAccountRequest;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -43,16 +42,16 @@ public class GLAccountController {
   @ApiResponse(responseCode = "200", description = "OK")
   @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
   public SingleResponse<Result> createGLAccount(
-      @RequestBody @Validated GLAccountAddCommand glAccountAddCommand) {
-    return glAccountService.saveGLAccount(glAccountAddCommand);
+      @RequestBody @Validated PostGLAccountRequest postGLAccountRequest) {
+    return glAccountService.createGLAccount(postGLAccountRequest);
   }
 
   @Operation(summary = "Update a General Ledger Account")
   @ApiResponse(responseCode = "200", description = "OK")
-  @PutMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
-  public SingleResponse<Result> updateGLAccount(@RequestBody @Validated({
-      Update.class}) GLAccountSaveCommand glAccountSaveCommand) {
-    return glAccountService.saveGLAccount(glAccountSaveCommand);
+  @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  public SingleResponse<Result> updateGLAccount(@PathVariable("id") Long id,
+      @RequestBody @Validated PutGLAccountRequest putGLAccountRequest) {
+    return glAccountService.updateGLAccount(id, putGLAccountRequest);
   }
 
   @Operation(summary = "Retrieve a General Ledger Account")

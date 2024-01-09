@@ -1,15 +1,17 @@
 package com.lipalater.loan.app.accounting.service;
 
 import com.lipalater.loan.api.accounting.GLAccountService;
-import com.lipalater.loan.app.accounting.executor.GLAccountDeleteCmdExe;
-import com.lipalater.loan.app.accounting.executor.GLAccountSaveCmdExe;
+import com.lipalater.loan.app.accounting.command.CreateGLAccountCommand;
+import com.lipalater.loan.app.accounting.command.DeleteGLAccountCommand;
+import com.lipalater.loan.app.accounting.command.UpdateGLAccountCommand;
 import com.lipalater.loan.app.accounting.executor.query.GLAccountQueryExecutor;
+import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountDTO;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountListQry;
-import com.lipalater.loan.dto.accounting.glaccount.GLAccountSaveCommand;
+import com.lipalater.loan.dto.accounting.glaccount.PostGLAccountRequest;
+import com.lipalater.loan.dto.accounting.glaccount.PutGLAccountRequest;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.shared.CommonDeleteCommand;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastructure.accounting.mapper.GLAccountMapper;
@@ -20,17 +22,26 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class GLAccountServiceImpl implements GLAccountService {
 
-  private final GLAccountSaveCmdExe glAccountSaveCmdExe;
-
   private final GLAccountMapper glAccountMapper;
 
   private final GLAccountQueryExecutor glAccountQueryExecutor;
 
-  private final GLAccountDeleteCmdExe glAccountDeleteCmdExe;
+  private final SynchronousCommandProcessingService<CreateGLAccountCommand, Result> create;
+
+  private final SynchronousCommandProcessingService<UpdateGLAccountCommand, Result> update;
+
+  private final SynchronousCommandProcessingService<DeleteGLAccountCommand, Result> delete;
 
   @Override
-  public SingleResponse<Result> saveGLAccount(GLAccountSaveCommand glAccountSaveCommand) {
-    return glAccountSaveCmdExe.execute(glAccountSaveCommand);
+  public SingleResponse<Result> createGLAccount(PostGLAccountRequest postGLAccountRequest) {
+    return create.processAndLogCommand(
+        new CreateGLAccountCommand(postGLAccountRequest));
+  }
+
+  @Override
+  public SingleResponse<Result> updateGLAccount(Long id, PutGLAccountRequest putGLAccountRequest) {
+    return update.processAndLogCommand(
+        new UpdateGLAccountCommand(id, putGLAccountRequest));
   }
 
   @Override
@@ -48,6 +59,7 @@ public class GLAccountServiceImpl implements GLAccountService {
 
   @Override
   public SingleResponse<Result> delete(Long id) {
-    return glAccountDeleteCmdExe.execute(CommonDeleteCommand.builder().id(id).build());
+    return delete.processAndLogCommand(
+        new DeleteGLAccountCommand(id));
   }
 }
