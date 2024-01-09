@@ -1,17 +1,18 @@
 package com.lipalater.loan.web.organization;
 
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
 import com.lipalater.loan.api.organization.StaffService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.organization.staff.StaffAddCmd;
+import com.lipalater.loan.dto.organization.staff.PostStaffRequest;
+import com.lipalater.loan.dto.organization.staff.PutStaffRequest;
 import com.lipalater.loan.dto.organization.staff.StaffDTO;
 import com.lipalater.loan.dto.organization.staff.StaffListQry;
 import com.lipalater.loan.dto.organization.staff.StaffOfficeListQry;
-import com.lipalater.loan.dto.organization.staff.StaffSaveCmd;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -33,17 +34,18 @@ public class StaffController {
 
   private final StaffService staffService;
 
-  @PostMapping(value = "")
-  @Operation(summary = "addStaff")
-  public SingleResponse<Result> addStaff(@RequestBody @Validated StaffAddCmd staffAddCmd) {
-    return staffService.saveStaff(staffAddCmd);
+  @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  @Operation(summary = "createStaff")
+  public SingleResponse<Result> createStaff(
+      @RequestBody @Validated PostStaffRequest postStaffRequest) {
+    return staffService.createStaff(postStaffRequest);
   }
 
-  @PutMapping(value = "")
-  @Operation(summary = "editStaff")
-  public SingleResponse<Result> editStaff(
-      @RequestBody @Validated({Update.class}) StaffSaveCmd staffSaveCmd) {
-    return staffService.saveStaff(staffSaveCmd);
+  @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  @Operation(summary = "updateStaff")
+  public SingleResponse<Result> updateStaff(@PathVariable("id") Long id,
+      @RequestBody PutStaffRequest putStaffRequest) {
+    return staffService.updateStaff(id, putStaffRequest);
   }
 
   @GetMapping(value = "/{id}")

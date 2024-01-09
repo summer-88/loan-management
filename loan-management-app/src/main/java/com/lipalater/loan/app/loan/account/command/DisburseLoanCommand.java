@@ -23,6 +23,7 @@ public class DisburseLoanCommand extends UpdateCommand {
   public EntityName getEntityName() {
     return EntityName.LOAN;
   }
+
   @Override
   public ActionName getActionName() {
     return ActionName.DISBURSE;

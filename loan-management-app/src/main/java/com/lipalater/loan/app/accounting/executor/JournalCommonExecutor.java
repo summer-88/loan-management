@@ -20,6 +20,8 @@ import com.lipalater.loan.domain.organisation.repository.CurrencyRepository;
 import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
 import com.lipalater.loan.dto.accounting.enums.JournalEntryType;
 import com.lipalater.loan.dto.accounting.journal.JournalEntrySaveCommand;
+import com.lipalater.loan.dto.accounting.journal.PostJournalEntryRequest;
+import com.lipalater.loan.dto.accounting.journal.PostSingleDebitOrCreditEntryRequest;
 import com.lipalater.loan.dto.accounting.journal.SingleDebitOrCreditEntrySaveCommand;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.infrastructure.accounting.mapper.JournalEntryMapper;
@@ -146,6 +148,82 @@ public class JournalCommonExecutor {
       journalEntry.setJournalEntryType(c.getJournalEntryType());
       journalEntry.setAmount(c.getAmount());
       journalEntry.setComments(Optional.ofNullable(c.getComments()).orElse(cmd.getComments()));
+      journalEntries.add(journalEntry);
+    });
+    journalEntryRepository.saveAll(journalEntries);
+
+    return journalEntries;
+  }
+
+  public Office checkJournal(PostJournalEntryRequest postJournalEntryRequest) {
+    Office office = officeRepository.find(postJournalEntryRequest.getOfficeId()).orElse(null);
+    Assert.isTrue(office != null, "office does not exist");
+
+    Assert.isTrue(CollUtil.isNotEmpty(postJournalEntryRequest.getCredits()) && CollUtil.isNotEmpty(
+            postJournalEntryRequest.getDebits()),
+        "Journal Entry must have at least one Debit and one Credit");
+
+    Currency currency = currencyRepository.findAll().stream()
+        .filter(c -> c.getCode().equals(postJournalEntryRequest.getCurrencyCode()))
+        .findAny().orElse(null);
+    Assert.isTrue(currency != null, "currency does not exist");
+
+    LocalDate today = LocalDate.now();
+    Assert.isFalse(
+        LocalDateTimeUtil.parseDate(postJournalEntryRequest.getTransactionDate()).isAfter(today),
+        "The journal entry cannot be made for a future date");
+
+    GLClosure glClosure = glClosureRepository.findFirstByOfficeIdOrderByClosingDateDesc(
+        postJournalEntryRequest.getOfficeId());
+    if (glClosure != null) {
+      Assert.isTrue(
+          LocalDateTimeUtil.parseDate(postJournalEntryRequest.getTransactionDate())
+              .isAfter(glClosure.getClosingDate()),
+          "Journal entry cannot be made prior to last account closing date for the branch");
+    }
+
+    BigDecimal totalDebit = postJournalEntryRequest.getDebits().stream()
+        .map(PostSingleDebitOrCreditEntryRequest::getAmount)
+        .reduce(BigDecimal.ZERO, BigDecimal::add);
+    BigDecimal totalCredit = postJournalEntryRequest.getCredits().stream()
+        .map(PostSingleDebitOrCreditEntryRequest::getAmount)
+        .reduce(BigDecimal.ZERO, BigDecimal::add);
+    Assert.isTrue(totalDebit.compareTo(totalCredit) == 0,
+        "Sum of All Debits must equal the sum of all Credits for a Journal Entry");
+
+    return office;
+  }
+
+  public List<JournalEntry> saveJournalEntry(PostJournalEntryRequest postJournalEntryRequest,
+      Office office,
+      PaymentDetail paymentDetail) {
+    List<PostSingleDebitOrCreditEntryRequest> singleDebitOrCreditEntrySaveCommandList = new ArrayList<>();
+    singleDebitOrCreditEntrySaveCommandList.addAll(
+        postJournalEntryRequest.getCredits().stream().map(c -> {
+          c.setJournalEntryType(JournalEntryType.CREDIT);
+          return c;
+        }).toList());
+    singleDebitOrCreditEntrySaveCommandList.addAll(
+        postJournalEntryRequest.getDebits().stream().map(c -> {
+          c.setJournalEntryType(JournalEntryType.DEBIT);
+          return c;
+        }).toList());
+    List<JournalEntry> journalEntries = new ArrayList<>();
+    singleDebitOrCreditEntrySaveCommandList.forEach(c -> {
+      GLAccount glAccount = glAccountRepository.find(c.getGlAccountId())
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.GL_ACCOUNT, c.getGlAccountId()));
+      Assert.isFalse(glAccount.getDisabled(), "Target account has been disabled");
+      Assert.isTrue(glAccount.getManualEntriesAllowed(),
+          "Target account does not allow manual adjustments");
+
+      JournalEntry journalEntry = journalEntryMapper.postRequestToDomain(postJournalEntryRequest);
+      journalEntry.setOffice(office);
+      journalEntry.setPaymentDetail(paymentDetail);
+      journalEntry.setGlAccount(glAccount);
+      journalEntry.setJournalEntryType(c.getJournalEntryType());
+      journalEntry.setAmount(c.getAmount());
+      journalEntry.setComments(
+          Optional.ofNullable(c.getComments()).orElse(postJournalEntryRequest.getComments()));
       journalEntries.add(journalEntry);
     });
     journalEntryRepository.saveAll(journalEntries);

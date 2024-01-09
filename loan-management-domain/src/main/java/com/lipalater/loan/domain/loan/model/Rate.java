@@ -34,7 +34,8 @@ public class Rate extends AuditableModel implements Entity<Rate, Long> {
     return getId();
   }
 
-  public static Rate create(String name, BigDecimal percentage, RateAppliesTo productApply,Long approveUser) {
+  public static Rate create(String name, BigDecimal percentage, RateAppliesTo productApply,
+      Long approveUser) {
     Rate rate = new Rate();
     rate.setName(name);
     rate.setPercentage(percentage);
@@ -44,7 +45,8 @@ public class Rate extends AuditableModel implements Entity<Rate, Long> {
     return rate;
   }
 
-  public void update(String name, BigDecimal percentage, RateAppliesTo productApply,Boolean active, Long approveUser) {
+  public void update(String name, BigDecimal percentage, RateAppliesTo productApply, Boolean active,
+      Long approveUser) {
     this.setName(name);
     this.setPercentage(percentage);
     this.setProductApply(productApply);

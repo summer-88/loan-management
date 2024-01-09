@@ -38,7 +38,8 @@ public class CreateLoanProductCommandHandler implements
     Fund fund = findDomainService.findFundByIdIfProvided(postLoanProductsRequest.getFundId());
     List<ChargeProduct> chargeProducts = findDomainService.assembleListOfProductCharges(
         postLoanProductsRequest.getCharges());
-    List<Rate> rates = findDomainService.assembleListOfProductRates(postLoanProductsRequest.getRates());
+    List<Rate> rates = findDomainService.assembleListOfProductRates(
+        postLoanProductsRequest.getRates());
     FloatingRate floatingRate = findDomainService.findFloatingRateByIdIfProvided(
         postLoanProductsRequest.getFloatingRatesId());
     LoanProduct loanProduct = LoanProduct.assembleFromJson(fund, chargeProducts,

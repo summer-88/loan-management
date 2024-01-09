@@ -6,6 +6,7 @@ import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.accounting.journal.JournalEntryDTO;
 import com.lipalater.loan.dto.accounting.journal.JournalEntrySaveCommand;
 import com.lipalater.loan.dto.accounting.journal.OpeningBalanceDTO;
+import com.lipalater.loan.dto.accounting.journal.PostJournalEntryRequest;
 import com.lipalater.loan.infrastructure.accounting.entity.JournalEntryEntity;
 import com.lipalater.loan.infrastructure.common.mapper.BaseMapper;
 import org.mapstruct.Mapper;
@@ -16,6 +17,8 @@ import org.mapstruct.Named;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
 public abstract class JournalEntryMapper extends
     BaseMapper<JournalEntry, JournalEntryDTO, JournalEntryEntity, JournalEntrySaveCommand> {
+
+  public abstract JournalEntry postRequestToDomain(PostJournalEntryRequest postJournalEntryRequest);
 
   @Override
   @Named("toDTO")

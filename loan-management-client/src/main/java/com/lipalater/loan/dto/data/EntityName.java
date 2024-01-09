@@ -5,6 +5,8 @@ import lombok.Getter;
 @Getter
 public enum EntityName {
   USER("User"),
+  ROLE("Role"),
+  STAFF("Staff"),
   OFFICE("Office"),
   FUND("Fund"),
   CUSTOMER("Customer"),
@@ -26,8 +28,7 @@ public enum EntityName {
   PERIODIC_ACCRUAL_ACCOUNTING("Periodic Accrual Accounting"),
   CODE("Code"),
   CODE_VALUE("Code Value"),
-  CONFIGURATION("Configuration"),
-  STAFF("Staff");
+  CONFIGURATION("Configuration");
 
   private final String name;
 

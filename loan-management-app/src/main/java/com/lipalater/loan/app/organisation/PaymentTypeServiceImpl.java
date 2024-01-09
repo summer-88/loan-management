@@ -1,12 +1,15 @@
 package com.lipalater.loan.app.organisation;
 
 import com.lipalater.loan.api.loan.PaymentTypeService;
-import com.lipalater.loan.app.organisation.executor.PaymentTypeDeleteCmdExe;
-import com.lipalater.loan.app.organisation.executor.PaymentTypeSaveCmdExe;
+import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
+import com.lipalater.loan.app.organisation.command.CreatePaymentTypeCommand;
+import com.lipalater.loan.app.organisation.command.DeletePaymentTypeCommand;
+import com.lipalater.loan.app.organisation.command.UpdatePaymentTypeCommand;
 import com.lipalater.loan.app.organisation.executor.query.PaymentTypeQueryExecutor;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.paymenttype.PaymentTypeDTO;
-import com.lipalater.loan.dto.loan.paymenttype.PaymentTypeSaveCmd;
+import com.lipalater.loan.dto.loan.paymenttype.PostPaymentTypeRequest;
+import com.lipalater.loan.dto.loan.paymenttype.PutPaymentTypeRequest;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastructure.organisation.mapper.PaymentTypeMapper;
@@ -17,19 +20,27 @@ import org.springframework.stereotype.Service;
 @Service
 public class PaymentTypeServiceImpl implements PaymentTypeService {
 
-  private final PaymentTypeSaveCmdExe paymentTypeSaveCmdExe;
+  private final SynchronousCommandProcessingService<CreatePaymentTypeCommand, Result> create;
+
+  private final SynchronousCommandProcessingService<UpdatePaymentTypeCommand, Result> update;
+
+  private final SynchronousCommandProcessingService<DeletePaymentTypeCommand, Result> delete;
 
   private final PaymentTypeQueryExecutor paymentTypeQueryExecutor;
-
-  private final PaymentTypeDeleteCmdExe paymentTypeDeleteCmdExe;
 
   private final PaymentTypeMapper paymentTypeMapper;
 
   @Override
-  public SingleResponse<Result> savePaymentType(PaymentTypeSaveCmd paymentTypeSaveCmd) {
-    return SingleResponse.of(Result.builder()
-        .resourceId(paymentTypeSaveCmdExe.execute(paymentTypeSaveCmd).getId())
-        .build());
+  public SingleResponse<Result> createPaymentType(PostPaymentTypeRequest postPaymentTypeRequest) {
+    return create.processAndLogCommand(
+        new CreatePaymentTypeCommand(postPaymentTypeRequest));
+  }
+
+  @Override
+  public SingleResponse<Result> updatePaymentType(Long id,
+      PutPaymentTypeRequest putPaymentTypeRequest) {
+    return update.processAndLogCommand(
+        new UpdatePaymentTypeCommand(id, putPaymentTypeRequest));
   }
 
   @Override
@@ -44,7 +55,6 @@ public class PaymentTypeServiceImpl implements PaymentTypeService {
 
   @Override
   public SingleResponse<Result> delete(Long id) {
-    return SingleResponse.of(
-        Result.builder().resourceId(paymentTypeDeleteCmdExe.execute(id)).build());
+    return delete.processAndLogCommand(new DeletePaymentTypeCommand(id));
   }
 }

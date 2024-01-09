@@ -1,20 +1,21 @@
 package com.lipalater.loan.web.organization;
 
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
 import com.lipalater.loan.api.organization.RoleService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.organization.role.RoleAddCmd;
-import com.lipalater.loan.dto.organization.role.RoleChangeStatusCmd;
+import com.lipalater.loan.dto.organization.role.PostRolePermissionRequest;
+import com.lipalater.loan.dto.organization.role.PostRoleRequest;
+import com.lipalater.loan.dto.organization.role.PutRoleRequest;
+import com.lipalater.loan.dto.organization.role.PutRoleStatusRequest;
 import com.lipalater.loan.dto.organization.role.RoleDTO;
 import com.lipalater.loan.dto.organization.role.RoleDetailDTO;
 import com.lipalater.loan.dto.organization.role.RoleListQry;
-import com.lipalater.loan.dto.organization.role.RolePermissionSaveCmd;
 import com.lipalater.loan.dto.organization.role.RoleQry;
-import com.lipalater.loan.dto.organization.role.RoleSaveCmd;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -43,17 +44,18 @@ public class RoleController {
     return roleService.list(RoleListQry.builder().status(roleQry.getStatus()).build());
   }
 
-  @PostMapping(value = "")
-  @Operation(summary = "addRole")
-  public SingleResponse<Result> addRole(@RequestBody @Validated RoleAddCmd roleAddCmd) {
-    return roleService.saveRole(roleAddCmd);
+  @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  @Operation(summary = "createRole")
+  public SingleResponse<Result> createRole(
+      @RequestBody @Validated PostRoleRequest postRoleRequest) {
+    return roleService.createRole(postRoleRequest);
   }
 
-  @PutMapping(value = "")
-  @Operation(summary = "editRole")
-  public SingleResponse<Result> editRole(
-      @RequestBody @Validated({Update.class}) RoleSaveCmd roleSaveCmd) {
-    return roleService.saveRole(roleSaveCmd);
+  @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  @Operation(summary = "updateRole")
+  public SingleResponse<Result> updateRole(@PathVariable("id") Long id,
+      @RequestBody @Validated PutRoleRequest putRoleRequest) {
+    return roleService.updateRole(id, putRoleRequest);
   }
 
   @GetMapping(value = "/{id}")
@@ -74,17 +76,17 @@ public class RoleController {
     return roleService.page(roleListQry);
   }
 
-  @PostMapping(value = "/setPermissions")
+  @PostMapping(value = "/permissions/{id}")
   @Operation(summary = "setPermissions")
-  public SingleResponse<Result> setPermissions(
-      @RequestBody @Validated RolePermissionSaveCmd rolePermissionSaveCmd) {
-    return roleService.savePermissions(rolePermissionSaveCmd);
+  public SingleResponse<Result> setPermissions(@PathVariable("id") Long id,
+      @RequestBody @Validated PostRolePermissionRequest postRolePermissionRequest) {
+    return roleService.savePermissions(id, postRolePermissionRequest);
   }
 
-  @PutMapping(value = "/changeStatus")
+  @PutMapping(value = "/changeStatus/{id}")
   @Operation(summary = "changeStatus")
-  public SingleResponse<Result> changeStatus(
-      @RequestBody @Validated RoleChangeStatusCmd roleChangeStatusCmd) {
-    return roleService.changeStatus(roleChangeStatusCmd);
+  public SingleResponse<Result> changeStatus(@PathVariable("id") Long id,
+      @RequestBody @Validated PutRoleStatusRequest putRoleStatusRequest) {
+    return roleService.changeStatus(id, putRoleStatusRequest);
   }
 }

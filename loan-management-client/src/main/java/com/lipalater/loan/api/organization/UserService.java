@@ -1,25 +1,23 @@
 package com.lipalater.loan.api.organization;
 
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.organization.user.UserChangePasswordCmd;
-import com.lipalater.loan.dto.organization.user.UserCheckOTPCmd;
-import com.lipalater.loan.dto.organization.user.UserDTO;
+import com.lipalater.loan.dto.organization.user.PostCheckEmailOTPRequest;
+import com.lipalater.loan.dto.organization.user.PostSendOTPRequest;
+import com.lipalater.loan.dto.organization.user.PostUserRequest;
+import com.lipalater.loan.dto.organization.user.PutUserChangePasswordRequest;
+import com.lipalater.loan.dto.organization.user.PutUserRequest;
 import com.lipalater.loan.dto.organization.user.UserDetailDTO;
 import com.lipalater.loan.dto.organization.user.UserListQry;
-import com.lipalater.loan.dto.organization.user.UserSaveCmd;
-import com.lipalater.loan.dto.organization.user.UserSendOTPCmd;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 
 public interface UserService {
 
-  SingleResponse<UserDTO> findUserByUserName(String userName);
-
-  SingleResponse<UserDTO> findUserByEmail(String email);
-
   SingleResponse<UserDetailDTO> findUserById(Long id);
 
-  SingleResponse<Result> saveUser(UserSaveCmd userAddCmd);
+  SingleResponse<Result> createUser(PostUserRequest postUserRequest);
+
+  SingleResponse<Result> updateUser(Long id, PutUserRequest putUserRequest);
 
   SingleResponse<Result> deleteById(Long id);
 
@@ -27,9 +25,9 @@ public interface UserService {
 
   PageResponse<UserDetailDTO> page(UserListQry userListQry);
 
-  String sendEmailOTP(UserSendOTPCmd userOTPCmd);
+  String sendEmailOTP(PostSendOTPRequest postSendOTPRequest);
 
-  void checkEmailOTP(UserCheckOTPCmd userCheckOTPCmd);
+  void checkEmailOTP(PostCheckEmailOTPRequest postCheckEmailOTPRequest);
 
-  SingleResponse<Result> changePassword(UserChangePasswordCmd userChangePasswordCmd);
+  SingleResponse<Result> changePassword(PutUserChangePasswordRequest putUserChangePasswordRequest);
 }

@@ -4,10 +4,14 @@ import com.lipalater.loan.domain.loan.product.model.LoanProduct;
 import com.lipalater.loan.domain.shared.BaseRepository;
 import com.lipalater.loan.dto.loan.product.LoanProductListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface LoanProductRepository extends BaseRepository<LoanProduct, Long> {
 
 
   PageResponse<LoanProduct> findAll(LoanProductListQry loanProductListQry);
+
+  Page<LoanProduct> findAll(Pageable pageable);
 
 }

@@ -3,7 +3,14 @@ package com.lipalater.loan.app.organisation;
 import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.api.organization.UserService;
 import com.lipalater.loan.app.authentication.CustomUser;
-import com.lipalater.loan.app.organisation.executor.UserDeleteCmdExe;
+import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
+import com.lipalater.loan.app.organisation.command.ChangeUserPasswordCommand;
+import com.lipalater.loan.app.organisation.command.CheckEmailOTPCommand;
+import com.lipalater.loan.app.organisation.command.CreateUserCommand;
+import com.lipalater.loan.app.organisation.command.DeleteUserCommand;
+import com.lipalater.loan.app.organisation.command.ResetUserPasswordCommand;
+import com.lipalater.loan.app.organisation.command.SendOTPCommand;
+import com.lipalater.loan.app.organisation.command.UpdateUserCommand;
 import com.lipalater.loan.app.organisation.executor.UserSaveCmdExe;
 import com.lipalater.loan.app.organisation.executor.query.UserQueryExecutor;
 import com.lipalater.loan.domain.common.cache.CacheUser;
@@ -12,16 +19,16 @@ import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.domain.organisation.enums.UserStatus;
 import com.lipalater.loan.domain.organisation.model.User;
-import com.lipalater.loan.domain.organisation.repository.UserRepository;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.organization.user.UserChangePasswordCmd;
-import com.lipalater.loan.dto.organization.user.UserCheckOTPCmd;
+import com.lipalater.loan.dto.organization.user.PostCheckEmailOTPRequest;
+import com.lipalater.loan.dto.organization.user.PostSendOTPRequest;
+import com.lipalater.loan.dto.organization.user.PostUserRequest;
+import com.lipalater.loan.dto.organization.user.PutUserChangePasswordRequest;
+import com.lipalater.loan.dto.organization.user.PutUserRequest;
 import com.lipalater.loan.dto.organization.user.UserDTO;
 import com.lipalater.loan.dto.organization.user.UserDetailDTO;
 import com.lipalater.loan.dto.organization.user.UserListQry;
-import com.lipalater.loan.dto.organization.user.UserSaveCmd;
-import com.lipalater.loan.dto.organization.user.UserSendOTPCmd;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastructure.organisation.mapper.UserMapper;
@@ -47,11 +54,21 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
   private final UserIdNameHandler userIdNameHandler;
 
-  private final UserDeleteCmdExe userDeleteCmdExe;
-
-  private final UserRepository userRepository;
-
   private final CacheUser cacheUser;
+
+  private final SynchronousCommandProcessingService<CreateUserCommand, Result> create;
+
+  private final SynchronousCommandProcessingService<UpdateUserCommand, Result> update;
+
+  private final SynchronousCommandProcessingService<DeleteUserCommand, Result> delete;
+
+  private final SynchronousCommandProcessingService<ResetUserPasswordCommand, Result> resetUserPassword;
+
+  private final SynchronousCommandProcessingService<SendOTPCommand, Result> sendOTP;
+
+  private final SynchronousCommandProcessingService<CheckEmailOTPCommand, Result> checkEmailOTP;
+
+  private final SynchronousCommandProcessingService<ChangeUserPasswordCommand, Result> changePassword;
 
   @Override
   public UserDetails loadUserByUsername(final String login) throws UsernameNotFoundException {
@@ -68,36 +85,31 @@ public class UserServiceImpl implements UserService, UserDetailsService {
   }
 
   @Override
-  public SingleResponse<UserDTO> findUserByUserName(String userName) {
-    return SingleResponse.of(
-        setName(userMapper.toDTO(userQueryExecutor.getUserByUserName(userName))));
-  }
-
-  @Override
-  public SingleResponse<UserDTO> findUserByEmail(String email) {
-    return SingleResponse.of(setName(userMapper.toDTO(userQueryExecutor.getUserByEmail(email))));
-  }
-
-  @Override
   public SingleResponse<UserDetailDTO> findUserById(Long id) {
     return SingleResponse.of(setDetailName(userMapper.toDetail(userQueryExecutor.getUserById(id))));
   }
 
   @Override
-  public SingleResponse<Result> saveUser(UserSaveCmd userSaveCmd) {
-    return SingleResponse.of(
-        Result.builder().resourceId(userSaveCmdExe.execute(userSaveCmd).getId()).build());
+  public SingleResponse<Result> createUser(PostUserRequest postUserRequest) {
+    return create.processAndLogCommand(
+        new CreateUserCommand(postUserRequest));
+  }
+
+  @Override
+  public SingleResponse<Result> updateUser(Long id, PutUserRequest putUserRequest) {
+    return update.processAndLogCommand(
+        new UpdateUserCommand(id, putUserRequest));
   }
 
   @Override
   public SingleResponse<Result> deleteById(Long id) {
-    return SingleResponse.of(Result.builder().resourceId(userDeleteCmdExe.execute(id)).build());
+    return delete.processAndLogCommand(new DeleteUserCommand(id));
   }
 
   @Override
   public SingleResponse<Result> reset(Long id, String newPassword) {
-    return SingleResponse.of(
-        Result.builder().resourceId(userSaveCmdExe.resetExecute(id, newPassword).getId()).build());
+    return resetUserPassword.processAndLogCommand(
+        new ResetUserPasswordCommand(id, newPassword));
   }
 
   @Override
@@ -109,23 +121,27 @@ public class UserServiceImpl implements UserService, UserDetailsService {
   }
 
   @Override
-  public String sendEmailOTP(UserSendOTPCmd userOTPCmd) {
-    return userSaveCmdExe.sendEmailOTP(userOTPCmd);
+  public String sendEmailOTP(PostSendOTPRequest postSendOTPRequest) {
+    return sendOTP.processAndLogCommand(
+        new SendOTPCommand(postSendOTPRequest.getEmail())).getData().toString();
   }
 
   @Override
-  public void checkEmailOTP(UserCheckOTPCmd userCheckOTPCmd) {
-    userSaveCmdExe.checkEmailOTP(userCheckOTPCmd);
+  public void checkEmailOTP(PostCheckEmailOTPRequest postCheckEmailOTPRequest) {
+    checkEmailOTP.processAndLogCommand(
+        new CheckEmailOTPCommand(postCheckEmailOTPRequest.getEmail(),
+            postCheckEmailOTPRequest.getOtp()));
   }
 
   @Override
-  public SingleResponse<Result> changePassword(UserChangePasswordCmd userChangePasswordCmd) {
-    return SingleResponse.of(Result.builder()
-        .resourceId(userSaveCmdExe.changePassword(userChangePasswordCmd).getId()).build());
+  public SingleResponse<Result> changePassword(
+      PutUserChangePasswordRequest putUserChangePasswordRequest) {
+    return changePassword.processAndLogCommand(
+        new ChangeUserPasswordCommand(putUserChangePasswordRequest));
   }
 
   // 由于循环依赖，不能在UserMapper中注入UserIdNameHandler，所以在这里处理
-  private UserDTO setName(UserDTO userDTO) {
+  private void setName(UserDTO userDTO) {
     userDTO = Optional.ofNullable(userDTO)
         .orElseThrow(() -> new NotFoundException("User not found"));
 
@@ -152,8 +168,6 @@ public class UserServiceImpl implements UserService, UserDetailsService {
           Optional.ofNullable(userDTO.getStaff().getOffice().getUpdatedBy()).map(Long::parseLong)
               .orElse(null)));
     }
-
-    return userDTO;
   }
 
   private UserDetailDTO setDetailName(UserDetailDTO userDetailDTO) {
@@ -168,5 +182,4 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
     return userDetailDTO;
   }
-
 }

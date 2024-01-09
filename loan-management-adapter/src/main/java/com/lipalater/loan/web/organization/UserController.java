@@ -1,20 +1,20 @@
 package com.lipalater.loan.web.organization;
 
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
 import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.api.organization.UserService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.organization.user.UserAddCmd;
-import com.lipalater.loan.dto.organization.user.UserChangePasswordCmd;
-import com.lipalater.loan.dto.organization.user.UserCheckOTPCmd;
+import com.lipalater.loan.dto.organization.user.PostCheckEmailOTPRequest;
+import com.lipalater.loan.dto.organization.user.PostSendOTPRequest;
+import com.lipalater.loan.dto.organization.user.PostUserRequest;
+import com.lipalater.loan.dto.organization.user.PutUserChangePasswordRequest;
+import com.lipalater.loan.dto.organization.user.PutUserRequest;
 import com.lipalater.loan.dto.organization.user.UserDetailDTO;
 import com.lipalater.loan.dto.organization.user.UserListQry;
-import com.lipalater.loan.dto.organization.user.UserSaveCmd;
-import com.lipalater.loan.dto.organization.user.UserSendOTPCmd;
-import com.lipalater.loan.dto.shared.IdCmd;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.dto.shared.Update;
 import com.lipalater.loan.util.email.EmailUtil;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -43,25 +43,26 @@ public class UserController {
   @Value("${user.default-password}")
   private String defaultPassword;
 
-  @PostMapping(value = "")
-  @Operation(summary = "addUser")
-  public SingleResponse<Result> addUser(@RequestBody @Validated UserAddCmd userAddCmd) {
+  @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  @Operation(summary = "createUser")
+  public SingleResponse<Result> createUser(
+      @RequestBody @Validated PostUserRequest postUserRequest) {
     BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-    userAddCmd.setPassword(encoder.encode(userAddCmd.getPassword()));
+    postUserRequest.setPassword(encoder.encode(postUserRequest.getPassword()));
 
-    return userService.saveUser(userAddCmd);
+    return userService.createUser(postUserRequest);
   }
 
-  @PutMapping(value = "")
-  @Operation(summary = "editUser")
-  public SingleResponse<Result> editUser(
-      @RequestBody @Validated({Update.class}) UserSaveCmd userSaveCmd) {
-    if (CharSequenceUtil.isNotBlank(userSaveCmd.getPassword())) {
+  @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  @Operation(summary = "updateUser")
+  public SingleResponse<Result> updateUser(@PathVariable("id") Long id,
+      @RequestBody @Validated PutUserRequest putUserRequest) {
+    if (CharSequenceUtil.isNotBlank(putUserRequest.getPassword())) {
       BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-      userSaveCmd.setPassword(encoder.encode(userSaveCmd.getPassword()));
+      putUserRequest.setPassword(encoder.encode(putUserRequest.getPassword()));
     }
 
-    return userService.saveUser(userSaveCmd);
+    return userService.updateUser(id, putUserRequest);
   }
 
   @GetMapping(value = "/{id}")
@@ -76,11 +77,11 @@ public class UserController {
     return userService.deleteById(id);
   }
 
-  @PutMapping(value = "/reset")
+  @PutMapping(value = "/reset/{id}")
   @Operation(summary = "resetPassword")
-  public SingleResponse<Result> resetPassword(@RequestBody @Validated IdCmd idCmd) {
+  public SingleResponse<Result> resetPassword(@PathVariable("id") Long id) {
     BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
-    return userService.reset(idCmd.getId(), encoder.encode(defaultPassword));
+    return userService.reset(id, encoder.encode(defaultPassword));
   }
 
   @GetMapping(value = "")
@@ -91,24 +92,25 @@ public class UserController {
 
   @PostMapping(value = "/sendEmailOTP")
   @Operation(summary = "sendEmailOTP")
-  public SingleResponse<String> sendEmailOTP(@RequestBody @Validated UserSendOTPCmd userOTPCmd) {
-    String otp = userService.sendEmailOTP(userOTPCmd);
-    emailUtil.sendEmail(userOTPCmd.getEmail(), "Loans OTP", otp);
+  public SingleResponse<String> sendEmailOTP(
+      @RequestBody @Validated PostSendOTPRequest postSendOTPRequest) {
+    String otp = userService.sendEmailOTP(postSendOTPRequest);
+    emailUtil.sendEmail(postSendOTPRequest.getEmail(), "Loans OTP", otp);
     return SingleResponse.of("OTP sent successfully");
   }
 
   @PostMapping(value = "/checkEmailOTP")
   @Operation(summary = "checkEmailOTP")
   public SingleResponse<String> checkEmailOTP(
-      @RequestBody @Validated UserCheckOTPCmd userCheckOTPCmd) {
-    userService.checkEmailOTP(userCheckOTPCmd);
+      @RequestBody @Validated PostCheckEmailOTPRequest postCheckEmailOTPRequest) {
+    userService.checkEmailOTP(postCheckEmailOTPRequest);
     return SingleResponse.of("Check successfully");
   }
 
   @PutMapping(value = "/changePassword")
   @Operation(summary = "changePassword")
   public SingleResponse<Result> changePassword(
-      @RequestBody @Validated UserChangePasswordCmd userChangePasswordCmd) {
-    return userService.changePassword(userChangePasswordCmd);
+      @RequestBody @Validated PutUserChangePasswordRequest putUserChangePasswordRequest) {
+    return userService.changePassword(putUserChangePasswordRequest);
   }
 }

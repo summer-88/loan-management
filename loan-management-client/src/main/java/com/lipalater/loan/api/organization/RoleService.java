@@ -1,19 +1,22 @@
 package com.lipalater.loan.api.organization;
 
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.organization.role.RoleChangeStatusCmd;
+import com.lipalater.loan.dto.organization.role.PostRolePermissionRequest;
+import com.lipalater.loan.dto.organization.role.PostRoleRequest;
+import com.lipalater.loan.dto.organization.role.PutRoleRequest;
+import com.lipalater.loan.dto.organization.role.PutRoleStatusRequest;
 import com.lipalater.loan.dto.organization.role.RoleDTO;
 import com.lipalater.loan.dto.organization.role.RoleDetailDTO;
 import com.lipalater.loan.dto.organization.role.RoleListQry;
-import com.lipalater.loan.dto.organization.role.RolePermissionSaveCmd;
-import com.lipalater.loan.dto.organization.role.RoleSaveCmd;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 
 public interface RoleService {
 
-  SingleResponse<Result> saveRole(RoleSaveCmd roleSaveCmd);
+  SingleResponse<Result> createRole(PostRoleRequest postRoleRequest);
+
+  SingleResponse<Result> updateRole(Long id, PutRoleRequest putRoleRequest);
 
   SingleResponse<RoleDetailDTO> detail(Long id);
 
@@ -23,7 +26,8 @@ public interface RoleService {
 
   MultiResponse<RoleDTO> list(RoleListQry roleListQry);
 
-  SingleResponse<Result> savePermissions(RolePermissionSaveCmd rolePermissionSaveCmd);
+  SingleResponse<Result> savePermissions(Long id,
+      PostRolePermissionRequest postRolePermissionRequest);
 
-  SingleResponse<Result> changeStatus(RoleChangeStatusCmd roleChangeStatusCmd);
+  SingleResponse<Result> changeStatus(Long id, PutRoleStatusRequest putRoleStatusRequest);
 }

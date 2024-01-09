@@ -15,7 +15,8 @@ public class UndoWithdrawnLoanCommand extends UpdateCommand {
 
   private final UndoWithdrawnByApplicantLoanRequest undoWithdrawnByApplicantLoanRequest;
 
-  public UndoWithdrawnLoanCommand(Long id, UndoWithdrawnByApplicantLoanRequest undoWithdrawnByApplicantLoanRequest) {
+  public UndoWithdrawnLoanCommand(Long id,
+      UndoWithdrawnByApplicantLoanRequest undoWithdrawnByApplicantLoanRequest) {
     super(id);
     this.undoWithdrawnByApplicantLoanRequest = undoWithdrawnByApplicantLoanRequest;
   }

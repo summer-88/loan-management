@@ -1,14 +1,15 @@
 package com.lipalater.loan.web.organization;
 
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
 import com.lipalater.loan.api.loan.PaymentTypeService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.loan.paymenttype.PaymentTypeAddCmd;
 import com.lipalater.loan.dto.loan.paymenttype.PaymentTypeDTO;
-import com.lipalater.loan.dto.loan.paymenttype.PaymentTypeSaveCmd;
+import com.lipalater.loan.dto.loan.paymenttype.PostPaymentTypeRequest;
+import com.lipalater.loan.dto.loan.paymenttype.PutPaymentTypeRequest;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -31,18 +32,18 @@ public class PaymentTypeController {
 
   private final PaymentTypeService paymentTypeService;
 
-  @PostMapping(value = "")
-  @Operation(summary = "addPaymentType")
-  public SingleResponse<Result> addPaymentType(
-      @RequestBody @Validated PaymentTypeAddCmd paymentTypeAddCmd) {
-    return paymentTypeService.savePaymentType(paymentTypeAddCmd);
+  @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  @Operation(summary = "createPaymentType")
+  public SingleResponse<Result> createPaymentType(
+      @RequestBody @Validated PostPaymentTypeRequest postPaymentTypeRequest) {
+    return paymentTypeService.createPaymentType(postPaymentTypeRequest);
   }
 
-  @PutMapping(value = "")
-  @Operation(summary = "editPaymentType")
-  public SingleResponse<Result> editPaymentType(
-      @RequestBody @Validated({Update.class}) PaymentTypeSaveCmd paymentTypeSaveCmd) {
-    return paymentTypeService.savePaymentType(paymentTypeSaveCmd);
+  @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  @Operation(summary = "updatePaymentType")
+  public SingleResponse<Result> updatePaymentType(@PathVariable("id") Long id,
+      @RequestBody @Validated PutPaymentTypeRequest putPaymentTypeRequest) {
+    return paymentTypeService.updatePaymentType(id, putPaymentTypeRequest);
   }
 
   @GetMapping(value = "/{id}")

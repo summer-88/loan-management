@@ -1,14 +1,17 @@
 package com.lipalater.loan.app.organisation;
 
 import com.lipalater.loan.api.organization.StaffService;
-import com.lipalater.loan.app.organisation.executor.StaffSaveCmdExe;
+import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
+import com.lipalater.loan.app.organisation.command.CreateStaffCommand;
+import com.lipalater.loan.app.organisation.command.UpdateStaffCommand;
 import com.lipalater.loan.app.organisation.executor.query.StaffQueryExecutor;
 import com.lipalater.loan.domain.organisation.model.Staff;
 import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.organization.staff.PostStaffRequest;
+import com.lipalater.loan.dto.organization.staff.PutStaffRequest;
 import com.lipalater.loan.dto.organization.staff.StaffDTO;
 import com.lipalater.loan.dto.organization.staff.StaffListQry;
 import com.lipalater.loan.dto.organization.staff.StaffOfficeListQry;
-import com.lipalater.loan.dto.organization.staff.StaffSaveCmd;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
@@ -20,16 +23,24 @@ import org.springframework.stereotype.Service;
 @Service
 public class StaffServiceImpl implements StaffService {
 
-  private final StaffSaveCmdExe staffSaveCmdExe;
+  private final SynchronousCommandProcessingService<CreateStaffCommand, Result> create;
+
+  private final SynchronousCommandProcessingService<UpdateStaffCommand, Result> update;
 
   private final StaffQueryExecutor staffQueryExecutor;
 
   private final StaffMapper staffMapper;
 
   @Override
-  public SingleResponse<Result> saveStaff(StaffSaveCmd staffSaveCmd) {
-    return SingleResponse.of(
-        Result.builder().resourceId(staffSaveCmdExe.execute(staffSaveCmd).getId()).build());
+  public SingleResponse<Result> createStaff(PostStaffRequest postStaffRequest) {
+    return create.processAndLogCommand(
+        new CreateStaffCommand(postStaffRequest));
+  }
+
+  @Override
+  public SingleResponse<Result> updateStaff(Long id, PutStaffRequest putStaffRequest) {
+    return update.processAndLogCommand(
+        new UpdateStaffCommand(id, putStaffRequest));
   }
 
   @Override
