@@ -23,4 +23,8 @@ public class FastjsonUtil {
     public static <T> T json2bean(String json, Class<T> type) {
         return JSON.parseObject(json, type);
     }
+
+    public static String bean2json(Object data) {
+        return JSON.toJSONString(data);
+    }
 }

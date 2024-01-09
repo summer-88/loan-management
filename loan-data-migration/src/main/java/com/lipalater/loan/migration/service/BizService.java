@@ -1,5 +1,7 @@
 package com.lipalater.loan.migration.service;
 
+import com.lipalater.loan.migration.callback.core.Callback;
+import com.lipalater.loan.migration.callback.core.CallbackFactory;
 import com.lipalater.loan.migration.dto.ClientDTO;
 import com.lipalater.loan.migration.dto.PageResult;
 import com.lipalater.loan.migration.dto.SaveingsAccountDTO;
@@ -25,6 +27,9 @@ public class BizService {
     @Resource
     private RetrofitService retrofitService;
 
+    @Resource
+    private CallbackFactory callbackFactory;
+
     public void call(String entity) {
         if (processing.get()) {
             logger.warn("===> 已经有接口在循环处理中，请稍后...");
@@ -35,17 +40,17 @@ public class BizService {
 
         switch (entity) {
             case "client": {
-                doQuery("queryClientList", true, ClientDTO.class, data -> logger.info("===> data size: {}", data.size()));
+                doQuery("queryClientList", true, ClientDTO.class, callbackFactory.getCallback(entity));
                 break;
             }
 
             case "group": {
-                doQuery("queryGroupList", false, Object.class, null);
+                doQuery("queryGroupList", false, Object.class, callbackFactory.getCallback(entity));
                 break;
             }
 
             case "savingsaccounts": {
-                doQuery("querySavingsAccountsList", true, SaveingsAccountDTO.class, data -> logger.info("===> data size: {}", data.size()));
+                doQuery("querySavingsAccountsList", true, SaveingsAccountDTO.class, callbackFactory.getCallback(entity));
                 break;
             }
 
@@ -90,10 +95,5 @@ public class BizService {
         } finally {
             processing.set(false);
         }
-    }
-
-    @FunctionalInterface
-    public interface Callback<T> {
-        void process(List<T> data);
     }
 }
