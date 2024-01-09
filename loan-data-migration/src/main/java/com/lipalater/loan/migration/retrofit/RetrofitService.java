@@ -22,5 +22,13 @@ public interface RetrofitService {
     @GET(APIS.SAVINGSACCOUNTS_LIST_API)
     String querySavingsAccountsList(@Query("offset") int offset, @Query("limit") int limit);
 
+    @GET(APIS.ROLE_LIST_API)
+    String queryRoleList();
+
+    @GET(APIS.USER_LIST_API)
+    String queryUserList();
+
+    @GET(APIS.OFFICE_LIST_API)
+    String queryOfficeList();
 
 }

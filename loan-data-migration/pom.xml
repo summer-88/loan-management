@@ -50,6 +50,12 @@
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
         </dependency>
+
+        <!--<dependency>
+            <groupId>com.lipalater.loan</groupId>
+            <artifactId>loan-management-infrastructure</artifactId>
+        </dependency>-->
+
     </dependencies>
 
 </project>

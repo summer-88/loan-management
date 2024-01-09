@@ -2,9 +2,7 @@ package com.lipalater.loan.migration.service;
 
 import com.lipalater.loan.migration.callback.core.Callback;
 import com.lipalater.loan.migration.callback.core.CallbackFactory;
-import com.lipalater.loan.migration.dto.ClientDTO;
-import com.lipalater.loan.migration.dto.PageResult;
-import com.lipalater.loan.migration.dto.SaveingsAccountDTO;
+import com.lipalater.loan.migration.dto.*;
 import com.lipalater.loan.migration.retrofit.RetrofitService;
 import com.lipalater.loan.migration.util.FastjsonUtil;
 import org.slf4j.Logger;
@@ -51,6 +49,21 @@ public class BizService {
 
             case "savingsaccounts": {
                 doQuery("querySavingsAccountsList", true, SaveingsAccountDTO.class, callbackFactory.getCallback(entity));
+                break;
+            }
+
+            case "role": {
+                doQuery("queryRoleList", false, RoleDTO.class, callbackFactory.getCallback(entity));
+                break;
+            }
+
+            case "user": {
+                doQuery("queryUserList", false, UserDTO.class, callbackFactory.getCallback(entity));
+                break;
+            }
+
+            case "office": {
+                doQuery("queryOfficeList", false, OfficeDTO.class, callbackFactory.getCallback(entity));
                 break;
             }
 
