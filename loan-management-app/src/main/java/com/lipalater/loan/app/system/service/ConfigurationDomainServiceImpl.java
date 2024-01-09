@@ -25,7 +25,8 @@ public class ConfigurationDomainServiceImpl implements ConfigurationDomainServic
   @Override
   public boolean isRescheduleFutureRepaymentsEnabled() {
     final String rescheduleRepaymentsConfigurationProperty = "reschedule-future-repayments";
-    final Configuration property = getGlobalConfigurationPropertyData(rescheduleRepaymentsConfigurationProperty);
+    final Configuration property = getGlobalConfigurationPropertyData(
+        rescheduleRepaymentsConfigurationProperty);
     return property.getEnabled();
   }
 
@@ -37,14 +38,16 @@ public class ConfigurationDomainServiceImpl implements ConfigurationDomainServic
   @Override
   public boolean isRescheduleRepaymentsOnHolidaysEnabled() {
     final String holidaysConfigurationProperty = "reschedule-repayments-on-holidays";
-    final Configuration property = getGlobalConfigurationPropertyData(holidaysConfigurationProperty);
+    final Configuration property = getGlobalConfigurationPropertyData(
+        holidaysConfigurationProperty);
     return property.getEnabled();
   }
 
   @Override
   public boolean allowTransactionsOnHolidayEnabled() {
     final String allowTransactionsOnHolidayProperty = "allow-transactions-on-holiday";
-    final Configuration property = getGlobalConfigurationPropertyData(allowTransactionsOnHolidayProperty);
+    final Configuration property = getGlobalConfigurationPropertyData(
+        allowTransactionsOnHolidayProperty);
     return property.getEnabled();
   }
 
@@ -191,17 +194,20 @@ public class ConfigurationDomainServiceImpl implements ConfigurationDomainServic
 
   @Override
   public boolean isFirstRepaymentDateAfterRescheduleAllowedOnHoliday() {
-    return getGlobalConfigurationPropertyData("loan-reschedule-is-first-payday-allowed-on-holiday").getEnabled();
+    return getGlobalConfigurationPropertyData(
+        "loan-reschedule-is-first-payday-allowed-on-holiday").getEnabled();
   }
 
   @Override
   public boolean isInterestToBeRecoveredFirstWhenGreaterThanEMI() {
-    return getGlobalConfigurationPropertyData("is-interest-to-be-recovered-first-when-greater-than-emi").getEnabled();
+    return getGlobalConfigurationPropertyData(
+        "is-interest-to-be-recovered-first-when-greater-than-emi").getEnabled();
   }
 
   @Override
   public boolean isPrincipalCompoundingDisabledForOverdueLoans() {
-    return getGlobalConfigurationPropertyData("is-principal-compounding-disabled-for-overdue-loans").getEnabled();
+    return getGlobalConfigurationPropertyData(
+        "is-principal-compounding-disabled-for-overdue-loans").getEnabled();
   }
 
   @Override
@@ -305,7 +311,8 @@ public class ConfigurationDomainServiceImpl implements ConfigurationDomainServic
 
   private Configuration getGlobalConfigurationPropertyData(final String propertyName) {
     Configuration configuration = globalConfigurationRepository.findByNameIgnoreCase(propertyName);
-    Assert.isTrue(configuration != null, "Configuration property " + propertyName + " does not exist");
+    Assert.isTrue(configuration != null,
+        "Configuration property " + propertyName + " does not exist");
     return configuration;
   }
 

@@ -1,11 +1,14 @@
 package com.lipalater.loan.web.loan;
 
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
 import com.lipalater.loan.api.loan.LoanService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
 import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
-import com.lipalater.loan.dto.loan.account.LoanDTO;
+import com.lipalater.loan.dto.loan.account.LoanDto;
+import com.lipalater.loan.dto.loan.account.LoanQry;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
 import com.lipalater.loan.dto.loan.account.RejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoApproveLoanRequest;
@@ -13,11 +16,14 @@ import com.lipalater.loan.dto.loan.account.UndoDisburseLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoRejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoWithdrawnByApplicantLoanRequest;
 import com.lipalater.loan.dto.loan.account.WithdrawnByApplicantLoanRequest;
+import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -128,7 +134,7 @@ public class LoansController {
 
   @Operation(summary = "Calculate loan repayment schedule", description = "Returns the loan schedule for a given loan application.")
   @PostMapping(value = "/calculateLoanSchedule")
-  public SingleResponse<LoanDTO> calculateLoanSchedule(
+  public SingleResponse<LoanDto> calculateLoanSchedule(
       @RequestBody @Valid PostLoansRequest postLoansRequest) {
     return loanService.calculateLoanSchedule(postLoansRequest);
   }
@@ -196,5 +202,10 @@ public class LoansController {
     return loanService.undoDisburseLoan(id, undoDisburseLoanRequest);
   }
 
-
+  @Operation(summary = "Retrieve Loans", description = "Returns the list of Loans.")
+  @ApiResponse(responseCode = "200", description = "OK")
+  @GetMapping(produces = APPLICATION_JSON_VALUE)
+  public PageResponse<LoanDto> retrieveLoans(LoanQry loanQry) {
+    return loanService.retrieveLoans(loanQry);
+  }
 }

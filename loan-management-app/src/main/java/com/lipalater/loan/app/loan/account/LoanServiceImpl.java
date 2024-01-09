@@ -1,10 +1,13 @@
 package com.lipalater.loan.app.loan.account;
 
 import com.lipalater.loan.api.loan.LoanService;
+import com.lipalater.loan.app.loan.executor.query.LoanQueryExecutor;
+import com.lipalater.loan.domain.loan.account.model.Loan;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
 import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
-import com.lipalater.loan.dto.loan.account.LoanDTO;
+import com.lipalater.loan.dto.loan.account.LoanDto;
+import com.lipalater.loan.dto.loan.account.LoanQry;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
 import com.lipalater.loan.dto.loan.account.RejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoApproveLoanRequest;
@@ -14,7 +17,9 @@ import com.lipalater.loan.dto.loan.account.UndoWithdrawnByApplicantLoanRequest;
 import com.lipalater.loan.dto.loan.account.WithdrawnByApplicantLoanRequest;
 import com.lipalater.loan.dto.loan.product.LoanListByStatusQry;
 import com.lipalater.loan.dto.shared.MultiResponse;
+import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.infrastructure.loan.mapper.LoanMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -22,13 +27,17 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class LoanServiceImpl implements LoanService {
 
+  private final LoanQueryExecutor loanQueryExecutor;
+
+  private final LoanMapper loanMapper;
+
   @Override
-  public MultiResponse<LoanDTO> listByStatus(LoanListByStatusQry loanListByStatusQry) {
+  public MultiResponse<LoanDto> listByStatus(LoanListByStatusQry loanListByStatusQry) {
     return null;
   }
 
   @Override
-  public SingleResponse<LoanDTO> calculateLoanSchedule(PostLoansRequest postLoansRequest) {
+  public SingleResponse<LoanDto> calculateLoanSchedule(PostLoansRequest postLoansRequest) {
     return null;
   }
 
@@ -84,5 +93,10 @@ public class LoanServiceImpl implements LoanService {
     return null;
   }
 
-
+  @Override
+  public PageResponse<LoanDto> retrieveLoans(LoanQry loanQry) {
+    PageResponse<Loan> pageResponse = loanQueryExecutor.findAll(loanQry);
+    return PageResponse.of(loanMapper.toDtoList(pageResponse.getData()),
+        pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
+  }
 }

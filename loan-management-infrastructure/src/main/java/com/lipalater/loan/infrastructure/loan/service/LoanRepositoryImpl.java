@@ -1,12 +1,15 @@
 package com.lipalater.loan.infrastructure.loan.service;
 
 import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.domain.loan.account.model.Loan;
 import com.lipalater.loan.domain.loan.account.repository.LoanRepository;
+import com.lipalater.loan.dto.loan.account.LoanQry;
 import com.lipalater.loan.dto.loan.product.LoanListByStatusQry;
 import com.lipalater.loan.dto.loan.product.LoanListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastructure.loan.entity.LoanEntity;
+import com.lipalater.loan.infrastructure.loan.mapper.LoanMapper;
 import com.lipalater.loan.infrastructure.loan.repository.LoanJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
@@ -29,6 +32,8 @@ public class LoanRepositoryImpl implements LoanRepository {
 
 
   private final PageUtils pageUtils;
+
+  private final LoanMapper loanMapper;
 
   @Override
   @Transactional(rollbackFor = Exception.class)
@@ -67,6 +72,14 @@ public class LoanRepositoryImpl implements LoanRepository {
     return Optional.empty();
   }
 
+  @Override
+  public PageResponse<Loan> findPage(LoanQry loanQry) {
+    Page<LoanEntity> page = loanJpaRepository.findAll(getConditionSpecification(loanQry),
+        pageUtils.getPageRequest(loanQry));
+    //return pageUtils.getPageResponse(page, loanMapper.toDomainList(page.getContent()));
+    return null;
+  }
+
   private Specification<LoanEntity> getStatusConditionSpecification(
       LoanListByStatusQry loanListByStatusQry) {
     return (root, query, cb) -> {
@@ -98,7 +111,7 @@ public class LoanRepositoryImpl implements LoanRepository {
         predicates.add(cb.equal(root.get("groupId"), loanListQry.getGroupId()));
       }
       if (StringUtils.hasText(loanListQry.getAccountNo())) {
-        predicates.add(cb.equal(root.get("accountNo"), loanListQry.getAccountNo()));
+        predicates.add(cb.equal(root.get("accountNumber"), loanListQry.getAccountNo()));
       }
       if (loanListQry.getDisbursementFromDate() != null) {
         predicates.add(cb.greaterThanOrEqualTo(root.get("disbursementDate"),
@@ -111,6 +124,22 @@ public class LoanRepositoryImpl implements LoanRepository {
       if (loanListQry.getModifiedSinceTimestamp() != null) {
         predicates.add(cb.lessThanOrEqualTo(root.get("updatedAt"),
             new Timestamp(loanListQry.getModifiedSinceTimestamp())));
+      }
+
+      return cb.and(predicates.toArray(new Predicate[0]));
+    };
+  }
+
+  private Specification<LoanEntity> getConditionSpecification(LoanQry loanQry) {
+    return (root, query, cb) -> {
+      List<Predicate> predicates = new ArrayList<>();
+
+      if (CharSequenceUtil.isNotBlank(loanQry.getAccountNumber())) {
+        predicates.add(cb.equal(root.get("accountNumber"), loanQry.getAccountNumber()));
+      }
+
+      if (loanQry.getLoanStatus() != null) {
+        predicates.add(cb.equal(root.get("loanStatus"), loanQry.getLoanStatus()));
       }
 
       return cb.and(predicates.toArray(new Predicate[0]));

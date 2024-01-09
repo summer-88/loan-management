@@ -11,7 +11,6 @@ import com.lipalater.loan.app.organisation.command.DeleteUserCommand;
 import com.lipalater.loan.app.organisation.command.ResetUserPasswordCommand;
 import com.lipalater.loan.app.organisation.command.SendOTPCommand;
 import com.lipalater.loan.app.organisation.command.UpdateUserCommand;
-import com.lipalater.loan.app.organisation.executor.UserSaveCmdExe;
 import com.lipalater.loan.app.organisation.executor.query.UserQueryExecutor;
 import com.lipalater.loan.domain.common.cache.CacheUser;
 import com.lipalater.loan.domain.exception.Assert;
@@ -47,8 +46,6 @@ import org.springframework.stereotype.Service;
 public class UserServiceImpl implements UserService, UserDetailsService {
 
   private final UserQueryExecutor userQueryExecutor;
-
-  private final UserSaveCmdExe userSaveCmdExe;
 
   private final UserMapper userMapper;
 
