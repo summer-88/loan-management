@@ -17,6 +17,7 @@ import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,6 +40,12 @@ public class LoanProductRepositoryImpl implements LoanProductRepository {
         getConditionSpecification(loanProductListQry),
         pageUtils.getPageRequest(loanProductListQry));
     return pageUtils.getPageResponse(page, null);
+  }
+
+  @Override
+  public Page<LoanProduct> findAll(Pageable pageable) {
+    Page<LoanProductEntity> all = loanProductJpaRepository.findAll(pageable);
+    return all.map(loanProductMapper::toDomain);
   }
 
   private Specification<LoanProductEntity> getConditionSpecification(

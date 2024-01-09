@@ -1,0 +1,14 @@
+package com.lipalater.loan.migration.core;
+
+public class APIS {
+
+    public static final String MUSONI_DEV_URL_PREFIX = "https://api.demo.irl.musoniservices.com/v1";
+    public static final String CLIENT_LIST_API = MUSONI_DEV_URL_PREFIX + "/clients";
+    public static final String GROUP_LIST_API = MUSONI_DEV_URL_PREFIX + "/groups";
+    public static final String SAVINGSACCOUNTS_LIST_API = MUSONI_DEV_URL_PREFIX + "/savingsaccounts";
+    public static final String ROLE_LIST_API = MUSONI_DEV_URL_PREFIX + "/roles";
+    public static final String USER_LIST_API = MUSONI_DEV_URL_PREFIX + "/users";
+    public static final String OFFICE_LIST_API = MUSONI_DEV_URL_PREFIX + "/offices";
+
+
+}
