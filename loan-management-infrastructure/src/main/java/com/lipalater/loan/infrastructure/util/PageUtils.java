@@ -44,7 +44,7 @@ public class PageUtils {
   }
 
   public <T extends Serializable> PageResponse<T> getPageResponse(Page<T> page) {
-    return PageResponse.of(page.getContent(), (int)page.getTotalElements(),
+    return PageResponse.of(page.getContent(), (int) page.getTotalElements(),
         page.getSize(), page.getNumber() + 1);
   }
 }

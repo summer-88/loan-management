@@ -13,28 +13,28 @@ import retrofit2.http.Query;
 @Intercept(handler = SimpleInterceptor.class)
 public interface RetrofitService {
 
-    @GET(APIS.CLIENT_LIST_API)
-    String queryClientList(@Query("offset") int offset, @Query("limit") int limit);
+  @GET(APIS.CLIENT_LIST_API)
+  String queryClientList(@Query("offset") int offset, @Query("limit") int limit);
 
-    @GET(APIS.SAVINGSACCOUNTS_LIST_API)
-    String querySavingsAccountsList(@Query("offset") int offset, @Query("limit") int limit);
+  @GET(APIS.SAVINGSACCOUNTS_LIST_API)
+  String querySavingsAccountsList(@Query("offset") int offset, @Query("limit") int limit);
 
-    @GET(APIS.GROUP_LIST_API)
-    String queryGroupList();
+  @GET(APIS.GROUP_LIST_API)
+  String queryGroupList();
 
-    @GET(APIS.ROLE_LIST_API)
-    String queryRoleList();
+  @GET(APIS.ROLE_LIST_API)
+  String queryRoleList();
 
-    @GET(APIS.USER_LIST_API)
-    String queryUserList();
+  @GET(APIS.USER_LIST_API)
+  String queryUserList();
 
-    @GET(APIS.OFFICE_LIST_API)
-    String queryOfficeList();
+  @GET(APIS.OFFICE_LIST_API)
+  String queryOfficeList();
 
-    @GET(APIS.IDENTIFIER_VALIDATION_LIST_API)
-    String queryClientIdentifierValidationList();
+  @GET(APIS.IDENTIFIER_VALIDATION_LIST_API)
+  String queryClientIdentifierValidationList();
 
-    @GET(APIS.IDENTIFIER_TYPE_LIST_API)
-    String queryClientIdentifierTypeList();
+  @GET(APIS.IDENTIFIER_TYPE_LIST_API)
+  String queryClientIdentifierTypeList();
 
 }

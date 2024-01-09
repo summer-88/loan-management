@@ -52,11 +52,13 @@ public class LoanProductServiceImpl implements LoanProductService {
   }
 
   @Override
-  public PageResponse<GetLoanProductPageResponse> retrieveAllLoanProducts(int pageSize,int pageIndex) {
+  public PageResponse<GetLoanProductPageResponse> retrieveAllLoanProducts(int pageSize,
+      int pageIndex) {
     Page<GetLoanProductPageResponse> map = loanProductRepository.findAll(
             Pageable.ofSize(pageSize).withPage(pageIndex))
         .map(loanProductMapper::toGetLoanProductPageResponse);
-    return PageResponse.of(map.getContent(), (int)map.getTotalElements(), map.getSize(), map.getNumber());
+    return PageResponse.of(map.getContent(), (int) map.getTotalElements(), map.getSize(),
+        map.getNumber());
   }
 
 }
