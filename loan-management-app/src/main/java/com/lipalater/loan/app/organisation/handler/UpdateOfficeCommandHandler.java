@@ -4,7 +4,7 @@ import com.lipalater.loan.app.command.annotation.CommandType;
 import com.lipalater.loan.app.command.handler.CommandSourceHandler;
 import com.lipalater.loan.app.organisation.command.UpdateOfficeCommand;
 import com.lipalater.loan.domain.exception.Assert;
-import com.lipalater.loan.domain.exception.NotFoundException;
+import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
 import com.lipalater.loan.dto.data.ActionName;
@@ -31,7 +31,7 @@ public class UpdateOfficeCommandHandler implements
     PutOfficeRequest putOfficeRequest = command.getPutOfficeRequest();
     Office office = officeRepository.findByNameIgnoreCase(putOfficeRequest.getName());
     Office exist = officeRepository.find(command.getId())
-        .orElseThrow(() -> new NotFoundException("id not found"));
+        .orElseThrow(() -> ExceptionFactory.notFound(EntityName.OFFICE, command.getId()));
     Assert.isTrue(office == null || office.getId().equals(exist.getId()),
         "Office already exists");
 

@@ -18,12 +18,12 @@ public class RejectLoanCommand extends UpdateCommand {
     super(id);
     this.rejectLoanRequest = rejectLoanRequest;
   }
-  
+
   @Override
   public EntityName getEntityName() {
     return EntityName.LOAN;
   }
-  
+
   @Override
   public ActionName getActionName() {
     return ActionName.REJECT;

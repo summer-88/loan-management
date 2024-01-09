@@ -1,11 +1,12 @@
 package com.lipalater.loan.app.accounting.service;
 
 import com.lipalater.loan.api.accounting.JournalEntryService;
+import com.lipalater.loan.app.accounting.command.CreateJournalEntryCommand;
 import com.lipalater.loan.app.accounting.executor.JournalEntryReversalCmdExe;
-import com.lipalater.loan.app.accounting.executor.JournalEntrySaveCmdExe;
 import com.lipalater.loan.app.accounting.executor.JournalOpeningBalanceCmdExe;
 import com.lipalater.loan.app.accounting.executor.query.JournalEntryQueryExecutor;
 import com.lipalater.loan.app.accounting.executor.query.JournalOpeningBalanceQueryExecutor;
+import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
 import com.lipalater.loan.domain.accounting.model.JournalEntry;
 import com.lipalater.loan.dto.accounting.journal.JournalEntryDTO;
 import com.lipalater.loan.dto.accounting.journal.JournalEntryListQry;
@@ -13,6 +14,7 @@ import com.lipalater.loan.dto.accounting.journal.JournalEntryReversalCommand;
 import com.lipalater.loan.dto.accounting.journal.JournalEntrySaveCommand;
 import com.lipalater.loan.dto.accounting.journal.JournalResultDTO;
 import com.lipalater.loan.dto.accounting.journal.OpeningBalanceDTO;
+import com.lipalater.loan.dto.accounting.journal.PostJournalEntryRequest;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastructure.accounting.mapper.JournalEntryMapper;
@@ -23,7 +25,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class JournalEntryServiceImpl implements JournalEntryService {
 
-  private final JournalEntrySaveCmdExe journalEntrySaveCmdExe;
+  private final SynchronousCommandProcessingService<CreateJournalEntryCommand, JournalResultDTO> create;
 
   private final JournalEntryQueryExecutor journalEntryQueryExecutor;
 
@@ -36,9 +38,10 @@ public class JournalEntryServiceImpl implements JournalEntryService {
   private final JournalOpeningBalanceQueryExecutor journalOpeningBalanceQueryExecutor;
 
   @Override
-  public SingleResponse<JournalResultDTO> saveGLJournalEntry(
-      JournalEntrySaveCommand journalEntrySaveCommand) {
-    return journalEntrySaveCmdExe.execute(journalEntrySaveCommand);
+  public SingleResponse<JournalResultDTO> createGLJournalEntry(
+      PostJournalEntryRequest postJournalEntryRequest) {
+    return create.processAndLogCommand(
+        new CreateJournalEntryCommand(postJournalEntryRequest));
   }
 
   @Override

@@ -5,6 +5,8 @@ import lombok.Getter;
 @Getter
 public enum EntityName {
   USER("User"),
+  ROLE("Role"),
+  STAFF("Staff"),
   OFFICE("Office"),
   FUND("Fund"),
   CUSTOMER("Customer"),

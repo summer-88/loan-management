@@ -1,17 +1,23 @@
 package com.lipalater.loan.app.organisation;
 
 import com.lipalater.loan.api.organization.RoleService;
-import com.lipalater.loan.app.organisation.executor.RoleDeleteCmdExe;
+import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
+import com.lipalater.loan.app.organisation.command.CreateRoleCommand;
+import com.lipalater.loan.app.organisation.command.CreateRolePermissionCommand;
+import com.lipalater.loan.app.organisation.command.DeleteRoleCommand;
+import com.lipalater.loan.app.organisation.command.UpdateRoleCommand;
+import com.lipalater.loan.app.organisation.command.UpdateRoleStatusCommand;
 import com.lipalater.loan.app.organisation.executor.RoleSaveCmdExe;
 import com.lipalater.loan.app.organisation.executor.query.RoleQueryExecutor;
 import com.lipalater.loan.domain.organisation.model.Role;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.organization.role.RoleChangeStatusCmd;
+import com.lipalater.loan.dto.organization.role.PostRolePermissionRequest;
+import com.lipalater.loan.dto.organization.role.PostRoleRequest;
+import com.lipalater.loan.dto.organization.role.PutRoleRequest;
+import com.lipalater.loan.dto.organization.role.PutRoleStatusRequest;
 import com.lipalater.loan.dto.organization.role.RoleDTO;
 import com.lipalater.loan.dto.organization.role.RoleDetailDTO;
 import com.lipalater.loan.dto.organization.role.RoleListQry;
-import com.lipalater.loan.dto.organization.role.RolePermissionSaveCmd;
-import com.lipalater.loan.dto.organization.role.RoleSaveCmd;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
@@ -25,16 +31,30 @@ public class RoleServiceImpl implements RoleService {
 
   private final RoleSaveCmdExe roleSaveCmdExe;
 
-  private final RoleQueryExecutor roleQueryExecutor;
+  private final SynchronousCommandProcessingService<CreateRoleCommand, Result> create;
 
-  private final RoleDeleteCmdExe roleDeleteCmdExe;
+  private final SynchronousCommandProcessingService<UpdateRoleCommand, Result> update;
+
+  private final SynchronousCommandProcessingService<DeleteRoleCommand, Result> delete;
+
+  private final SynchronousCommandProcessingService<CreateRolePermissionCommand, Result> createPermission;
+
+  private final SynchronousCommandProcessingService<UpdateRoleStatusCommand, Result> updateStatus;
+
+  private final RoleQueryExecutor roleQueryExecutor;
 
   private final RoleMapper roleMapper;
 
   @Override
-  public SingleResponse<Result> saveRole(RoleSaveCmd roleSaveCmd) {
-    return SingleResponse.of(
-        Result.builder().resourceId(roleSaveCmdExe.execute(roleSaveCmd).getId()).build());
+  public SingleResponse<Result> createRole(PostRoleRequest postRoleRequest) {
+    return create.processAndLogCommand(
+        new CreateRoleCommand(postRoleRequest));
+  }
+
+  @Override
+  public SingleResponse<Result> updateRole(Long id, PutRoleRequest putRoleRequest) {
+    return update.processAndLogCommand(
+        new UpdateRoleCommand(id, putRoleRequest));
   }
 
   @Override
@@ -44,7 +64,7 @@ public class RoleServiceImpl implements RoleService {
 
   @Override
   public SingleResponse<Result> delete(Long id) {
-    return SingleResponse.of(Result.builder().resourceId(roleDeleteCmdExe.execute(id)).build());
+    return delete.processAndLogCommand(new DeleteRoleCommand(id));
   }
 
   @Override
@@ -61,16 +81,15 @@ public class RoleServiceImpl implements RoleService {
   }
 
   @Override
-  public SingleResponse<Result> savePermissions(RolePermissionSaveCmd rolePermissionSaveCmd) {
-    return SingleResponse.of(
-        Result.builder().resourceId(roleSaveCmdExe.savePermissions(rolePermissionSaveCmd).getId())
-            .build());
+  public SingleResponse<Result> savePermissions(Long id,
+      PostRolePermissionRequest postRolePermissionRequest) {
+    return createPermission.processAndLogCommand(
+        new CreateRolePermissionCommand(id, postRolePermissionRequest));
   }
 
   @Override
-  public SingleResponse<Result> changeStatus(RoleChangeStatusCmd roleChangeStatusCmd) {
-    return SingleResponse.of(
-        Result.builder().resourceId(roleSaveCmdExe.changeStatus(roleChangeStatusCmd).getId())
-            .build());
+  public SingleResponse<Result> changeStatus(Long id, PutRoleStatusRequest putRoleStatusRequest) {
+    return updateStatus.processAndLogCommand(
+        new UpdateRoleStatusCommand(id, putRoleStatusRequest));
   }
 }

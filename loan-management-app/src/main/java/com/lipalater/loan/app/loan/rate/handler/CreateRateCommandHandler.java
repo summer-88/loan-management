@@ -31,7 +31,8 @@ public class CreateRateCommandHandler implements CommandSourceHandler<CreateRate
       userId = currentUser.getId();
     }
     PostRateRequest postRateRequest = command.getPostRateRequest();
-    Rate rate = Rate.create(postRateRequest.getName(), postRateRequest.getPercentage(), postRateRequest.getProductApply(), userId);
+    Rate rate = Rate.create(postRateRequest.getName(), postRateRequest.getPercentage(),
+        postRateRequest.getProductApply(), userId);
     rateRepository.save(rate);
     return SingleResponse.of(Result.builder().resourceId(rate.getId()).build());
   }

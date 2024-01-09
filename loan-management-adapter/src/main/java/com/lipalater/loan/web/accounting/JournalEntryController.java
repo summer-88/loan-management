@@ -10,6 +10,7 @@ import com.lipalater.loan.dto.accounting.journal.JournalEntryReversalCommand;
 import com.lipalater.loan.dto.accounting.journal.JournalEntrySaveCommand;
 import com.lipalater.loan.dto.accounting.journal.JournalResultDTO;
 import com.lipalater.loan.dto.accounting.journal.OpeningBalanceDTO;
+import com.lipalater.loan.dto.accounting.journal.PostJournalEntryRequest;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -46,8 +47,8 @@ public class JournalEntryController {
   @ApiResponse(responseCode = "200", description = "OK")
   @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
   public SingleResponse<JournalResultDTO> createGLJournalEntry(
-      @RequestBody @Validated JournalEntrySaveCommand journalEntrySaveCommand) {
-    return journalEntryService.saveGLJournalEntry(journalEntrySaveCommand);
+      @RequestBody @Validated PostJournalEntryRequest postJournalEntryRequest) {
+    return journalEntryService.createGLJournalEntry(postJournalEntryRequest);
   }
 
   @Operation(summary = "Retrieve a single Entry")

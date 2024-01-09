@@ -34,17 +34,16 @@ public class CreateLoanCommandHandler implements CommandSourceHandler<CreateLoan
     PostLoansRequest postLoansRequest = command.getPostLoansRequest();
     LoanProduct loanProduct = findDomainService.findLoanProductByIdIfProvided(
         postLoansRequest.getProductId());
-    Customer customer = findDomainService.findCustomerByIdIfProvided(postLoansRequest.getClientId());
+    Customer customer = findDomainService.findCustomerByIdIfProvided(
+        postLoansRequest.getClientId());
     validateLoanProduct(postLoansRequest, loanProduct);
 
     Fund fund = findDomainService.findFundByIdIfProvided(postLoansRequest.getFundId());
     Staff staff = findDomainService.findStaffByIdIfProvided(postLoansRequest.getLoanOfficerId());
 
-
-
-
     return null;
   }
+
   private void validateLoanProduct(PostLoansRequest postLoansRequest, LoanProduct loanProduct) {
     loanRepository.findByExternalId(postLoansRequest.getExternalId())
         .ifPresent(loan -> ExceptionFactory.conflict(EntityName.LOAN, loan.getExternalId()));

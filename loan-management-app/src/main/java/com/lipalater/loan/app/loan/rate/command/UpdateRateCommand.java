@@ -14,7 +14,7 @@ public class UpdateRateCommand extends UpdateCommand {
 
   private final PutRateRequest putRateRequest;
 
-  public UpdateRateCommand(Long id,PutRateRequest putRateRequest) {
+  public UpdateRateCommand(Long id, PutRateRequest putRateRequest) {
     super(id);
     this.putRateRequest = putRateRequest;
   }

@@ -33,7 +33,7 @@ public class OfficeController {
 
   private final OfficeService officeService;
 
-  @PostMapping(value = "", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
   @Operation(summary = "createOffice")
   public SingleResponse<Result> createOffice(
       @RequestBody @Validated PostOfficeRequest postOfficeRequest) {

@@ -1,6 +1,8 @@
 package com.lipalater.loan.infrastructure.organisation.mapper;
 
 import com.lipalater.loan.domain.organisation.model.User;
+import com.lipalater.loan.dto.organization.user.PostUserRequest;
+import com.lipalater.loan.dto.organization.user.PutUserRequest;
 import com.lipalater.loan.dto.organization.user.UserDTO;
 import com.lipalater.loan.dto.organization.user.UserDetailDTO;
 import com.lipalater.loan.dto.organization.user.UserSaveCmd;
@@ -30,6 +32,16 @@ public interface UserMapper {
   @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, userSaveCmd.getOfficeId()))")
   @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.organisation.enums.UserStatus.ACTIVE)")
   User cmdToDomain(UserSaveCmd userSaveCmd);
+
+  @Mapping(target = "staff", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Staff.class, userSaveCmd.getStaffId()))")
+  @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, userSaveCmd.getOfficeId()))")
+  @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.organisation.enums.UserStatus.ACTIVE)")
+  User postRequestToDomain(PostUserRequest request);
+
+  @Mapping(target = "staff", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Staff.class, userSaveCmd.getStaffId()))")
+  @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, userSaveCmd.getOfficeId()))")
+  @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.organisation.enums.UserStatus.ACTIVE)")
+  User putRequestToDomain(PutUserRequest request);
 
   @IterableMapping(qualifiedByName = "toDTO")
   List<UserDTO> toDTOList(List<User> userList);

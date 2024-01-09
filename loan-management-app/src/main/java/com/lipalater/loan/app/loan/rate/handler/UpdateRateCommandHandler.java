@@ -34,7 +34,8 @@ public class UpdateRateCommandHandler implements CommandSourceHandler<UpdateRate
     PutRateRequest putRateRequest = command.getPutRateRequest();
     Rate rate = rateRepository.find(command.getId())
         .orElseThrow(() -> ExceptionFactory.notFound(EntityName.RATE, command.getId()));
-    rate.update(putRateRequest.getName(), putRateRequest.getPercentage(), putRateRequest.getProductApply(),putRateRequest.getActive(), userId);
+    rate.update(putRateRequest.getName(), putRateRequest.getPercentage(),
+        putRateRequest.getProductApply(), putRateRequest.getActive(), userId);
     rateRepository.save(rate);
     return SingleResponse.of(Result.builder().resourceId(rate.getId()).build());
   }

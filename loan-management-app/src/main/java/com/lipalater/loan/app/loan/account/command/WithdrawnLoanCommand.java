@@ -14,7 +14,8 @@ public class WithdrawnLoanCommand extends UpdateCommand {
   private static final long serialVersionUID = -2615826619969327941L;
   private final WithdrawnByApplicantLoanRequest withdrawnByApplicantLoanRequest;
 
-  public WithdrawnLoanCommand(Long id, WithdrawnByApplicantLoanRequest withdrawnByApplicantLoanRequest) {
+  public WithdrawnLoanCommand(Long id,
+      WithdrawnByApplicantLoanRequest withdrawnByApplicantLoanRequest) {
     super(id);
     this.withdrawnByApplicantLoanRequest = withdrawnByApplicantLoanRequest;
   }
