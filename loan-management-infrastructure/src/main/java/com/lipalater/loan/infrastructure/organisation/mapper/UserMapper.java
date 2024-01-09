@@ -33,13 +33,13 @@ public interface UserMapper {
   @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.organisation.enums.UserStatus.ACTIVE)")
   User cmdToDomain(UserSaveCmd userSaveCmd);
 
-  @Mapping(target = "staff", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Staff.class, userSaveCmd.getStaffId()))")
-  @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, userSaveCmd.getOfficeId()))")
+  @Mapping(target = "staff", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Staff.class, request.getStaffId()))")
+  @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, request.getOfficeId()))")
   @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.organisation.enums.UserStatus.ACTIVE)")
   User postRequestToDomain(PostUserRequest request);
 
-  @Mapping(target = "staff", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Staff.class, userSaveCmd.getStaffId()))")
-  @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, userSaveCmd.getOfficeId()))")
+  @Mapping(target = "staff", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Staff.class, request.getStaffId()))")
+  @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, request.getOfficeId()))")
   @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.organisation.enums.UserStatus.ACTIVE)")
   User putRequestToDomain(PutUserRequest request);
 

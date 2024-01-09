@@ -16,10 +16,10 @@ import org.mapstruct.Named;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
 public abstract class StaffMapper extends BaseMapper<Staff, StaffDTO, StaffEntity, StaffSaveCmd> {
 
-  @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, staffSaveCmd.getOfficeId()))")
+  @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, request.getOfficeId()))")
   public abstract Staff postRequestToDomain(PostStaffRequest request);
 
-  @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, staffSaveCmd.getOfficeId()))")
+  @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, request.getOfficeId()))")
   public abstract Staff putRequestToDomain(PutStaffRequest request);
 
   @Override
