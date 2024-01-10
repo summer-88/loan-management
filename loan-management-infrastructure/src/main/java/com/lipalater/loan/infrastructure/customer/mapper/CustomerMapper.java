@@ -5,6 +5,7 @@ import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.customer.info.CustomerDTO;
 import com.lipalater.loan.dto.customer.info.CustomerDetailDTO;
 import com.lipalater.loan.dto.customer.info.CustomerSaveCmd;
+import com.lipalater.loan.dto.customer.info.PostCustomerRequest;
 import com.lipalater.loan.infrastructure.common.mapper.BaseMapper;
 import com.lipalater.loan.infrastructure.customer.entity.CustomerEntity;
 import org.mapstruct.Mapper;
@@ -20,6 +21,9 @@ public abstract class CustomerMapper extends
   @Named("cmdToDomain")
   @Mapping(target = "displayName", expression = "java(customerSaveCmd.getFirstName() + (customerSaveCmd.getMiddleName() != null && !customerSaveCmd.getMiddleName().equals(\"\") ? \" \" + customerSaveCmd.getMiddleName() : \"\") + \" \" + customerSaveCmd.getLastName())")
   public abstract Customer cmdToDomain(CustomerSaveCmd customerSaveCmd);
+
+  @Mapping(target = "displayName", expression = "java(request.getFirstName() + (request.getMiddleName() != null && !request.getMiddleName().equals(\"\") ? \" \" + request.getMiddleName() : \"\") + \" \" + request.getLastName())")
+  public abstract Customer postRequestToDomain(PostCustomerRequest request);
 
   @Override
   @Named("toEntity")

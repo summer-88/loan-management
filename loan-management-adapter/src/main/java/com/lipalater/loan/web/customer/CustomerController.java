@@ -1,12 +1,14 @@
 package com.lipalater.loan.web.customer;
 
 
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
 import com.lipalater.loan.api.customer.CustomerService;
 import com.lipalater.loan.api.version.ApiVersion;
-import com.lipalater.loan.dto.customer.info.CustomerAddCmd;
 import com.lipalater.loan.dto.customer.info.CustomerDTO;
 import com.lipalater.loan.dto.customer.info.CustomerDetailDTO;
 import com.lipalater.loan.dto.customer.info.CustomerListQry;
+import com.lipalater.loan.dto.customer.info.PostCustomerRequest;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
@@ -33,11 +35,11 @@ public class CustomerController {
 
   private final CustomerService customerService;
 
-  @PostMapping(value = "")
-  @Operation(summary = "saveCustomer")
-  public SingleResponse<Result> saveCustomer(
-      @RequestBody @Validated CustomerAddCmd customerAddCmd) {
-    return customerService.saveCustomer(customerAddCmd);
+  @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  @Operation(summary = "createCustomer")
+  public SingleResponse<Result> createCustomer(
+      @RequestBody @Validated PostCustomerRequest postCustomerRequest) {
+    return customerService.createCustomer(postCustomerRequest);
   }
 
   @GetMapping(value = "")

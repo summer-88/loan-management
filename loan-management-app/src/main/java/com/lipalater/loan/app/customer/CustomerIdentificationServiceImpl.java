@@ -1,9 +1,10 @@
 package com.lipalater.loan.app.customer;
 
 import com.lipalater.loan.api.customer.CustomerIdentificationService;
-import com.lipalater.loan.app.customer.executor.CustomerIdentificationDeleteCmdExe;
-import com.lipalater.loan.app.customer.executor.CustomerIdentificationSaveCmdExe;
-import com.lipalater.loan.dto.customer.identification.CustomerIdentificationSaveCmd;
+import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
+import com.lipalater.loan.app.customer.command.CreateCustomerIdentificationCommand;
+import com.lipalater.loan.app.customer.command.DeleteCustomerIdentificationCommand;
+import com.lipalater.loan.dto.customer.identification.PostCustomerIdentificationRequest;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import lombok.RequiredArgsConstructor;
@@ -13,22 +14,20 @@ import org.springframework.stereotype.Service;
 @Service
 public class CustomerIdentificationServiceImpl implements CustomerIdentificationService {
 
-  private final CustomerIdentificationSaveCmdExe customerIdentificationSaveCmdExe;
+  private final SynchronousCommandProcessingService<CreateCustomerIdentificationCommand, Result> create;
 
-  private final CustomerIdentificationDeleteCmdExe customerIdentificationDeleteCmdExe;
+  private final SynchronousCommandProcessingService<DeleteCustomerIdentificationCommand, Result> delete;
 
   @Override
-  public SingleResponse<Result> saveIdentification(
-      CustomerIdentificationSaveCmd customerIdentificationSaveCmd) {
-    return SingleResponse.of(
-        Result.builder().resourceId(
-                customerIdentificationSaveCmdExe.execute(customerIdentificationSaveCmd).getId())
-            .build());
+  public SingleResponse<Result> createIdentification(
+      PostCustomerIdentificationRequest postCustomerIdentificationRequest) {
+    return create.processAndLogCommand(
+        new CreateCustomerIdentificationCommand(postCustomerIdentificationRequest));
   }
 
   @Override
   public SingleResponse<Result> delete(Long id) {
-    return SingleResponse.of(
-        Result.builder().resourceId(customerIdentificationDeleteCmdExe.execute(id)).build());
+    return delete.processAndLogCommand(
+        new DeleteCustomerIdentificationCommand(id));
   }
 }

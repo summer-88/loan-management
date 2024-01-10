@@ -34,17 +34,17 @@ public class ProductGroupController {
   private final ProductGroupService productGroupService;
 
   @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
-  @Operation(summary = "addProductGroup")
-  public SingleResponse<Result> addProductGroup(
+  @Operation(summary = "createProductGroup")
+  public SingleResponse<Result> createProductGroup(
       @RequestBody @Validated PostProductGroupRequest postProductGroupRequest) {
-    return productGroupService.addProductGroup(postProductGroupRequest);
+    return productGroupService.createProductGroup(postProductGroupRequest);
   }
 
   @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
-  @Operation(summary = "editProductGroup")
-  public SingleResponse<Result> editProductGroup(@PathVariable("id") Long id,
+  @Operation(summary = "updateProductGroup")
+  public SingleResponse<Result> updateProductGroup(@PathVariable("id") Long id,
       @RequestBody @Validated PutProductGroupRequest putProductGroupRequest) {
-    return productGroupService.editProductGroup(id, putProductGroupRequest);
+    return productGroupService.updateProductGroup(id, putProductGroupRequest);
   }
 
   @GetMapping(value = "/{id}")

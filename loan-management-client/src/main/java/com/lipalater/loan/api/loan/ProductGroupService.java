@@ -10,9 +10,9 @@ import com.lipalater.loan.dto.shared.SingleResponse;
 
 public interface ProductGroupService {
 
-  SingleResponse<Result> addProductGroup(PostProductGroupRequest postProductGroupRequest);
+  SingleResponse<Result> createProductGroup(PostProductGroupRequest postProductGroupRequest);
 
-  SingleResponse<Result> editProductGroup(Long id, PutProductGroupRequest putProductGroupRequest);
+  SingleResponse<Result> updateProductGroup(Long id, PutProductGroupRequest putProductGroupRequest);
 
   SingleResponse<ProductGroupDTO> findProductGroupById(Long id);
 

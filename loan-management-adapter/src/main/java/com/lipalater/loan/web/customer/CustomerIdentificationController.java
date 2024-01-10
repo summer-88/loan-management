@@ -1,8 +1,10 @@
 package com.lipalater.loan.web.customer;
 
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
 import com.lipalater.loan.api.customer.CustomerIdentificationService;
 import com.lipalater.loan.api.version.ApiVersion;
-import com.lipalater.loan.dto.customer.identification.CustomerIdentificationSaveCmd;
+import com.lipalater.loan.dto.customer.identification.PostCustomerIdentificationRequest;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -25,11 +27,11 @@ public class CustomerIdentificationController {
 
   private final CustomerIdentificationService customerIdentificationService;
 
-  @PostMapping(value = "")
-  @Operation(summary = "addIdentification")
-  public SingleResponse<Result> addIdentification(
-      @RequestBody @Validated CustomerIdentificationSaveCmd customerIdentificationSaveCmd) {
-    return customerIdentificationService.saveIdentification(customerIdentificationSaveCmd);
+  @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  @Operation(summary = "createIdentification")
+  public SingleResponse<Result> createIdentification(
+      @RequestBody @Validated PostCustomerIdentificationRequest postCustomerIdentificationRequest) {
+    return customerIdentificationService.createIdentification(postCustomerIdentificationRequest);
   }
 
   @DeleteMapping(value = "/{id}")

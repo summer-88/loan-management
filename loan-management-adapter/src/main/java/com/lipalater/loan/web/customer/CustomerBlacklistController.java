@@ -1,15 +1,16 @@
 package com.lipalater.loan.web.customer;
 
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
 import com.lipalater.loan.api.customer.CustomerBlacklistService;
 import com.lipalater.loan.api.version.ApiVersion;
-import com.lipalater.loan.dto.customer.blacklist.CustomerBlacklistAddCmd;
 import com.lipalater.loan.dto.customer.blacklist.CustomerBlacklistDTO;
-import com.lipalater.loan.dto.customer.blacklist.CustomerBlacklistSaveCmd;
+import com.lipalater.loan.dto.customer.blacklist.PostCustomerBlacklistRequest;
+import com.lipalater.loan.dto.customer.blacklist.PutCustomerBlacklistRequest;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -32,18 +33,18 @@ public class CustomerBlacklistController {
 
   private final CustomerBlacklistService customerBlacklistService;
 
-  @PostMapping(value = "")
-  @Operation(summary = "addBlacklist")
-  public SingleResponse<Result> addBlacklist(
-      @RequestBody @Validated CustomerBlacklistAddCmd customerBlacklistAddCmd) {
-    return customerBlacklistService.saveBlacklist(customerBlacklistAddCmd);
+  @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  @Operation(summary = "createBlacklist")
+  public SingleResponse<Result> createBlacklist(
+      @RequestBody @Validated PostCustomerBlacklistRequest postCustomerBlacklistRequest) {
+    return customerBlacklistService.createBlacklist(postCustomerBlacklistRequest);
   }
 
-  @PutMapping(value = "")
-  @Operation(summary = "editBlacklist")
-  public SingleResponse<Result> editBlacklist(@RequestBody @Validated({
-      Update.class}) CustomerBlacklistSaveCmd customerBlacklistSaveCmd) {
-    return customerBlacklistService.saveBlacklist(customerBlacklistSaveCmd);
+  @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  @Operation(summary = "updateBlacklist")
+  public SingleResponse<Result> updateBlacklist(@PathVariable("id") Long id,
+      @RequestBody @Validated PutCustomerBlacklistRequest putCustomerBlacklistRequest) {
+    return customerBlacklistService.updateBlacklist(id, putCustomerBlacklistRequest);
   }
 
   @GetMapping(value = "/{id}")

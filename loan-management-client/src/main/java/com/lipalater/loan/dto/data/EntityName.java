@@ -10,6 +10,8 @@ public enum EntityName {
   OFFICE("Office"),
   FUND("Fund"),
   CUSTOMER("Customer"),
+  CUSTOMER_BLACKLIST("Customer Blacklist"),
+  CUSTOMER_IDENTIFICATION("Customer Identification"),
   LOAN("Loan"),
   CURRENCY("Currency"),
   LOAN_CHARGE("Loan Charge"),

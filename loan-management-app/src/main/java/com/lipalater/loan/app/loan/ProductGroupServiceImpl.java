@@ -32,13 +32,14 @@ public class ProductGroupServiceImpl implements ProductGroupService {
   private final SynchronousCommandProcessingService<DeleteProductGroupCommand, Result> delete;
 
   @Override
-  public SingleResponse<Result> addProductGroup(PostProductGroupRequest postProductGroupRequest) {
+  public SingleResponse<Result> createProductGroup(
+      PostProductGroupRequest postProductGroupRequest) {
     return create.processAndLogCommand(
         new CreateProductGroupCommand(postProductGroupRequest));
   }
 
   @Override
-  public SingleResponse<Result> editProductGroup(Long id,
+  public SingleResponse<Result> updateProductGroup(Long id,
       PutProductGroupRequest putProductGroupRequest) {
     return update.processAndLogCommand(
         new UpdateProductGroupCommand(id, putProductGroupRequest));

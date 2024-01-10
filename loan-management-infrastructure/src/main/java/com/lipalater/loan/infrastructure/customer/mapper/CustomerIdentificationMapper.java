@@ -4,6 +4,7 @@ import com.lipalater.loan.domain.customer.model.CustomerIdentification;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.customer.identification.CustomerIdentificationDTO;
 import com.lipalater.loan.dto.customer.identification.CustomerIdentificationSaveCmd;
+import com.lipalater.loan.dto.customer.identification.PostCustomerIdentificationRequest;
 import com.lipalater.loan.infrastructure.common.mapper.BaseMapper;
 import com.lipalater.loan.infrastructure.customer.entity.CustomerIdentificationEntity;
 import org.mapstruct.Mapper;
@@ -14,6 +15,9 @@ import org.mapstruct.Named;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
 public abstract class CustomerIdentificationMapper extends
     BaseMapper<CustomerIdentification, CustomerIdentificationDTO, CustomerIdentificationEntity, CustomerIdentificationSaveCmd> {
+
+  public abstract CustomerIdentification postRequestToDomain(
+      PostCustomerIdentificationRequest postCustomerIdentificationRequest);
 
   @Override
   @Named("toDomain")

@@ -1,12 +1,15 @@
 package com.lipalater.loan.app.customer;
 
 import com.lipalater.loan.api.customer.CustomerBlacklistService;
-import com.lipalater.loan.app.customer.executor.CustomerBlacklistDeleteCmdExe;
-import com.lipalater.loan.app.customer.executor.CustomerBlacklistSaveCmdExe;
+import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
+import com.lipalater.loan.app.customer.command.CreateCustomerBlacklistCommand;
+import com.lipalater.loan.app.customer.command.DeleteCustomerBlacklistCommand;
+import com.lipalater.loan.app.customer.command.UpdateCustomerBlacklistCommand;
 import com.lipalater.loan.app.customer.executor.query.CustomerBlacklistQueryExecutor;
 import com.lipalater.loan.domain.customer.model.CustomerBlacklist;
 import com.lipalater.loan.dto.customer.blacklist.CustomerBlacklistDTO;
-import com.lipalater.loan.dto.customer.blacklist.CustomerBlacklistSaveCmd;
+import com.lipalater.loan.dto.customer.blacklist.PostCustomerBlacklistRequest;
+import com.lipalater.loan.dto.customer.blacklist.PutCustomerBlacklistRequest;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
@@ -19,20 +22,28 @@ import org.springframework.stereotype.Service;
 @Service
 public class CustomerBlacklistServiceImpl implements CustomerBlacklistService {
 
-  private final CustomerBlacklistSaveCmdExe customerBlacklistSaveCmdExe;
-
   private final CustomerBlacklistMapper customerBlacklistMapper;
 
   private final CustomerBlacklistQueryExecutor customerBlacklistQueryExecutor;
 
-  private final CustomerBlacklistDeleteCmdExe customerBlacklistDeleteCmdExe;
+  private final SynchronousCommandProcessingService<CreateCustomerBlacklistCommand, Result> create;
+
+  private final SynchronousCommandProcessingService<UpdateCustomerBlacklistCommand, Result> update;
+
+  private final SynchronousCommandProcessingService<DeleteCustomerBlacklistCommand, Result> delete;
 
   @Override
-  public SingleResponse<Result> saveBlacklist(CustomerBlacklistSaveCmd customerBlacklistSaveCmd) {
-    return SingleResponse.of(
-        Result.builder()
-            .resourceId(customerBlacklistSaveCmdExe.execute(customerBlacklistSaveCmd).getId())
-            .build());
+  public SingleResponse<Result> createBlacklist(
+      PostCustomerBlacklistRequest postCustomerBlacklistRequest) {
+    return create.processAndLogCommand(
+        new CreateCustomerBlacklistCommand(postCustomerBlacklistRequest));
+  }
+
+  @Override
+  public SingleResponse<Result> updateBlacklist(Long id,
+      PutCustomerBlacklistRequest putCustomerBlacklistRequest) {
+    return update.processAndLogCommand(
+        new UpdateCustomerBlacklistCommand(id, putCustomerBlacklistRequest));
   }
 
   @Override
@@ -50,7 +61,7 @@ public class CustomerBlacklistServiceImpl implements CustomerBlacklistService {
 
   @Override
   public SingleResponse<Result> delete(Long id) {
-    return SingleResponse.of(
-        Result.builder().resourceId(customerBlacklistDeleteCmdExe.execute(id)).build());
+    return delete.processAndLogCommand(
+        new DeleteCustomerBlacklistCommand(id));
   }
 }
