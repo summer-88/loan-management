@@ -5,7 +5,7 @@ import com.lipalater.loan.app.command.handler.CommandSourceHandler;
 import com.lipalater.loan.app.product.charge.command.UpdateChargeProductCommand;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.product.model.ChargeProduct;
-import com.lipalater.loan.domain.loan.product.repository.LoanChargeProductRepository;
+import com.lipalater.loan.domain.loan.product.repository.ChargeProductRepository;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
@@ -20,15 +20,15 @@ import org.springframework.stereotype.Service;
 public class UpdateChargeProductCommandHandler implements
     CommandSourceHandler<UpdateChargeProductCommand, Result> {
 
-  private final LoanChargeProductRepository loanChargeProductRepository;
+  private final ChargeProductRepository chargeProductRepository;
 
   @Override
   public SingleResponse<Result> processCommand(UpdateChargeProductCommand cmd) {
-    ChargeProduct chargeProduct = loanChargeProductRepository.find(cmd.getId())
+    ChargeProduct chargeProduct = chargeProductRepository.find(cmd.getId())
         .orElseThrow(() -> ExceptionFactory.notFound(EntityName.CHARGE_PRODUCT, cmd.getId()));
     PutChargeProductRequest putChargeProductRequest = cmd.getPutChargeProductRequest();
     chargeProduct.updateChargeProduct(putChargeProductRequest);
-    loanChargeProductRepository.save(chargeProduct);
+    chargeProductRepository.save(chargeProduct);
     return SingleResponse.of(Result.builder().resourceId(chargeProduct.getId()).build());
   }
 

@@ -2,6 +2,8 @@ package com.lipalater.loan.domain.loan.service;
 
 import static org.springframework.util.CollectionUtils.isEmpty;
 
+import com.lipalater.loan.domain.accounting.model.GLAccount;
+import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
 import com.lipalater.loan.domain.customer.model.Customer;
 import com.lipalater.loan.domain.customer.repository.CustomerRepository;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
@@ -10,12 +12,16 @@ import com.lipalater.loan.domain.loan.model.Fund;
 import com.lipalater.loan.domain.loan.model.Rate;
 import com.lipalater.loan.domain.loan.product.model.ChargeProduct;
 import com.lipalater.loan.domain.loan.product.model.LoanProduct;
-import com.lipalater.loan.domain.loan.product.repository.LoanChargeProductRepository;
+import com.lipalater.loan.domain.loan.product.repository.ChargeProductRepository;
 import com.lipalater.loan.domain.loan.product.repository.LoanProductRepository;
 import com.lipalater.loan.domain.loan.repository.FloatingRateRepository;
 import com.lipalater.loan.domain.loan.repository.FundRepository;
 import com.lipalater.loan.domain.loan.repository.RateRepository;
+import com.lipalater.loan.domain.organisation.model.Currency;
+import com.lipalater.loan.domain.organisation.model.PaymentType;
 import com.lipalater.loan.domain.organisation.model.Staff;
+import com.lipalater.loan.domain.organisation.repository.CurrencyRepository;
+import com.lipalater.loan.domain.organisation.repository.PaymentTypeRepository;
 import com.lipalater.loan.domain.organisation.repository.StaffRepository;
 import com.lipalater.loan.domain.system.model.CodeValue;
 import com.lipalater.loan.domain.system.repository.CodeValueRepository;
@@ -32,7 +38,7 @@ public class FindDomainService {
 
   private final FundRepository fundRepository;
 
-  private final LoanChargeProductRepository loanChargeProductRepository;
+  private final ChargeProductRepository chargeProductRepository;
 
   private final LoanProductRepository loanProductRepository;
 
@@ -45,6 +51,48 @@ public class FindDomainService {
   private final CodeValueRepository codeValueRepository;
 
   private final StaffRepository staffRepository;
+
+  private final CurrencyRepository currencyRepository;
+
+  private final GLAccountRepository glAccountRepository;
+
+  private final PaymentTypeRepository paymentTypeRepository;
+
+  public ChargeProduct findChargeProductByIdIfProvided(final Long chargeProductId) {
+    ChargeProduct chargeProduct = null;
+    if (chargeProductId != null) {
+      chargeProduct = this.chargeProductRepository.find(chargeProductId)
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.CHARGE_PRODUCT, chargeProductId));
+    }
+    return chargeProduct;
+  }
+
+  public PaymentType findPaymentTypeByIdIfProvided(final Long paymentTypeId) {
+    PaymentType paymentType = null;
+    if (paymentTypeId != null) {
+      paymentType = this.paymentTypeRepository.find(paymentTypeId)
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.PAYMENT_TYPE, paymentTypeId));
+    }
+    return paymentType;
+  }
+  
+  public GLAccount findGLAccountByIdIfProvided(final Long glAccountId) {
+    GLAccount glAccount = null;
+    if (glAccountId != null) {
+      glAccount = this.glAccountRepository.find(glAccountId)
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.GL_ACCOUNT, glAccountId));
+    }
+    return glAccount;
+  }
+
+  public Currency findCurrencyByIdIfProvided(final String currencyCode) {
+    Currency currency = null;
+    if (currencyCode != null) {
+      currency = this.currencyRepository.findByCode(currencyCode)
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.CURRENCY, currencyCode));
+    }
+    return currency;
+  }
 
   public LoanProduct findLoanProductByIdIfProvided(final Long loanProductId) {
     LoanProduct loanProduct = null;
@@ -106,7 +154,7 @@ public class FindDomainService {
     }
     List<ChargeProduct> chargeProducts = new ArrayList<>(chargeIds.size());
     for (Long chargeId : chargeIds) {
-      ChargeProduct chargeProduct = loanChargeProductRepository.find(chargeId)
+      ChargeProduct chargeProduct = chargeProductRepository.find(chargeId)
           .orElseThrow(() -> ExceptionFactory.notFound(EntityName.CHARGE_PRODUCT, chargeId));
       chargeProducts.add(chargeProduct);
     }

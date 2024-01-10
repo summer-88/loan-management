@@ -2,7 +2,7 @@ package com.lipalater.loan.domain.loan.paymentdetail.model;
 
 import com.lipalater.loan.domain.common.model.BaseModel;
 import com.lipalater.loan.domain.loan.paymentdetail.data.PaymentDetailData;
-import com.lipalater.loan.domain.loan.paymenttype.data.PaymentTypeData;
+import com.lipalater.loan.dto.loan.paymenttype.PaymentTypeData;
 import com.lipalater.loan.domain.organisation.model.PaymentType;
 
 

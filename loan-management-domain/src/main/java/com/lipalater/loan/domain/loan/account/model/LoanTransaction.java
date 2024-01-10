@@ -69,8 +69,6 @@ public class LoanTransaction extends AuditableModel {
 
   private boolean manuallyAdjustedOrReversed;
 
-  private Set<LoanCollateralManagement> loanCollateralManagementSet = new HashSet<>();
-
   private Set<LoanTransactionToRepaymentScheduleMapping> loanTransactionToRepaymentScheduleMappings = new HashSet<>();
 
   public LoanTransaction() {
@@ -821,10 +819,6 @@ public class LoanTransaction extends AuditableModel {
     return this.isNotReversed() && !(this.isDisbursement() || this.isAccrual()
         || this.isRepaymentAtDisbursement()
         || this.isNonMonetaryTransaction() || this.isIncomePosting());
-  }
-
-  public Set<LoanCollateralManagement> getLoanCollateralManagementSet() {
-    return this.loanCollateralManagementSet;
   }
 
   public LocalDate getSubmittedOnDate() {

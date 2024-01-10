@@ -6,7 +6,7 @@ import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
 import java.util.List;
 
-public interface LoanChargeProductRepository extends BaseRepository<ChargeProduct, Long> {
+public interface ChargeProductRepository extends BaseRepository<ChargeProduct, Long> {
 
   PageResponse<ChargeProduct> findByName(String name, PageQuery pageQuery);
 

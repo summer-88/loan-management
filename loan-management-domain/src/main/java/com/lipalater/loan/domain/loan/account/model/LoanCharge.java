@@ -11,6 +11,7 @@ import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
 import com.lipalater.loan.dto.loan.product.enums.ChargePaymentMode;
 import com.lipalater.loan.dto.loan.product.enums.ChargeTimeType;
+import java.io.Serial;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.time.LocalDate;
@@ -23,6 +24,9 @@ import java.util.Set;
 
 
 public class LoanCharge extends AuditableModel implements Entity<LoanCharge, Long> {
+
+  @Serial
+  private static final long serialVersionUID = 2284190777005684237L;
 
   private Loan loan;
 

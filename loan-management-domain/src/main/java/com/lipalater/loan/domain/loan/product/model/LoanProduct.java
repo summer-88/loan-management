@@ -331,9 +331,7 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
       minInterestRatePerPeriod = postLoanProductsRequest.getMinInterestRatePerPeriod();
       maxInterestRatePerPeriod = postLoanProductsRequest.getMaxInterestRatePerPeriod();
       annualInterestRate = aprCalculator.calculateFrom(interestFrequencyType, interestRatePerPeriod,
-          numberOfRepayments,
-          repaymentEvery, repaymentFrequencyType);
-
+          numberOfRepayments, repaymentEvery, repaymentFrequencyType);
     }
 
     final Boolean isVariableInstallmentsAllowed = postLoanProductsRequest.getAllowVariableInstallments();
@@ -364,7 +362,30 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
     final Set<LoanProductBorrowerCycleVariations> loanProductBorrowerCycleVariations = new HashSet<>();
 
     if (useBorrowerCycle) {
-
+      postLoanProductsRequest.getPrincipalVariationsForBorrowerCycle().forEach(
+          borrowerCycleVariation -> loanProductBorrowerCycleVariations.add(
+              new LoanProductBorrowerCycleVariations(borrowerCycleVariation.getBorrowerCycleNumber(),
+                  LoanProductParamType.PRINCIPAL,
+                  borrowerCycleVariation.getValueConditionType(),
+                  borrowerCycleVariation.getMinValue(),
+                  borrowerCycleVariation.getMaxValue(),
+                  borrowerCycleVariation.getDefaultValue())));
+      postLoanProductsRequest.getInterestRateVariationsForBorrowerCycle().forEach(
+          borrowerCycleVariation -> loanProductBorrowerCycleVariations.add(
+              new LoanProductBorrowerCycleVariations(borrowerCycleVariation.getBorrowerCycleNumber(),
+                  LoanProductParamType.INTEREST_RATE,
+                  borrowerCycleVariation.getValueConditionType(),
+                  borrowerCycleVariation.getMinValue(),
+                  borrowerCycleVariation.getMaxValue(),
+                  borrowerCycleVariation.getDefaultValue())));
+      postLoanProductsRequest.getNumberOfRepaymentVariationsForBorrowerCycle().forEach(
+          borrowerCycleVariation -> loanProductBorrowerCycleVariations.add(
+              new LoanProductBorrowerCycleVariations(borrowerCycleVariation.getBorrowerCycleNumber(),
+                  LoanProductParamType.REPAYMENT,
+                  borrowerCycleVariation.getValueConditionType(),
+                  borrowerCycleVariation.getMinValue(),
+                  borrowerCycleVariation.getMaxValue(),
+                  borrowerCycleVariation.getDefaultValue())));
     }
 
     final boolean multiDisburseLoan = postLoanProductsRequest.getMultiDisburseLoan();

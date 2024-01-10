@@ -7,7 +7,6 @@ import com.lipalater.loan.domain.calendar.domain.CalendarHistory;
 import com.lipalater.loan.domain.calendar.domain.CalendarInstance;
 import com.lipalater.loan.domain.calendar.domain.CalendarWeekDaysType;
 import com.lipalater.loan.domain.calendar.service.CalendarUtils;
-import com.lipalater.loan.domain.collateral.model.LoanCollateral;
 import com.lipalater.loan.domain.common.model.ApiParameterError;
 import com.lipalater.loan.domain.common.model.AuditableModel;
 import com.lipalater.loan.domain.customer.model.Customer;
@@ -15,7 +14,6 @@ import com.lipalater.loan.domain.exception.PlatformApiDataValidationException;
 import com.lipalater.loan.domain.loan.account.command.LoanChargeCommand;
 import com.lipalater.loan.domain.loan.account.data.DisbursementData;
 import com.lipalater.loan.domain.loan.account.data.HolidayDetailDTO;
-import com.lipalater.loan.domain.loan.account.data.LoanCollateralManagementData;
 import com.lipalater.loan.domain.loan.account.data.LoanScheduleDTO;
 import com.lipalater.loan.domain.loan.account.data.LoanTermVariationsData;
 import com.lipalater.loan.domain.loan.account.data.ScheduleGeneratorDTO;
@@ -122,7 +120,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
 
   private Customer client;
 
-  private Integer loanType;
+  private AccountType loanType;
 
   private LoanProduct loanProduct;
 
@@ -191,10 +189,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
   private Set<LoanCharge> charges = new HashSet<>();
 
   private Set<LoanTrancheCharge> trancheCharges = new HashSet<>();
-
-  private Set<LoanCollateral> collateral = null;
-
-  private Set<LoanCollateralManagement> loanCollateralManagements = new HashSet<>();
 
   private Set<LoanOfficerAssignmentHistory> loanOfficerHistory;
 
@@ -265,12 +259,12 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
   }
 
   private Loan(final String accountNo, final Customer client,
-      final Integer loanType, final Fund fund,
+      final AccountType loanType, final Fund fund,
       final Staff loanOfficer, final CodeValue loanPurpose,
       final TransactionProcessingStrategy transactionProcessingStrategy,
       final LoanProduct loanProduct, final LoanProductRelatedDetail loanRepaymentScheduleDetail,
       final LoanStatus loanStatus,
-      final Set<LoanCharge> loanCharges, final Set<LoanCollateralManagement> collateral,
+      final Set<LoanCharge> loanCharges,
       final Boolean syncDisbursementWithMeeting,
       final BigDecimal fixedEmiAmount, final List<LoanDisbursementDetails> disbursementDetails,
       final BigDecimal maxOutstandingLoanBalance,
@@ -313,11 +307,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
       this.summary = new LoanSummary();
     }
 
-    if (loanType.equals(1) && collateral != null && !collateral.isEmpty()) {
-      this.loanCollateralManagements = associateWithThisLoan(collateral);
-    } else {
-      this.loanCollateralManagements = null;
-    }
     this.loanOfficerHistory = null;
 
     this.syncDisbursementWithMeeting = syncDisbursementWithMeeting;
@@ -345,12 +334,12 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
   }
 
   public static Loan newIndividualLoanApplication(final String accountNo, final Customer client,
-      final Integer loanType,
+      final AccountType loanType,
       final LoanProduct loanProduct, final Fund fund, final Staff officer,
       final CodeValue loanPurpose,
       final TransactionProcessingStrategy transactionProcessingStrategy,
       final LoanProductRelatedDetail loanRepaymentScheduleDetail, final Set<LoanCharge> loanCharges,
-      final Set<LoanCollateralManagement> collateral, final BigDecimal fixedEmiAmount,
+      final BigDecimal fixedEmiAmount,
       final List<LoanDisbursementDetails> disbursementDetails,
       final BigDecimal maxOutstandingLoanBalance,
       final Boolean createStandingInstructionAtDisbursement, final Boolean isFloatingInterestRate,
@@ -360,7 +349,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     final Boolean syncDisbursementWithMeeting = null;
     return new Loan(accountNo, client, loanType, fund, officer, loanPurpose,
         transactionProcessingStrategy, loanProduct,
-        loanRepaymentScheduleDetail, status, loanCharges, collateral, syncDisbursementWithMeeting,
+        loanRepaymentScheduleDetail, status, loanCharges, syncDisbursementWithMeeting,
         fixedEmiAmount,
         disbursementDetails, maxOutstandingLoanBalance, createStandingInstructionAtDisbursement,
         isFloatingInterestRate,
@@ -368,12 +357,12 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
   }
 
   public static Loan newGroupLoanApplication(final String accountNo,
-      final Integer loanType,
+      final AccountType loanType,
       final LoanProduct loanProduct, final Fund fund, final Staff officer,
       final CodeValue loanPurpose,
       final TransactionProcessingStrategy transactionProcessingStrategy,
       final LoanProductRelatedDetail loanRepaymentScheduleDetail, final Set<LoanCharge> loanCharges,
-      final Set<LoanCollateralManagement> collateral, final Boolean syncDisbursementWithMeeting,
+      final Boolean syncDisbursementWithMeeting,
       final BigDecimal fixedEmiAmount,
       final List<LoanDisbursementDetails> disbursementDetails,
       final BigDecimal maxOutstandingLoanBalance,
@@ -384,7 +373,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     final Customer client = null;
     return new Loan(accountNo, client, loanType, fund, officer, loanPurpose,
         transactionProcessingStrategy, loanProduct,
-        loanRepaymentScheduleDetail, status, loanCharges, collateral, syncDisbursementWithMeeting,
+        loanRepaymentScheduleDetail, status, loanCharges, syncDisbursementWithMeeting,
         fixedEmiAmount,
         disbursementDetails, maxOutstandingLoanBalance, createStandingInstructionAtDisbursement,
         isFloatingInterestRate,
@@ -393,11 +382,12 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
 
   public static Loan newIndividualLoanApplicationFromGroup(final String accountNo,
       final Customer client,
-      final Integer loanType, final LoanProduct loanProduct, final Fund fund, final Staff officer,
+      final AccountType loanType, final LoanProduct loanProduct, final Fund fund,
+      final Staff officer,
       final CodeValue loanPurpose,
       final TransactionProcessingStrategy transactionProcessingStrategy,
       final LoanProductRelatedDetail loanRepaymentScheduleDetail, final Set<LoanCharge> loanCharges,
-      final Set<LoanCollateralManagement> collateral, final Boolean syncDisbursementWithMeeting,
+      final Boolean syncDisbursementWithMeeting,
       final BigDecimal fixedEmiAmount,
       final List<LoanDisbursementDetails> disbursementDetails,
       final BigDecimal maxOutstandingLoanBalance,
@@ -407,7 +397,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     final LoanStatus status = null;
     return new Loan(accountNo, client, loanType, fund, officer, loanPurpose,
         transactionProcessingStrategy, loanProduct,
-        loanRepaymentScheduleDetail, status, loanCharges, collateral, syncDisbursementWithMeeting,
+        loanRepaymentScheduleDetail, status, loanCharges, syncDisbursementWithMeeting,
         fixedEmiAmount,
         disbursementDetails, maxOutstandingLoanBalance, createStandingInstructionAtDisbursement,
         isFloatingInterestRate,
@@ -456,14 +446,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
       }
     }
     return loanCharges;
-  }
-
-  private Set<LoanCollateralManagement> associateWithThisLoan(
-      final Set<LoanCollateralManagement> collateral) {
-    for (final LoanCollateralManagement item : collateral) {
-      item.setLoan(this);
-    }
-    return collateral;
   }
 
   public boolean isAccountNumberRequiresAutoGeneration() {
@@ -1089,14 +1071,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     updateSummaryWithTotalFeeChargesDueAtDisbursement(deriveSumTotalOfChargesDueAtDisbursement());
   }
 
-  public void updateLoanCollateral(final Set<LoanCollateralManagement> loanCollateral) {
-    if (this.loanCollateralManagements == null) {
-      this.loanCollateralManagements = new HashSet<>();
-    }
-    this.loanCollateralManagements.clear();
-    this.loanCollateralManagements.addAll(associateWithThisLoan(loanCollateral));
-  }
-
   public void updateLoanRates(final List<Rate> loanRates) {
     if (this.rates == null) {
       this.rates = new ArrayList<>();
@@ -1512,24 +1486,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
       list.add(disbursementDetails.getId());
     }
     return list;
-  }
-
-  private LoanCollateralManagementData[] getLoanCollateralDataFormCommand(
-      final Set<LoanCollateralManagement> setOfLoanCollateral) {
-
-    LoanCollateralManagementData[] existingLoanCollateral = null;
-
-    final List<LoanCollateralManagementData> loanCollateralList = new ArrayList<>();
-    for (final LoanCollateralManagement loanCollateral : setOfLoanCollateral) {
-
-      loanCollateralList.add(loanCollateral.toCommand());
-
-    }
-
-    existingLoanCollateral = loanCollateralList.toArray(
-        new LoanCollateralManagementData[loanCollateralList.size()]);
-
-    return existingLoanCollateral;
   }
 
   private LoanChargeCommand[] getLoanCharges(final Set<LoanCharge> setOfLoanCharges) {
@@ -3581,10 +3537,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     return this.summary;
   }
 
-  public Set<LoanCollateral> getCollateral() {
-    return this.collateral;
-  }
-
   public BigDecimal getProposedPrincipal() {
     return this.proposedPrincipal;
   }
@@ -3885,11 +3837,11 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
   }
 
   public boolean isGroupLoan() {
-    return AccountType.fromInt(this.loanType).isGroupAccount();
+    return this.loanType.isGroupAccount();
   }
 
   public boolean isJLGLoan() {
-    return AccountType.fromInt(this.loanType).isJLGAccount();
+    return this.loanType.isJLGAccount();
   }
 
   public void updateInterestRateFrequencyType() {
@@ -6032,9 +5984,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     checkAndFetchLazyCollection(this.loanTransactions);
     checkAndFetchLazyCollection(this.disbursementDetails);
     checkAndFetchLazyCollection(this.loanTermVariations);
-    checkAndFetchLazyCollection(this.collateral);
     checkAndFetchLazyCollection(this.loanOfficerHistory);
-    checkAndFetchLazyCollection(this.loanCollateralManagements);
   }
 
   private void checkAndFetchLazyCollection(Collection lazyCollection) {
@@ -6056,11 +6006,11 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
   }
 
   public boolean hasInvalidLoanType() {
-    return AccountType.fromInt(this.loanType).isInvalid();
+    return this.loanType.isInvalid();
   }
 
   public boolean isIndividualLoan() {
-    return AccountType.fromInt(this.loanType).isIndividualAccount();
+    return this.loanType.isIndividualAccount();
   }
 
   public List<Rate> getRates() {
@@ -6071,16 +6021,12 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     this.rates = rates;
   }
 
-  public Integer getLoanType() {
+  public AccountType getLoanType() {
     return loanType;
   }
 
-  public void setLoanType(Integer loanType) {
+  public void setLoanType(AccountType loanType) {
     this.loanType = loanType;
-  }
-
-  public Set<LoanCollateralManagement> getLoanCollateralManagements() {
-    return this.loanCollateralManagements;
   }
 
   public void adjustNetDisbursalAmount(BigDecimal adjustedAmount) {
