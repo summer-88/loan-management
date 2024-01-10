@@ -4,8 +4,7 @@ import com.lipalater.loan.api.accounting.AccountingRuleService;
 import com.lipalater.loan.app.accounting.command.CreateAccountingRuleCommand;
 import com.lipalater.loan.app.accounting.command.DeleteAccountingRuleCommand;
 import com.lipalater.loan.app.accounting.command.UpdateAccountingRuleCommand;
-import com.lipalater.loan.app.accounting.executor.AccountingRuleDeleteCmdExe;
-import com.lipalater.loan.app.accounting.executor.query.AccountingRuleQueryExecutor;
+import com.lipalater.loan.app.accounting.executor.AccountingRuleQueryExecutor;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
 import com.lipalater.loan.domain.accounting.model.AccountingRule;
 import com.lipalater.loan.dto.accounting.rule.AccountingRuleDTO;
@@ -26,8 +25,6 @@ public class AccountingRuleServiceImpl implements AccountingRuleService {
   private final AccountingRuleMapper accountingRuleMapper;
 
   private final AccountingRuleQueryExecutor accountingRuleQueryExecutor;
-
-  private final AccountingRuleDeleteCmdExe accountingRuleDeleteCmdExe;
 
   private final SynchronousCommandProcessingService<CreateAccountingRuleCommand, Result> create;
 

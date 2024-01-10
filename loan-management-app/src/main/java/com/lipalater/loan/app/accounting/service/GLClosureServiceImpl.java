@@ -4,8 +4,7 @@ import com.lipalater.loan.api.accounting.GLClosureService;
 import com.lipalater.loan.app.accounting.command.CreateGLClosureCommand;
 import com.lipalater.loan.app.accounting.command.DeleteGLClosureCommand;
 import com.lipalater.loan.app.accounting.command.UpdateGLClosureCommand;
-import com.lipalater.loan.app.accounting.executor.GLClosureDeleteCmdExe;
-import com.lipalater.loan.app.accounting.executor.query.GLClosureQueryExecutor;
+import com.lipalater.loan.app.accounting.executor.GLClosureQueryExecutor;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
 import com.lipalater.loan.domain.accounting.model.GLClosure;
 import com.lipalater.loan.dto.accounting.glclosure.GLClosureDTO;
@@ -26,8 +25,6 @@ public class GLClosureServiceImpl implements GLClosureService {
   private final GLClosureMapper glClosureMapper;
 
   private final GLClosureQueryExecutor glClosureQueryExecutor;
-
-  private final GLClosureDeleteCmdExe glClosureDeleteCmdExe;
 
   private final SynchronousCommandProcessingService<CreateGLClosureCommand, Result> create;
 

@@ -4,7 +4,7 @@ import com.lipalater.loan.api.accounting.GLAccountService;
 import com.lipalater.loan.app.accounting.command.CreateGLAccountCommand;
 import com.lipalater.loan.app.accounting.command.DeleteGLAccountCommand;
 import com.lipalater.loan.app.accounting.command.UpdateGLAccountCommand;
-import com.lipalater.loan.app.accounting.executor.query.GLAccountQueryExecutor;
+import com.lipalater.loan.app.accounting.executor.GLAccountQueryExecutor;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountDTO;

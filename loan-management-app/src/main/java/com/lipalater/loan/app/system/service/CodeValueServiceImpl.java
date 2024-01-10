@@ -5,7 +5,7 @@ import com.lipalater.loan.app.command.service.SynchronousCommandProcessingServic
 import com.lipalater.loan.app.system.command.CreateCodeValueCommand;
 import com.lipalater.loan.app.system.command.DeleteCodeValueCommand;
 import com.lipalater.loan.app.system.command.UpdateCodeValueCommand;
-import com.lipalater.loan.app.system.executor.query.CodeValueQueryExecutor;
+import com.lipalater.loan.app.system.executor.CodeValueQueryExecutor;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;

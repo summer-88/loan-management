@@ -4,7 +4,7 @@ import com.lipalater.loan.api.accounting.FinancialActivityAccountService;
 import com.lipalater.loan.app.accounting.command.CreateFinancialActivityAccountCommand;
 import com.lipalater.loan.app.accounting.command.DeleteFinancialActivityAccountCommand;
 import com.lipalater.loan.app.accounting.command.UpdateFinancialActivityAccountCommand;
-import com.lipalater.loan.app.accounting.executor.query.FinancialActivityAccountQueryExecutor;
+import com.lipalater.loan.app.accounting.executor.FinancialActivityAccountQueryExecutor;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
 import com.lipalater.loan.dto.accounting.financial.PostFinancialActivityAccountRequest;
 import com.lipalater.loan.dto.accounting.financial.PutFinancialActivityAccountRequest;

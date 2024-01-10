@@ -1,0 +1,28 @@
+package com.lipalater.loan.app.organisation.executor;
+
+import com.lipalater.loan.domain.organisation.handler.RoleQueryHandler;
+import com.lipalater.loan.domain.organisation.model.Role;
+import com.lipalater.loan.dto.organization.role.RoleListQry;
+import com.lipalater.loan.dto.shared.PageResponse;
+import java.util.List;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Component;
+
+@Component
+@RequiredArgsConstructor
+public class RoleQueryExecutor {
+
+  private final RoleQueryHandler roleQueryHandler;
+
+  public Role execute(Long id) {
+    return roleQueryHandler.findById(id);
+  }
+
+  public PageResponse<Role> page(RoleListQry roleListQry) {
+    return roleQueryHandler.findAll(roleListQry);
+  }
+
+  public List<Role> list(RoleListQry roleListQry) {
+    return roleQueryHandler.findList(roleListQry);
+  }
+}

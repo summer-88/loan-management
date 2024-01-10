@@ -3,7 +3,7 @@ package com.lipalater.loan.app.system.service;
 import com.lipalater.loan.api.system.ConfigurationService;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
 import com.lipalater.loan.app.system.command.UpdateConfigurationCommand;
-import com.lipalater.loan.app.system.executor.query.ConfigurationQueryExecutor;
+import com.lipalater.loan.app.system.executor.ConfigurationQueryExecutor;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
