@@ -1,8 +1,8 @@
-package com.lipalater.loan.app.loan;
+package com.lipalater.loan.app.loan.service;
 
 import com.lipalater.loan.api.loan.ProductGroupService;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
-import com.lipalater.loan.app.loan.executor.query.ProductGroupQueryExecutor;
+import com.lipalater.loan.app.loan.executor.ProductGroupQueryExecutor;
 import com.lipalater.loan.app.loan.group.command.CreateProductGroupCommand;
 import com.lipalater.loan.app.loan.group.command.DeleteProductGroupCommand;
 import com.lipalater.loan.app.loan.group.command.UpdateProductGroupCommand;

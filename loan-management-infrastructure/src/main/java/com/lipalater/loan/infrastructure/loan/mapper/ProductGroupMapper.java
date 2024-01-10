@@ -4,7 +4,6 @@ import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.loan.group.PostProductGroupRequest;
 import com.lipalater.loan.dto.loan.group.ProductGroupDTO;
-import com.lipalater.loan.dto.loan.group.ProductGroupSaveCmd;
 import com.lipalater.loan.dto.loan.group.PutProductGroupRequest;
 import com.lipalater.loan.infrastructure.common.mapper.BaseMapper;
 import com.lipalater.loan.infrastructure.loan.entity.ProductGroupEntity;
@@ -15,7 +14,7 @@ import org.mapstruct.Named;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
 public abstract class ProductGroupMapper extends
-    BaseMapper<ProductGroup, ProductGroupDTO, ProductGroupEntity, ProductGroupSaveCmd> {
+    BaseMapper<ProductGroup, ProductGroupDTO, ProductGroupEntity> {
 
   @Override
   @Named("toDomain")

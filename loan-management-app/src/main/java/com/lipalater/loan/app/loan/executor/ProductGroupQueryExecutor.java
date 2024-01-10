@@ -1,4 +1,4 @@
-package com.lipalater.loan.app.loan.executor.query;
+package com.lipalater.loan.app.loan.executor;
 
 import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.loan.service.ProductGroupQueryHandler;

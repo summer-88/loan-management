@@ -3,7 +3,6 @@ package com.lipalater.loan.infrastructure.organisation.mapper;
 import com.lipalater.loan.domain.organisation.model.PaymentType;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.loan.paymenttype.PaymentTypeDTO;
-import com.lipalater.loan.dto.loan.paymenttype.PaymentTypeSaveCmd;
 import com.lipalater.loan.dto.loan.paymenttype.PostPaymentTypeRequest;
 import com.lipalater.loan.dto.loan.paymenttype.PutPaymentTypeRequest;
 import com.lipalater.loan.infrastructure.common.mapper.BaseMapper;
@@ -16,14 +15,7 @@ import org.mapstruct.Named;
 
 @Mapper(config = MapstructMapperConfig.class, uses = {UserIdNameHandler.class})
 public abstract class PaymentTypeMapper extends
-    BaseMapper<PaymentType, PaymentTypeDTO, PaymentTypeEntity, PaymentTypeSaveCmd> {
-
-  @Mapping(target = "updatedBy", ignore = true)
-  @Mapping(target = "updatedAt", ignore = true)
-  @Mapping(target = "createdBy", ignore = true)
-  @Mapping(target = "createdAt", ignore = true)
-  @Override
-  public abstract PaymentType cmdToDomain(PaymentTypeSaveCmd paymentTypeSaveCmd);
+    BaseMapper<PaymentType, PaymentTypeDTO, PaymentTypeEntity> {
 
   @Mapping(target = "updatedBy", ignore = true)
   @Mapping(target = "updatedAt", ignore = true)

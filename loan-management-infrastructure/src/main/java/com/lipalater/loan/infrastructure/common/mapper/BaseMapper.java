@@ -2,7 +2,6 @@ package com.lipalater.loan.infrastructure.common.mapper;
 
 import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
-import com.lipalater.loan.dto.shared.Command;
 import com.lipalater.loan.dto.shared.DTO;
 import com.lipalater.loan.infrastructure.common.entity.BaseEntity;
 import jakarta.annotation.Resource;
@@ -12,13 +11,10 @@ import org.mapstruct.IterableMapping;
 import org.mapstruct.Named;
 
 @Slf4j
-public abstract class BaseMapper<T extends Entity, D extends DTO, E extends BaseEntity, C extends Command> {
+public abstract class BaseMapper<T extends Entity, D extends DTO, E extends BaseEntity> {
 
   @Resource
   private UserIdNameHandler userIdNameHandler;
-
-  @Named("cmdToDomain")
-  public abstract T cmdToDomain(C c);
 
   @Named("toDomain")
   public abstract T toDomain(E entity);

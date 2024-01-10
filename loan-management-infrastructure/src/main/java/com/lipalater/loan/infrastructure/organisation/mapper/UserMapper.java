@@ -5,7 +5,6 @@ import com.lipalater.loan.dto.organization.user.PostUserRequest;
 import com.lipalater.loan.dto.organization.user.PutUserRequest;
 import com.lipalater.loan.dto.organization.user.UserDTO;
 import com.lipalater.loan.dto.organization.user.UserDetailDTO;
-import com.lipalater.loan.dto.organization.user.UserSaveCmd;
 import com.lipalater.loan.infrastructure.organisation.entity.UserEntity;
 import java.util.List;
 import org.mapstruct.IterableMapping;
@@ -27,11 +26,6 @@ public interface UserMapper {
 
   @Named("toDTO")
   UserDTO toDTO(User user);
-
-  @Mapping(target = "staff", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Staff.class, userSaveCmd.getStaffId()))")
-  @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, userSaveCmd.getOfficeId()))")
-  @Mapping(target = "status", expression = "java(com.lipalater.loan.domain.organisation.enums.UserStatus.ACTIVE)")
-  User cmdToDomain(UserSaveCmd userSaveCmd);
 
   @Mapping(target = "staff", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Staff.class, request.getStaffId()))")
   @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, request.getOfficeId()))")

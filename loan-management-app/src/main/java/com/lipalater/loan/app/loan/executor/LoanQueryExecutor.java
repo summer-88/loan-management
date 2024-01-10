@@ -1,4 +1,4 @@
-package com.lipalater.loan.app.loan.executor.query;
+package com.lipalater.loan.app.loan.executor;
 
 import com.lipalater.loan.domain.loan.account.model.Loan;
 import com.lipalater.loan.domain.loan.account.repository.LoanRepository;

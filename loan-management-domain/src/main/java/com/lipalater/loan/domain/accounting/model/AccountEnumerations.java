@@ -2,7 +2,7 @@ package com.lipalater.loan.domain.accounting.model;
 
 
 import com.lipalater.loan.domain.common.model.EnumOptionData;
-import com.lipalater.loan.dto.account.enums.AccountType;
+import com.lipalater.loan.dto.accounting.enums.AccountType;
 
 public final class AccountEnumerations {
 

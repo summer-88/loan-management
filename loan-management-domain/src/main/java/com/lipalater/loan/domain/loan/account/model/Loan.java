@@ -55,7 +55,7 @@ import com.lipalater.loan.domain.organisation.workingdays.service.WorkingDaysUti
 import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.domain.system.model.CodeValue;
 import com.lipalater.loan.domain.util.DateUtils;
-import com.lipalater.loan.dto.account.enums.AccountType;
+import com.lipalater.loan.dto.accounting.enums.AccountType;
 import com.lipalater.loan.dto.loan.enums.DayOfWeekType;
 import com.lipalater.loan.dto.loan.enums.LoanStatus;
 import com.lipalater.loan.dto.loan.enums.LoanSubStatus;

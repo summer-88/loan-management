@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.account.enums;
+package com.lipalater.loan.dto.accounting.enums;
 
 import lombok.Getter;
 

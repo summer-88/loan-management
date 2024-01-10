@@ -3,7 +3,6 @@ package com.lipalater.loan.infrastructure.accounting.mapper;
 import com.lipalater.loan.domain.accounting.model.AccountingRule;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.accounting.rule.AccountingRuleDTO;
-import com.lipalater.loan.dto.accounting.rule.AccountingRuleSaveCommand;
 import com.lipalater.loan.dto.accounting.rule.PostAccountingRuleRequest;
 import com.lipalater.loan.dto.accounting.rule.PutAccountingRuleRequest;
 import com.lipalater.loan.infrastructure.accounting.entity.AccountingRuleEntity;
@@ -15,13 +14,7 @@ import org.mapstruct.Named;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
 public abstract class AccountingRuleMapper extends
-    BaseMapper<AccountingRule, AccountingRuleDTO, AccountingRuleEntity, AccountingRuleSaveCommand> {
-
-  @Override
-  @Named("cmdToDomain")
-  @Mapping(target = "accountToCredit", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.accounting.model.GLAccount.class, accountingRuleSaveCommand.getAccountToCredit()))")
-  @Mapping(target = "accountToDebit", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.accounting.model.GLAccount.class, accountingRuleSaveCommand.getAccountToDebit()))")
-  public abstract AccountingRule cmdToDomain(AccountingRuleSaveCommand accountingRuleSaveCommand);
+    BaseMapper<AccountingRule, AccountingRuleDTO, AccountingRuleEntity> {
 
   @Mapping(target = "accountToCredit", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.accounting.model.GLAccount.class, request.getAccountToCredit()))")
   @Mapping(target = "accountToDebit", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.accounting.model.GLAccount.class, request.getAccountToDebit()))")

@@ -1,7 +1,7 @@
 package com.lipalater.loan.app.loan.account;
 
 import com.lipalater.loan.api.loan.LoanService;
-import com.lipalater.loan.app.loan.executor.query.LoanQueryExecutor;
+import com.lipalater.loan.app.loan.executor.LoanQueryExecutor;
 import com.lipalater.loan.domain.loan.account.model.Loan;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;

@@ -3,7 +3,6 @@ package com.lipalater.loan.infrastructure.system.mapper;
 import com.lipalater.loan.domain.system.model.CodeValue;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.system.codevalue.CodeValueDTO;
-import com.lipalater.loan.dto.system.codevalue.CodeValueSaveCommand;
 import com.lipalater.loan.dto.system.codevalue.PostCodeValueRequest;
 import com.lipalater.loan.dto.system.codevalue.PutCodeValueRequest;
 import com.lipalater.loan.infrastructure.common.mapper.BaseMapper;
@@ -17,7 +16,7 @@ import org.mapstruct.NullValueCheckStrategy;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class},
     nullValueCheckStrategy = NullValueCheckStrategy.ALWAYS)
 public abstract class CodeValueMapper extends
-    BaseMapper<CodeValue, CodeValueDTO, CodeValueEntity, CodeValueSaveCommand> {
+    BaseMapper<CodeValue, CodeValueDTO, CodeValueEntity> {
 
   @Override
   @Named("toEntity")

@@ -3,7 +3,6 @@ package com.lipalater.loan.infrastructure.accounting.mapper;
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountDTO;
-import com.lipalater.loan.dto.accounting.glaccount.GLAccountSaveCommand;
 import com.lipalater.loan.dto.accounting.glaccount.PostGLAccountRequest;
 import com.lipalater.loan.dto.accounting.glaccount.PutGLAccountRequest;
 import com.lipalater.loan.infrastructure.accounting.entity.GLAccountEntity;
@@ -15,7 +14,7 @@ import org.mapstruct.Named;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
 public abstract class GLAccountMapper extends
-    BaseMapper<GLAccount, GLAccountDTO, GLAccountEntity, GLAccountSaveCommand> {
+    BaseMapper<GLAccount, GLAccountDTO, GLAccountEntity> {
 
   @Override
   @Named("toDomain")
