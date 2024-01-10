@@ -6,6 +6,7 @@ import com.lipalater.loan.migration.core.APIS;
 import com.lipalater.loan.migration.intercept.SimpleInterceptor;
 import org.springframework.stereotype.Component;
 import retrofit2.http.GET;
+import retrofit2.http.Path;
 import retrofit2.http.Query;
 
 @Component
@@ -13,28 +14,37 @@ import retrofit2.http.Query;
 @Intercept(handler = SimpleInterceptor.class)
 public interface RetrofitService {
 
-  @GET(APIS.CLIENT_LIST_API)
-  String queryClientList(@Query("offset") int offset, @Query("limit") int limit);
+    @GET(APIS.CLIENT_LIST_API)
+    String queryClientList(@Query("offset") int offset, @Query("limit") int limit);
 
-  @GET(APIS.SAVINGSACCOUNTS_LIST_API)
-  String querySavingsAccountsList(@Query("offset") int offset, @Query("limit") int limit);
+    @GET(APIS.CLIENT_DETAIL_API)
+    String queryClientDetail(@Path("id") int id);
 
-  @GET(APIS.GROUP_LIST_API)
-  String queryGroupList();
+    @GET(APIS.SAVINGSACCOUNTS_LIST_API)
+    String querySavingsAccountsList(@Query("offset") int offset, @Query("limit") int limit);
 
-  @GET(APIS.ROLE_LIST_API)
-  String queryRoleList();
+    @GET(APIS.GROUP_LIST_API)
+    String queryGroupList();
 
-  @GET(APIS.USER_LIST_API)
-  String queryUserList();
+    @GET(APIS.ROLE_LIST_API)
+    String queryRoleList();
 
-  @GET(APIS.OFFICE_LIST_API)
-  String queryOfficeList();
+    @GET(APIS.USER_LIST_API)
+    String queryUserList();
 
-  @GET(APIS.IDENTIFIER_VALIDATION_LIST_API)
-  String queryClientIdentifierValidationList();
+    @GET(APIS.OFFICE_LIST_API)
+    String queryOfficeList();
 
-  @GET(APIS.IDENTIFIER_TYPE_LIST_API)
-  String queryClientIdentifierTypeList();
+    @GET(APIS.IDENTIFIER_VALIDATION_LIST_API)
+    String queryClientIdentifierValidationList();
+
+    @GET(APIS.IDENTIFIER_TYPE_LIST_API)
+    String queryClientIdentifierTypeList();
+
+    @GET(APIS.BLACKLIST_API)
+    String queryBlacklist(@Query("offset") int offset, @Query("limit") int limit);
+
+    @GET(APIS.LOAN_LIST_API)
+    String queryLoanList(@Query("offset") int offset, @Query("limit") int limit);
 
 }
