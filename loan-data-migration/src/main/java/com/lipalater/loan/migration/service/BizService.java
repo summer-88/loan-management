@@ -104,6 +104,7 @@ public class BizService {
                 try {
                     PageResult result;
                     do {
+                        logger.warn("===> query for : {} => offset:{}", clazz.toString(), offset);
                         Object o = m.invoke(retrofitService, offset, pageSize);
                         result = FastjsonUtil.json2bean(o.toString(), PageResult.class);
                         if (callback != null) {
