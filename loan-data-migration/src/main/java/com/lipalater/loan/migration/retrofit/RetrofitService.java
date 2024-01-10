@@ -47,4 +47,7 @@ public interface RetrofitService {
     @GET(APIS.LOAN_LIST_API)
     String queryLoanList(@Query("offset") int offset, @Query("limit") int limit);
 
+    @GET(APIS.STAFF_LIST_API)
+    String queryStaffList();
+
 }

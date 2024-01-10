@@ -87,6 +87,12 @@ public class BizService {
                 break;
             }
 
+            case "staff": {
+                doQuery("queryStaffList", false, StaffDTO.class, callbackFactory.getCallback(entity));
+                break;
+            }
+
+
             default: {
                 logger.warn("===> 找不到对应的Entity");
                 processing.set(false);

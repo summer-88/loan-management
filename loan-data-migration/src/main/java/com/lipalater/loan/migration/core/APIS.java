@@ -14,6 +14,7 @@ public class APIS {
     public static final String IDENTIFIER_TYPE_LIST_API = MUSONI_DEV_URL_PREFIX + "/client-identifier-type";
     public static final String BLACKLIST_API = MUSONI_DEV_URL_PREFIX + "/blacklist";
     public static final String LOAN_LIST_API = MUSONI_DEV_URL_PREFIX + "/loans";
+    public static final String STAFF_LIST_API = MUSONI_DEV_URL_PREFIX + "/staff";
 
 
 }
