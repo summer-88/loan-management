@@ -1,7 +1,7 @@
 package com.lipalater.loan.dto.loan.account;
 
+import com.lipalater.loan.dto.accounting.enums.AccountType;
 import com.lipalater.loan.dto.loan.enums.LoanStatus;
-import com.lipalater.loan.dto.loan.enums.LoanType;
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
 import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
 import com.lipalater.loan.dto.loan.product.enums.InterestType;
@@ -48,7 +48,7 @@ public class GetLoanResponse implements Serializable {
   @Schema(example = "LoanOfficer, Kampala")
   private String loanOfficerName;
   @Schema(example = "INDIVIDUAL")
-  private LoanType loanType;
+  private AccountType loanType;
   private CurrencyDto currency;
   @Schema(example = "1000000")
   private BigDecimal principal;

@@ -1,7 +1,7 @@
 package com.lipalater.loan.infrastructure.loan.service;
 
 import com.lipalater.loan.domain.loan.product.model.ChargeProduct;
-import com.lipalater.loan.domain.loan.product.repository.LoanChargeProductRepository;
+import com.lipalater.loan.domain.loan.product.repository.ChargeProductRepository;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastructure.loan.entity.ChargeProductEntity;
@@ -17,7 +17,7 @@ import org.springframework.util.StringUtils;
 
 @RequiredArgsConstructor
 @Repository
-public class LoanChargeProductRepositoryImpl implements LoanChargeProductRepository {
+public class ChargeProductRepositoryImpl implements ChargeProductRepository {
 
   private final ChargeProductJpaRepository chargeProductJpaRepository;
 

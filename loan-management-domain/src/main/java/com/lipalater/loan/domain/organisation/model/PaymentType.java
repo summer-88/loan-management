@@ -1,7 +1,7 @@
 package com.lipalater.loan.domain.organisation.model;
 
 import com.lipalater.loan.domain.common.model.AuditableModel;
-import com.lipalater.loan.domain.loan.paymenttype.data.PaymentTypeData;
+import com.lipalater.loan.dto.loan.paymenttype.PaymentTypeData;
 import com.lipalater.loan.domain.shared.Entity;
 import java.io.Serial;
 import lombok.EqualsAndHashCode;

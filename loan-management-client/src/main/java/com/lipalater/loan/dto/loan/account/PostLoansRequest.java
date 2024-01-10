@@ -1,7 +1,7 @@
 package com.lipalater.loan.dto.loan.account;
 
+import com.lipalater.loan.dto.accounting.enums.AccountType;
 import com.lipalater.loan.dto.loan.enums.DayOfWeekType;
-import com.lipalater.loan.dto.loan.enums.LoanType;
 import com.lipalater.loan.dto.loan.enums.NthDayType;
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
 import com.lipalater.loan.dto.loan.product.enums.DaysInYearType;
@@ -19,6 +19,7 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -80,6 +81,17 @@ public class PostLoansRequest implements Serializable {
   @NotNull
   @Schema(example = "2024-01-01")
   private LocalDate expectedDisbursementDate;
+  @Schema(example = "2024-01-01")
+  private LocalDate repaymentsStartingFromDate;
+  private Integer graceOnPrincipalPayment;
+  private Integer graceOnInterestPayment;
+  private Integer graceOnInterestCharged;
+  private Integer graceOnArrearsAgeing;
+  private BigDecimal inArrearsTolerance;
+  private BigDecimal fixedEmiAmount;
+  private BigDecimal maxOutstandingLoanBalance;
+  private Integer recurringMoratoriumOnPrincipalPeriods;
+  private LocalDate interestChargedFromDate;
   @NotNull
   @Schema(example = "PENALTIES_FEES_INTEREST_PRINCIPAL")
   private TransactionProcessingStrategy transactionProcessingStrategy;
@@ -87,7 +99,7 @@ public class PostLoansRequest implements Serializable {
   private DaysInYearType daysInYearType;
   @NotNull
   @Schema(example = "INDIVIDUAL")
-  private LoanType loanType;
+  private AccountType loanType;
   @NotNull
   @Schema(example = "2024-01-01")
   private LocalDate submittedOnDate;
@@ -108,4 +120,8 @@ public class PostLoansRequest implements Serializable {
   private Long loanPurposeId;
   @Min(1)
   private Long loanCollateralId;
+  @Min(1)
+  private Long linkAccountId;
+  private List<Long> charges;
+  private List<Long> rates;
 }

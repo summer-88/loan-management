@@ -97,9 +97,6 @@ public class LoanTransactionEntity extends AuditableEntity {
   @Column(name = "manually_adjusted_or_reversed", nullable = false)
   private boolean manuallyAdjustedOrReversed;
 
-  @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY, mappedBy = "loanTransaction")
-  private Set<LoanCollateralManagementEntity> loanCollateralManagementSet = new HashSet<>();
-
   @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER, mappedBy = "loanTransaction")
   private Set<LoanTransactionToRepaymentScheduleMappingEntity> loanTransactionToRepaymentScheduleMappings = new HashSet<>();
 

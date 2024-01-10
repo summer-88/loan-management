@@ -3052,10 +3052,6 @@ public abstract class AbstractLoanScheduleGenerator implements LoanScheduleGener
       nextScheduleDate = this.scheduledDateGenerator.generateNextScheduleDateStartingFromDisburseDateOrRescheduleDate(
           startDate,
           loanApplicationTerms, holidayDetailDTO);
-    } else {
-      CalendarInstance calendarInstance = loanApplicationTerms.getRestCalendarInstance();
-      nextScheduleDate = CalendarUtils.getNextScheduleDate(calendarInstance.getCalendar(),
-          startDate);
     }
 
     return nextScheduleDate;

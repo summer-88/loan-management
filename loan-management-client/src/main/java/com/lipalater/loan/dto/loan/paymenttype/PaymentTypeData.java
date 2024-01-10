@@ -1,4 +1,4 @@
-package com.lipalater.loan.domain.loan.paymenttype.data;
+package com.lipalater.loan.dto.loan.paymenttype;
 
 import java.io.Serializable;
 import java.util.Objects;

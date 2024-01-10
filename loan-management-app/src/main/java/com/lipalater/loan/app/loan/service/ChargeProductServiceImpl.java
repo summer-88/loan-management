@@ -6,7 +6,7 @@ import com.lipalater.loan.app.product.charge.command.CreateChargeProductCommand;
 import com.lipalater.loan.app.product.charge.command.DeleteChargeProductCommand;
 import com.lipalater.loan.app.product.charge.command.UpdateChargeProductCommand;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
-import com.lipalater.loan.domain.loan.product.repository.LoanChargeProductRepository;
+import com.lipalater.loan.domain.loan.product.repository.ChargeProductRepository;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.charge.ChargeProductDto;
@@ -31,11 +31,11 @@ public class ChargeProductServiceImpl implements ChargeProductService {
 
   private final ChargeProductMapper chargeProductMapper;
 
-  private final LoanChargeProductRepository loanChargeProductRepository;
+  private final ChargeProductRepository chargeProductRepository;
 
   @Override
   public SingleResponse<ChargeProductDto> retrieveCharge(Long chargeId) {
-    return loanChargeProductRepository.find(chargeId)
+    return chargeProductRepository.find(chargeId)
         .map(chargeProductMapper::domainToDto)
         .map(SingleResponse::of)
         .orElseThrow(() -> ExceptionFactory.notFound(EntityName.CHARGE_PRODUCT, chargeId));
@@ -44,7 +44,7 @@ public class ChargeProductServiceImpl implements ChargeProductService {
   @Override
   public MultiResponse<ChargeProductDto> retrieveAllCharges() {
     return MultiResponse.of(
-        chargeProductMapper.domainToDtoList(loanChargeProductRepository.findAll()));
+        chargeProductMapper.domainToDtoList(chargeProductRepository.findAll()));
   }
 
   @Override

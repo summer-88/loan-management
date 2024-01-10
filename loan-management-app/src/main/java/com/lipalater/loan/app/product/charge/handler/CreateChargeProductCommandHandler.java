@@ -5,7 +5,7 @@ import com.lipalater.loan.app.command.handler.CommandSourceHandler;
 import com.lipalater.loan.app.product.charge.command.CreateChargeProductCommand;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.product.model.ChargeProduct;
-import com.lipalater.loan.domain.loan.product.repository.LoanChargeProductRepository;
+import com.lipalater.loan.domain.loan.product.repository.ChargeProductRepository;
 import com.lipalater.loan.domain.organisation.model.Currency;
 import com.lipalater.loan.domain.organisation.repository.CurrencyRepository;
 import com.lipalater.loan.dto.data.ActionName;
@@ -22,7 +22,7 @@ import org.springframework.stereotype.Service;
 public class CreateChargeProductCommandHandler implements
     CommandSourceHandler<CreateChargeProductCommand, Result> {
 
-  private final LoanChargeProductRepository loanChargeProductRepository;
+  private final ChargeProductRepository chargeProductRepository;
 
   private final CurrencyRepository currencyRepository;
 
@@ -39,7 +39,7 @@ public class CreateChargeProductCommandHandler implements
         postChargeProductRequest.getChargeCalculationType(),
         postChargeProductRequest.getChargePaymentMode(), postChargeProductRequest.isActive(),
         postChargeProductRequest.isPenalty(), false);
-    chargeProduct = loanChargeProductRepository.save(chargeProduct);
+    chargeProduct = chargeProductRepository.save(chargeProduct);
     return SingleResponse.of(Result.builder().resourceId(chargeProduct.getId()).build());
   }
 

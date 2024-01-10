@@ -1,5 +1,6 @@
 package com.lipalater.loan.infrastructure.loan.entity;
 
+import com.lipalater.loan.dto.accounting.enums.AccountType;
 import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
 import com.lipalater.loan.infrastructure.common.entity.AuditableEntity;
 import com.lipalater.loan.infrastructure.customer.entity.CustomerEntity;
@@ -58,8 +59,9 @@ public class LoanEntity extends AuditableEntity {
   @JoinColumn(name = "client_id", nullable = true)
   private CustomerEntity client;
 
+  @Enumerated(EnumType.STRING)
   @Column(name = "loan_type_enum", nullable = false)
-  private Integer loanType;
+  private AccountType loanType;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "product_id", nullable = false)
@@ -173,12 +175,6 @@ public class LoanEntity extends AuditableEntity {
 
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "loan", orphanRemoval = true, fetch = FetchType.LAZY)
   private Set<LoanTrancheChargeEntity> trancheCharges = new HashSet<>();
-
-  @OneToMany(cascade = CascadeType.ALL, mappedBy = "loan", orphanRemoval = true, fetch = FetchType.LAZY)
-  private Set<LoanCollateralEntity> collateral = new HashSet<>();
-
-  @OneToMany(cascade = CascadeType.ALL, mappedBy = "loan", orphanRemoval = true, fetch = FetchType.LAZY)
-  private Set<LoanCollateralManagementEntity> loanCollateralManagements = new HashSet<>();
 
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "loan", orphanRemoval = true, fetch = FetchType.LAZY)
   private Set<LoanOfficerAssignmentHistoryEntity> loanOfficerHistory = new HashSet<>();
