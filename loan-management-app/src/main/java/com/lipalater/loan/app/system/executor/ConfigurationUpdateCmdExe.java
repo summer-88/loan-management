@@ -8,7 +8,7 @@ import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.dto.system.configuration.UpdateConfigurationCommand;
+import com.lipalater.loan.dto.system.configuration.UpdateConfigurationsCommand;
 import com.lipalater.loan.infrastructure.system.mapper.ConfigurationMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
@@ -16,14 +16,14 @@ import org.springframework.stereotype.Component;
 @Component
 @RequiredArgsConstructor
 public class ConfigurationUpdateCmdExe extends
-    SynchronousCommandExecutor<UpdateConfigurationCommand, Result> {
+    SynchronousCommandExecutor<UpdateConfigurationsCommand, Result> {
 
   private final ConfigurationRepository configurationRepository;
 
   private final ConfigurationMapper configurationMapper;
 
   @Override
-  public SingleResponse<Result> handler(UpdateConfigurationCommand cmd) {
+  public SingleResponse<Result> handler(UpdateConfigurationsCommand cmd) {
     Configuration configuration = configurationRepository.find(cmd.getId())
         .orElseThrow(() -> new NotFoundException("id not found"));
     cmd.setName(configuration.getName());

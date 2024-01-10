@@ -1,17 +1,19 @@
 package com.lipalater.loan.dto.system.configuration;
 
-import com.lipalater.loan.dto.shared.Command;
 import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.Serial;
+import java.io.Serializable;
 import java.time.LocalDate;
 import lombok.Getter;
 import lombok.Setter;
 
 @Getter
 @Setter
-public class UpdateConfigurationCommand extends Command {
+@Schema(description = "PutCodeValueRequest")
+public class PutConfigurationRequest implements Serializable {
 
-  @Schema(hidden = true)
-  private Long id;
+  @Serial
+  private static final long serialVersionUID = -2782051798532021090L;
 
   @Schema(hidden = true)
   private String name;

@@ -7,10 +7,9 @@ import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.dto.shared.Update;
-import com.lipalater.loan.dto.system.code.CodeAddCommand;
 import com.lipalater.loan.dto.system.code.CodeDTO;
-import com.lipalater.loan.dto.system.code.CodeSaveCommand;
+import com.lipalater.loan.dto.system.code.PostCodeRequest;
+import com.lipalater.loan.dto.system.code.PutCodeRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -43,16 +42,16 @@ public class CodeController {
   @ApiResponse(responseCode = "200", description = "OK")
   @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
   public SingleResponse<Result> createCode(
-      @RequestBody @Validated CodeAddCommand codeAddCommand) {
-    return codeService.saveCode(codeAddCommand);
+      @RequestBody @Validated PostCodeRequest postCodeRequest) {
+    return codeService.createCode(postCodeRequest);
   }
 
   @Operation(summary = "Update a Code")
   @ApiResponse(responseCode = "200", description = "OK")
-  @PutMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
-  public SingleResponse<Result> updateCode(@RequestBody @Validated({
-      Update.class}) CodeSaveCommand codeSaveCommand) {
-    return codeService.saveCode(codeSaveCommand);
+  @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  public SingleResponse<Result> updateCode(@PathVariable("id") Long id, @RequestBody @Validated
+  PutCodeRequest putCodeRequest) {
+    return codeService.updateCode(id, putCodeRequest);
   }
 
   @Operation(summary = "Retrieve a Code")

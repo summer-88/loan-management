@@ -1,13 +1,14 @@
 package com.lipalater.loan.app.system.service;
 
 import com.lipalater.loan.api.system.ConfigurationService;
-import com.lipalater.loan.app.system.executor.ConfigurationUpdateCmdExe;
+import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
+import com.lipalater.loan.app.system.command.UpdateConfigurationCommand;
 import com.lipalater.loan.app.system.executor.query.ConfigurationQueryExecutor;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.dto.system.configuration.ConfigurationDTO;
-import com.lipalater.loan.dto.system.configuration.UpdateConfigurationCommand;
+import com.lipalater.loan.dto.system.configuration.PutConfigurationRequest;
 import com.lipalater.loan.infrastructure.system.mapper.ConfigurationMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -16,17 +17,17 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class ConfigurationServiceImpl implements ConfigurationService {
 
-  private final ConfigurationUpdateCmdExe configurationUpdateCmdExe;
-
   private final ConfigurationMapper configurationMapper;
 
   private final ConfigurationQueryExecutor configurationQueryExecutor;
 
+  private final SynchronousCommandProcessingService<UpdateConfigurationCommand, Result> update;
+
   @Override
   public SingleResponse<Result> updateConfiguration(Long id,
-      UpdateConfigurationCommand updateConfigurationCommand) {
-    updateConfigurationCommand.setId(id);
-    return configurationUpdateCmdExe.execute(updateConfigurationCommand);
+      PutConfigurationRequest putConfigurationRequest) {
+    return update.processAndLogCommand(
+        new UpdateConfigurationCommand(id, putConfigurationRequest));
   }
 
   @Override

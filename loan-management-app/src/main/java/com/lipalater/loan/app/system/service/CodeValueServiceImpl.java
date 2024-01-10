@@ -1,15 +1,17 @@
 package com.lipalater.loan.app.system.service;
 
 import com.lipalater.loan.api.system.CodeValueService;
-import com.lipalater.loan.app.system.executor.CodeValueDeleteCmdExe;
-import com.lipalater.loan.app.system.executor.CodeValueSaveCmdExe;
+import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
+import com.lipalater.loan.app.system.command.CreateCodeValueCommand;
+import com.lipalater.loan.app.system.command.DeleteCodeValueCommand;
+import com.lipalater.loan.app.system.command.UpdateCodeValueCommand;
 import com.lipalater.loan.app.system.executor.query.CodeValueQueryExecutor;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.shared.CommonDeleteCommand;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.dto.system.codevalue.CodeValueDTO;
-import com.lipalater.loan.dto.system.codevalue.CodeValueSaveCommand;
+import com.lipalater.loan.dto.system.codevalue.PostCodeValueRequest;
+import com.lipalater.loan.dto.system.codevalue.PutCodeValueRequest;
 import com.lipalater.loan.infrastructure.system.mapper.CodeValueMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -18,17 +20,26 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class CodeValueServiceImpl implements CodeValueService {
 
-  private final CodeValueSaveCmdExe codeValueSaveCmdExe;
-
   private final CodeValueMapper codeValueMapper;
 
   private final CodeValueQueryExecutor codeValueQueryExecutor;
 
-  private final CodeValueDeleteCmdExe codeValueDeleteCmdExe;
+  private final SynchronousCommandProcessingService<CreateCodeValueCommand, Result> create;
+
+  private final SynchronousCommandProcessingService<UpdateCodeValueCommand, Result> update;
+
+  private final SynchronousCommandProcessingService<DeleteCodeValueCommand, Result> delete;
 
   @Override
-  public SingleResponse<Result> saveCodeValue(CodeValueSaveCommand codeValueSaveCommands) {
-    return codeValueSaveCmdExe.execute(codeValueSaveCommands);
+  public SingleResponse<Result> createCodeValue(PostCodeValueRequest postCodeValueRequest) {
+    return create.processAndLogCommand(
+        new CreateCodeValueCommand(postCodeValueRequest));
+  }
+
+  @Override
+  public SingleResponse<Result> updateCodeValue(Long id, PutCodeValueRequest putCodeValueRequest) {
+    return update.processAndLogCommand(
+        new UpdateCodeValueCommand(id, putCodeValueRequest));
   }
 
   @Override
@@ -49,6 +60,7 @@ public class CodeValueServiceImpl implements CodeValueService {
 
   @Override
   public SingleResponse<Result> delete(Long codeValueId) {
-    return codeValueDeleteCmdExe.execute(CommonDeleteCommand.builder().id(codeValueId).build());
+    return delete.processAndLogCommand(
+        new DeleteCodeValueCommand(codeValueId));
   }
 }

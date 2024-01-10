@@ -8,7 +8,7 @@ import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.dto.system.configuration.ConfigurationDTO;
-import com.lipalater.loan.dto.system.configuration.UpdateConfigurationCommand;
+import com.lipalater.loan.dto.system.configuration.PutConfigurationRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -44,8 +44,8 @@ public class ConfigurationController {
   @ApiResponse(responseCode = "200", description = "OK")
   @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
   public SingleResponse<Result> updateConfiguration(@PathVariable("id") Long id,
-      @RequestBody @Validated UpdateConfigurationCommand updateConfigurationCommand) {
-    return configurationService.updateConfiguration(id, updateConfigurationCommand);
+      @RequestBody @Validated PutConfigurationRequest putConfigurationRequest) {
+    return configurationService.updateConfiguration(id, putConfigurationRequest);
   }
 
   @Operation(summary = "Retrieve a Global Configuration")

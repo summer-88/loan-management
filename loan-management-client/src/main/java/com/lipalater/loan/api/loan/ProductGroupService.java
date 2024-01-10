@@ -1,15 +1,18 @@
 package com.lipalater.loan.api.loan;
 
 import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.loan.group.PostProductGroupRequest;
 import com.lipalater.loan.dto.loan.group.ProductGroupDTO;
 import com.lipalater.loan.dto.loan.group.ProductGroupListQry;
-import com.lipalater.loan.dto.loan.group.ProductGroupSaveCmd;
+import com.lipalater.loan.dto.loan.group.PutProductGroupRequest;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 
 public interface ProductGroupService {
 
-  SingleResponse<Result> saveProductGroup(ProductGroupSaveCmd productGroupSaveCmd);
+  SingleResponse<Result> addProductGroup(PostProductGroupRequest postProductGroupRequest);
+
+  SingleResponse<Result> editProductGroup(Long id, PutProductGroupRequest putProductGroupRequest);
 
   SingleResponse<ProductGroupDTO> findProductGroupById(Long id);
 

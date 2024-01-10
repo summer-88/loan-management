@@ -1,15 +1,16 @@
 package com.lipalater.loan.web.loan;
 
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
 import com.lipalater.loan.api.loan.ProductGroupService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.loan.group.ProductGroupAddCmd;
+import com.lipalater.loan.dto.loan.group.PostProductGroupRequest;
 import com.lipalater.loan.dto.loan.group.ProductGroupDTO;
 import com.lipalater.loan.dto.loan.group.ProductGroupListQry;
-import com.lipalater.loan.dto.loan.group.ProductGroupSaveCmd;
+import com.lipalater.loan.dto.loan.group.PutProductGroupRequest;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.dto.shared.Update;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
@@ -32,18 +33,18 @@ public class ProductGroupController {
 
   private final ProductGroupService productGroupService;
 
-  @PostMapping(value = "")
+  @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
   @Operation(summary = "addProductGroup")
   public SingleResponse<Result> addProductGroup(
-      @RequestBody @Validated ProductGroupAddCmd productGroupAddCmd) {
-    return productGroupService.saveProductGroup(productGroupAddCmd);
+      @RequestBody @Validated PostProductGroupRequest postProductGroupRequest) {
+    return productGroupService.addProductGroup(postProductGroupRequest);
   }
 
-  @PutMapping(value = "")
+  @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
   @Operation(summary = "editProductGroup")
-  public SingleResponse<Result> editProductGroup(@RequestBody @Validated({
-      Update.class}) ProductGroupSaveCmd productGroupSaveCmd) {
-    return productGroupService.saveProductGroup(productGroupSaveCmd);
+  public SingleResponse<Result> editProductGroup(@PathVariable("id") Long id,
+      @RequestBody @Validated PutProductGroupRequest putProductGroupRequest) {
+    return productGroupService.editProductGroup(id, putProductGroupRequest);
   }
 
   @GetMapping(value = "/{id}")

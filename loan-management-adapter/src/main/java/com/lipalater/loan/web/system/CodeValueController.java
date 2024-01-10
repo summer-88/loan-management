@@ -7,10 +7,9 @@ import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.dto.shared.Update;
-import com.lipalater.loan.dto.system.codevalue.CodeValueAddCommand;
 import com.lipalater.loan.dto.system.codevalue.CodeValueDTO;
-import com.lipalater.loan.dto.system.codevalue.CodeValueSaveCommand;
+import com.lipalater.loan.dto.system.codevalue.PostCodeValueRequest;
+import com.lipalater.loan.dto.system.codevalue.PutCodeValueRequest;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -41,16 +40,16 @@ public class CodeValueController {
   @ApiResponse(responseCode = "200", description = "OK")
   @PostMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
   public SingleResponse<Result> createCodeValue(
-      @RequestBody @Validated CodeValueAddCommand codeValueAddCommand) {
-    return codeValueService.saveCodeValue(codeValueAddCommand);
+      @RequestBody @Validated PostCodeValueRequest postCodeValueRequest) {
+    return codeValueService.createCodeValue(postCodeValueRequest);
   }
 
   @Operation(summary = "Update a Code Value")
   @ApiResponse(responseCode = "200", description = "OK")
-  @PutMapping(produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
-  public SingleResponse<Result> updateCodeValue(@RequestBody @Validated({
-      Update.class}) CodeValueSaveCommand codeValueSaveCommand) {
-    return codeValueService.saveCodeValue(codeValueSaveCommand);
+  @PutMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE, consumes = APPLICATION_JSON_VALUE)
+  public SingleResponse<Result> updateCodeValue(@PathVariable("id") Long id,
+      @RequestBody @Validated PutCodeValueRequest putCodeValueRequest) {
+    return codeValueService.updateCodeValue(id, putCodeValueRequest);
   }
 
   @Operation(summary = "Retrieve a Code Value")

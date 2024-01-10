@@ -1,13 +1,16 @@
 package com.lipalater.loan.app.loan;
 
 import com.lipalater.loan.api.loan.ProductGroupService;
-import com.lipalater.loan.app.loan.executor.ProductGroupDeleteCmdExe;
-import com.lipalater.loan.app.loan.executor.ProductGroupSaveCmdExe;
+import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
 import com.lipalater.loan.app.loan.executor.query.ProductGroupQueryExecutor;
+import com.lipalater.loan.app.loan.group.command.CreateProductGroupCommand;
+import com.lipalater.loan.app.loan.group.command.DeleteProductGroupCommand;
+import com.lipalater.loan.app.loan.group.command.UpdateProductGroupCommand;
 import com.lipalater.loan.dto.data.Result;
+import com.lipalater.loan.dto.loan.group.PostProductGroupRequest;
 import com.lipalater.loan.dto.loan.group.ProductGroupDTO;
 import com.lipalater.loan.dto.loan.group.ProductGroupListQry;
-import com.lipalater.loan.dto.loan.group.ProductGroupSaveCmd;
+import com.lipalater.loan.dto.loan.group.PutProductGroupRequest;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastructure.loan.mapper.ProductGroupMapper;
@@ -18,19 +21,27 @@ import org.springframework.stereotype.Service;
 @Service
 public class ProductGroupServiceImpl implements ProductGroupService {
 
-  private final ProductGroupSaveCmdExe productGroupSaveCmdExe;
-
   private final ProductGroupMapper productGroupMapper;
 
   private final ProductGroupQueryExecutor productGroupQueryExecutor;
 
-  private final ProductGroupDeleteCmdExe productGroupDeleteCmdExe;
+  private final SynchronousCommandProcessingService<CreateProductGroupCommand, Result> create;
+
+  private final SynchronousCommandProcessingService<UpdateProductGroupCommand, Result> update;
+
+  private final SynchronousCommandProcessingService<DeleteProductGroupCommand, Result> delete;
 
   @Override
-  public SingleResponse<Result> saveProductGroup(ProductGroupSaveCmd productGroupSaveCmd) {
-    return SingleResponse.of(Result.builder()
-        .resourceId(productGroupSaveCmdExe.execute(productGroupSaveCmd).getId())
-        .build());
+  public SingleResponse<Result> addProductGroup(PostProductGroupRequest postProductGroupRequest) {
+    return create.processAndLogCommand(
+        new CreateProductGroupCommand(postProductGroupRequest));
+  }
+
+  @Override
+  public SingleResponse<Result> editProductGroup(Long id,
+      PutProductGroupRequest putProductGroupRequest) {
+    return update.processAndLogCommand(
+        new UpdateProductGroupCommand(id, putProductGroupRequest));
   }
 
   @Override
@@ -46,7 +57,7 @@ public class ProductGroupServiceImpl implements ProductGroupService {
 
   @Override
   public SingleResponse<Result> delete(Long id) {
-    return SingleResponse.of(
-        Result.builder().resourceId(productGroupDeleteCmdExe.execute(id)).build());
+    return delete.processAndLogCommand(
+        new DeleteProductGroupCommand(id));
   }
 }
