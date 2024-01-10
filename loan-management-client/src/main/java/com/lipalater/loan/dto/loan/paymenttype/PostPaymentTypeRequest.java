@@ -10,7 +10,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@Schema(description = "PostOfficeRequest")
+@Schema(description = "PostPaymentTypeRequest")
 public class PostPaymentTypeRequest implements Serializable {
 
   @Serial

@@ -2,12 +2,12 @@ package com.lipalater.loan.dto.customer.info;
 
 import com.lipalater.loan.dto.shared.PageQuery;
 import java.io.Serial;
-import lombok.Data;
-import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 
 
-@Data
-@EqualsAndHashCode(callSuper = true)
+@Getter
+@Setter
 public class CustomerListQry extends PageQuery {
 
   @Serial

@@ -2,8 +2,11 @@ package com.lipalater.loan.dto.organization.office;
 
 import com.lipalater.loan.dto.shared.DTO;
 import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 public class OfficeDTO extends DTO {
 
   private String name;

@@ -9,7 +9,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@Schema(description = "PostUserRequest")
+@Schema(description = "PutUserChangePasswordRequest")
 public class PutUserChangePasswordRequest implements Serializable {
 
   @Serial

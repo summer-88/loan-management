@@ -9,10 +9,11 @@ import com.lipalater.loan.dto.customer.enums.MaritalStatus;
 import com.lipalater.loan.dto.customer.enums.OriginChannel;
 import com.lipalater.loan.dto.shared.DTO;
 import java.time.LocalDate;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
-
-@Data
+@Getter
+@Setter
 public class CustomerDTO extends DTO {
 
   @ExcelProperty("clientId")

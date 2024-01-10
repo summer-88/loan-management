@@ -9,7 +9,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@Schema(description = "PostOfficeRequest")
+@Schema(description = "PutOfficeRequest")
 public class PutOfficeRequest implements Serializable {
 
   @Serial

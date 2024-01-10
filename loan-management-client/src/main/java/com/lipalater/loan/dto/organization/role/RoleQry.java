@@ -1,8 +1,10 @@
 package com.lipalater.loan.dto.organization.role;
 
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 public class RoleQry {
 
   private String status;

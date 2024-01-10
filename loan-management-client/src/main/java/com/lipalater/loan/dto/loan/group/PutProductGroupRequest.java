@@ -11,7 +11,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@Schema(description = "PostProductGroupRequest")
+@Schema(description = "PutProductGroupRequest")
 public class PutProductGroupRequest implements Serializable {
 
   @Serial

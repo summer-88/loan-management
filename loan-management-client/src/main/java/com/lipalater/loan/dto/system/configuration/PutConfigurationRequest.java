@@ -9,7 +9,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@Schema(description = "PutCodeValueRequest")
+@Schema(description = "PutConfigurationRequest")
 public class PutConfigurationRequest implements Serializable {
 
   @Serial

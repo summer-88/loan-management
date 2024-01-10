@@ -10,7 +10,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@Schema(description = "PostFinancialActivityAccountRequest")
+@Schema(description = "PutFinancialActivityAccountRequest")
 public class PutFinancialActivityAccountRequest implements Serializable {
 
   @Serial

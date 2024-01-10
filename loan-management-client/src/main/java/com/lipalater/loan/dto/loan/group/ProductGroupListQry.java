@@ -1,8 +1,10 @@
 package com.lipalater.loan.dto.loan.group;
 
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 public class ProductGroupListQry {
 
   private String type;

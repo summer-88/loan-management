@@ -10,7 +10,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@Schema(description = "PostRoleRequest")
+@Schema(description = "PostStaffRequest")
 public class PostStaffRequest implements Serializable {
 
   @Serial

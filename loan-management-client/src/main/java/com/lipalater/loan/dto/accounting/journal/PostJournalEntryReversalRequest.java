@@ -10,7 +10,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@Schema(description = "PostJournalEntryRequest")
+@Schema(description = "PostJournalEntryReversalRequest")
 public class PostJournalEntryReversalRequest implements Serializable {
 
   @Serial

@@ -1,9 +1,11 @@
 package com.lipalater.loan.dto.customer.identification;
 
 import com.lipalater.loan.dto.shared.DTO;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 public class CustomerIdentificationDTO extends DTO {
 
   private Long id;

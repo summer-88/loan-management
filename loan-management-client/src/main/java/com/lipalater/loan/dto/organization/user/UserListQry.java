@@ -1,9 +1,11 @@
 package com.lipalater.loan.dto.organization.user;
 
 import com.lipalater.loan.dto.shared.PageQuery;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
 
-@Data
+@Getter
+@Setter
 public class UserListQry extends PageQuery {
 
   private Long officeId;
