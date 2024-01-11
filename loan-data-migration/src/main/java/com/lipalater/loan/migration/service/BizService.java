@@ -37,18 +37,48 @@ public class BizService {
         processing.set(true);
 
         switch (entity) {
+            case "client-identifier-validation": {
+                doQuery("queryClientIdentifierValidationList", false, ClientIdentifierValidationDTO.class, callbackFactory.getCallback(entity));
+                break;
+            }
+
+            case "client-identifier-type": {
+                doQuery("queryClientIdentifierTypeList", false, ClientIdentifierTypeDTO.class, callbackFactory.getCallback(entity));
+                break;
+            }
+
             case "client": {
                 doQuery("queryClientList", true, ClientDTO.class, callbackFactory.getCallback(entity));
                 break;
             }
 
-            case "group": {
-                doQuery("queryGroupList", false, Object.class, callbackFactory.getCallback(entity));
+            case "blacklist": {
+                doQuery("queryBlacklist", true, BlacklistDTO.class, callbackFactory.getCallback(entity));
+                break;
+            }
+
+            case "loan": {
+                doQuery("queryLoanList", true, LoanDTO.class, callbackFactory.getCallback(entity));
                 break;
             }
 
             case "savingsaccounts": {
                 doQuery("querySavingsAccountsList", true, SaveingsAccountDTO.class, callbackFactory.getCallback(entity));
+                break;
+            }
+
+            case "share-product": {
+                doQuery("queryShareProductList", false, ShareProductDTO.class, callbackFactory.getCallback(entity));
+                break;
+            }
+
+            case "share-account": {
+                doQuery("queryShareAccountsList", false, ShareAccountsDTO.class, callbackFactory.getCallback(entity));
+                break;
+            }
+
+            case "group": {
+                doQuery("queryGroupList", false, Object.class, callbackFactory.getCallback(entity));
                 break;
             }
 
@@ -67,31 +97,10 @@ public class BizService {
                 break;
             }
 
-            case "client-identifier-validation": {
-                doQuery("queryClientIdentifierValidationList", false, ClientIdentifierValidationDTO.class, callbackFactory.getCallback(entity));
-                break;
-            }
-
-            case "client-identifier-type": {
-                doQuery("queryClientIdentifierTypeList", false, ClientIdentifierTypeDTO.class, callbackFactory.getCallback(entity));
-                break;
-            }
-
-            case "blacklist": {
-                doQuery("queryBlacklist", true, BlacklistDTO.class, callbackFactory.getCallback(entity));
-                break;
-            }
-
-            case "loan": {
-                doQuery("queryLoanList", true, LoanDTO.class, callbackFactory.getCallback(entity));
-                break;
-            }
-
             case "staff": {
                 doQuery("queryStaffList", false, StaffDTO.class, callbackFactory.getCallback(entity));
                 break;
             }
-
 
             default: {
                 logger.warn("===> 找不到对应的Entity");

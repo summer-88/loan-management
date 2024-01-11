@@ -14,14 +14,35 @@ import retrofit2.http.Query;
 @Intercept(handler = SimpleInterceptor.class)
 public interface RetrofitService {
 
+    @GET(APIS.IDENTIFIER_VALIDATION_LIST_API)
+    String queryClientIdentifierValidationList();
+
+    @GET(APIS.IDENTIFIER_TYPE_LIST_API)
+    String queryClientIdentifierTypeList();
+
     @GET(APIS.CLIENT_LIST_API)
     String queryClientList(@Query("offset") int offset, @Query("limit") int limit);
 
     @GET(APIS.CLIENT_DETAIL_API)
     String queryClientDetail(@Path("id") int id);
 
+    @GET(APIS.CLIENT_IDENTIFIERS_API)
+    String queryClientIdentifiers(@Path("id") int id);
+
+    @GET(APIS.BLACKLIST_API)
+    String queryBlacklist(@Query("offset") int offset, @Query("limit") int limit);
+
+    @GET(APIS.LOAN_LIST_API)
+    String queryLoanList(@Query("offset") int offset, @Query("limit") int limit);
+
     @GET(APIS.SAVINGSACCOUNTS_LIST_API)
     String querySavingsAccountsList(@Query("offset") int offset, @Query("limit") int limit);
+
+    @GET(APIS.SHARE_PRODUCT_LIST_API)
+    String queryShareProductList();
+
+    @GET(APIS.SHARE_ACCOUNTS_LIST_API)
+    String queryShareAccountsList();
 
     @GET(APIS.GROUP_LIST_API)
     String queryGroupList();
@@ -34,18 +55,6 @@ public interface RetrofitService {
 
     @GET(APIS.OFFICE_LIST_API)
     String queryOfficeList();
-
-    @GET(APIS.IDENTIFIER_VALIDATION_LIST_API)
-    String queryClientIdentifierValidationList();
-
-    @GET(APIS.IDENTIFIER_TYPE_LIST_API)
-    String queryClientIdentifierTypeList();
-
-    @GET(APIS.BLACKLIST_API)
-    String queryBlacklist(@Query("offset") int offset, @Query("limit") int limit);
-
-    @GET(APIS.LOAN_LIST_API)
-    String queryLoanList(@Query("offset") int offset, @Query("limit") int limit);
 
     @GET(APIS.STAFF_LIST_API)
     String queryStaffList();
