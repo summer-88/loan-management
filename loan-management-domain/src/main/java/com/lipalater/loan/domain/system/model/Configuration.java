@@ -32,7 +32,7 @@ public class Configuration extends BaseModel implements Entity<Configuration, Lo
 
   private String description;
 
-  private Boolean isTrapDoor;
+  private Boolean trapDoor;
 
   @Override
   public Long id() {

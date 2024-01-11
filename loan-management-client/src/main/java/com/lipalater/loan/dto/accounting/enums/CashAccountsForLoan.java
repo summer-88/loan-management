@@ -22,11 +22,6 @@ public enum CashAccountsForLoan {
     this.value = value;
   }
 
-  @Override
-  public String toString() {
-    return name().replace("_", " ");
-  }
-
   public static CashAccountsForLoan fromInt(Integer value) {
     return switch (value) {
       case 1 -> FUND_SOURCE;

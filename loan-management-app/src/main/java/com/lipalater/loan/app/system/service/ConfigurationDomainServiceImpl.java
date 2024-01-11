@@ -167,7 +167,7 @@ public class ConfigurationDomainServiceImpl implements ConfigurationDomainServic
   }
 
   @Override
-  public boolean isOrganisationstartDateEnabled() {
+  public boolean isOrganisationStartDateEnabled() {
     final String propertyName = "organisation-start-date";
     final Configuration property = getGlobalConfigurationPropertyData(propertyName);
     return property.getEnabled();

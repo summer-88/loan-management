@@ -1,7 +1,5 @@
 package com.lipalater.loan.dto.loan.product.enums;
 
-import java.util.HashMap;
-import java.util.Map;
 import lombok.Getter;
 
 @Getter
@@ -12,14 +10,6 @@ public enum AccountingRuleType {
   ACCRUAL_PERIODIC(3, "accountingRuleType.accrual.periodic"), //
   ACCRUAL_UPFRONT(4, "accountingRuleType.accrual.upfront"); //
 
-  private static final Map<Integer, AccountingRuleType> intToEnumMap = new HashMap<>();
-
-  static {
-    for (final AccountingRuleType type : AccountingRuleType.values()) {
-      intToEnumMap.put(type.value, type);
-    }
-  }
-
   private final Integer value;
   private final String code;
 
@@ -29,13 +19,13 @@ public enum AccountingRuleType {
   }
 
   public static AccountingRuleType fromInt(final Integer ruleTypeValue) {
-    final AccountingRuleType type = intToEnumMap.get(ruleTypeValue);
-    return type;
-  }
-
-  @Override
-  public String toString() {
-    return name().toString().replaceAll("_", " ");
+    return switch (ruleTypeValue) {
+      case 1 -> NONE;
+      case 2 -> CASH_BASED;
+      case 3 -> ACCRUAL_PERIODIC;
+      case 4 -> ACCRUAL_UPFRONT;
+      default -> throw new IllegalArgumentException("Unknown AccountingRuleType: " + ruleTypeValue);
+    };
   }
 
 }

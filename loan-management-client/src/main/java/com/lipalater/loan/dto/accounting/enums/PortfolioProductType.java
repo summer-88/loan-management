@@ -31,11 +31,6 @@ public enum PortfolioProductType {
     };
   }
 
-  @Override
-  public String toString() {
-    return name().replace("_", " ");
-  }
-
   public boolean isSavingProduct() {
     return this.value.equals(PortfolioProductType.SAVING.getValue());
   }

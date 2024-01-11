@@ -3,8 +3,14 @@ package com.lipalater.loan.domain.organisation.workingdays.domain;
 import com.lipalater.loan.domain.common.model.BaseModel;
 import com.lipalater.loan.domain.shared.Entity;
 import java.io.Serial;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 
 
+@Getter
+@Setter
+@EqualsAndHashCode(callSuper = true)
 public class WorkingDays extends BaseModel implements Entity<WorkingDays, Long> {
 
   @Serial
@@ -29,32 +35,6 @@ public class WorkingDays extends BaseModel implements Entity<WorkingDays, Long> 
     this.repaymentReschedulingType = repaymentReschedulingType;
     this.extendTermForDailyRepayments = extendTermForDailyRepayments;
     this.extendTermForRepaymentsOnHolidays = extendTermForRepaymentsOnHolidays;
-  }
-
-  /**
-   * @return the recurrence
-   */
-  public String getRecurrence() {
-    return this.recurrence;
-  }
-
-  /**
-   * @return the repaymentReschedulingType
-   */
-  public Integer getRepaymentReschedulingType() {
-    return this.repaymentReschedulingType;
-  }
-
-  public void setRepaymentReschedulingType(Integer repaymentReschedulingType) {
-    this.repaymentReschedulingType = repaymentReschedulingType;
-  }
-
-  public Boolean getExtendTermForDailyRepayments() {
-    return this.extendTermForDailyRepayments;
-  }
-
-  public Boolean getExtendTermForRepaymentsOnHolidays() {
-    return this.extendTermForRepaymentsOnHolidays;
   }
 
   @Override

@@ -33,7 +33,7 @@ public class UpdateConfigurationCommandHandler implements
         .orElseThrow(() -> ExceptionFactory
             .notFound(EntityName.CONFIGURATION, command.getId()));
     putConfigurationRequest.setName(configuration.getName());
-    putConfigurationRequest.setIsTrapDoor(configuration.getIsTrapDoor());
+    putConfigurationRequest.setIsTrapDoor(configuration.getTrapDoor());
 
     Configuration domain = configurationMapper.putRequestToDomain(putConfigurationRequest);
     domain.setId(configuration.getId());

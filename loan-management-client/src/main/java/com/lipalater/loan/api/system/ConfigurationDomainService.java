@@ -40,7 +40,7 @@ public interface ConfigurationDomainService {
 
   boolean isBackdatePenaltiesEnabled();
 
-  boolean isOrganisationstartDateEnabled();
+  boolean isOrganisationStartDateEnabled();
 
   LocalDate retrieveOrganisationStartDate();
 

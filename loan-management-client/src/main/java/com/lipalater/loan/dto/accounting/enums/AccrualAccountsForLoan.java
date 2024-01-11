@@ -25,11 +25,6 @@ public enum AccrualAccountsForLoan {
     this.value = value;
   }
 
-  @Override
-  public String toString() {
-    return name().replace("_", " ");
-  }
-
   public static AccrualAccountsForLoan fromInt(final int i) {
     return switch (i) {
       case 1 -> FUND_SOURCE;

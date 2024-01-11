@@ -44,5 +44,5 @@ public class ConfigurationEntity extends AuditableEntity {
 
   @Column(name = "is_trap_door", nullable = false)
   @NotNull
-  private Boolean isTrapDoor;
+  private Boolean trapDoor;
 }

@@ -1,6 +1,5 @@
 package com.lipalater.loan.infrastructure.loan.entity;
 
-import com.lipalater.loan.infrastructure.common.entity.AuditableEntity;
 import com.lipalater.loan.infrastructure.common.entity.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
