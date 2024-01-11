@@ -31,6 +31,12 @@ public class ClientCallback implements Callback<ClientDTO> {
 
                 String identifiers = retrofitService.queryClientIdentifiers(datum.getId());
                 logger.info("===> item:{} => {}", datum.getId(), identifiers);
+
+                String accounts = retrofitService.queryClientAccounts(datum.getId());
+                logger.info("===> item:{} => {}", datum.getId(), accounts);
+
+                String images = retrofitService.queryClientImages(datum.getId());
+                logger.info("===> item:{} => {}", datum.getId(), images);
             }
         }
     }

@@ -29,11 +29,23 @@ public interface RetrofitService {
     @GET(APIS.CLIENT_IDENTIFIERS_API)
     String queryClientIdentifiers(@Path("id") int id);
 
+    @GET(APIS.CLIENT_ACCOUNTS_API)
+    String queryClientAccounts(@Path("id") int id);
+
+    @GET(APIS.CLIENT_IMAGES_API)
+    String queryClientImages(@Path("id") int id);
+
     @GET(APIS.BLACKLIST_API)
     String queryBlacklist(@Query("offset") int offset, @Query("limit") int limit);
 
     @GET(APIS.LOAN_LIST_API)
     String queryLoanList(@Query("offset") int offset, @Query("limit") int limit);
+
+    @GET(APIS.LOAN_DETAIL_API)
+    String queryLoanDetail(@Path("id") int id);
+
+    @GET(APIS.LOAN_TRANSACTIONS_API)
+    String queryLoanTransactions(@Path("id") int id);
 
     @GET(APIS.SAVINGSACCOUNTS_LIST_API)
     String querySavingsAccountsList(@Query("offset") int offset, @Query("limit") int limit);
