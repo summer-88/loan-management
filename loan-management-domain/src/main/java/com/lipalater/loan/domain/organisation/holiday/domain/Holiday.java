@@ -14,7 +14,7 @@ import org.apache.commons.lang3.StringUtils;
 
 @Getter
 @Setter
-public class Holiday extends BaseModel implements Entity<Holiday,Long> {
+public class Holiday extends BaseModel implements Entity<Holiday, Long> {
 
   @Serial
   private static final long serialVersionUID = 9206341903830928885L;

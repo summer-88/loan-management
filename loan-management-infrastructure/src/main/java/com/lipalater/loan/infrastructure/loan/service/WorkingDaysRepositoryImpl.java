@@ -37,6 +37,7 @@ public class WorkingDaysRepositoryImpl implements WorkingDaysRepository {
   @Override
   public WorkingDays findOne() {
     return workingDaysJpaRepository.findAll().stream().findFirst().map(workingDaysMapper::toDomain)
-        .orElseThrow(() -> new NotFoundException("Must configure the Working days for the organisation."));
+        .orElseThrow(
+            () -> new NotFoundException("Must configure the Working days for the organisation."));
   }
 }

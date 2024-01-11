@@ -108,13 +108,15 @@ public class LoanAssembler {
 
   private final HolidayRepository holidayRepository;
 
-  public Loan assembleFrom(PostLoansRequest postLoansRequest,Customer customer, LoanProduct loanProduct) {
+  public Loan assembleFrom(PostLoansRequest postLoansRequest, Customer customer,
+      LoanProduct loanProduct) {
     String accountNo = postLoansRequest.getAccountNo();
     TransactionProcessingStrategy transactionProcessingStrategy = postLoansRequest.getTransactionProcessingStrategy();
     Long loanPurposeId = postLoansRequest.getLoanPurposeId();
     Boolean createStandingInstructionAtDisbursement = postLoansRequest.getCreateStandingInstructionAtDisbursement();
     Fund fund = findDomainService.findFundByIdIfProvided(postLoansRequest.getFundId());
-    Staff loanOfficer = findDomainService.findStaffByIdIfProvided(postLoansRequest.getLoanOfficerId());
+    Staff loanOfficer = findDomainService.findStaffByIdIfProvided(
+        postLoansRequest.getLoanOfficerId());
     CodeValue loanPurpose = this.findDomainService.findCodeValueByIdIfProvided(
         loanPurposeId);
     List<LoanDisbursementDetails> disbursementDetails = new ArrayList<>();
@@ -167,14 +169,19 @@ public class LoanAssembler {
     LoanProductRelatedDetail loanProductRelatedDetail = loanApplicationTerms.toLoanProductRelatedDetail();
     BigDecimal interestRateDifferential = postLoansRequest.getInterestRateDifferential();
     Boolean isFloatingInterestRate = postLoansRequest.getIsFloatingInterestRate();
-    loanApplication = Loan.newIndividualLoanApplication(accountNo, customer, loanAccountType, loanProduct, fund,
-        loanOfficer, loanPurpose, transactionProcessingStrategy, loanProductRelatedDetail, loanCharges,
-        fixedEmiAmount, disbursementDetails, maxOutstandingLoanBalance, createStandingInstructionAtDisbursement,
-        isFloatingInterestRate, interestRateDifferential, rates, fixedPrincipalPercentagePerInstallment);
+    loanApplication = Loan.newIndividualLoanApplication(accountNo, customer, loanAccountType,
+        loanProduct, fund,
+        loanOfficer, loanPurpose, transactionProcessingStrategy, loanProductRelatedDetail,
+        loanCharges,
+        fixedEmiAmount, disbursementDetails, maxOutstandingLoanBalance,
+        createStandingInstructionAtDisbursement,
+        isFloatingInterestRate, interestRateDifferential, rates,
+        fixedPrincipalPercentagePerInstallment);
     String externalId = postLoansRequest.getExternalId();
     LocalDate submittedOnDate = postLoansRequest.getSubmittedOnDate();
     if (loanApplication == null) {
-      throw new IllegalStateException("No loan application exists for either a client or group (or both).");
+      throw new IllegalStateException(
+          "No loan application exists for either a client or group (or both).");
     }
     loanApplication.setHelpers(defaultLoanLifecycleStateMachine(), this.loanSummaryWrapper,
         this.loanRepaymentScheduleTransactionProcessorFactory);
@@ -184,23 +191,28 @@ public class LoanAssembler {
       }
     }
     final boolean isHolidayEnabled = this.configurationDomainService.isRescheduleRepaymentsOnHolidaysEnabled();
-    final List<Holiday> holidays = this.holidayRepository.findByOfficeIdAndGreaterThanDate(loanApplication.getOfficeId(),
+    final List<Holiday> holidays = this.holidayRepository.findByOfficeIdAndGreaterThanDate(
+        loanApplication.getOfficeId(),
         loanApplicationTerms.getExpectedDisbursementDate(), HolidayStatusType.ACTIVE.getValue());
     final WorkingDays workingDays = this.findDomainService.findWorkingDays();
     final boolean allowTransactionsOnNonWorkingDay = this.configurationDomainService.allowTransactionsOnNonWorkingDayEnabled();
     final boolean allowTransactionsOnHoliday = this.configurationDomainService.allowTransactionsOnHolidayEnabled();
     LoanScheduleModel loanScheduleModel = this.assembleLoanScheduleFrom(loanApplicationTerms,
         new HolidayDetailDTO(isHolidayEnabled, holidays, workingDays), loanCharges);
-    loanApplication.loanApplicationSubmittal(loanScheduleModel, loanApplicationTerms, defaultLoanLifecycleStateMachine(),
-        submittedOnDate, externalId, allowTransactionsOnHoliday, holidays, workingDays, allowTransactionsOnNonWorkingDay);
+    loanApplication.loanApplicationSubmittal(loanScheduleModel, loanApplicationTerms,
+        defaultLoanLifecycleStateMachine(),
+        submittedOnDate, externalId, allowTransactionsOnHoliday, holidays, workingDays,
+        allowTransactionsOnNonWorkingDay);
     return loanApplication;
   }
+
   private LoanLifecycleStateMachine defaultLoanLifecycleStateMachine() {
     final List<LoanStatus> allowedLoanStatuses = Arrays.asList(LoanStatus.values());
     return new DefaultLoanLifecycleStateMachine(allowedLoanStatuses);
   }
 
-  private LoanScheduleModel assembleLoanScheduleFrom(LoanApplicationTerms loanApplicationTerms,HolidayDetailDTO detailDTO,Set<LoanCharge> loanCharges){
+  private LoanScheduleModel assembleLoanScheduleFrom(LoanApplicationTerms loanApplicationTerms,
+      HolidayDetailDTO detailDTO, Set<LoanCharge> loanCharges) {
     final RoundingMode roundingMode = MoneyHelper.getRoundingMode();
     final MathContext mc = new MathContext(8, roundingMode);
     LoanScheduleGenerator loanScheduleGenerator;
@@ -208,15 +220,18 @@ public class LoanAssembler {
       if (loanApplicationTerms.getInterestType().isDecliningBalance()) {
         final LoanScheduleGenerator decliningLoanScheduleGenerator = this.loanScheduleFactory
             .create(InterestType.DECLINING_BALANCE);
-        LoanScheduleModel loanSchedule = decliningLoanScheduleGenerator.generate(mc, loanApplicationTerms, loanCharges, detailDTO);
+        LoanScheduleModel loanSchedule = decliningLoanScheduleGenerator.generate(mc,
+            loanApplicationTerms, loanCharges, detailDTO);
 
         loanApplicationTerms
-            .updateTotalInterestDue(Money.of(loanApplicationTerms.getCurrency(), loanSchedule.getTotalInterestCharged()));
+            .updateTotalInterestDue(Money.of(loanApplicationTerms.getCurrency(),
+                loanSchedule.getTotalInterestCharged()));
 
       }
       loanScheduleGenerator = this.loanScheduleFactory.create(InterestType.FLAT);
     } else {
-      loanScheduleGenerator = this.loanScheduleFactory.create(loanApplicationTerms.getInterestType());
+      loanScheduleGenerator = this.loanScheduleFactory.create(
+          loanApplicationTerms.getInterestType());
     }
 
     return loanScheduleGenerator.generate(mc, loanApplicationTerms, loanCharges, detailDTO);
@@ -410,7 +425,8 @@ public class LoanAssembler {
         postLoansRequest.getCustomerId());
     Long officeId = customer.getOfficeId();
     boolean isHolidayEnabled = this.configurationDomainService.isRescheduleRepaymentsOnHolidaysEnabled();
-    List<Holiday> holidays = this.holidayRepository.findByOfficeIdAndGreaterThanDate(officeId, expectedDisbursementDate,
+    List<Holiday> holidays = this.holidayRepository.findByOfficeIdAndGreaterThanDate(officeId,
+        expectedDisbursementDate,
         HolidayStatusType.ACTIVE.getValue());
     WorkingDays workingDays = findDomainService.findWorkingDays();
     HolidayDetailDTO detailDTO = new HolidayDetailDTO(isHolidayEnabled, holidays, workingDays);
@@ -563,9 +579,10 @@ public class LoanAssembler {
     boolean isMultiDisbursal = loanProduct.isMultiDisburseLoan();
     LocalDate expectedDisbursementDate = null;
     List<Long> charges = postLoansRequest.getCharges();
-    if(!CollectionUtils.isEmpty(charges)){
+    if (!CollectionUtils.isEmpty(charges)) {
       for (Long chargeId : charges) {
-        ChargeProduct chargeDefinition = findDomainService.findChargeProductByIdIfProvided(chargeId);
+        ChargeProduct chargeDefinition = findDomainService.findChargeProductByIdIfProvided(
+            chargeId);
         if (chargeDefinition.isOverdueInstallment()) {
 
           final String defaultUserMessage = "Installment charge cannot be added to the loan.";
@@ -609,7 +626,8 @@ public class LoanAssembler {
                     .equals(expectedDisbursementDate)) {
                   final LoanCharge loanCharge = LoanCharge.createNewWithoutLoan(chargeDefinition,
                       disbursementDetail.principal(), amount, chargeTime, chargeCalculation,
-                      disbursementDetail.expectedDisbursementDateAsLocalDate(), chargePaymentModeEnum,
+                      disbursementDetail.expectedDisbursementDateAsLocalDate(),
+                      chargePaymentModeEnum,
                       numberOfRepayments);
                   loanCharges.add(loanCharge);
                   if (loanCharge.isTrancheDisbursementCharge()) {
@@ -624,7 +642,8 @@ public class LoanAssembler {
               chargeDefinition.getChargeTimeType())) {
             LoanTrancheDisbursementCharge loanTrancheDisbursementCharge = null;
             for (LoanDisbursementDetails disbursementDetail : disbursementDetails) {
-              if (ChargeTimeType.TRANCHE_DISBURSEMENT.equals(chargeDefinition.getChargeTimeType())) {
+              if (ChargeTimeType.TRANCHE_DISBURSEMENT.equals(
+                  chargeDefinition.getChargeTimeType())) {
                 final LoanCharge loanCharge = LoanCharge.createNewWithoutLoan(chargeDefinition,
                     disbursementDetail.principal(), amount, chargeTime, chargeCalculation,
                     disbursementDetail.expectedDisbursementDateAsLocalDate(), chargePaymentModeEnum,
@@ -636,7 +655,8 @@ public class LoanAssembler {
               }
             }
           } else {
-            final LoanCharge loanCharge = LoanCharge.createNewWithoutLoan(chargeDefinition, principal,
+            final LoanCharge loanCharge = LoanCharge.createNewWithoutLoan(chargeDefinition,
+                principal,
                 amount,
                 chargeTime, chargeCalculation, dueDate, chargePaymentModeEnum, numberOfRepayments);
             loanCharges.add(loanCharge);
@@ -650,7 +670,7 @@ public class LoanAssembler {
   private List<DisbursementData> fetchDisbursementData(
       List<PostLoansDisbursementData> disbursementData) {
     List<DisbursementData> disbursementDataList = new ArrayList<>();
-    if(!CollectionUtils.isEmpty(disbursementData)){
+    if (!CollectionUtils.isEmpty(disbursementData)) {
       for (PostLoansDisbursementData data : disbursementData) {
         LocalDate expectedDisbursementDate = null;
         BigDecimal principal = null;
@@ -660,7 +680,8 @@ public class LoanAssembler {
         principal = data.getPrincipal();
         netDisbursalAmount = data.getNetDisbursalAmount();
         disbursementDataList.add(
-            (new DisbursementData(null, expectedDisbursementDate, null, principal, netDisbursalAmount,
+            (new DisbursementData(null, expectedDisbursementDate, null, principal,
+                netDisbursalAmount,
                 null, null, null)));
       }
     }
@@ -670,7 +691,7 @@ public class LoanAssembler {
   private List<LoanDisbursementDetails> fetchDisbursementDetails(
       List<PostLoansDisbursementData> disbursementData) {
     List<LoanDisbursementDetails> disbursementDetailsList = new ArrayList<>();
-    if(!CollectionUtils.isEmpty(disbursementData)){
+    if (!CollectionUtils.isEmpty(disbursementData)) {
       for (PostLoansDisbursementData data : disbursementData) {
         LocalDate expectedDisbursementDate = null;
         BigDecimal principal = null;

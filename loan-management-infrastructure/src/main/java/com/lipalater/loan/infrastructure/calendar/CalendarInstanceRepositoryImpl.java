@@ -19,7 +19,8 @@ public class CalendarInstanceRepositoryImpl implements CalendarInstanceRepositor
   @Override
   public CalendarInstance save(CalendarInstance calendarInstance) {
     calendarInstanceMapper.updateDomain(
-        calendarInstanceJpaRepository.saveAndFlush(calendarInstanceMapper.toEntity(calendarInstance)),
+        calendarInstanceJpaRepository.saveAndFlush(
+            calendarInstanceMapper.toEntity(calendarInstance)),
         calendarInstance);
     return calendarInstance;
   }

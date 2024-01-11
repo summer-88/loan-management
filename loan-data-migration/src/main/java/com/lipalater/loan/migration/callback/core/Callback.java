@@ -4,9 +4,10 @@ import java.util.List;
 
 @FunctionalInterface
 public interface Callback<T> {
-    void process(List<T> data);
 
-    default void write(List<T> data) {
+  void process(List<T> data);
 
-    }
+  default void write(List<T> data) {
+
+  }
 }

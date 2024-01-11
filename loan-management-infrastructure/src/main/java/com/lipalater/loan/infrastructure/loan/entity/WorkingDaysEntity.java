@@ -18,18 +18,18 @@ import org.hibernate.annotations.DynamicUpdate;
 @Table(name = "m_working_days")
 public class WorkingDaysEntity extends BaseEntity {
 
-    @Serial
-    private static final long serialVersionUID = -4596838875452937130L;
+  @Serial
+  private static final long serialVersionUID = -4596838875452937130L;
 
-    @Column(name = "recurrence", length = 100, nullable = true)
-    private String recurrence;
+  @Column(name = "recurrence", length = 100, nullable = true)
+  private String recurrence;
 
-    @Column(name = "repayment_rescheduling_enum", nullable = false)
-    private Integer repaymentReschedulingType;
+  @Column(name = "repayment_rescheduling_enum", nullable = false)
+  private Integer repaymentReschedulingType;
 
-    @Column(name = "extend_term_daily_repayments", nullable = false)
-    private Boolean extendTermForDailyRepayments;
+  @Column(name = "extend_term_daily_repayments", nullable = false)
+  private Boolean extendTermForDailyRepayments;
 
-    @Column(name = "extend_term_holiday_repayment", nullable = false)
-    private Boolean extendTermForRepaymentsOnHolidays;
+  @Column(name = "extend_term_holiday_repayment", nullable = false)
+  private Boolean extendTermForRepaymentsOnHolidays;
 }

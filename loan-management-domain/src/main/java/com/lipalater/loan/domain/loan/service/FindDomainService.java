@@ -70,7 +70,7 @@ public class FindDomainService {
 
   private final WorkingDaysRepository workingDaysRepository;
 
-  public WorkingDays findWorkingDays(){
+  public WorkingDays findWorkingDays() {
     return workingDaysRepository.findOne();
   }
 
@@ -109,7 +109,7 @@ public class FindDomainService {
     }
     return paymentType;
   }
-  
+
   public GLAccount findGLAccountByIdIfProvided(final Long glAccountId) {
     GLAccount glAccount = null;
     if (glAccountId != null) {

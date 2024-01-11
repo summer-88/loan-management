@@ -3,7 +3,6 @@ package com.lipalater.loan.dto.loan.group;
 import com.lipalater.loan.dto.loan.enums.GroupType;
 import com.lipalater.loan.dto.shared.DTO;
 import java.util.List;
-import lombok.Data;
 import lombok.Getter;
 import lombok.Setter;
 

@@ -24,16 +24,16 @@ import org.hibernate.annotations.DynamicUpdate;
 @Table(name = "m_calendar_instance")
 public class CalendarInstanceEntity extends BaseEntity {
 
-    @Serial
-    private static final long serialVersionUID = 8820208802357081793L;
+  @Serial
+  private static final long serialVersionUID = 8820208802357081793L;
 
-    @ManyToOne(cascade = CascadeType.PERSIST)
-    @JoinColumn(name = "calendar_id", nullable = false)
-    private CalendarEntity calendar;
+  @ManyToOne(cascade = CascadeType.PERSIST)
+  @JoinColumn(name = "calendar_id", nullable = false)
+  private CalendarEntity calendar;
 
-    @Column(name = "entity_id", nullable = false)
-    private Long entityId;
+  @Column(name = "entity_id", nullable = false)
+  private Long entityId;
 
-    @Column(name = "entity_type_enum", nullable = false)
-    private Integer entityTypeId;
+  @Column(name = "entity_type_enum", nullable = false)
+  private Integer entityTypeId;
 }

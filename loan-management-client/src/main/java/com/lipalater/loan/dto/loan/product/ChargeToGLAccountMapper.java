@@ -20,6 +20,7 @@ public class ChargeToGLAccountMapper implements Serializable {
   @Getter
   @Setter
   public static class Charge implements Serializable {
+
     @Serial
     private static final long serialVersionUID = 5358410993827189359L;
     private Long id;

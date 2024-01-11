@@ -10,7 +10,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = true)
-public class CalendarInstance extends BaseModel implements Entity<CalendarInstance,Long> {
+public class CalendarInstance extends BaseModel implements Entity<CalendarInstance, Long> {
 
   @Serial
   private static final long serialVersionUID = -4111438243869458154L;

@@ -71,44 +71,58 @@ public class CreateLoanCommandHandler implements CommandSourceHandler<CreateLoan
 
     LocalDate calendarStartDate = loan.getExpectedDisbursedOnLocalDate();
     Integer repeatsOnDay = null;
-    final RecalculationFrequencyType recalculationFrequencyType = loan.loanInterestRecalculationDetails().getRestFrequencyType();
-    Integer recalculationFrequencyNthDay = loan.loanInterestRecalculationDetails().getRestFrequencyOnDay();
+    final RecalculationFrequencyType recalculationFrequencyType = loan.loanInterestRecalculationDetails()
+        .getRestFrequencyType();
+    Integer recalculationFrequencyNthDay = loan.loanInterestRecalculationDetails()
+        .getRestFrequencyOnDay();
     if (recalculationFrequencyNthDay == null) {
-      recalculationFrequencyNthDay = loan.loanInterestRecalculationDetails().getRestFrequencyNthDay();
+      recalculationFrequencyNthDay = loan.loanInterestRecalculationDetails()
+          .getRestFrequencyNthDay();
       repeatsOnDay = loan.loanInterestRecalculationDetails().getRestFrequencyWeekday();
     }
 
     Integer frequency = loan.loanInterestRecalculationDetails().getRestInterval();
     CalendarEntityType calendarEntityType = CalendarEntityType.LOAN_RECALCULATION_REST_DETAIL;
-    final String title = "loan_recalculation_detail_" + loan.loanInterestRecalculationDetails().getId();
+    final String title =
+        "loan_recalculation_detail_" + loan.loanInterestRecalculationDetails().getId();
 
-    createCalendar(loan, calendarStartDate, recalculationFrequencyNthDay, repeatsOnDay, recalculationFrequencyType, frequency,
+    createCalendar(loan, calendarStartDate, recalculationFrequencyNthDay, repeatsOnDay,
+        recalculationFrequencyType, frequency,
         calendarEntityType, title);
 
-    if (loan.loanInterestRecalculationDetails().getInterestRecalculationCompoundingMethod().isCompoundingEnabled()) {
+    if (loan.loanInterestRecalculationDetails().getInterestRecalculationCompoundingMethod()
+        .isCompoundingEnabled()) {
       LocalDate compoundingStartDate = loan.getExpectedDisbursedOnLocalDate();
       Integer compoundingRepeatsOnDay = null;
       final RecalculationFrequencyType recalculationCompoundingFrequencyType = loan.loanInterestRecalculationDetails()
           .getCompoundingFrequencyType();
-      Integer recalculationCompoundingFrequencyNthDay = loan.loanInterestRecalculationDetails().getCompoundingFrequencyOnDay();
+      Integer recalculationCompoundingFrequencyNthDay = loan.loanInterestRecalculationDetails()
+          .getCompoundingFrequencyOnDay();
       if (recalculationCompoundingFrequencyNthDay == null) {
-        recalculationCompoundingFrequencyNthDay = loan.loanInterestRecalculationDetails().getCompoundingFrequencyNthDay();
-        compoundingRepeatsOnDay = loan.loanInterestRecalculationDetails().getCompoundingFrequencyWeekday();
+        recalculationCompoundingFrequencyNthDay = loan.loanInterestRecalculationDetails()
+            .getCompoundingFrequencyNthDay();
+        compoundingRepeatsOnDay = loan.loanInterestRecalculationDetails()
+            .getCompoundingFrequencyWeekday();
       }
 
-      Integer compoundingFrequency = loan.loanInterestRecalculationDetails().getCompoundingInterval();
+      Integer compoundingFrequency = loan.loanInterestRecalculationDetails()
+          .getCompoundingInterval();
       CalendarEntityType compoundingCalendarEntityType = CalendarEntityType.LOAN_RECALCULATION_COMPOUNDING_DETAIL;
       final String compoundingCalendarTitle = "loan_recalculation_detail_compounding_frequency"
           + loan.loanInterestRecalculationDetails().getId();
 
-      createCalendar(loan, compoundingStartDate, recalculationCompoundingFrequencyNthDay, compoundingRepeatsOnDay,
-          recalculationCompoundingFrequencyType, compoundingFrequency, compoundingCalendarEntityType, compoundingCalendarTitle);
+      createCalendar(loan, compoundingStartDate, recalculationCompoundingFrequencyNthDay,
+          compoundingRepeatsOnDay,
+          recalculationCompoundingFrequencyType, compoundingFrequency,
+          compoundingCalendarEntityType, compoundingCalendarTitle);
     }
 
   }
 
-  private void createCalendar(final Loan loan, LocalDate calendarStartDate, Integer recalculationFrequencyNthDay,
-      final Integer repeatsOnDay, final RecalculationFrequencyType recalculationFrequencyType, Integer frequency,
+  private void createCalendar(final Loan loan, LocalDate calendarStartDate,
+      Integer recalculationFrequencyNthDay,
+      final Integer repeatsOnDay, final RecalculationFrequencyType recalculationFrequencyType,
+      Integer frequency,
       CalendarEntityType calendarEntityType, final String title) {
     CalendarFrequencyType calendarFrequencyType = CalendarFrequencyType.INVALID;
     Integer updatedRepeatsOnDay = repeatsOnDay;
@@ -121,7 +135,8 @@ public class CreateLoanCommandHandler implements CommandSourceHandler<CreateLoan
         break;
       case SAME_AS_REPAYMENT_PERIOD:
         frequency = loan.repaymentScheduleDetail().getRepayEvery();
-        calendarFrequencyType = CalendarFrequencyType.from(loan.repaymentScheduleDetail().getRepaymentPeriodFrequencyType());
+        calendarFrequencyType = CalendarFrequencyType.from(
+            loan.repaymentScheduleDetail().getRepaymentPeriodFrequencyType());
         calendarStartDate = loan.getExpectedDisbursedOnLocalDate();
         if (updatedRepeatsOnDay == null) {
           updatedRepeatsOnDay = calendarStartDate.get(ChronoField.DAY_OF_WEEK);
@@ -134,47 +149,65 @@ public class CreateLoanCommandHandler implements CommandSourceHandler<CreateLoan
         break;
     }
 
-    final Calendar calendar = Calendar.createRepeatingCalendar(title, calendarStartDate, CalendarType.COLLECTION.getValue(),
+    final Calendar calendar = Calendar.createRepeatingCalendar(title, calendarStartDate,
+        CalendarType.COLLECTION.getValue(),
         calendarFrequencyType, frequency, updatedRepeatsOnDay, recalculationFrequencyNthDay);
-    final CalendarInstance calendarInstance = CalendarInstance.from(calendar, loan.loanInterestRecalculationDetails().getId(),
+    final CalendarInstance calendarInstance = CalendarInstance.from(calendar,
+        loan.loanInterestRecalculationDetails().getId(),
         calendarEntityType.getValue());
     this.calendarInstanceRepository.save(calendarInstance);
   }
 
-  private void updateProductRelatedDetails(LoanProductRelatedDetail productRelatedDetail, Loan loan) {
-    final Boolean amortization = loan.loanProduct().getLoanProductConfigurableAttributes().getAmortizationType();
-    final Boolean arrearsTolerance = loan.loanProduct().getLoanProductConfigurableAttributes().getInArrearsTolerance();
-    final Boolean graceOnArrearsAging = loan.loanProduct().getLoanProductConfigurableAttributes().getGraceOnArrearsAgeing();
-    final Boolean interestCalcPeriod = loan.loanProduct().getLoanProductConfigurableAttributes().getInterestCalculationPeriodType();
-    final Boolean interestMethod = loan.loanProduct().getLoanProductConfigurableAttributes().getInterestType();
-    final Boolean graceOnPrincipalAndInterestPayment = loan.loanProduct().getLoanProductConfigurableAttributes()
+  private void updateProductRelatedDetails(LoanProductRelatedDetail productRelatedDetail,
+      Loan loan) {
+    final Boolean amortization = loan.loanProduct().getLoanProductConfigurableAttributes()
+        .getAmortizationType();
+    final Boolean arrearsTolerance = loan.loanProduct().getLoanProductConfigurableAttributes()
+        .getInArrearsTolerance();
+    final Boolean graceOnArrearsAging = loan.loanProduct().getLoanProductConfigurableAttributes()
+        .getGraceOnArrearsAgeing();
+    final Boolean interestCalcPeriod = loan.loanProduct().getLoanProductConfigurableAttributes()
+        .getInterestCalculationPeriodType();
+    final Boolean interestMethod = loan.loanProduct().getLoanProductConfigurableAttributes()
+        .getInterestType();
+    final Boolean graceOnPrincipalAndInterestPayment = loan.loanProduct()
+        .getLoanProductConfigurableAttributes()
         .getGraceOnPrincipalAndInterestPayment();
-    final Boolean repaymentEvery = loan.loanProduct().getLoanProductConfigurableAttributes().getRepaymentEvery();
-    final Boolean transactionProcessingStrategy = loan.loanProduct().getLoanProductConfigurableAttributes()
+    final Boolean repaymentEvery = loan.loanProduct().getLoanProductConfigurableAttributes()
+        .getRepaymentEvery();
+    final Boolean transactionProcessingStrategy = loan.loanProduct()
+        .getLoanProductConfigurableAttributes()
         .getTransactionProcessingStrategy();
 
     if (Boolean.FALSE.equals(amortization)) {
-      productRelatedDetail.setAmortizationType(loan.loanProduct().getLoanProductRelatedDetail().getAmortizationType());
+      productRelatedDetail.setAmortizationType(
+          loan.loanProduct().getLoanProductRelatedDetail().getAmortizationType());
     }
     if (Boolean.FALSE.equals(arrearsTolerance)) {
-      productRelatedDetail.setInArrearsTolerance(loan.loanProduct().getLoanProductRelatedDetail().getArrearsTolerance());
+      productRelatedDetail.setInArrearsTolerance(
+          loan.loanProduct().getLoanProductRelatedDetail().getArrearsTolerance());
     }
     if (Boolean.FALSE.equals(graceOnArrearsAging)) {
-      productRelatedDetail.setGraceOnArrearsAgeing(loan.loanProduct().getLoanProductRelatedDetail().getGraceOnArrearsAgeing());
+      productRelatedDetail.setGraceOnArrearsAgeing(
+          loan.loanProduct().getLoanProductRelatedDetail().getGraceOnArrearsAgeing());
     }
     if (Boolean.FALSE.equals(interestCalcPeriod)) {
       productRelatedDetail.setInterestCalculationPeriodType(
           loan.loanProduct().getLoanProductRelatedDetail().getInterestCalculationPeriodType());
     }
     if (Boolean.FALSE.equals(interestMethod)) {
-      productRelatedDetail.setInterestType(loan.loanProduct().getLoanProductRelatedDetail().getInterestType());
+      productRelatedDetail.setInterestType(
+          loan.loanProduct().getLoanProductRelatedDetail().getInterestType());
     }
     if (Boolean.FALSE.equals(graceOnPrincipalAndInterestPayment)) {
-      productRelatedDetail.setGraceOnInterestPayment(loan.loanProduct().getLoanProductRelatedDetail().getGraceOnInterestPayment());
-      productRelatedDetail.setGraceOnPrincipalPayment(loan.loanProduct().getLoanProductRelatedDetail().getGraceOnPrincipalPayment());
+      productRelatedDetail.setGraceOnInterestPayment(
+          loan.loanProduct().getLoanProductRelatedDetail().getGraceOnInterestPayment());
+      productRelatedDetail.setGraceOnPrincipalPayment(
+          loan.loanProduct().getLoanProductRelatedDetail().getGraceOnPrincipalPayment());
     }
     if (Boolean.FALSE.equals(repaymentEvery)) {
-      productRelatedDetail.setRepayEvery(loan.loanProduct().getLoanProductRelatedDetail().getRepayEvery());
+      productRelatedDetail.setRepayEvery(
+          loan.loanProduct().getLoanProductRelatedDetail().getRepayEvery());
     }
     if (Boolean.FALSE.equals(transactionProcessingStrategy)) {
       loan.updateTransactionProcessingStrategy(loan.loanProduct().getRepaymentStrategy());
@@ -190,19 +223,23 @@ public class CreateLoanCommandHandler implements CommandSourceHandler<CreateLoan
     String defaultUserMessage = "";
     if (startDate != null && submittedOnDate.isBefore(startDate)) {
       defaultUserMessage = "submittedOnDate cannot be before the loan product startDate.";
-      throw new LoanApplicationDateException("submitted.on.date.cannot.be.before.the.loan.product.start.date", defaultUserMessage,
+      throw new LoanApplicationDateException(
+          "submitted.on.date.cannot.be.before.the.loan.product.start.date", defaultUserMessage,
           submittedOnDate.toString(), startDate.toString());
     }
 
     if (closeDate != null && submittedOnDate.isAfter(closeDate)) {
       defaultUserMessage = "submittedOnDate cannot be after the loan product closeDate.";
-      throw new LoanApplicationDateException("submitted.on.date.cannot.be.after.the.loan.product.close.date", defaultUserMessage,
+      throw new LoanApplicationDateException(
+          "submitted.on.date.cannot.be.after.the.loan.product.close.date", defaultUserMessage,
           submittedOnDate.toString(), closeDate.toString());
     }
 
-    if (expectedFirstRepaymentOnDate != null && submittedOnDate.isAfter(expectedFirstRepaymentOnDate)) {
+    if (expectedFirstRepaymentOnDate != null && submittedOnDate.isAfter(
+        expectedFirstRepaymentOnDate)) {
       defaultUserMessage = "submittedOnDate cannot be after the loans  expectedFirstRepaymentOnDate.";
-      throw new LoanApplicationDateException("submitted.on.date.cannot.be.after.the.loan.expected.first.repayment.date",
+      throw new LoanApplicationDateException(
+          "submitted.on.date.cannot.be.after.the.loan.expected.first.repayment.date",
           defaultUserMessage, submittedOnDate.toString(), expectedFirstRepaymentOnDate.toString());
     }
   }

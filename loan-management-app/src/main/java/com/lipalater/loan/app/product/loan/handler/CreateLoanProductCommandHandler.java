@@ -283,12 +283,15 @@ public class CreateLoanProductCommandHandler implements
     productToGLAccountMappingRepository.save(accountMapping);
   }
 
-  private void savePaymentChannelToFundSourceMappings(final Long loanProductId, PostLoanProductsRequest postLoanProductsRequest){
+  private void savePaymentChannelToFundSourceMappings(final Long loanProductId,
+      PostLoanProductsRequest postLoanProductsRequest) {
     List<PaymentTypeToGLAccountMapper> paymentChannelToFundSourceMappings = postLoanProductsRequest.getPaymentChannelToFundSourceMappings();
     for (PaymentTypeToGLAccountMapper paymentChannelToFundSourceMapping : paymentChannelToFundSourceMappings) {
       Long paymentTypeId = paymentChannelToFundSourceMapping.getPaymentType().getId();
-      Long paymentTypeSpecificFundAccountId = paymentChannelToFundSourceMapping.getFundSourceAccount().getId();
-      savePaymentChannelToFundSourceMapping(loanProductId, paymentTypeId, paymentTypeSpecificFundAccountId, PortfolioProductType.LOAN);
+      Long paymentTypeSpecificFundAccountId = paymentChannelToFundSourceMapping.getFundSourceAccount()
+          .getId();
+      savePaymentChannelToFundSourceMapping(loanProductId, paymentTypeId,
+          paymentTypeSpecificFundAccountId, PortfolioProductType.LOAN);
     }
   }
 
@@ -302,27 +305,33 @@ public class CreateLoanProductCommandHandler implements
     productToGLAccountMappingRepository.save(accountMapping);
   }
 
-  private void saveChargesToGLAccountMappings(Long loanProductId, PostLoanProductsRequest postLoanProductsRequest) {
+  private void saveChargesToGLAccountMappings(Long loanProductId,
+      PostLoanProductsRequest postLoanProductsRequest) {
     List<ChargeToGLAccountMapper> feeToIncomeAccountMappings = postLoanProductsRequest.getFeeToIncomeAccountMappings();
     for (ChargeToGLAccountMapper feeToIncomeAccountMapping : feeToIncomeAccountMappings) {
       Long chargeProductId = feeToIncomeAccountMapping.getCharge().getId();
       Long incomeAccountId = feeToIncomeAccountMapping.getIncomeAccount().getId();
-      saveChargeToFundSourceMapping(loanProductId, chargeProductId, incomeAccountId, PortfolioProductType.LOAN,CashAccountsForLoan.INCOME_FROM_FEES);
+      saveChargeToFundSourceMapping(loanProductId, chargeProductId, incomeAccountId,
+          PortfolioProductType.LOAN, CashAccountsForLoan.INCOME_FROM_FEES);
     }
     List<ChargeToGLAccountMapper> penaltyToIncomeAccountMappings = postLoanProductsRequest.getPenaltyToIncomeAccountMappings();
     for (ChargeToGLAccountMapper penaltyToIncomeAccountMapping : penaltyToIncomeAccountMappings) {
       Long chargeProductId = penaltyToIncomeAccountMapping.getCharge().getId();
       Long incomeAccountId = penaltyToIncomeAccountMapping.getIncomeAccount().getId();
-      saveChargeToFundSourceMapping(loanProductId, chargeProductId, incomeAccountId, PortfolioProductType.LOAN,CashAccountsForLoan.INCOME_FROM_PENALTIES);
+      saveChargeToFundSourceMapping(loanProductId, chargeProductId, incomeAccountId,
+          PortfolioProductType.LOAN, CashAccountsForLoan.INCOME_FROM_PENALTIES);
     }
   }
 
-  private void saveChargeToFundSourceMapping(Long loanProductId,Long chargeProductId,Long incomeAccountId,
-      final PortfolioProductType portfolioProductType,CashAccountsForLoan placeHolderAccountType) {
-    final ChargeProduct chargeProduct = findDomainService.findChargeProductByIdIfProvided(chargeProductId);
+  private void saveChargeToFundSourceMapping(Long loanProductId, Long chargeProductId,
+      Long incomeAccountId,
+      final PortfolioProductType portfolioProductType, CashAccountsForLoan placeHolderAccountType) {
+    final ChargeProduct chargeProduct = findDomainService.findChargeProductByIdIfProvided(
+        chargeProductId);
     GLAccount glAccount = findDomainService.findGLAccountByIdIfProvided(incomeAccountId);
 
-    ProductToGLAccountMapping accountMapping = new ProductToGLAccountMapping(glAccount, loanProductId,
+    ProductToGLAccountMapping accountMapping = new ProductToGLAccountMapping(glAccount,
+        loanProductId,
         portfolioProductType, placeHolderAccountType.getValue(), chargeProduct);
     this.productToGLAccountMappingRepository.save(accountMapping);
   }

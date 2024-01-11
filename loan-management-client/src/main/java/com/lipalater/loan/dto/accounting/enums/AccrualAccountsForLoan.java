@@ -40,7 +40,8 @@ public enum AccrualAccountsForLoan {
       case 11 -> OVERPAYMENT;
       case 12 -> INCOME_FROM_RECOVERY;
       case 13 -> GOODWILL_CREDIT;
-      default -> throw new IllegalArgumentException("Invalid value for AccrualAccountsForLoan: " + i);
+      default ->
+          throw new IllegalArgumentException("Invalid value for AccrualAccountsForLoan: " + i);
     };
   }
 

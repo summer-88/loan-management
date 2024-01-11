@@ -23,7 +23,7 @@ import org.apache.commons.lang3.StringUtils;
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = true)
-public class Calendar extends AuditableModel implements Entity<Calendar,Long> {
+public class Calendar extends AuditableModel implements Entity<Calendar, Long> {
 
   @Serial
   private static final long serialVersionUID = -4853458469939292634L;

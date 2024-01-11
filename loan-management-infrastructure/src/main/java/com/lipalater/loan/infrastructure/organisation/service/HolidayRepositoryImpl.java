@@ -14,6 +14,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 @RequiredArgsConstructor
 public class HolidayRepositoryImpl implements HolidayRepository {
+
   private final HolidayJpaRepository holidayJpaRepository;
   private final HolidayMapper holidayMapper;
 
@@ -26,7 +27,8 @@ public class HolidayRepositoryImpl implements HolidayRepository {
 
   @Override
   public Holiday save(Holiday holiday) {
-    holidayMapper.updateDomain(holidayJpaRepository.saveAndFlush(holidayMapper.toEntity(holiday)), holiday);
+    holidayMapper.updateDomain(holidayJpaRepository.saveAndFlush(holidayMapper.toEntity(holiday)),
+        holiday);
     return holiday;
   }
 
