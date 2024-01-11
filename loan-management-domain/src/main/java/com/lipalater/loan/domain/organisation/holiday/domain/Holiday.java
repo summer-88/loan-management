@@ -3,12 +3,21 @@ package com.lipalater.loan.domain.organisation.holiday.domain;
 
 import com.lipalater.loan.domain.common.model.BaseModel;
 import com.lipalater.loan.domain.organisation.model.Office;
+import com.lipalater.loan.domain.shared.Entity;
+import java.io.Serial;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.Set;
+import lombok.Getter;
+import lombok.Setter;
 import org.apache.commons.lang3.StringUtils;
 
-public class Holiday extends BaseModel {
+@Getter
+@Setter
+public class Holiday extends BaseModel implements Entity<Holiday,Long> {
+
+  @Serial
+  private static final long serialVersionUID = 9206341903830928885L;
 
   private String name;
 
@@ -64,7 +73,7 @@ public class Holiday extends BaseModel {
     this.reschedulingType = reschedulingType;
   }
 
-  protected Holiday() {
+  public Holiday() {
   }
 
   public boolean update(final Set<Office> newOffices) {
@@ -92,14 +101,6 @@ public class Holiday extends BaseModel {
     return this.repaymentsRescheduledTo;
   }
 
-  public boolean isProcessed() {
-    return this.processed;
-  }
-
-  public Set<Office> getOffices() {
-    return this.offices;
-  }
-
   public LocalDate getFromDateLocalDate() {
     return this.fromDate;
   }
@@ -115,5 +116,10 @@ public class Holiday extends BaseModel {
 
   public RescheduleType getReScheduleType() {
     return RescheduleType.fromInt(this.reschedulingType);
+  }
+
+  @Override
+  public Long id() {
+    return null;
   }
 }

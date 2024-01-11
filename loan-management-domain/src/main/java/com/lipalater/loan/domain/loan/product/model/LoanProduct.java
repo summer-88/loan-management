@@ -15,6 +15,7 @@ import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.dto.loan.product.FloatingRateDTO;
 import com.lipalater.loan.dto.loan.product.FloatingRatePeriodData;
 import com.lipalater.loan.dto.loan.product.PostLoanProductsRequest;
+import com.lipalater.loan.dto.loan.product.PutLoanProductsRequest;
 import com.lipalater.loan.dto.loan.product.enums.AccountingRuleType;
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
 import com.lipalater.loan.dto.loan.product.enums.DaysInMonthType;
@@ -485,6 +486,10 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
         isEqualAmortization, productRates, fixedPrincipalPercentagePerInstallment,
         disallowExpectedDisbursements,
         allowApprovedDisbursedAmountsOverApplied, overAppliedCalculationType, overAppliedNumber);
+
+  }
+
+  public void update(PutLoanProductsRequest putLoanProductsRequest){
 
   }
 

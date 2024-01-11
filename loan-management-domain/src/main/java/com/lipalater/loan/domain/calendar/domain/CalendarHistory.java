@@ -1,9 +1,20 @@
 package com.lipalater.loan.domain.calendar.domain;
 
 import com.lipalater.loan.domain.common.model.BaseModel;
+import com.lipalater.loan.domain.shared.Entity;
+import java.io.Serial;
 import java.time.LocalDate;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 
-public class CalendarHistory extends BaseModel {
+@Getter
+@Setter
+@EqualsAndHashCode(callSuper = true)
+public class CalendarHistory extends BaseModel implements Entity<CalendarHistory, Long> {
+
+  @Serial
+  private static final long serialVersionUID = 8103778385825721126L;
 
   private Calendar calendar;
 
@@ -101,4 +112,8 @@ public class CalendarHistory extends BaseModel {
     return this.calendar;
   }
 
+  @Override
+  public Long id() {
+    return getId();
+  }
 }

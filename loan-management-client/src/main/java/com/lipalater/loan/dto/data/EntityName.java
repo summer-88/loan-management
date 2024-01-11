@@ -30,7 +30,8 @@ public enum EntityName {
   PERIODIC_ACCRUAL_ACCOUNTING("Periodic Accrual Accounting"),
   CODE("Code"),
   CODE_VALUE("Code Value"),
-  CONFIGURATION("Configuration");
+  CONFIGURATION("Configuration"),
+  CALENDAR("Calendar");
 
   private final String name;
 

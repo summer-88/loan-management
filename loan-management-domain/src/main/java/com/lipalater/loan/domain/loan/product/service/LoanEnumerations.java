@@ -8,12 +8,12 @@ import com.lipalater.loan.domain.loan.account.data.LoanStatusEnumData;
 import com.lipalater.loan.domain.loan.account.data.LoanTransactionEnumData;
 import com.lipalater.loan.dto.loan.enums.AmortizationMethod;
 import com.lipalater.loan.dto.loan.enums.DayOfWeekType;
-import com.lipalater.loan.dto.loan.enums.InterestMethod;
 import com.lipalater.loan.dto.loan.enums.LoanStatus;
 import com.lipalater.loan.dto.loan.enums.LoanTermVariationType;
 import com.lipalater.loan.dto.loan.enums.NthDayType;
 import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
 import com.lipalater.loan.dto.loan.product.enums.InterestRecalculationCompoundingMethod;
+import com.lipalater.loan.dto.loan.product.enums.InterestType;
 import com.lipalater.loan.dto.loan.product.enums.LoanPreClosureInterestCalculationStrategy;
 import com.lipalater.loan.dto.loan.product.enums.LoanProductParamType;
 import com.lipalater.loan.dto.loan.product.enums.LoanProductValueConditionType;
@@ -276,23 +276,23 @@ public final class LoanEnumerations {
   }
 
   public static EnumOptionData interestType(final Integer id) {
-    return interestType(InterestMethod.fromInt(id));
+    return interestType(InterestType.fromInt(id));
   }
 
-  public static EnumOptionData interestType(final InterestMethod type) {
+  public static EnumOptionData interestType(final InterestType type) {
     EnumOptionData optionData = null;
     switch (type) {
       case FLAT:
-        optionData = new EnumOptionData(InterestMethod.FLAT.getValue().longValue(),
-            InterestMethod.FLAT.getCode(), "Flat");
+        optionData = new EnumOptionData(InterestType.FLAT.getValue().longValue(),
+            InterestType.FLAT.getCode(), "Flat");
         break;
       case DECLINING_BALANCE:
-        optionData = new EnumOptionData(InterestMethod.DECLINING_BALANCE.getValue().longValue(),
-            InterestMethod.DECLINING_BALANCE.getCode(), "Declining Balance");
+        optionData = new EnumOptionData(InterestType.DECLINING_BALANCE.getValue().longValue(),
+            InterestType.DECLINING_BALANCE.getCode(), "Declining Balance");
         break;
       default:
-        optionData = new EnumOptionData(InterestMethod.INVALID.getValue().longValue(),
-            InterestMethod.INVALID.getCode(), "Invalid");
+        optionData = new EnumOptionData(InterestType.INVALID.getValue().longValue(),
+            InterestType.INVALID.getCode(), "Invalid");
         break;
     }
     return optionData;

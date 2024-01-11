@@ -24,9 +24,9 @@ public class FloatingRate extends AuditableModel implements Entity<FloatingRate,
 
   private String name;
 
-  private boolean isBaseLendingRate;
+  private boolean baseLendingRate;
 
-  private boolean isActive;
+  private boolean active;
 
   private List<FloatingRatePeriod> floatingRatePeriods;
 

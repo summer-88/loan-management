@@ -4,8 +4,10 @@ package com.lipalater.loan.domain.calendar.domain;
 import com.lipalater.loan.domain.calendar.exception.CalendarDateException;
 import com.lipalater.loan.domain.calendar.service.CalendarUtils;
 import com.lipalater.loan.domain.common.model.AuditableModel;
+import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.domain.util.DateUtils;
 import com.lipalater.loan.dto.loan.enums.NthDayType;
+import java.io.Serial;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.temporal.ChronoField;
@@ -13,10 +15,18 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 import org.apache.commons.lang3.StringUtils;
 
+@Getter
+@Setter
+@EqualsAndHashCode(callSuper = true)
+public class Calendar extends AuditableModel implements Entity<Calendar,Long> {
 
-public class Calendar extends AuditableModel {
+  @Serial
+  private static final long serialVersionUID = -4853458469939292634L;
 
   private String title;
 
@@ -42,11 +52,11 @@ public class Calendar extends AuditableModel {
 
   private Integer secondReminder;
 
-  private LocalTime meetingtime;
+  private LocalTime meetingTime;
 
   private Set<CalendarHistory> calendarHistory = new HashSet<>();
 
-  protected Calendar() {
+  public Calendar() {
 
   }
 
@@ -54,7 +64,7 @@ public class Calendar extends AuditableModel {
       final LocalDate startDate, final LocalDate endDate,
       final Integer duration, final Integer typeId, final boolean repeating,
       final String recurrence, final Integer remindById,
-      final Integer firstReminder, final Integer secondReminder, final LocalTime meetingtime) {
+      final Integer firstReminder, final Integer secondReminder, final LocalTime meetingTime) {
     this.title = StringUtils.defaultIfEmpty(title, null);
     this.description = StringUtils.defaultIfEmpty(description, null);
     this.location = StringUtils.defaultIfEmpty(location, null);
@@ -67,7 +77,7 @@ public class Calendar extends AuditableModel {
     this.remindById = remindById;
     this.firstReminder = firstReminder;
     this.secondReminder = secondReminder;
-    this.meetingtime = meetingtime;
+    this.meetingTime = meetingTime;
   }
 
   public static Calendar createRepeatingCalendar(final String title, final LocalDate startDate,
@@ -215,60 +225,8 @@ public class Calendar extends AuditableModel {
     return actualChanges;
   }
 
-  public String getTitle() {
-    return this.title;
-  }
-
-  public String getDescription() {
-    return this.description;
-  }
-
-  public String getLocation() {
-    return this.location;
-  }
-
-  public LocalDate getStartDate() {
-    return this.startDate;
-  }
-
-  public LocalDate getEndDate() {
-    return this.endDate;
-  }
-
-  public Integer getDuration() {
-    return this.duration;
-  }
-
-  public Integer getTypeId() {
-    return this.typeId;
-  }
-
-  public boolean isRepeating() {
-    return this.repeating;
-  }
-
-  public String getRecurrence() {
-    return this.recurrence;
-  }
-
   public void setRecurrence(String recurrence) {
     this.recurrence = recurrence;
-  }
-
-  public Integer getRemindById() {
-    return this.remindById;
-  }
-
-  public Integer getFirstReminder() {
-    return this.firstReminder;
-  }
-
-  public Integer getSecondReminder() {
-    return this.secondReminder;
-  }
-
-  public LocalTime getMeetingTime() {
-    return this.meetingtime;
   }
 
   public LocalDate getStartDateLocalDate() {
@@ -371,11 +329,12 @@ public class Calendar extends AuditableModel {
     this.endDate = endDate;
   }
 
-  public Set<CalendarHistory> getCalendarHistory() {
-    return this.calendarHistory;
-  }
-
   public void updateCalendarHistory(final Set<CalendarHistory> calendarHistory) {
     this.calendarHistory = calendarHistory;
+  }
+
+  @Override
+  public Long id() {
+    return getId();
   }
 }

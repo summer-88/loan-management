@@ -34,11 +34,13 @@ public class PostLoansRequest implements Serializable {
   @NotNull
   @Min(1)
   @Schema(example = "1")
-  private Long clientId;
+  private Long customerId;
   @NotNull
   @Min(1)
   @Schema(example = "1")
   private Long productId;
+  private Long calendarId;
+  private String accountNo;
   @NotNull
   @DecimalMin(value = "0", inclusive = false)
   @Schema(example = "100,000.00")
@@ -65,6 +67,7 @@ public class PostLoansRequest implements Serializable {
   @DecimalMin(value = "0")
   @Schema(example = "2")
   private BigDecimal interestRatePerPeriod;
+  private BigDecimal interestRateDifferential;
   @NotNull
   @Schema(example = "EQUAL_PRINCIPAL")
   private AmortizationType amortizationType;
@@ -124,4 +127,41 @@ public class PostLoansRequest implements Serializable {
   private Long linkAccountId;
   private List<Long> charges;
   private List<Long> rates;
+  private Boolean syncDisbursementWithMeeting;
+  private Boolean createStandingInstructionAtDisbursement;
+  private Boolean allowPartialPeriodInterestCalculation;
+  private Boolean isFloatingInterestRate;
+  private List<PostLoansDisbursementData> disbursementData;
+  private List<PostLoansCollateralData> collateral;
+
+  @Getter
+  @Setter
+  public static class PostLoansDisbursementData implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 4961164668353279079L;
+
+    @Schema(example = "[2024, 1, 1]")
+    private LocalDate expectedDisbursementDate;
+    @Schema(example = "1000.00")
+    private BigDecimal principal;
+    @Schema(example = "1000.00")
+    private BigDecimal netDisbursalAmount;
+    private String loanChargeId;
+  }
+
+  @Getter
+  @Setter
+  public static class PostLoansCollateralData implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 7694783337602830184L;
+    @Schema(example = "1")
+    private Long id;
+    @Schema(example = "1")
+    private Long clientCollateralId;
+    @Schema(example = "1000.00")
+    private BigDecimal quantity;
+  }
+
 }

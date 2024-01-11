@@ -1,0 +1,8 @@
+package com.lipalater.loan.domain.calendar.repository;
+
+import com.lipalater.loan.domain.calendar.domain.CalendarInstance;
+import com.lipalater.loan.domain.shared.BaseRepository;
+
+public interface CalendarInstanceRepository extends BaseRepository<CalendarInstance, Long> {
+
+}

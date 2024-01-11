@@ -110,12 +110,12 @@ public abstract class AbstractLoanScheduleGenerator implements LoanScheduleGener
     }
 
     boolean isFirstRepayment = true;
-    LocalDate firstRepaymentdate = this.scheduledDateGenerator
+    LocalDate firstRepaymentDate = this.scheduledDateGenerator
         .generateNextRepaymentDate(loanApplicationTerms.getExpectedDisbursementDate(),
             loanApplicationTerms, isFirstRepayment);
     final LocalDate idealDisbursementDate = this.scheduledDateGenerator.idealDisbursementDateBasedOnFirstRepaymentDate(
         loanApplicationTerms.getLoanTermPeriodFrequencyType(),
-        loanApplicationTerms.getRepaymentEvery(), firstRepaymentdate,
+        loanApplicationTerms.getRepaymentEvery(), firstRepaymentDate,
         loanApplicationTerms.getLoanCalendar(), loanApplicationTerms.getHolidayDetailDTO(),
         loanApplicationTerms);
 
@@ -175,7 +175,7 @@ public abstract class AbstractLoanScheduleGenerator implements LoanScheduleGener
       applyLoanVariationsForPartialScheduleGenerate(loanApplicationTerms, scheduleParams,
           interestRates,
           interestRatesForInstallments);
-      if (!firstRepaymentdate.isAfter(scheduleParams.getActualRepaymentDate())) {
+      if (!firstRepaymentDate.isAfter(scheduleParams.getActualRepaymentDate())) {
         isFirstRepayment = false;
       }
     }
@@ -195,7 +195,7 @@ public abstract class AbstractLoanScheduleGenerator implements LoanScheduleGener
       // calculated interest start date for the period
       LocalDate periodStartDateApplicableForInterest = calculateInterestStartDateForPeriod(
           loanApplicationTerms,
-          scheduleParams.getPeriodStartDate(), idealDisbursementDate, firstRepaymentdate,
+          scheduleParams.getPeriodStartDate(), idealDisbursementDate, firstRepaymentDate,
           loanApplicationTerms.isInterestChargedFromDateSameAsDisbursalDateEnabled(),
           loanApplicationTerms.getExpectedDisbursementDate());
 
@@ -275,7 +275,7 @@ public abstract class AbstractLoanScheduleGenerator implements LoanScheduleGener
       // two periods for interest first repayment strategies
       handleRecalculationForNonDueDateTransactions(mc, loanApplicationTerms, loanCharges,
           holidayDetailDTO, scheduleParams, periods,
-          loanApplicationTerms.getTotalInterestDue(), idealDisbursementDate, firstRepaymentdate,
+          loanApplicationTerms.getTotalInterestDue(), idealDisbursementDate, firstRepaymentDate,
           lastRestDate, scheduledDueDate,
           periodStartDateApplicableForInterest, applicableTransactions, currentPeriodParams);
 
@@ -284,7 +284,7 @@ public abstract class AbstractLoanScheduleGenerator implements LoanScheduleGener
       }
       periodStartDateApplicableForInterest = calculateInterestStartDateForPeriod(
           loanApplicationTerms,
-          scheduleParams.getPeriodStartDate(), idealDisbursementDate, firstRepaymentdate,
+          scheduleParams.getPeriodStartDate(), idealDisbursementDate, firstRepaymentDate,
           loanApplicationTerms.isInterestChargedFromDateSameAsDisbursalDateEnabled(),
           loanApplicationTerms.getExpectedDisbursementDate());
 
