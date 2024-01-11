@@ -136,9 +136,9 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
 
   private Integer termFrequency;
 
-  private Integer termPeriodFrequencyType;
+  private PeriodFrequencyType termPeriodFrequencyType;
 
-  private Integer loanStatus;
+  private LoanStatus loanStatus;
 
   private Boolean syncDisbursementWithMeeting;
 
@@ -244,7 +244,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
 
   private CodeValue writeOffReason;
 
-  private Integer loanSubStatus;
+  private LoanSubStatus loanSubStatus;
 
   private boolean isTopup = false;
 
@@ -294,7 +294,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     this.transactionProcessingStrategy = transactionProcessingStrategy;
     this.loanProduct = loanProduct;
     if (loanStatus != null) {
-      this.loanStatus = loanStatus.getValue();
+      this.loanStatus = loanStatus;
     } else {
       this.loanStatus = null;
     }
@@ -601,8 +601,8 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     addLoanTransaction(chargesPayment);
     final LoanStatus statusEnum = loanLifecycleStateMachine.transition(
         LoanEvent.LOAN_CHARGE_PAYMENT,
-        LoanStatus.fromInt(this.loanStatus));
-    this.loanStatus = statusEnum.getValue();
+        this.loanStatus);
+    this.loanStatus = statusEnum;
 
     final LoanRepaymentScheduleTransactionProcessor loanRepaymentScheduleTransactionProcessor = this.transactionProcessorFactory
         .determineProcessor(this.transactionProcessingStrategy);
@@ -1524,15 +1524,15 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
 
     LoanStatus from = null;
     if (this.loanStatus != null) {
-      from = LoanStatus.fromInt(this.loanStatus);
+      from = this.loanStatus;
     }
 
     final LoanStatus statusEnum = lifecycleStateMachine.transition(LoanEvent.LOAN_CREATED, from);
-    this.loanStatus = statusEnum.getValue();
+    this.loanStatus = statusEnum;
 
     this.externalId = externalId;
     this.termFrequency = loanApplicationTerms.getLoanTermFrequency();
-    this.termPeriodFrequencyType = loanApplicationTerms.getLoanTermPeriodFrequencyType().getValue();
+    this.termPeriodFrequencyType = loanApplicationTerms.getLoanTermPeriodFrequencyType();
     this.submittedOnDate = submittedOn;
     this.expectedDisbursementDate = loanApplicationTerms.getExpectedDisbursementDate();
     this.expectedFirstRepaymentOnDate = loanApplicationTerms.getRepaymentStartFromDate();
@@ -1646,11 +1646,11 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     validateAccountStatus(LoanEvent.LOAN_APPROVAL_UNDO);
     final Map<String, Object> actualChanges = new LinkedHashMap<>();
 
-    final LoanStatus currentStatus = LoanStatus.fromInt(this.loanStatus);
+    final LoanStatus currentStatus = this.loanStatus;
     final LoanStatus statusEnum = loanLifecycleStateMachine.transition(LoanEvent.LOAN_APPROVAL_UNDO,
         currentStatus);
     if (!statusEnum.hasStateOf(currentStatus)) {
-      this.loanStatus = statusEnum.getValue();
+      this.loanStatus = statusEnum;
       actualChanges.put("status", LoanEnumerations.status(this.loanStatus));
 
       this.approvedOnDate = null;
@@ -1776,10 +1776,10 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     LocalDate lastDisburseDate = this.actualDisbursementDate;
     final LoanStatus statusEnum = this.loanLifecycleStateMachine.transition(
         LoanEvent.LOAN_DISBURSED,
-        LoanStatus.fromInt(this.loanStatus));
+        this.loanStatus);
 
     boolean isMultiTrancheDisburse = false;
-    if (LoanStatus.fromInt(this.loanStatus).isActive() && isAllTranchesNotDisbursed()) {
+    if (this.loanStatus.isActive() && isAllTranchesNotDisbursed()) {
       LoanDisbursementDetails details = fetchLastDisburseDetail();
 
       if (details != null) {
@@ -1793,7 +1793,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
       }
       isMultiTrancheDisburse = true;
     }
-    return !statusEnum.hasStateOf(LoanStatus.fromInt(this.loanStatus)) || isMultiTrancheDisburse;
+    return !statusEnum.hasStateOf(this.loanStatus) || isMultiTrancheDisburse;
   }
 
   private void compareDisbursedToApprovedOrProposedPrincipal(BigDecimal disbursedAmount,
@@ -2147,7 +2147,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     validateAccountStatus(LoanEvent.LOAN_DISBURSAL_UNDO);
 
     final Map<String, Object> actualChanges = new LinkedHashMap<>();
-    final LoanStatus currentStatus = LoanStatus.fromInt(this.loanStatus);
+    final LoanStatus currentStatus = this.loanStatus;
     final LoanStatus statusEnum = this.loanLifecycleStateMachine.transition(
         LoanEvent.LOAN_DISBURSAL_UNDO, currentStatus);
     validateActivityNotBeforeClientOrGroupTransferDate(LoanEvent.LOAN_DISBURSAL_UNDO,
@@ -2155,7 +2155,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     existingTransactionIds.addAll(findExistingTransactionIds());
     existingReversedTransactionIds.addAll(findExistingReversedTransactionIds());
     if (!statusEnum.hasStateOf(currentStatus)) {
-      this.loanStatus = statusEnum.getValue();
+      this.loanStatus = statusEnum;
       actualChanges.put("status", LoanEnumerations.status(this.loanStatus));
 
       final LocalDate actualDisbursementDate = getDisbursementDate();
@@ -2420,10 +2420,10 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
 
     if (loanTransaction.isRecoveryRepayment()) {
       statusEnum = loanLifecycleStateMachine.transition(LoanEvent.LOAN_RECOVERY_PAYMENT,
-          LoanStatus.fromInt(this.loanStatus));
+          this.loanStatus);
     } else {
       statusEnum = loanLifecycleStateMachine.transition(LoanEvent.LOAN_REPAYMENT_OR_WAIVER,
-          LoanStatus.fromInt(this.loanStatus));
+          this.loanStatus);
     }
 
     if (loanTransaction.isRecoveryRepayment()
@@ -2434,7 +2434,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
           "cannot.be.greater.than.total.written.off", errorMessage);
     }
 
-    this.loanStatus = statusEnum.getValue();
+    this.loanStatus = statusEnum;
 
     loanTransaction.updateLoan(this);
 
@@ -2680,16 +2680,16 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     }
     if (isAllChargesPaid) {
       final LoanStatus statusEnum = loanLifecycleStateMachine.transition(LoanEvent.REPAID_IN_FULL,
-          LoanStatus.fromInt(this.loanStatus));
-      this.loanStatus = statusEnum.getValue();
+          this.loanStatus);
+      this.loanStatus = statusEnum;
 
       this.closedOnDate = transactionDate;
       this.actualMaturityDate = transactionDate;
-    } else if (LoanStatus.fromInt(this.loanStatus).isOverpaid()) {
+    } else if (this.loanStatus.isOverpaid()) {
       final LoanStatus statusEnum = loanLifecycleStateMachine.transition(
           LoanEvent.LOAN_REPAYMENT_OR_WAIVER,
-          LoanStatus.fromInt(this.loanStatus));
-      this.loanStatus = statusEnum.getValue();
+          this.loanStatus);
+      this.loanStatus = statusEnum;
     }
     processIncomeAccrualTransactionOnLoanClosure();
   }
@@ -2770,8 +2770,8 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
   private void handleLoanOverpayment(final LoanLifecycleStateMachine loanLifecycleStateMachine) {
 
     final LoanStatus statusEnum = loanLifecycleStateMachine.transition(LoanEvent.LOAN_OVERPAYMENT,
-        LoanStatus.fromInt(this.loanStatus));
-    this.loanStatus = statusEnum.getValue();
+        this.loanStatus);
+    this.loanStatus = statusEnum;
 
     this.closedOnDate = null;
     this.actualMaturityDate = null;
@@ -2943,7 +2943,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
 
     if (isClosedObligationsMet() || isClosedWrittenOff()
         || isClosedWithOutsandingAmountMarkedForReschedule()) {
-      this.loanStatus = LoanStatus.ACTIVE.getValue();
+      this.loanStatus = LoanStatus.ACTIVE;
     }
 
     if (newTransactionDetail.isRepaymentType() || newTransactionDetail.isInterestWaiver()) {
@@ -2964,7 +2964,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     existingReversedTransactionIds.addAll(findExistingReversedTransactionIds());
     final LoanTransaction writeOffTransaction = findWriteOffTransaction();
     writeOffTransaction.reverse();
-    this.loanStatus = LoanStatus.ACTIVE.getValue();
+    this.loanStatus = LoanStatus.ACTIVE;
     final LoanRepaymentScheduleTransactionProcessor loanRepaymentScheduleTransactionProcessor = this.transactionProcessorFactory
         .determineProcessor(this.transactionProcessingStrategy);
     final List<LoanTransaction> allNonContraTransactionsPostDisbursement = retrieveListOfTransactionsPostDisbursement();
@@ -3084,7 +3084,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
   }
 
   public LoanStatus status() {
-    return LoanStatus.fromInt(this.loanStatus);
+    return this.loanStatus;
   }
 
   public boolean isSubmittedAndPendingApproval() {
@@ -3147,7 +3147,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
 
   private boolean isAllTranchesNotDisbursed() {
     return this.loanProduct.isMultiDisburseLoan()
-        && (LoanStatus.fromInt(this.loanStatus).isActive() || LoanStatus.fromInt(this.loanStatus)
+        && (this.loanStatus.isActive() || this.loanStatus
         .isApproved())
         && isDisbursementAllowed();
   }
@@ -3854,7 +3854,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
   }
 
   public Integer getTermPeriodFrequencyType() {
-    return this.termPeriodFrequencyType;
+    return this.termPeriodFrequencyType.getValue();
   }
 
   // This method returns copy of all transactions
@@ -3870,7 +3870,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     this.loanTransactions.remove(loanTransaction);
   }
 
-  public void setLoanStatus(final Integer loanStatus) {
+  public void setLoanStatus(final LoanStatus loanStatus) {
     this.loanStatus = loanStatus;
   }
 
@@ -4716,8 +4716,8 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
   public LoanApplicationTerms constructLoanApplicationTerms(
       final ScheduleGeneratorDTO scheduleGeneratorDTO) {
     final Integer loanTermFrequency = this.termFrequency;
-    final PeriodFrequencyType loanTermPeriodFrequencyType = PeriodFrequencyType.fromInt(
-        this.termPeriodFrequencyType);
+    final PeriodFrequencyType loanTermPeriodFrequencyType =
+        this.termPeriodFrequencyType;
     NthDayType nthDayType = null;
     DayOfWeekType dayOfWeekType = null;
     final List<DisbursementData> disbursementData = new ArrayList<>();
@@ -5194,7 +5194,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     updateLoanSummaryDerivedFields();
 
     if (this.totalOverpaid == null || BigDecimal.ZERO.compareTo(this.totalOverpaid) == 0) {
-      this.loanStatus = LoanStatus.CLOSED_OBLIGATIONS_MET.getValue();
+      this.loanStatus = LoanStatus.CLOSED_OBLIGATIONS_MET;
     }
 
   }
@@ -5243,8 +5243,8 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     ChangedTransactionDetail changedTransactionDetail = null;
 
     final LoanStatus statusEnum = loanLifecycleStateMachine.transition(LoanEvent.LOAN_REFUND,
-        LoanStatus.fromInt(this.loanStatus));
-    this.loanStatus = statusEnum.getValue();
+        this.loanStatus);
+    this.loanStatus = statusEnum;
 
     loanTransaction.updateLoan(this);
 
@@ -5773,7 +5773,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     LoanEvent event = LoanEvent.LOAN_FORECLOSURE;
     validateAccountStatus(event);
     validateForForeclosure(repaymentTransaction.getTransactionDate());
-    this.loanSubStatus = LoanSubStatus.FORECLOSED.getValue();
+    this.loanSubStatus = LoanSubStatus.FORECLOSED;
     applyAccurals();
     return handleRepaymentOrRecoveryOrWaiverTransaction(repaymentTransaction,
         loanLifecycleStateMachine, null, scheduleGeneratorDTO);
@@ -5919,14 +5919,14 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     }
   }
 
-  public Integer getLoanSubStatus() {
+  public LoanSubStatus getLoanSubStatus() {
     return this.loanSubStatus;
   }
 
   private boolean isForeclosure() {
     boolean isForeClosure = false;
     if (this.loanSubStatus != null) {
-      isForeClosure = LoanSubStatus.fromInt(loanSubStatus).isForeclosed();
+      isForeClosure = loanSubStatus.isForeclosed();
     }
 
     return isForeClosure;

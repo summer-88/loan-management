@@ -1,6 +1,9 @@
 package com.lipalater.loan.infrastructure.loan.entity;
 
 import com.lipalater.loan.dto.accounting.enums.AccountType;
+import com.lipalater.loan.dto.loan.enums.LoanStatus;
+import com.lipalater.loan.dto.loan.enums.LoanSubStatus;
+import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
 import com.lipalater.loan.infrastructure.common.entity.AuditableEntity;
 import com.lipalater.loan.infrastructure.customer.entity.CustomerEntity;
@@ -90,10 +93,12 @@ public class LoanEntity extends AuditableEntity {
   private Integer termFrequency;
 
   @Column(name = "term_period_frequency_enum", nullable = false)
-  private Integer termPeriodFrequencyType;
+  @Enumerated(EnumType.STRING)
+  private PeriodFrequencyType termPeriodFrequencyType;
 
   @Column(name = "loan_status_id", nullable = false)
-  private Integer loanStatus;
+  @Enumerated(EnumType.STRING)
+  private LoanStatus loanStatus;
 
   @Column(name = "sync_disbursement_with_meeting", nullable = true)
   private Boolean syncDisbursementWithMeeting;
@@ -248,7 +253,8 @@ public class LoanEntity extends AuditableEntity {
   private CodeValueEntity writeOffReason;
 
   @Column(name = "loan_sub_status_id", nullable = true)
-  private Integer loanSubStatus;
+  @Enumerated(EnumType.STRING)
+  private LoanSubStatus loanSubStatus;
 
   @Column(name = "is_topup", nullable = false)
   private boolean isTopup = false;
