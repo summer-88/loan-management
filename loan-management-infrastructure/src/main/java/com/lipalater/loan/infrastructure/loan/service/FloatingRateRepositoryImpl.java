@@ -37,4 +37,10 @@ public class FloatingRateRepositoryImpl implements FloatingRateRepository {
     floatingRateJpaRepository.deleteById(id);
     return id;
   }
+
+  @Override
+  public Optional<FloatingRate> retrieveBaseLendingRate() {
+    return floatingRateJpaRepository.findFirstByActiveIsTrueAndBaseLendingRateIsTrue().map(
+        floatingRateMapper::toDomain);
+  }
 }

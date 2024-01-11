@@ -4,6 +4,8 @@ import static org.springframework.util.CollectionUtils.isEmpty;
 
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
+import com.lipalater.loan.domain.calendar.domain.Calendar;
+import com.lipalater.loan.domain.calendar.repository.CalendarRepository;
 import com.lipalater.loan.domain.customer.model.Customer;
 import com.lipalater.loan.domain.customer.repository.CustomerRepository;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
@@ -23,8 +25,12 @@ import com.lipalater.loan.domain.organisation.model.Staff;
 import com.lipalater.loan.domain.organisation.repository.CurrencyRepository;
 import com.lipalater.loan.domain.organisation.repository.PaymentTypeRepository;
 import com.lipalater.loan.domain.organisation.repository.StaffRepository;
+import com.lipalater.loan.domain.organisation.workingdays.domain.WorkingDays;
+import com.lipalater.loan.domain.organisation.workingdays.repository.WorkingDaysRepository;
 import com.lipalater.loan.domain.system.model.CodeValue;
+import com.lipalater.loan.domain.system.model.Configuration;
 import com.lipalater.loan.domain.system.repository.CodeValueRepository;
+import com.lipalater.loan.domain.system.repository.ConfigurationRepository;
 import com.lipalater.loan.dto.data.EntityName;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -58,6 +64,34 @@ public class FindDomainService {
 
   private final PaymentTypeRepository paymentTypeRepository;
 
+  private final ConfigurationRepository configurationRepository;
+
+  private final CalendarRepository calendarRepository;
+
+  private final WorkingDaysRepository workingDaysRepository;
+
+  public WorkingDays findWorkingDays(){
+    return workingDaysRepository.findOne();
+  }
+
+  public Calendar findCalendarByIdIfProvided(final Long calendarId) {
+    Calendar calendar = null;
+    if (calendarId != null) {
+      calendar = this.calendarRepository.find(calendarId)
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.CALENDAR, calendarId));
+    }
+    return calendar;
+  }
+
+  public Configuration findConfigurationByNameIfProvided(final String propertyName) {
+    Configuration configuration = null;
+    if (propertyName != null) {
+      configuration = this.configurationRepository.findByNameIgnoreCase(propertyName)
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.CONFIGURATION, propertyName));
+    }
+    return configuration;
+  }
+
   public ChargeProduct findChargeProductByIdIfProvided(final Long chargeProductId) {
     ChargeProduct chargeProduct = null;
     if (chargeProductId != null) {
@@ -85,7 +119,7 @@ public class FindDomainService {
     return glAccount;
   }
 
-  public Currency findCurrencyByIdIfProvided(final String currencyCode) {
+  public Currency findCurrencyByCodeIfProvided(final String currencyCode) {
     Currency currency = null;
     if (currencyCode != null) {
       currency = this.currencyRepository.findByCode(currencyCode)

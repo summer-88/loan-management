@@ -140,4 +140,11 @@ public class ChargeProduct extends AuditableModel implements Entity<ChargeProduc
     return getId();
   }
 
+  public boolean isOverdueInstallment() {
+    return this.chargeTimeType.isOverdueInstallment();
+  }
+
+  public boolean isPercentageOfApprovedAmount() {
+    return this.chargeCalculationType.isPercentageOfAmount();
+  }
 }

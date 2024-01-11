@@ -27,7 +27,9 @@ public class UpdateLoanProductCommandHandler implements
     PutLoanProductsRequest putLoanProductsRequest = command.getPutLoanProductsRequest();
     LoanProduct loanProduct = loanProductRepository.find(command.getId())
         .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN_PRODUCT, command.getId()));
-
+    loanProduct.update(putLoanProductsRequest);
+    loanProduct.validateLoanProductPreSave();
+    loanProductRepository.save(loanProduct);
     return SingleResponse.of(Result.builder().resourceId(loanProduct.getId()).build());
   }
 

@@ -36,9 +36,8 @@ public class ConfigurationRepositoryImpl implements ConfigurationRepository {
   }
 
   @Override
-  public Configuration findByNameIgnoreCase(String name) {
-    return configurationJpaRepository.findByNameIgnoreCase(name).map(configurationMapper::toDomain)
-        .orElse(null);
+  public Optional<Configuration> findByNameIgnoreCase(String name) {
+    return configurationJpaRepository.findByNameIgnoreCase(name).map(configurationMapper::toDomain);
   }
 
   @Override

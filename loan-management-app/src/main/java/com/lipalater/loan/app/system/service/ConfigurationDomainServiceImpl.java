@@ -1,7 +1,7 @@
 package com.lipalater.loan.app.system.service;
 
 import com.lipalater.loan.api.system.ConfigurationDomainService;
-import com.lipalater.loan.domain.exception.Assert;
+import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.domain.system.model.Configuration;
 import com.lipalater.loan.domain.system.repository.ConfigurationRepository;
 import java.time.LocalDate;
@@ -211,7 +211,7 @@ public class ConfigurationDomainServiceImpl implements ConfigurationDomainServic
   }
 
   @Override
-  public Long retreivePeroidInNumberOfDaysForSkipMeetingDate() {
+  public Long retrievePeriodInNumberOfDaysForSkipMeetingDate() {
     final String propertyName = "skip-repayment-on-first-day-of-month";
     final Configuration property = getGlobalConfigurationPropertyData(propertyName);
     return property.getValue();
@@ -310,10 +310,8 @@ public class ConfigurationDomainServiceImpl implements ConfigurationDomainServic
   }
 
   private Configuration getGlobalConfigurationPropertyData(final String propertyName) {
-    Configuration configuration = globalConfigurationRepository.findByNameIgnoreCase(propertyName);
-    Assert.isTrue(configuration != null,
-        "Configuration property " + propertyName + " does not exist");
-    return configuration;
+    return globalConfigurationRepository.findByNameIgnoreCase(propertyName).orElseThrow(
+        () -> new NotFoundException("Configuration property " + propertyName + " does not exist"));
   }
 
   @Override

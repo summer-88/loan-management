@@ -2,48 +2,32 @@ package com.lipalater.loan.app.loan.account.handler;
 
 import com.lipalater.loan.app.command.annotation.CommandType;
 import com.lipalater.loan.app.command.handler.CommandSourceHandler;
+import com.lipalater.loan.app.loan.account.assembler.LoanAssembler;
 import com.lipalater.loan.app.loan.account.command.CreateLoanCommand;
 import com.lipalater.loan.domain.calendar.domain.Calendar;
 import com.lipalater.loan.domain.calendar.domain.CalendarEntityType;
 import com.lipalater.loan.domain.calendar.domain.CalendarFrequencyType;
 import com.lipalater.loan.domain.calendar.domain.CalendarInstance;
 import com.lipalater.loan.domain.calendar.domain.CalendarType;
+import com.lipalater.loan.domain.calendar.repository.CalendarInstanceRepository;
 import com.lipalater.loan.domain.customer.model.Customer;
-import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
-import com.lipalater.loan.domain.loan.account.exception.MinDaysBetweenDisbursalAndFirstRepaymentViolationException;
-import com.lipalater.loan.domain.loan.account.model.LoanCharge;
+import com.lipalater.loan.domain.loan.account.exception.LoanApplicationDateException;
+import com.lipalater.loan.domain.loan.account.model.Loan;
 import com.lipalater.loan.domain.loan.account.repository.LoanRepository;
-import com.lipalater.loan.domain.loan.comp.AprCalculator;
-import com.lipalater.loan.domain.loan.model.Fund;
-import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
-import com.lipalater.loan.domain.loan.model.Money;
-import com.lipalater.loan.domain.loan.model.Rate;
-import com.lipalater.loan.domain.loan.product.model.ChargeProduct;
 import com.lipalater.loan.domain.loan.product.model.LoanProduct;
+import com.lipalater.loan.domain.loan.product.model.LoanProductRelatedDetail;
 import com.lipalater.loan.domain.loan.service.FindDomainService;
-import com.lipalater.loan.domain.organisation.model.Staff;
 import com.lipalater.loan.domain.util.BigDecimalUtil;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
-import com.lipalater.loan.dto.loan.enums.DayOfWeekType;
-import com.lipalater.loan.dto.loan.enums.NthDayType;
-import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
-import com.lipalater.loan.dto.loan.product.enums.DaysInMonthType;
-import com.lipalater.loan.dto.loan.product.enums.DaysInYearType;
-import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
-import com.lipalater.loan.dto.loan.product.enums.InterestRecalculationCompoundingMethod;
-import com.lipalater.loan.dto.loan.product.enums.InterestType;
-import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.RecalculationFrequencyType;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.temporal.ChronoField;
-import java.util.ArrayList;
-import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -54,9 +38,11 @@ public class CreateLoanCommandHandler implements CommandSourceHandler<CreateLoan
 
   private final FindDomainService findDomainService;
 
-  private final AprCalculator aprCalculator;
-
   private final LoanRepository loanRepository;
+
+  private final LoanAssembler loanAssembler;
+
+  private final CalendarInstanceRepository calendarInstanceRepository;
 
   @Override
   public SingleResponse<Result> processCommand(CreateLoanCommand command) {
@@ -64,168 +50,160 @@ public class CreateLoanCommandHandler implements CommandSourceHandler<CreateLoan
     LoanProduct loanProduct = findDomainService.findLoanProductByIdIfProvided(
         postLoansRequest.getProductId());
     Customer customer = findDomainService.findCustomerByIdIfProvided(
-        postLoansRequest.getClientId());
+        postLoansRequest.getCustomerId());
     validateLoanProduct(postLoansRequest, loanProduct);
-    BigDecimal principal = postLoansRequest.getPrincipal();
-    Integer numberOfRepayments = postLoansRequest.getNumberOfRepayments();
-    Fund fund = findDomainService.findFundByIdIfProvided(postLoansRequest.getFundId());
-    Staff staff = findDomainService.findStaffByIdIfProvided(postLoansRequest.getLoanOfficerId());
-    List<Long> chargeIds = postLoansRequest.getCharges();
-    List<ChargeProduct> chargeProducts = findDomainService.assembleListOfProductCharges(chargeIds);
-    List<LoanCharge> loanCharges = new ArrayList<>(chargeProducts.size());
-    for (ChargeProduct chargeProduct : chargeProducts) {
-      LoanCharge loanCharge = LoanCharge.createNewWithoutLoan(chargeProduct, principal,
-          chargeProduct.getAmount(), chargeProduct.getChargeTimeType(),
-          chargeProduct.getChargeCalculationType(), null, chargeProduct.getChargePaymentMode(),
-          numberOfRepayments);
-      loanCharges.add(loanCharge);
-      if (!loanProduct.hasCurrencyCodeOf(loanCharge.currencyCode())) {
-        final String errorMessage = "Charge and Loan must have the same currency.";
-        throw new BizException(errorMessage);
+    Loan newLoanApplication = loanAssembler.assembleFrom(postLoansRequest, customer, loanProduct);
+    validateSubmittedOnDate(newLoanApplication);
+    LoanProductRelatedDetail productRelatedDetail = newLoanApplication.repaymentScheduleDetail();
+    if (loanProduct.getLoanProductConfigurableAttributes() != null) {
+      updateProductRelatedDetails(productRelatedDetail, newLoanApplication);
+    }
+    newLoanApplication.setIsTopup(false);
+    loanRepository.save(newLoanApplication);
+    if (loanProduct.isInterestRecalculationEnabled()) {
+      createAndPersistCalendarInstanceForInterestRecalculation(newLoanApplication);
+    }
+
+    return SingleResponse.of(Result.builder().resourceId(newLoanApplication.getId()).build());
+  }
+
+  private void createAndPersistCalendarInstanceForInterestRecalculation(final Loan loan) {
+
+    LocalDate calendarStartDate = loan.getExpectedDisbursedOnLocalDate();
+    Integer repeatsOnDay = null;
+    final RecalculationFrequencyType recalculationFrequencyType = loan.loanInterestRecalculationDetails().getRestFrequencyType();
+    Integer recalculationFrequencyNthDay = loan.loanInterestRecalculationDetails().getRestFrequencyOnDay();
+    if (recalculationFrequencyNthDay == null) {
+      recalculationFrequencyNthDay = loan.loanInterestRecalculationDetails().getRestFrequencyNthDay();
+      repeatsOnDay = loan.loanInterestRecalculationDetails().getRestFrequencyWeekday();
+    }
+
+    Integer frequency = loan.loanInterestRecalculationDetails().getRestInterval();
+    CalendarEntityType calendarEntityType = CalendarEntityType.LOAN_RECALCULATION_REST_DETAIL;
+    final String title = "loan_recalculation_detail_" + loan.loanInterestRecalculationDetails().getId();
+
+    createCalendar(loan, calendarStartDate, recalculationFrequencyNthDay, repeatsOnDay, recalculationFrequencyType, frequency,
+        calendarEntityType, title);
+
+    if (loan.loanInterestRecalculationDetails().getInterestRecalculationCompoundingMethod().isCompoundingEnabled()) {
+      LocalDate compoundingStartDate = loan.getExpectedDisbursedOnLocalDate();
+      Integer compoundingRepeatsOnDay = null;
+      final RecalculationFrequencyType recalculationCompoundingFrequencyType = loan.loanInterestRecalculationDetails()
+          .getCompoundingFrequencyType();
+      Integer recalculationCompoundingFrequencyNthDay = loan.loanInterestRecalculationDetails().getCompoundingFrequencyOnDay();
+      if (recalculationCompoundingFrequencyNthDay == null) {
+        recalculationCompoundingFrequencyNthDay = loan.loanInterestRecalculationDetails().getCompoundingFrequencyNthDay();
+        compoundingRepeatsOnDay = loan.loanInterestRecalculationDetails().getCompoundingFrequencyWeekday();
       }
-      if (loanCharge.getChargePaymentMode().isPaymentModeAccountTransfer()) {
-        final Long savingsAccountId = postLoansRequest.getLinkAccountId();
-        if (savingsAccountId == null) {
-          final String errorMessage = "one of the charges requires linked savings account for payment";
-          throw new BizException(errorMessage);
+
+      Integer compoundingFrequency = loan.loanInterestRecalculationDetails().getCompoundingInterval();
+      CalendarEntityType compoundingCalendarEntityType = CalendarEntityType.LOAN_RECALCULATION_COMPOUNDING_DETAIL;
+      final String compoundingCalendarTitle = "loan_recalculation_detail_compounding_frequency"
+          + loan.loanInterestRecalculationDetails().getId();
+
+      createCalendar(loan, compoundingStartDate, recalculationCompoundingFrequencyNthDay, compoundingRepeatsOnDay,
+          recalculationCompoundingFrequencyType, compoundingFrequency, compoundingCalendarEntityType, compoundingCalendarTitle);
+    }
+
+  }
+
+  private void createCalendar(final Loan loan, LocalDate calendarStartDate, Integer recalculationFrequencyNthDay,
+      final Integer repeatsOnDay, final RecalculationFrequencyType recalculationFrequencyType, Integer frequency,
+      CalendarEntityType calendarEntityType, final String title) {
+    CalendarFrequencyType calendarFrequencyType = CalendarFrequencyType.INVALID;
+    Integer updatedRepeatsOnDay = repeatsOnDay;
+    switch (recalculationFrequencyType) {
+      case DAILY:
+        calendarFrequencyType = CalendarFrequencyType.DAILY;
+        break;
+      case MONTHLY:
+        calendarFrequencyType = CalendarFrequencyType.MONTHLY;
+        break;
+      case SAME_AS_REPAYMENT_PERIOD:
+        frequency = loan.repaymentScheduleDetail().getRepayEvery();
+        calendarFrequencyType = CalendarFrequencyType.from(loan.repaymentScheduleDetail().getRepaymentPeriodFrequencyType());
+        calendarStartDate = loan.getExpectedDisbursedOnLocalDate();
+        if (updatedRepeatsOnDay == null) {
+          updatedRepeatsOnDay = calendarStartDate.get(ChronoField.DAY_OF_WEEK);
         }
-      }
+        break;
+      case WEEKLY:
+        calendarFrequencyType = CalendarFrequencyType.WEEKLY;
+        break;
+      default:
+        break;
     }
-    BigDecimal fixedPrincipalPercentagePerInstallment = postLoansRequest
-        .getFixedPrincipalPercentagePerInstallment();
-    List<Long> rateIds = postLoansRequest.getRates();
-    List<Rate> rates = findDomainService.assembleListOfProductRates(rateIds);
-    MonetaryCurrency currency = loanProduct.getCurrency();
-    Integer loanTermFrequency = postLoansRequest.getLoanTermFrequency();
-    PeriodFrequencyType loanTermFrequencyType = postLoansRequest.getLoanTermFrequencyType();
-    Integer repaymentEvery = postLoansRequest.getRepaymentEvery();
-    PeriodFrequencyType repaymentFrequencyType = postLoansRequest.getRepaymentFrequencyType();
-    NthDayType nthDayType = postLoansRequest.getRepaymentFrequencyNthDayType();
-    DayOfWeekType dayOfWeekType = postLoansRequest.getRepaymentFrequencyDayOfWeekType();
-    AmortizationType amortizationType = postLoansRequest.getAmortizationType();
-    InterestType interestType = postLoansRequest.getInterestType();
-    InterestCalculationPeriodType interestCalculationPeriodType = postLoansRequest.getInterestCalculationPeriodType();
-    boolean isEqualAmortization = false;
-    boolean allowPartialPeriodInterestCalculation = loanProduct.getLoanProductRelatedDetail()
-        .isAllowPartialPeriodInterestCalculation();
-    BigDecimal interestRatePerPeriod = postLoansRequest.getInterestRatePerPeriod();
-    final PeriodFrequencyType interestRatePeriodFrequencyType = loanProduct.getInterestPeriodFrequencyType();
 
-    BigDecimal annualNominalInterestRate = BigDecimal.ZERO;
-    if (interestRatePerPeriod != null) {
-      annualNominalInterestRate = this.aprCalculator.calculateFrom(interestRatePeriodFrequencyType,
-          interestRatePerPeriod,
-          numberOfRepayments, repaymentEvery, repaymentFrequencyType);
-    }
-    Money principalMoney = Money.of(currency, principal);
-    LocalDate expectedDisbursementDate = postLoansRequest.getExpectedDisbursementDate();
-    LocalDate repaymentsStartingFromDate = postLoansRequest.getRepaymentsStartingFromDate();
-    LocalDate calculatedRepaymentsStartingFromDate = repaymentsStartingFromDate;
-    if (repaymentFrequencyType == PeriodFrequencyType.MONTHS && nthDayType != null
-        && !nthDayType.equals(NthDayType.INVALID)) {
-      LocalDate calendarStartDate = repaymentsStartingFromDate;
-      if (calendarStartDate == null) {
-        calendarStartDate = expectedDisbursementDate;
-      }
-    }
-    if (calculatedRepaymentsStartingFromDate == null) {
-      calculatedRepaymentsStartingFromDate = deriveFirstRepaymentDate(repaymentEvery,
-          expectedDisbursementDate,
-          repaymentFrequencyType, loanProduct.getMinimumDaysBetweenDisbursalAndFirstRepayment());
-    }
-    validateMinimumDaysBetweenDisbursalAndFirstRepayment(expectedDisbursementDate,
-        calculatedRepaymentsStartingFromDate,
-        loanProduct.getMinimumDaysBetweenDisbursalAndFirstRepayment());
-    Integer graceOnPrincipalPayment = postLoansRequest.getGraceOnPrincipalPayment();
-    Integer graceOnInterestPayment = postLoansRequest.getGraceOnInterestPayment();
-    Integer graceOnInterestCharged = postLoansRequest.getGraceOnInterestCharged();
-    Integer graceOnArrearsAgeing = postLoansRequest.getGraceOnArrearsAgeing();
-    Integer recurringMoratoriumOnPrincipalPeriods = postLoansRequest.getRecurringMoratoriumOnPrincipalPeriods();
-    LocalDate interestChargedFromDate = postLoansRequest.getInterestChargedFromDate();
-    BigDecimal inArrearsTolerance = postLoansRequest.getInArrearsTolerance();
-    Money inArrearsToleranceMoney = Money.of(currency, inArrearsTolerance);
-    BigDecimal fixedEmiAmount = postLoansRequest.getFixedEmiAmount();
-    BigDecimal maxOutstandingLoanBalance = postLoansRequest.getMaxOutstandingLoanBalance();
-    DaysInMonthType daysInMonthType = loanProduct.fetchDaysInMonthType();
-    DaysInYearType daysInYearType = postLoansRequest.getDaysInYearType();
-    if (daysInYearType == null) {
-      daysInYearType = loanProduct.fetchDaysInYearType();
-    }
-    final boolean isInterestRecalculationEnabled = loanProduct.isInterestRecalculationEnabled();
-    RecalculationFrequencyType recalculationFrequencyType = null;
-    CalendarInstance restCalendarInstance = null;
-    RecalculationFrequencyType compoundingFrequencyType = null;
-    CalendarInstance compoundingCalendarInstance = null;
-    InterestRecalculationCompoundingMethod compoundingMethod = null;
-    boolean allowCompoundingOnEod = false;
-
-
-
-
-
-
-
-
-    return null;
-  }
-  private CalendarInstance createCalendarForSameAsRepayment(final Integer repaymentEvery,
-      final PeriodFrequencyType repaymentPeriodFrequencyType, final LocalDate expectedDisbursementDate) {
-    final Integer recalculationFrequencyNthDay = null;
-    final Integer repeatsOnDay = expectedDisbursementDate.get(ChronoField.DAY_OF_WEEK);
-    return createInterestRecalculationCalendarInstance(expectedDisbursementDate, repaymentEvery,
-        CalendarFrequencyType.from(repaymentPeriodFrequencyType), recalculationFrequencyNthDay, repeatsOnDay);
-  }
-  private CalendarInstance createInterestRecalculationCalendarInstance(final LocalDate calendarStartDate, final Integer frequency,
-      CalendarFrequencyType calendarFrequencyType, final Integer recalculationFrequencyNthDay, final Integer repeatsOnDay) {
-    final String title = "loan_recalculation_detail";
     final Calendar calendar = Calendar.createRepeatingCalendar(title, calendarStartDate, CalendarType.COLLECTION.getValue(),
-        calendarFrequencyType, frequency, repeatsOnDay, recalculationFrequencyNthDay);
-    return CalendarInstance.from(calendar, null, CalendarEntityType.LOAN_RECALCULATION_REST_DETAIL.getValue());
+        calendarFrequencyType, frequency, updatedRepeatsOnDay, recalculationFrequencyNthDay);
+    final CalendarInstance calendarInstance = CalendarInstance.from(calendar, loan.loanInterestRecalculationDetails().getId(),
+        calendarEntityType.getValue());
+    this.calendarInstanceRepository.save(calendarInstance);
   }
 
-  private LocalDate deriveFirstRepaymentDate(final Integer repaymentEvery,
-      final LocalDate expectedDisbursementDate,
-      final PeriodFrequencyType repaymentPeriodFrequencyType,
-      final Integer minimumDaysBetweenDisbursalAndFirstRepayment) {
+  private void updateProductRelatedDetails(LoanProductRelatedDetail productRelatedDetail, Loan loan) {
+    final Boolean amortization = loan.loanProduct().getLoanProductConfigurableAttributes().getAmortizationType();
+    final Boolean arrearsTolerance = loan.loanProduct().getLoanProductConfigurableAttributes().getInArrearsTolerance();
+    final Boolean graceOnArrearsAging = loan.loanProduct().getLoanProductConfigurableAttributes().getGraceOnArrearsAgeing();
+    final Boolean interestCalcPeriod = loan.loanProduct().getLoanProductConfigurableAttributes().getInterestCalculationPeriodType();
+    final Boolean interestMethod = loan.loanProduct().getLoanProductConfigurableAttributes().getInterestType();
+    final Boolean graceOnPrincipalAndInterestPayment = loan.loanProduct().getLoanProductConfigurableAttributes()
+        .getGraceOnPrincipalAndInterestPayment();
+    final Boolean repaymentEvery = loan.loanProduct().getLoanProductConfigurableAttributes().getRepaymentEvery();
+    final Boolean transactionProcessingStrategy = loan.loanProduct().getLoanProductConfigurableAttributes()
+        .getTransactionProcessingStrategy();
 
-    LocalDate derivedFirstRepayment = null;
-
-    final LocalDate dateBasedOnMinimumDaysBetweenDisbursalAndFirstRepayment = expectedDisbursementDate
-        .plusDays(minimumDaysBetweenDisbursalAndFirstRepayment);
-
-    LocalDate dateBasedOnRepaymentFrequency;
-    // Derive the first repayment date as greater date among
-    // (disbursement date + plus frequency) or
-    // (disbursement date + minimum between disbursal and first
-    // repayment )
-    if (repaymentPeriodFrequencyType.isDaily()) {
-      dateBasedOnRepaymentFrequency = expectedDisbursementDate.plusDays(repaymentEvery);
-    } else if (repaymentPeriodFrequencyType.isWeekly()) {
-      dateBasedOnRepaymentFrequency = expectedDisbursementDate.plusWeeks(repaymentEvery);
-    } else if (repaymentPeriodFrequencyType.isMonthly()) {
-      dateBasedOnRepaymentFrequency = expectedDisbursementDate.plusMonths(repaymentEvery);
-    } /** yearly loan **/
-    else {
-      dateBasedOnRepaymentFrequency = expectedDisbursementDate.plusYears(repaymentEvery);
+    if (Boolean.FALSE.equals(amortization)) {
+      productRelatedDetail.setAmortizationType(loan.loanProduct().getLoanProductRelatedDetail().getAmortizationType());
     }
-    derivedFirstRepayment = dateBasedOnRepaymentFrequency.isAfter(
-        dateBasedOnMinimumDaysBetweenDisbursalAndFirstRepayment)
-        ? dateBasedOnRepaymentFrequency
-        : dateBasedOnMinimumDaysBetweenDisbursalAndFirstRepayment;
-
-    return derivedFirstRepayment;
+    if (Boolean.FALSE.equals(arrearsTolerance)) {
+      productRelatedDetail.setInArrearsTolerance(loan.loanProduct().getLoanProductRelatedDetail().getArrearsTolerance());
+    }
+    if (Boolean.FALSE.equals(graceOnArrearsAging)) {
+      productRelatedDetail.setGraceOnArrearsAgeing(loan.loanProduct().getLoanProductRelatedDetail().getGraceOnArrearsAgeing());
+    }
+    if (Boolean.FALSE.equals(interestCalcPeriod)) {
+      productRelatedDetail.setInterestCalculationPeriodType(
+          loan.loanProduct().getLoanProductRelatedDetail().getInterestCalculationPeriodType());
+    }
+    if (Boolean.FALSE.equals(interestMethod)) {
+      productRelatedDetail.setInterestType(loan.loanProduct().getLoanProductRelatedDetail().getInterestType());
+    }
+    if (Boolean.FALSE.equals(graceOnPrincipalAndInterestPayment)) {
+      productRelatedDetail.setGraceOnInterestPayment(loan.loanProduct().getLoanProductRelatedDetail().getGraceOnInterestPayment());
+      productRelatedDetail.setGraceOnPrincipalPayment(loan.loanProduct().getLoanProductRelatedDetail().getGraceOnPrincipalPayment());
+    }
+    if (Boolean.FALSE.equals(repaymentEvery)) {
+      productRelatedDetail.setRepayEvery(loan.loanProduct().getLoanProductRelatedDetail().getRepayEvery());
+    }
+    if (Boolean.FALSE.equals(transactionProcessingStrategy)) {
+      loan.updateTransactionProcessingStrategy(loan.loanProduct().getRepaymentStrategy());
+    }
   }
 
-  private void validateMinimumDaysBetweenDisbursalAndFirstRepayment(final LocalDate disbursalDate,
-      final LocalDate firstRepaymentDate,
-      final Integer minimumDaysBetweenDisbursalAndFirstRepayment) {
+  private void validateSubmittedOnDate(final Loan loan) {
+    final LocalDate startDate = loan.loanProduct().getStartDate();
+    final LocalDate closeDate = loan.loanProduct().getCloseDate();
+    final LocalDate expectedFirstRepaymentOnDate = loan.getExpectedFirstRepaymentOnDate();
+    final LocalDate submittedOnDate = loan.getSubmittedOnDate();
 
-    final LocalDate minimumFirstRepaymentDate = disbursalDate.plusDays(
-        minimumDaysBetweenDisbursalAndFirstRepayment);
-    if (firstRepaymentDate.isBefore(minimumFirstRepaymentDate)) {
-      throw new MinDaysBetweenDisbursalAndFirstRepaymentViolationException(disbursalDate,
-          firstRepaymentDate,
-          minimumDaysBetweenDisbursalAndFirstRepayment);
+    String defaultUserMessage = "";
+    if (startDate != null && submittedOnDate.isBefore(startDate)) {
+      defaultUserMessage = "submittedOnDate cannot be before the loan product startDate.";
+      throw new LoanApplicationDateException("submitted.on.date.cannot.be.before.the.loan.product.start.date", defaultUserMessage,
+          submittedOnDate.toString(), startDate.toString());
+    }
+
+    if (closeDate != null && submittedOnDate.isAfter(closeDate)) {
+      defaultUserMessage = "submittedOnDate cannot be after the loan product closeDate.";
+      throw new LoanApplicationDateException("submitted.on.date.cannot.be.after.the.loan.product.close.date", defaultUserMessage,
+          submittedOnDate.toString(), closeDate.toString());
+    }
+
+    if (expectedFirstRepaymentOnDate != null && submittedOnDate.isAfter(expectedFirstRepaymentOnDate)) {
+      defaultUserMessage = "submittedOnDate cannot be after the loans  expectedFirstRepaymentOnDate.";
+      throw new LoanApplicationDateException("submitted.on.date.cannot.be.after.the.loan.expected.first.repayment.date",
+          defaultUserMessage, submittedOnDate.toString(), expectedFirstRepaymentOnDate.toString());
     }
   }
 

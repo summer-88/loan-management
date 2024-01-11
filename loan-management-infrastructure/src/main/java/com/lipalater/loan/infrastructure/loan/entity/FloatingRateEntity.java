@@ -34,10 +34,10 @@ public class FloatingRateEntity extends AuditableEntity {
   private String name;
 
   @Column(name = "is_base_lending_rate", nullable = false)
-  private boolean isBaseLendingRate;
+  private boolean baseLendingRate;
 
   @Column(name = "is_active", nullable = false)
-  private boolean isActive;
+  private boolean active;
 
   @OrderBy(value = "fromDate,id")
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "floatingRate", orphanRemoval = true, fetch = FetchType.EAGER)

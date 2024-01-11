@@ -16,6 +16,7 @@ import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.RecalculationFrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -34,7 +35,7 @@ import lombok.Setter;
 public class PutLoanProductsRequest implements Serializable {
 
   @Serial
-  private static final long serialVersionUID = -1270595985428616008L;
+  private static final long serialVersionUID = -7712358567049996127L;
 
   @Size(max = 100)
   @NotBlank
@@ -61,47 +62,71 @@ public class PutLoanProductsRequest implements Serializable {
   @Min(1)
   @Schema(example = "3")
   private Long fundId;
-
+  @Size(max = 3)
   @NotBlank
-  @Schema(example = "USD")
+  @Schema(example = "KES")
   private String currencyCode;
-
-
+  @Min(0)
+  @Max(6)
   @Schema(example = "2")
   private Integer digitsAfterDecimal;
+  @Min(0)
   @Schema(example = "1")
   private Integer installmentAmountInMultiplesOf;
   @Schema(example = "1")
   private Integer inMultiplesOf;
 
   // Terms
+  @Min(0)
+  @NotNull
   @Schema(example = "5000.00")
   private BigDecimal minPrincipal;
+  @Min(0)
+  @NotNull
   @Schema(example = "10000.00")
   private BigDecimal principal;
+  @Min(0)
+  @NotNull
   @Schema(example = "15000.00")
   private BigDecimal maxPrincipal;
 
+  @Min(1)
+  @NotNull
   @Schema(example = "1")
   private Integer minNumberOfRepayments;
+  @Min(1)
+  @NotNull
   @Schema(example = "1")
   private Integer maxNumberOfRepayments;
+  @Min(1)
+  @NotNull
   @Schema(example = "12")
   private Integer numberOfRepayments;
   @Schema(example = "[]")
-  private List<Integer> principalVariationsForBorrowerCycle;
+  private List<LoanProductBorrowerCycleVariationDTO> principalVariationsForBorrowerCycle;
   @Schema(example = "[]")
-  private List<Integer> interestRateVariationsForBorrowerCycle;
+  private List<LoanProductBorrowerCycleVariationDTO> interestRateVariationsForBorrowerCycle;
   @Schema(example = "[]")
-  private List<Integer> numberOfRepaymentVariationsForBorrowerCycle;
+  private List<LoanProductBorrowerCycleVariationDTO> numberOfRepaymentVariationsForBorrowerCycle;
+  @Min(0)
+  @NotNull
   @Schema(example = "0")
   private BigDecimal minInterestRatePerPeriod;
+  @Min(0)
+  @NotNull
   @Schema(example = "1.75")
   private BigDecimal interestRatePerPeriod;
+  @Min(0)
+  @NotNull
   @Schema(example = "23.4")
   private BigDecimal maxInterestRatePerPeriod;
+  @Min(1)
+  @NotNull
   @Schema(example = "1")
   private Integer repaymentEvery;
+  @NotNull
+  @Schema(example = "MONTHS")
+  private PeriodFrequencyType repaymentFrequencyType;
   @Schema(example = "5.5")
   private BigDecimal fixedPrincipalPercentagePerInstallment;
   @Schema(example = "true")
@@ -112,8 +137,6 @@ public class PutLoanProductsRequest implements Serializable {
   private Boolean includeInBorrowerCycle;
   @Schema(example = "false")
   private Boolean useBorrowerCycle;
-  @Schema(example = "MONTHS")
-  private PeriodFrequencyType repaymentFrequencyType;
   @Schema(example = "MONTHS")
   private PeriodFrequencyType interestRateFrequencyType;
   @Schema(example = "1")
@@ -128,12 +151,16 @@ public class PutLoanProductsRequest implements Serializable {
   private BigDecimal defaultDifferentialLendingRate;
   @Schema(example = "false")
   private Boolean isFloatingInterestRateCalculationAllowed;
+  @NotNull
   @Schema(example = "EQUAL_INSTALLMENTS")
   private AmortizationType amortizationType;
+  @NotNull
   @Schema(example = "FLAT")
   private InterestType interestType;
+  @NotNull
   @Schema(example = "SAME_AS_REPAYMENT_PERIOD")
   private InterestCalculationPeriodType interestCalculationPeriodType;
+  @NotNull
   @Schema(example = "PENALTIES_FEES_INTEREST_PRINCIPAL")
   private TransactionProcessingStrategy transactionProcessingStrategy;
   @Schema(example = "false")
@@ -144,6 +171,7 @@ public class PutLoanProductsRequest implements Serializable {
   private Integer minimumGap;
   @Schema(example = "1")
   private Integer maximumGap;
+  @Min(1)
   @Schema(example = "30")
   private Integer minimumDaysBetweenDisbursalAndFirstRepayment;
   @Schema(example = "false")
@@ -152,24 +180,33 @@ public class PutLoanProductsRequest implements Serializable {
   private String overAppliedCalculationType;
   @Schema(example = "50")
   private Integer overAppliedNumber;
+  @NotNull
   @Schema(example = "ACTUAL")
   private DaysInMonthType daysInMonthType;
+  @NotNull
   @Schema(example = "ACTUAL")
   private DaysInYearType daysInYearType;
   @Schema(example = "true")
   private Boolean allowPartialPeriodInterestCalculation;
-  @Schema(example = "179")
+  @Min(0)
+  @Schema(example = "90")
   private Integer overdueDaysForNPA;
+  @Min(0)
   @Schema(example = "3")
   private Integer graceOnPrincipalPayment;
+  @Min(0)
   @Schema(example = "3")
   private Integer graceOnInterestPayment;
+  @Min(0)
   @Schema(example = "3")
   private Integer graceOnInterestCharged;
+  @Min(0)
   @Schema(example = "90")
   private BigDecimal inArrearsTolerance;
+  @Min(0)
   @Schema(example = "3")
   private Integer graceOnArrearsAgeing;
+  @NotNull
   @Schema(example = "false")
   private Boolean accountMovesOutOfNPAOnlyOnArrearsCompletion;
   @Schema(example = "false")
@@ -206,16 +243,20 @@ public class PutLoanProductsRequest implements Serializable {
   private Boolean syncExpectedWithDisbursementDate;
 
   // Interest Recalculation
+  @NotNull
   @Schema(example = "false")
   private Boolean isInterestRecalculationEnabled;
+  @NotNull
   @Schema(example = "INTEREST")
   private InterestRecalculationCompoundingMethod interestRecalculationCompoundingMethod;
+  @NotNull
   @Schema(example = "RESCHEDULE_NEXT_REPAYMENTS")
   private LoanRescheduleStrategyMethod rescheduleStrategyMethod;
   @Schema(example = "1")
   private LoanPreClosureInterestCalculationStrategy preClosureInterestCalculationStrategy;
   @Schema(example = "SAME_AS_REPAYMENT_PERIOD")
   private RecalculationFrequencyType recalculationCompoundingFrequencyType;
+  @NotNull
   @Schema(example = "SAME_AS_REPAYMENT_PERIOD")
   private RecalculationFrequencyType recalculationRestFrequencyType;
 
@@ -226,18 +267,24 @@ public class PutLoanProductsRequest implements Serializable {
   private Integer recalculationRestFrequencyInterval;
   @Schema(example = "50")
   private Integer recalculationRestFrequencyNthDayType;
+  @Min(1)
+  @Max(28)
   @Schema(example = "1")
   private Integer recalculationRestFrequencyOnDayType;
   @Schema(example = "1")
   private Integer recalculationRestFrequencyDayOfWeekType;
   @Schema(example = "1")
   private Integer recalculationCompoundingFrequencyInterval;
+  @Min(1)
+  @Max(28)
   @Schema(example = "1")
   private Integer recalculationCompoundingFrequencyOnDayType;
+  @NotNull
   @Schema(example = "false")
   private Boolean isArrearsBasedOnOriginalSchedule;
   @Schema(example = "false")
   private Boolean allowCompoundingOnEod;
+  @NotNull
   @Schema(example = "false")
   private Boolean isCompoundingToBePostedAsTransaction;
 
@@ -286,6 +333,9 @@ public class PutLoanProductsRequest implements Serializable {
   private Long incomeFromGoodwillCreditFeesAccountId;
   @Schema(example = "11")
   private Long incomeFromGoodwillCreditPenaltyAccountId;
+  private List<PaymentTypeToGLAccountMapper> paymentChannelToFundSourceMappings;
+  private List<ChargeToGLAccountMapper> feeToIncomeAccountMappings;
+  private List<ChargeToGLAccountMapper> penaltyToIncomeAccountMappings;
 
   // Multi Disburse
   @Schema(example = "true")
@@ -300,10 +350,6 @@ public class PutLoanProductsRequest implements Serializable {
   private BigDecimal outstandingLoanBalance;
 
   private List<Long> charges;
-  @Schema(example = "en_GB")
-  private String locale;
-  @Schema(example = "dd MMMM yyyy")
-  private String dateFormat;
 
   private AllowAttributeOverrides allowAttributeOverrides;
   private List<Long> rates;
