@@ -39,7 +39,7 @@ public class LoanTransaction extends AuditableModel {
 
   private PaymentDetail paymentDetail;
 
-  private Integer typeOf;
+  private LoanTransactionType typeOf;
 
   private LocalDate dateOf;
 
@@ -74,7 +74,7 @@ public class LoanTransaction extends AuditableModel {
   public LoanTransaction() {
   }
 
-  private LoanTransaction(final Loan loan, final Office office, final Integer typeOf,
+  private LoanTransaction(final Loan loan, final Office office, final LoanTransactionType typeOf,
       final LocalDate dateOf, final BigDecimal amount,
       final BigDecimal principalPortion, final BigDecimal interestPortion,
       final BigDecimal feeChargesPortion,
@@ -102,7 +102,7 @@ public class LoanTransaction extends AuditableModel {
       final BigDecimal amount,
       final LocalDate date, final String externalId) {
     this.loan = loan;
-    this.typeOf = type.getValue();
+    this.typeOf = type;
     this.amount = amount;
     this.dateOf = date;
     this.externalId = externalId;
@@ -114,7 +114,7 @@ public class LoanTransaction extends AuditableModel {
       final PaymentDetail paymentDetail,
       final BigDecimal amount, final LocalDate date, final String externalId) {
     this.loan = loan;
-    this.typeOf = type.getValue();
+    this.typeOf = type;
     this.paymentDetail = paymentDetail;
     this.amount = amount;
     this.dateOf = date;
@@ -127,7 +127,7 @@ public class LoanTransaction extends AuditableModel {
       final LocalDate dateOf, final BigDecimal amount,
       final BigDecimal interestPortion, final BigDecimal feeChargesPortion,
       final BigDecimal penaltyChargesPortion) {
-    final Integer typeOf = LoanTransactionType.INCOME_POSTING.getValue();
+    final LoanTransactionType typeOf = LoanTransactionType.INCOME_POSTING;
     final BigDecimal principalPortion = BigDecimal.ZERO;
     final BigDecimal overPaymentPortion = BigDecimal.ZERO;
     final boolean reversed = false;
@@ -205,7 +205,7 @@ public class LoanTransaction extends AuditableModel {
     boolean reversed = false;
     PaymentDetail paymentDetail = null;
     String externalId = null;
-    return new LoanTransaction(loan, office, LoanTransactionType.ACCRUAL.getValue(),
+    return new LoanTransaction(loan, office, LoanTransactionType.ACCRUAL,
         interestAppliedDate, interestPortion,
         principalPortion, interestPortion, feesPortion, penaltiesPortion, overPaymentPortion,
         reversed, paymentDetail, externalId);
@@ -228,7 +228,7 @@ public class LoanTransaction extends AuditableModel {
     boolean reversed = false;
     PaymentDetail paymentDetail = null;
     String externalId = null;
-    return new LoanTransaction(loan, office, LoanTransactionType.ACCRUAL.getValue(), dateOf, amount,
+    return new LoanTransaction(loan, office, LoanTransactionType.ACCRUAL, dateOf, amount,
         principalPortion, interestPortion,
         feeChargesPortion, penaltyChargesPortion, overPaymentPortion, reversed, paymentDetail,
         externalId);
@@ -236,7 +236,7 @@ public class LoanTransaction extends AuditableModel {
 
   public static LoanTransaction initiateTransfer(final Office office, final Loan loan,
       final LocalDate transferDate) {
-    return new LoanTransaction(loan, office, LoanTransactionType.INITIATE_TRANSFER.getValue(),
+    return new LoanTransaction(loan, office, LoanTransactionType.INITIATE_TRANSFER,
         transferDate,
         loan.getSummary().getTotalOutstanding(), loan.getSummary().getTotalPrincipalOutstanding(),
         loan.getSummary().getTotalInterestOutstanding(),
@@ -246,7 +246,7 @@ public class LoanTransaction extends AuditableModel {
 
   public static LoanTransaction approveTransfer(final Office office, final Loan loan,
       final LocalDate transferDate) {
-    return new LoanTransaction(loan, office, LoanTransactionType.APPROVE_TRANSFER.getValue(),
+    return new LoanTransaction(loan, office, LoanTransactionType.APPROVE_TRANSFER,
         transferDate,
         loan.getSummary().getTotalOutstanding(), loan.getSummary().getTotalPrincipalOutstanding(),
         loan.getSummary().getTotalInterestOutstanding(),
@@ -256,7 +256,7 @@ public class LoanTransaction extends AuditableModel {
 
   public static LoanTransaction withdrawTransfer(final Office office, final Loan loan,
       final LocalDate transferDate) {
-    return new LoanTransaction(loan, office, LoanTransactionType.WITHDRAW_TRANSFER.getValue(),
+    return new LoanTransaction(loan, office, LoanTransactionType.WITHDRAW_TRANSFER,
         transferDate,
         loan.getSummary().getTotalOutstanding(), loan.getSummary().getTotalPrincipalOutstanding(),
         loan.getSummary().getTotalInterestOutstanding(),
@@ -486,7 +486,7 @@ public class LoanTransaction extends AuditableModel {
   }
 
   public LoanTransactionType getTypeOf() {
-    return LoanTransactionType.fromInt(this.typeOf);
+    return this.typeOf;
   }
 
   public boolean isReversed() {

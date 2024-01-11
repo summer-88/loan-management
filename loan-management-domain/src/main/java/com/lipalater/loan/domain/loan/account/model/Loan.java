@@ -35,6 +35,7 @@ import com.lipalater.loan.domain.loan.comp.MoneyHelper;
 import com.lipalater.loan.domain.loan.comp.RandomPasswordGenerator;
 import com.lipalater.loan.domain.loan.exception.LoanChargeCannotBeAddedException;
 import com.lipalater.loan.domain.loan.model.Fund;
+import com.lipalater.loan.domain.loan.model.LoanArrearsAging;
 import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
 import com.lipalater.loan.domain.loan.model.Money;
 import com.lipalater.loan.domain.loan.model.Rate;
@@ -253,6 +254,8 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
   private List<Rate> rates;
 
   private BigDecimal fixedPrincipalPercentagePerInstallment;
+
+  private LoanArrearsAging loanArrearsAging;
 
   public Loan() {
     this.client = null;

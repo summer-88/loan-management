@@ -52,7 +52,7 @@ public class LoanTransactionEntity extends AuditableEntity {
   private PaymentDetailEntity paymentDetail;
 
   @Enumerated(EnumType.STRING)
-  @Column(name = "transaction_type_enum", nullable = false)
+  @Column(name = "transaction_type", nullable = false)
   private LoanTransactionType typeOf;
 
   @Column(name = "transaction_date", nullable = false)

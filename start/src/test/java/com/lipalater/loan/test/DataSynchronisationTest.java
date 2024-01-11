@@ -15,16 +15,17 @@ import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
 class DataSynchronisationTest {
+
   @Resource
   private ConfigurationRepository configurationRepository;
 
   @Test
   void dataSynchronisationConfiguration() {
 
-    try(HttpResponse httpResponse = HttpRequest.get(
+    try (HttpResponse httpResponse = HttpRequest.get(
             "https://api.demo.irl.musoniservices.com/v1/configurations")
         .header("x-api-key", "nxfQw8Uiln9PnXBMMMRp64BMbOEqqjNK58HuRUUN")
-        .header("X-Fineract-Platform-TenantId","odysseycapital")
+        .header("X-Fineract-Platform-TenantId", "odysseycapital")
         .basicAuth("LipaLater", "0722123456Purity!")
         .execute()) {
       String body = httpResponse.body();
@@ -34,7 +35,7 @@ class DataSynchronisationTest {
       JSONArray globalConfiguration = jsonObject.getJSONArray("globalConfiguration");
       globalConfiguration.forEach(
           globalConfigurationItem -> {
-            JSONObject globalConfigurationItemJSONObject = (JSONObject)globalConfigurationItem;
+            JSONObject globalConfigurationItemJSONObject = (JSONObject) globalConfigurationItem;
             Configuration configuration = JSONUtil.toBean(globalConfigurationItemJSONObject,
                 Configuration.class);
             configurationRepository.save(configuration);

@@ -8,6 +8,7 @@ import com.lipalater.loan.domain.loan.account.model.Loan;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
 import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
+import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
@@ -33,7 +34,7 @@ public class LoanServiceImpl implements LoanService {
 
   private final LoanMapper loanMapper;
 
-  private final SynchronousCommandProcessingService<CreateLoanCommand,Result> create;
+  private final SynchronousCommandProcessingService<CreateLoanCommand, Result> create;
 
   @Override
   public MultiResponse<LoanDto> listByStatus(LoanListByStatusQry loanListByStatusQry) {
@@ -102,5 +103,10 @@ public class LoanServiceImpl implements LoanService {
     PageResponse<Loan> pageResponse = loanQueryExecutor.findAll(loanQry);
     return PageResponse.of(loanMapper.toDtoList(pageResponse.getData()),
         pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
+  }
+
+  @Override
+  public SingleResponse<LoanDetailDto> retrieveLoan(Long id) {
+    return SingleResponse.of(loanMapper.getDetail(loanQueryExecutor.find(id)));
   }
 }

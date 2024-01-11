@@ -363,7 +363,8 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
     if (useBorrowerCycle) {
       postLoanProductsRequest.getPrincipalVariationsForBorrowerCycle().forEach(
           borrowerCycleVariation -> loanProductBorrowerCycleVariations.add(
-              new LoanProductBorrowerCycleVariations(borrowerCycleVariation.getBorrowerCycleNumber(),
+              new LoanProductBorrowerCycleVariations(
+                  borrowerCycleVariation.getBorrowerCycleNumber(),
                   LoanProductParamType.PRINCIPAL,
                   borrowerCycleVariation.getValueConditionType(),
                   borrowerCycleVariation.getMinValue(),
@@ -371,7 +372,8 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
                   borrowerCycleVariation.getDefaultValue())));
       postLoanProductsRequest.getInterestRateVariationsForBorrowerCycle().forEach(
           borrowerCycleVariation -> loanProductBorrowerCycleVariations.add(
-              new LoanProductBorrowerCycleVariations(borrowerCycleVariation.getBorrowerCycleNumber(),
+              new LoanProductBorrowerCycleVariations(
+                  borrowerCycleVariation.getBorrowerCycleNumber(),
                   LoanProductParamType.INTEREST_RATE,
                   borrowerCycleVariation.getValueConditionType(),
                   borrowerCycleVariation.getMinValue(),
@@ -379,7 +381,8 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
                   borrowerCycleVariation.getDefaultValue())));
       postLoanProductsRequest.getNumberOfRepaymentVariationsForBorrowerCycle().forEach(
           borrowerCycleVariation -> loanProductBorrowerCycleVariations.add(
-              new LoanProductBorrowerCycleVariations(borrowerCycleVariation.getBorrowerCycleNumber(),
+              new LoanProductBorrowerCycleVariations(
+                  borrowerCycleVariation.getBorrowerCycleNumber(),
                   LoanProductParamType.REPAYMENT,
                   borrowerCycleVariation.getValueConditionType(),
                   borrowerCycleVariation.getMinValue(),
@@ -487,7 +490,7 @@ public class LoanProduct extends AuditableModel implements Entity<LoanProduct, L
 
   }
 
-  public void update(PutLoanProductsRequest putLoanProductsRequest){
+  public void update(PutLoanProductsRequest putLoanProductsRequest) {
 
   }
 

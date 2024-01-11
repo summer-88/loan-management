@@ -3,6 +3,7 @@ package com.lipalater.loan.api.loan;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
 import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
+import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
@@ -47,4 +48,6 @@ public interface LoanService {
       UndoDisburseLoanRequest undoDisburseLoanRequest);
 
   PageResponse<LoanDto> retrieveLoans(LoanQry loanQry);
+
+  SingleResponse<LoanDetailDto> retrieveLoan(Long id);
 }

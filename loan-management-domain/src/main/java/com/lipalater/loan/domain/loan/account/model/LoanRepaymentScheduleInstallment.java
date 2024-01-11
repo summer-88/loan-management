@@ -637,6 +637,10 @@ public final class LoanRepaymentScheduleInstallment extends AuditableModel
     this.interestCharged = interestCharged;
   }
 
+  public boolean getObligationsMet() {
+    return this.obligationsMet;
+  }
+
   public void updateObligationMet(final Boolean obligationMet) {
     this.obligationsMet = obligationMet;
   }

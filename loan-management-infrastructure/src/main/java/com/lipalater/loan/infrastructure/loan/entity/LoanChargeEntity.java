@@ -49,18 +49,18 @@ public class LoanChargeEntity extends AuditableEntity {
   private ChargeProductEntity charge;
 
   @Enumerated(EnumType.STRING)
-  @Column(name = "charge_time_enum", nullable = false)
+  @Column(name = "charge_time_type", nullable = false)
   private ChargeTimeType chargeTime;
 
   @Column(name = "due_for_collection_as_of_date")
   private LocalDate dueDate;
 
   @Enumerated(EnumType.STRING)
-  @Column(name = "charge_calculation_enum")
+  @Column(name = "charge_calculation_type")
   private ChargeCalculationType chargeCalculation;
 
   @Enumerated(EnumType.STRING)
-  @Column(name = "charge_payment_mode_enum")
+  @Column(name = "charge_payment_mode")
   private ChargePaymentMode chargePaymentMode;
 
   @Column(name = "calculation_percentage", scale = 6, precision = 19, nullable = true)

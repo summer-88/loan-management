@@ -7,6 +7,7 @@ import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
 import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
+import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
@@ -207,5 +208,12 @@ public class LoansController {
   @GetMapping(produces = APPLICATION_JSON_VALUE)
   public PageResponse<LoanDto> retrieveLoans(LoanQry loanQry) {
     return loanService.retrieveLoans(loanQry);
+  }
+
+  @Operation(summary = "Retrieve a Loan")
+  @ApiResponse(responseCode = "200", description = "OK")
+  @GetMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE)
+  public SingleResponse<LoanDetailDto> retrieveLoan(@PathVariable("id") Long id) {
+    return loanService.retrieveLoan(id);
   }
 }

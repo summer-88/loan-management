@@ -63,7 +63,7 @@ public class LoanEntity extends AuditableEntity {
   private CustomerEntity client;
 
   @Enumerated(EnumType.STRING)
-  @Column(name = "loan_type_enum", nullable = false)
+  @Column(name = "loan_type", nullable = false)
   private AccountType loanType;
 
   @ManyToOne(fetch = FetchType.LAZY)
@@ -83,7 +83,7 @@ public class LoanEntity extends AuditableEntity {
   private CodeValueEntity loanPurpose;
 
   @Enumerated(EnumType.STRING)
-  @Column(name = "loan_transaction_strategy_id", nullable = true)
+  @Column(name = "loan_transaction_strategy", nullable = true)
   private TransactionProcessingStrategy transactionProcessingStrategy;
 
   @Embedded
@@ -92,11 +92,11 @@ public class LoanEntity extends AuditableEntity {
   @Column(name = "term_frequency", nullable = false)
   private Integer termFrequency;
 
-  @Column(name = "term_period_frequency_enum", nullable = false)
+  @Column(name = "term_period_frequency", nullable = false)
   @Enumerated(EnumType.STRING)
   private PeriodFrequencyType termPeriodFrequencyType;
 
-  @Column(name = "loan_status_id", nullable = false)
+  @Column(name = "loan_status", nullable = false)
   @Enumerated(EnumType.STRING)
   private LoanStatus loanStatus;
 
@@ -252,7 +252,7 @@ public class LoanEntity extends AuditableEntity {
   @JoinColumn(name = "writeoff_reason_cv_id", nullable = true)
   private CodeValueEntity writeOffReason;
 
-  @Column(name = "loan_sub_status_id", nullable = true)
+  @Column(name = "loan_sub_status", nullable = true)
   @Enumerated(EnumType.STRING)
   private LoanSubStatus loanSubStatus;
 
@@ -269,4 +269,6 @@ public class LoanEntity extends AuditableEntity {
   @Column(name = "fixed_principal_percentage_per_installment", scale = 2, precision = 5, nullable = true)
   private BigDecimal fixedPrincipalPercentagePerInstallment;
 
+  @OneToOne(cascade = CascadeType.ALL, mappedBy = "loan", optional = true, orphanRemoval = true, fetch = FetchType.LAZY)
+  private LoanArrearsAgingEntity loanArrearsAging;
 }

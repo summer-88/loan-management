@@ -24,7 +24,7 @@ public class LoanDto implements Serializable {
 
   private String customerName;
 
-  private LocalDate actualDisbursementDate;
+  private LocalDate disbursementDate;
 
   private String loanProductName;
 
