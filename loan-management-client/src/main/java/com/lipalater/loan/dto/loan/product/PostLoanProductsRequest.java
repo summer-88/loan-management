@@ -53,7 +53,7 @@ public class PostLoanProductsRequest implements Serializable {
 
   @Schema(example = "2024-01-01")
   private LocalDate startDate;
-  @Schema(example = "2024-01-01")
+  @Schema(example = "2034-01-01")
   private LocalDate closeDate;
 
   private String externalId;

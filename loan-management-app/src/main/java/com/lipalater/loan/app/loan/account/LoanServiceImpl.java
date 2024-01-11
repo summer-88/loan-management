@@ -1,6 +1,8 @@
 package com.lipalater.loan.app.loan.account;
 
 import com.lipalater.loan.api.loan.LoanService;
+import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
+import com.lipalater.loan.app.loan.account.command.CreateLoanCommand;
 import com.lipalater.loan.app.loan.executor.LoanQueryExecutor;
 import com.lipalater.loan.domain.loan.account.model.Loan;
 import com.lipalater.loan.dto.data.Result;
@@ -31,6 +33,8 @@ public class LoanServiceImpl implements LoanService {
 
   private final LoanMapper loanMapper;
 
+  private final SynchronousCommandProcessingService<CreateLoanCommand,Result> create;
+
   @Override
   public MultiResponse<LoanDto> listByStatus(LoanListByStatusQry loanListByStatusQry) {
     return null;
@@ -43,7 +47,7 @@ public class LoanServiceImpl implements LoanService {
 
   @Override
   public SingleResponse<Result> submitLoanApplication(PostLoansRequest postLoansRequest) {
-    return null;
+    return create.processAndLogCommand(new CreateLoanCommand(postLoansRequest));
   }
 
   @Override

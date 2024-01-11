@@ -54,7 +54,7 @@ public interface ConfigurationDomainService {
 
   boolean isPrincipalCompoundingDisabledForOverdueLoans();
 
-  Long retreivePeroidInNumberOfDaysForSkipMeetingDate();
+  Long retrievePeriodInNumberOfDaysForSkipMeetingDate();
 
   boolean isChangeEmiIfRepaymentDateSameAsDisbursementDateEnabled();
 

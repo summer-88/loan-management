@@ -563,52 +563,40 @@ public class LoanAssembler {
     boolean isMultiDisbursal = loanProduct.isMultiDisburseLoan();
     LocalDate expectedDisbursementDate = null;
     List<Long> charges = postLoansRequest.getCharges();
-    for (Long chargeId : charges) {
-      ChargeProduct chargeDefinition = findDomainService.findChargeProductByIdIfProvided(chargeId);
-      if (chargeDefinition.isOverdueInstallment()) {
+    if(!CollectionUtils.isEmpty(charges)){
+      for (Long chargeId : charges) {
+        ChargeProduct chargeDefinition = findDomainService.findChargeProductByIdIfProvided(chargeId);
+        if (chargeDefinition.isOverdueInstallment()) {
 
-        final String defaultUserMessage = "Installment charge cannot be added to the loan.";
-        throw new LoanChargeCannotBeAddedException("loanCharge", "overdue.charge",
-            defaultUserMessage, null,
-            chargeDefinition.getName());
-      }
-      ChargeTimeType chargeTime = chargeDefinition.getChargeTimeType();
-      BigDecimal amount = chargeDefinition.getAmount();
-      ChargeCalculationType chargeCalculation = chargeDefinition.getChargeCalculationType();
-      LocalDate dueDate = null;
-      ChargePaymentMode chargePaymentModeEnum = chargeDefinition.getChargePaymentMode();
-      if (!isMultiDisbursal) {
-        final LoanCharge loanCharge = LoanCharge.createNewWithoutLoan(chargeDefinition, principal,
-            amount, chargeTime,
-            chargeCalculation, dueDate, chargePaymentModeEnum, numberOfRepayments);
-        loanCharges.add(loanCharge);
-      } else {
-        List<PostLoansDisbursementData> disbursementData = postLoansRequest.getDisbursementData();
-        if (!CollectionUtils.isEmpty(disbursementData)) {
-          expectedDisbursementDate = disbursementData.getFirst().getExpectedDisbursementDate();
+          final String defaultUserMessage = "Installment charge cannot be added to the loan.";
+          throw new LoanChargeCannotBeAddedException("loanCharge", "overdue.charge",
+              defaultUserMessage, null,
+              chargeDefinition.getName());
         }
-        if (ChargeTimeType.DISBURSEMENT.equals(chargeDefinition.getChargeTimeType())) {
-          for (LoanDisbursementDetails disbursementDetail : disbursementDetails) {
-            LoanTrancheDisbursementCharge loanTrancheDisbursementCharge = null;
-            if (chargeDefinition.isPercentageOfApprovedAmount()
-                && disbursementDetail.expectedDisbursementDateAsLocalDate()
-                .equals(expectedDisbursementDate)) {
-              final LoanCharge loanCharge = LoanCharge.createNewWithoutLoan(chargeDefinition,
-                  principal, amount,
-                  chargeTime, chargeCalculation, dueDate, chargePaymentModeEnum,
-                  numberOfRepayments);
-              loanCharges.add(loanCharge);
-              if (loanCharge.isTrancheDisbursementCharge()) {
-                loanTrancheDisbursementCharge = new LoanTrancheDisbursementCharge(loanCharge,
-                    disbursementDetail);
-                loanCharge.updateLoanTrancheDisbursementCharge(loanTrancheDisbursementCharge);
-              }
-            } else {
-              if (disbursementDetail.expectedDisbursementDateAsLocalDate()
+        ChargeTimeType chargeTime = chargeDefinition.getChargeTimeType();
+        BigDecimal amount = chargeDefinition.getAmount();
+        ChargeCalculationType chargeCalculation = chargeDefinition.getChargeCalculationType();
+        LocalDate dueDate = null;
+        ChargePaymentMode chargePaymentModeEnum = chargeDefinition.getChargePaymentMode();
+        if (!isMultiDisbursal) {
+          final LoanCharge loanCharge = LoanCharge.createNewWithoutLoan(chargeDefinition, principal,
+              amount, chargeTime,
+              chargeCalculation, dueDate, chargePaymentModeEnum, numberOfRepayments);
+          loanCharges.add(loanCharge);
+        } else {
+          List<PostLoansDisbursementData> disbursementData = postLoansRequest.getDisbursementData();
+          if (!CollectionUtils.isEmpty(disbursementData)) {
+            expectedDisbursementDate = disbursementData.getFirst().getExpectedDisbursementDate();
+          }
+          if (ChargeTimeType.DISBURSEMENT.equals(chargeDefinition.getChargeTimeType())) {
+            for (LoanDisbursementDetails disbursementDetail : disbursementDetails) {
+              LoanTrancheDisbursementCharge loanTrancheDisbursementCharge = null;
+              if (chargeDefinition.isPercentageOfApprovedAmount()
+                  && disbursementDetail.expectedDisbursementDateAsLocalDate()
                   .equals(expectedDisbursementDate)) {
                 final LoanCharge loanCharge = LoanCharge.createNewWithoutLoan(chargeDefinition,
-                    disbursementDetail.principal(), amount, chargeTime, chargeCalculation,
-                    disbursementDetail.expectedDisbursementDateAsLocalDate(), chargePaymentModeEnum,
+                    principal, amount,
+                    chargeTime, chargeCalculation, dueDate, chargePaymentModeEnum,
                     numberOfRepayments);
                 loanCharges.add(loanCharge);
                 if (loanCharge.isTrancheDisbursementCharge()) {
@@ -616,29 +604,43 @@ public class LoanAssembler {
                       disbursementDetail);
                   loanCharge.updateLoanTrancheDisbursementCharge(loanTrancheDisbursementCharge);
                 }
+              } else {
+                if (disbursementDetail.expectedDisbursementDateAsLocalDate()
+                    .equals(expectedDisbursementDate)) {
+                  final LoanCharge loanCharge = LoanCharge.createNewWithoutLoan(chargeDefinition,
+                      disbursementDetail.principal(), amount, chargeTime, chargeCalculation,
+                      disbursementDetail.expectedDisbursementDateAsLocalDate(), chargePaymentModeEnum,
+                      numberOfRepayments);
+                  loanCharges.add(loanCharge);
+                  if (loanCharge.isTrancheDisbursementCharge()) {
+                    loanTrancheDisbursementCharge = new LoanTrancheDisbursementCharge(loanCharge,
+                        disbursementDetail);
+                    loanCharge.updateLoanTrancheDisbursementCharge(loanTrancheDisbursementCharge);
+                  }
+                }
               }
             }
-          }
-        } else if (ChargeTimeType.TRANCHE_DISBURSEMENT.equals(
-            chargeDefinition.getChargeTimeType())) {
-          LoanTrancheDisbursementCharge loanTrancheDisbursementCharge = null;
-          for (LoanDisbursementDetails disbursementDetail : disbursementDetails) {
-            if (ChargeTimeType.TRANCHE_DISBURSEMENT.equals(chargeDefinition.getChargeTimeType())) {
-              final LoanCharge loanCharge = LoanCharge.createNewWithoutLoan(chargeDefinition,
-                  disbursementDetail.principal(), amount, chargeTime, chargeCalculation,
-                  disbursementDetail.expectedDisbursementDateAsLocalDate(), chargePaymentModeEnum,
-                  numberOfRepayments);
-              loanCharges.add(loanCharge);
-              loanTrancheDisbursementCharge = new LoanTrancheDisbursementCharge(loanCharge,
-                  disbursementDetail);
-              loanCharge.updateLoanTrancheDisbursementCharge(loanTrancheDisbursementCharge);
+          } else if (ChargeTimeType.TRANCHE_DISBURSEMENT.equals(
+              chargeDefinition.getChargeTimeType())) {
+            LoanTrancheDisbursementCharge loanTrancheDisbursementCharge = null;
+            for (LoanDisbursementDetails disbursementDetail : disbursementDetails) {
+              if (ChargeTimeType.TRANCHE_DISBURSEMENT.equals(chargeDefinition.getChargeTimeType())) {
+                final LoanCharge loanCharge = LoanCharge.createNewWithoutLoan(chargeDefinition,
+                    disbursementDetail.principal(), amount, chargeTime, chargeCalculation,
+                    disbursementDetail.expectedDisbursementDateAsLocalDate(), chargePaymentModeEnum,
+                    numberOfRepayments);
+                loanCharges.add(loanCharge);
+                loanTrancheDisbursementCharge = new LoanTrancheDisbursementCharge(loanCharge,
+                    disbursementDetail);
+                loanCharge.updateLoanTrancheDisbursementCharge(loanTrancheDisbursementCharge);
+              }
             }
+          } else {
+            final LoanCharge loanCharge = LoanCharge.createNewWithoutLoan(chargeDefinition, principal,
+                amount,
+                chargeTime, chargeCalculation, dueDate, chargePaymentModeEnum, numberOfRepayments);
+            loanCharges.add(loanCharge);
           }
-        } else {
-          final LoanCharge loanCharge = LoanCharge.createNewWithoutLoan(chargeDefinition, principal,
-              amount,
-              chargeTime, chargeCalculation, dueDate, chargePaymentModeEnum, numberOfRepayments);
-          loanCharges.add(loanCharge);
         }
       }
     }
@@ -648,19 +650,19 @@ public class LoanAssembler {
   private List<DisbursementData> fetchDisbursementData(
       List<PostLoansDisbursementData> disbursementData) {
     List<DisbursementData> disbursementDataList = new ArrayList<>();
-    for (PostLoansDisbursementData data : disbursementData) {
-      LocalDate expectedDisbursementDate = null;
-      LocalDate actualDisbursementDate = null;
-      BigDecimal principal = null;
-      BigDecimal netDisbursalAmount = null;
+    if(!CollectionUtils.isEmpty(disbursementData)){
+      for (PostLoansDisbursementData data : disbursementData) {
+        LocalDate expectedDisbursementDate = null;
+        BigDecimal principal = null;
+        BigDecimal netDisbursalAmount = null;
 
-      expectedDisbursementDate = data.getExpectedDisbursementDate();
-      principal = data.getPrincipal();
-      netDisbursalAmount = data.getNetDisbursalAmount();
-      BigDecimal waivedChargeAmount = null;
-      disbursementDataList.add(
-          (new DisbursementData(null, expectedDisbursementDate, null, principal, netDisbursalAmount,
-              null, null, waivedChargeAmount)));
+        expectedDisbursementDate = data.getExpectedDisbursementDate();
+        principal = data.getPrincipal();
+        netDisbursalAmount = data.getNetDisbursalAmount();
+        disbursementDataList.add(
+            (new DisbursementData(null, expectedDisbursementDate, null, principal, netDisbursalAmount,
+                null, null, null)));
+      }
     }
     return disbursementDataList;
   }
@@ -668,18 +670,19 @@ public class LoanAssembler {
   private List<LoanDisbursementDetails> fetchDisbursementDetails(
       List<PostLoansDisbursementData> disbursementData) {
     List<LoanDisbursementDetails> disbursementDetailsList = new ArrayList<>();
-    for (PostLoansDisbursementData data : disbursementData) {
-      LocalDate expectedDisbursementDate = null;
-      LocalDate actualDisbursementDate = null;
-      BigDecimal principal = null;
-      BigDecimal netDisbursalAmount = null;
+    if(!CollectionUtils.isEmpty(disbursementData)){
+      for (PostLoansDisbursementData data : disbursementData) {
+        LocalDate expectedDisbursementDate = null;
+        BigDecimal principal = null;
+        BigDecimal netDisbursalAmount = null;
 
-      expectedDisbursementDate = data.getExpectedDisbursementDate();
-      principal = data.getPrincipal();
-      netDisbursalAmount = data.getNetDisbursalAmount();
-      disbursementDetailsList.add(
-          new LoanDisbursementDetails(expectedDisbursementDate, actualDisbursementDate, principal,
-              netDisbursalAmount));
+        expectedDisbursementDate = data.getExpectedDisbursementDate();
+        principal = data.getPrincipal();
+        netDisbursalAmount = data.getNetDisbursalAmount();
+        disbursementDetailsList.add(
+            new LoanDisbursementDetails(expectedDisbursementDate, null, principal,
+                netDisbursalAmount));
+      }
     }
     return disbursementDetailsList;
   }
