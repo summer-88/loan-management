@@ -287,9 +287,8 @@ public class CreateLoanProductCommandHandler implements
       PostLoanProductsRequest postLoanProductsRequest) {
     List<PaymentTypeToGLAccountMapper> paymentChannelToFundSourceMappings = postLoanProductsRequest.getPaymentChannelToFundSourceMappings();
     for (PaymentTypeToGLAccountMapper paymentChannelToFundSourceMapping : paymentChannelToFundSourceMappings) {
-      Long paymentTypeId = paymentChannelToFundSourceMapping.getPaymentType().getId();
-      Long paymentTypeSpecificFundAccountId = paymentChannelToFundSourceMapping.getFundSourceAccount()
-          .getId();
+      Long paymentTypeId = paymentChannelToFundSourceMapping.getPaymentTypeId();
+      Long paymentTypeSpecificFundAccountId = paymentChannelToFundSourceMapping.getFundSourceAccountId();
       savePaymentChannelToFundSourceMapping(loanProductId, paymentTypeId,
           paymentTypeSpecificFundAccountId, PortfolioProductType.LOAN);
     }
@@ -309,15 +308,15 @@ public class CreateLoanProductCommandHandler implements
       PostLoanProductsRequest postLoanProductsRequest) {
     List<ChargeToGLAccountMapper> feeToIncomeAccountMappings = postLoanProductsRequest.getFeeToIncomeAccountMappings();
     for (ChargeToGLAccountMapper feeToIncomeAccountMapping : feeToIncomeAccountMappings) {
-      Long chargeProductId = feeToIncomeAccountMapping.getCharge().getId();
-      Long incomeAccountId = feeToIncomeAccountMapping.getIncomeAccount().getId();
+      Long chargeProductId = feeToIncomeAccountMapping.getChargeId();
+      Long incomeAccountId = feeToIncomeAccountMapping.getIncomeAccountId();
       saveChargeToFundSourceMapping(loanProductId, chargeProductId, incomeAccountId,
           PortfolioProductType.LOAN, CashAccountsForLoan.INCOME_FROM_FEES);
     }
     List<ChargeToGLAccountMapper> penaltyToIncomeAccountMappings = postLoanProductsRequest.getPenaltyToIncomeAccountMappings();
     for (ChargeToGLAccountMapper penaltyToIncomeAccountMapping : penaltyToIncomeAccountMappings) {
-      Long chargeProductId = penaltyToIncomeAccountMapping.getCharge().getId();
-      Long incomeAccountId = penaltyToIncomeAccountMapping.getIncomeAccount().getId();
+      Long chargeProductId = penaltyToIncomeAccountMapping.getChargeId();
+      Long incomeAccountId = penaltyToIncomeAccountMapping.getIncomeAccountId();
       saveChargeToFundSourceMapping(loanProductId, chargeProductId, incomeAccountId,
           PortfolioProductType.LOAN, CashAccountsForLoan.INCOME_FROM_PENALTIES);
     }
