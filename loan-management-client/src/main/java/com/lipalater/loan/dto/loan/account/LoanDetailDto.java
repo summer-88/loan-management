@@ -30,5 +30,9 @@ public class LoanDetailDto implements Serializable {
 
   private Boolean isNpa;
 
+  private String currencyCode;
+
   private LoanSummaryInfoDto summary;
+
+  private LoanDetailInfoDto detail;
 }
