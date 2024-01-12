@@ -34,13 +34,11 @@ import java.util.List;
 import java.util.Set;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.ToString;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
 
 @Getter
 @Setter
-@ToString
 @DynamicInsert
 @DynamicUpdate
 @Entity
@@ -260,7 +258,7 @@ public class LoanEntity extends AuditableEntity {
   private boolean isTopup = false;
 
   @OneToOne(cascade = CascadeType.ALL, mappedBy = "loan", optional = true, orphanRemoval = true, fetch = FetchType.LAZY)
-  private LoanTopupDetailsEntity loanTopupDetails;
+  private LoanTopUpDetailsEntity loanTopupDetails;
 
   @OneToMany(fetch = FetchType.LAZY)
   @JoinTable(name = "m_loan_rate", joinColumns = @JoinColumn(name = "loan_id"), inverseJoinColumns = @JoinColumn(name = "rate_id"))

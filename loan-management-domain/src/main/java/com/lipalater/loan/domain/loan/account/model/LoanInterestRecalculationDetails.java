@@ -3,9 +3,14 @@ package com.lipalater.loan.domain.loan.account.model;
 
 import com.lipalater.loan.domain.common.model.BaseModel;
 import com.lipalater.loan.domain.loan.product.model.LoanProductInterestRecalculationDetails;
+import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.dto.loan.product.enums.InterestRecalculationCompoundingMethod;
 import com.lipalater.loan.dto.loan.product.enums.LoanRescheduleStrategyMethod;
 import com.lipalater.loan.dto.loan.product.enums.RecalculationFrequencyType;
+import java.io.Serial;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 
 /**
  * Entity for holding interest recalculation setting, details will be copied from product directly
@@ -13,8 +18,13 @@ import com.lipalater.loan.dto.loan.product.enums.RecalculationFrequencyType;
  * @author conflux
  */
 
+@Getter
+@Setter
+@EqualsAndHashCode(callSuper = true)
+public class LoanInterestRecalculationDetails extends BaseModel implements Entity<LoanInterestRecalculationDetails,Long> {
 
-public class LoanInterestRecalculationDetails extends BaseModel {
+  @Serial
+  private static final long serialVersionUID = 613813661689172017L;
 
   private Loan loan;
 
@@ -26,9 +36,9 @@ public class LoanInterestRecalculationDetails extends BaseModel {
   /**
    * {@link LoanRescheduleStrategyMethod}
    */
-  private Integer rescheduleStrategyMethod;
+  private LoanRescheduleStrategyMethod rescheduleStrategyMethod;
 
-  private Integer restFrequencyType;
+  private RecalculationFrequencyType restFrequencyType;
 
   private Integer restInterval;
 
@@ -38,7 +48,7 @@ public class LoanInterestRecalculationDetails extends BaseModel {
 
   private Integer restFrequencyOnDay;
 
-  private Integer compoundingFrequencyType;
+  private RecalculationFrequencyType compoundingFrequencyType;
 
   private Integer compoundingInterval;
 
@@ -55,10 +65,10 @@ public class LoanInterestRecalculationDetails extends BaseModel {
 
   private LoanInterestRecalculationDetails(
       final InterestRecalculationCompoundingMethod interestRecalculationCompoundingMethod,
-      final Integer rescheduleStrategyMethod,
-      final Integer restFrequencyType, final Integer restInterval,
+      final LoanRescheduleStrategyMethod rescheduleStrategyMethod,
+      final RecalculationFrequencyType restFrequencyType, final Integer restInterval,
       final Integer restFrequencyNthDay, Integer restFrequencyWeekday,
-      Integer restFrequencyOnDay, Integer compoundingFrequencyType, Integer compoundingInterval,
+      Integer restFrequencyOnDay, RecalculationFrequencyType compoundingFrequencyType, Integer compoundingInterval,
       Integer compoundingFrequencyNthDay,
       Integer compoundingFrequencyWeekday, Integer compoundingFrequencyOnDay,
       final boolean isCompoundingToBePostedAsTransaction,
@@ -83,13 +93,13 @@ public class LoanInterestRecalculationDetails extends BaseModel {
       final LoanProductInterestRecalculationDetails loanProductInterestRecalculationDetails) {
     return new LoanInterestRecalculationDetails(
         loanProductInterestRecalculationDetails.getInterestRecalculationCompoundingMethod(),
-        loanProductInterestRecalculationDetails.getRescheduleStrategyMethod().getValue(),
-        loanProductInterestRecalculationDetails.getRestFrequencyType().getValue(),
+        loanProductInterestRecalculationDetails.getRescheduleStrategyMethod(),
+        loanProductInterestRecalculationDetails.getRestFrequencyType(),
         loanProductInterestRecalculationDetails.getRestInterval(),
         loanProductInterestRecalculationDetails.getRestFrequencyNthDay(),
         loanProductInterestRecalculationDetails.getRestFrequencyWeekday(),
         loanProductInterestRecalculationDetails.getRestFrequencyOnDay(),
-        loanProductInterestRecalculationDetails.getCompoundingFrequencyType().getValue(),
+        loanProductInterestRecalculationDetails.getCompoundingFrequencyType(),
         loanProductInterestRecalculationDetails.getCompoundingInterval(),
         loanProductInterestRecalculationDetails.getCompoundingFrequencyNthDay(),
         loanProductInterestRecalculationDetails.getCompoundingFrequencyWeekday(),
@@ -102,60 +112,19 @@ public class LoanInterestRecalculationDetails extends BaseModel {
     this.loan = loan;
   }
 
-  public InterestRecalculationCompoundingMethod getInterestRecalculationCompoundingMethod() {
-    return this.interestRecalculationCompoundingMethod;
-  }
 
-  public LoanRescheduleStrategyMethod getRescheduleStrategyMethod() {
-    return LoanRescheduleStrategyMethod.fromInt(this.rescheduleStrategyMethod);
-  }
-
-  public RecalculationFrequencyType getRestFrequencyType() {
-    return RecalculationFrequencyType.fromInt(this.restFrequencyType);
-  }
-
-  public Integer getRestInterval() {
-    return this.restInterval;
-  }
-
-  public RecalculationFrequencyType getCompoundingFrequencyType() {
-    return RecalculationFrequencyType.fromInt(this.compoundingFrequencyType);
-  }
-
-  public Integer getCompoundingInterval() {
-    return this.compoundingInterval;
-  }
-
-  public Integer getRestFrequencyNthDay() {
-    return this.restFrequencyNthDay;
-  }
-
-  public Integer getRestFrequencyWeekday() {
-    return this.restFrequencyWeekday;
-  }
-
-  public Integer getRestFrequencyOnDay() {
-    return this.restFrequencyOnDay;
-  }
-
-  public Integer getCompoundingFrequencyNthDay() {
-    return this.compoundingFrequencyNthDay;
-  }
-
-  public Integer getCompoundingFrequencyWeekday() {
-    return this.compoundingFrequencyWeekday;
-  }
-
-  public Integer getCompoundingFrequencyOnDay() {
-    return this.compoundingFrequencyOnDay;
-  }
 
   public boolean isCompoundingToBePostedAsTransaction() {
-    return null == this.isCompoundingToBePostedAsTransaction ? false
-        : this.isCompoundingToBePostedAsTransaction;
+    return null != this.isCompoundingToBePostedAsTransaction
+        && this.isCompoundingToBePostedAsTransaction;
   }
 
   public boolean getAllowCompoundingOnEod() {
     return this.allowCompoundingOnEod;
+  }
+
+  @Override
+  public Long id() {
+    return getId();
   }
 }

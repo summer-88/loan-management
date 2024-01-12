@@ -28,7 +28,6 @@ import org.hibernate.annotations.DynamicUpdate;
 
 @Getter
 @Setter
-@ToString
 @DynamicInsert
 @DynamicUpdate
 @Entity

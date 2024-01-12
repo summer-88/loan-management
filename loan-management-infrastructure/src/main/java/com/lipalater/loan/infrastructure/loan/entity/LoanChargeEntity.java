@@ -63,10 +63,10 @@ public class LoanChargeEntity extends AuditableEntity {
   @Column(name = "charge_payment_mode")
   private ChargePaymentMode chargePaymentMode;
 
-  @Column(name = "calculation_percentage", scale = 6, precision = 19, nullable = true)
+  @Column(name = "calculation_percentage", scale = 6, precision = 19)
   private BigDecimal percentage;
 
-  @Column(name = "calculation_on_amount", scale = 6, precision = 19, nullable = true)
+  @Column(name = "calculation_on_amount", scale = 6, precision = 19)
   private BigDecimal amountPercentageAppliedTo;
 
   @Column(name = "charge_amount_or_percentage", scale = 6, precision = 19, nullable = false)
@@ -75,13 +75,13 @@ public class LoanChargeEntity extends AuditableEntity {
   @Column(name = "amount", scale = 6, precision = 19, nullable = false)
   private BigDecimal amount;
 
-  @Column(name = "amount_paid_derived", scale = 6, precision = 19, nullable = true)
+  @Column(name = "amount_paid_derived", scale = 6, precision = 19)
   private BigDecimal amountPaid;
 
-  @Column(name = "amount_waived_derived", scale = 6, precision = 19, nullable = true)
+  @Column(name = "amount_waived_derived", scale = 6, precision = 19)
   private BigDecimal amountWaived;
 
-  @Column(name = "amount_writtenoff_derived", scale = 6, precision = 19, nullable = true)
+  @Column(name = "amount_writtenoff_derived", scale = 6, precision = 19)
   private BigDecimal amountWrittenOff;
 
   @Column(name = "amount_outstanding_derived", scale = 6, precision = 19, nullable = false)
@@ -96,10 +96,10 @@ public class LoanChargeEntity extends AuditableEntity {
   @Column(name = "waived", nullable = false)
   private boolean waived = false;
 
-  @Column(name = "min_cap", scale = 6, precision = 19, nullable = true)
+  @Column(name = "min_cap", scale = 6, precision = 19)
   private BigDecimal minCap;
 
-  @Column(name = "max_cap", scale = 6, precision = 19, nullable = true)
+  @Column(name = "max_cap", scale = 6, precision = 19)
   private BigDecimal maxCap;
 
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "loanCharge", orphanRemoval = true, fetch = FetchType.EAGER)
@@ -111,10 +111,10 @@ public class LoanChargeEntity extends AuditableEntity {
   @Column(name = "external_id")
   private String externalId;
 
-  @OneToOne(mappedBy = "loanCharge", cascade = CascadeType.ALL, optional = true, orphanRemoval = true, fetch = FetchType.EAGER)
+  @OneToOne(mappedBy = "loanCharge", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
   private LoanOverdueInstallmentChargeEntity overdueInstallmentCharge;
 
-  @OneToOne(mappedBy = "loanCharge", cascade = CascadeType.ALL, optional = true, orphanRemoval = true, fetch = FetchType.EAGER)
+  @OneToOne(mappedBy = "loanCharge", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
   private LoanTrancheDisbursementChargeEntity loanTrancheDisbursementCharge;
 
   @OneToMany(mappedBy = "loanCharge", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)

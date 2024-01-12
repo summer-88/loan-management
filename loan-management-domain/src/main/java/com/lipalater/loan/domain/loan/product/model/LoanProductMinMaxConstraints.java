@@ -46,14 +46,12 @@ public class LoanProductMinMaxConstraints implements Serializable {
 
   public BigDecimal getMinNominalInterestRatePerPeriod() {
     return this.minNominalInterestRatePerPeriod == null ? null
-        : BigDecimal.valueOf(Double.parseDouble(
-            this.minNominalInterestRatePerPeriod.stripTrailingZeros().toString()));
+        : this.minNominalInterestRatePerPeriod.stripTrailingZeros();
   }
 
   public BigDecimal getMaxNominalInterestRatePerPeriod() {
     return this.maxNominalInterestRatePerPeriod == null ? null
-        : BigDecimal.valueOf(Double.parseDouble(
-            this.maxNominalInterestRatePerPeriod.stripTrailingZeros().toString()));
+        : this.maxNominalInterestRatePerPeriod.stripTrailingZeros();
   }
 
   public void updateForFloatingInterestRates() {

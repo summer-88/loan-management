@@ -9,9 +9,11 @@ import com.lipalater.loan.domain.loan.model.Money;
 import com.lipalater.loan.domain.loan.paymentdetail.data.PaymentDetailData;
 import com.lipalater.loan.domain.loan.product.service.LoanEnumerations;
 import com.lipalater.loan.domain.organisation.model.Office;
+import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.domain.util.DateUtils;
 import com.lipalater.loan.dto.loan.product.enums.LoanTransactionType;
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
+import java.io.Serial;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -21,6 +23,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -31,7 +34,11 @@ import lombok.Setter;
  */
 @Getter
 @Setter
-public class LoanTransaction extends AuditableModel {
+@EqualsAndHashCode(callSuper = true)
+public class LoanTransaction extends AuditableModel implements Entity<LoanTransaction,Long> {
+
+  @Serial
+  private static final long serialVersionUID = -8800016860827458511L;
 
   private Loan loan;
 
@@ -449,10 +456,6 @@ public class LoanTransaction extends AuditableModel {
     return Money.of(currency, this.principalPortion);
   }
 
-  public BigDecimal getPrincipalPortion() {
-    return this.principalPortion;
-  }
-
   public Money getInterestPortion(final MonetaryCurrency currency) {
     return Money.of(currency, this.interestPortion);
   }
@@ -479,18 +482,6 @@ public class LoanTransaction extends AuditableModel {
 
   public LocalDate getTransactionDate() {
     return this.dateOf;
-  }
-
-  public LocalDate getDateOf() {
-    return this.dateOf;
-  }
-
-  public LoanTransactionType getTypeOf() {
-    return this.typeOf;
-  }
-
-  public boolean isReversed() {
-    return this.reversed;
   }
 
   public boolean isNotReversed() {
@@ -692,21 +683,6 @@ public class LoanTransaction extends AuditableModel {
     return thisTransactionData;
   }
 
-  public Loan getLoan() {
-    return this.loan;
-  }
-
-  public Set<LoanChargePaidBy> getLoanChargesPaid() {
-    return this.loanChargesPaid;
-  }
-
-  public void setLoanChargesPaid(final Set<LoanChargePaidBy> loanChargesPaid) {
-    this.loanChargesPaid = loanChargesPaid;
-  }
-
-  public String getExternalId() {
-    return this.externalId;
-  }
 
   public boolean isRefund() {
     return LoanTransactionType.REFUND.equals(getTypeOf()) && isNotReversed();
@@ -744,10 +720,6 @@ public class LoanTransaction extends AuditableModel {
 
   public boolean isRefundForActiveLoan() {
     return LoanTransactionType.REFUND_FOR_ACTIVE_LOAN.equals(getTypeOf()) && isNotReversed();
-  }
-
-  public boolean isManuallyAdjustedOrReversed() {
-    return this.manuallyAdjustedOrReversed;
   }
 
   public boolean isNotManuallyAdjustedOrReversed() {
@@ -795,9 +767,6 @@ public class LoanTransaction extends AuditableModel {
     return isMappingUpdated;
   }
 
-  public Set<LoanTransactionToRepaymentScheduleMapping> getLoanTransactionToRepaymentScheduleMappings() {
-    return this.loanTransactionToRepaymentScheduleMappings;
-  }
 
   public Boolean isAllowTypeTransactionAtTheTimeOfLastUndo() {
     return isDisbursement() || isAccrual() || isRepaymentAtDisbursement();
@@ -807,22 +776,15 @@ public class LoanTransaction extends AuditableModel {
     return isAccrual();
   }
 
-  public BigDecimal getOutstandingLoanBalance() {
-    return outstandingLoanBalance;
-  }
-
-  public PaymentDetail getPaymentDetail() {
-    return this.paymentDetail;
-  }
-
   public boolean isPaymentTransaction() {
     return this.isNotReversed() && !(this.isDisbursement() || this.isAccrual()
         || this.isRepaymentAtDisbursement()
         || this.isNonMonetaryTransaction() || this.isIncomePosting());
   }
 
-  public LocalDate getSubmittedOnDate() {
-    return submittedOnDate;
+  @Override
+  public Long id() {
+    return getId();
   }
 
   // TODO missing hashCode(), equals(Object obj), but probably OK as long as

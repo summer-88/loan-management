@@ -2,6 +2,7 @@ package com.lipalater.loan.infrastructure.loan.entity;
 
 import com.lipalater.loan.dto.loan.product.enums.InterestRecalculationCompoundingMethod;
 import com.lipalater.loan.dto.loan.product.enums.LoanRescheduleStrategyMethod;
+import com.lipalater.loan.dto.loan.product.enums.RecalculationFrequencyType;
 import com.lipalater.loan.infrastructure.common.entity.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -48,7 +49,7 @@ public class LoanInterestRecalculationDetailsEntity extends BaseEntity {
   private LoanRescheduleStrategyMethod rescheduleStrategyMethod;
 
   @Column(name = "rest_frequency_type_enum", nullable = false)
-  private Integer restFrequencyType;
+  private RecalculationFrequencyType restFrequencyType;
 
   @Column(name = "rest_frequency_interval", nullable = false)
   private Integer restInterval;
@@ -62,8 +63,9 @@ public class LoanInterestRecalculationDetailsEntity extends BaseEntity {
   @Column(name = "rest_frequency_on_day", nullable = true)
   private Integer restFrequencyOnDay;
 
+  @Enumerated(EnumType.STRING)
   @Column(name = "compounding_frequency_type_enum", nullable = true)
-  private Integer compoundingFrequencyType;
+  private RecalculationFrequencyType compoundingFrequencyType;
 
   @Column(name = "compounding_frequency_interval", nullable = true)
   private Integer compoundingInterval;

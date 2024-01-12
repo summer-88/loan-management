@@ -21,7 +21,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "m_loan_topup")
-public class LoanTopupDetailsEntity extends BaseEntity {
+public class LoanTopUpDetailsEntity extends BaseEntity {
 
   @Serial
   private static final long serialVersionUID = 289568982800539679L;
@@ -36,5 +36,5 @@ public class LoanTopupDetailsEntity extends BaseEntity {
   private Long accountTransferDetailsId;
 
   @Column(name = "topup_amount", nullable = true)
-  private BigDecimal topupAmount;
+  private BigDecimal topUpAmount;
 }

@@ -21,8 +21,11 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import lombok.Getter;
+import lombok.Setter;
 
-
+@Getter
+@Setter
 public class LoanCharge extends AuditableModel implements Entity<LoanCharge, Long> {
 
   @Serial
@@ -79,7 +82,7 @@ public class LoanCharge extends AuditableModel implements Entity<LoanCharge, Lon
   private Set<LoanChargePaidBy> loanChargePaidBySet;
 
 
-  protected LoanCharge() {
+  public LoanCharge() {
     //
   }
 
@@ -273,10 +276,6 @@ public class LoanCharge extends AuditableModel implements Entity<LoanCharge, Lon
 
   }
 
-  public BigDecimal getAmountPercentageAppliedTo() {
-    return this.amountPercentageAppliedTo;
-  }
-
   private BigDecimal calculateAmountOutstanding(final MonetaryCurrency currency) {
     return getAmount(currency).minus(getAmountWaived(currency)).minus(getAmountPaid(currency))
         .getAmount();
@@ -433,10 +432,6 @@ public class LoanCharge extends AuditableModel implements Entity<LoanCharge, Lon
     return this.dueDate;
   }
 
-  public LocalDate getDueDate() {
-    return this.dueDate;
-  }
-
   private boolean determineIfFullyPaid() {
     if (this.amount == null) {
       return true;
@@ -538,32 +533,12 @@ public class LoanCharge extends AuditableModel implements Entity<LoanCharge, Lon
     return !this.penaltyCharge;
   }
 
-  public boolean isPenaltyCharge() {
-    return this.penaltyCharge;
-  }
-
   public boolean isNotFullyPaid() {
     return !isPaid();
   }
 
   public boolean isChargePending() {
     return isNotFullyPaid() && !isWaived();
-  }
-
-  public boolean isPaid() {
-    return this.paid;
-  }
-
-  public boolean isWaived() {
-    return this.waived;
-  }
-
-  public BigDecimal getMinCap() {
-    return this.minCap;
-  }
-
-  public BigDecimal getMaxCap() {
-    return this.maxCap;
   }
 
   public boolean isPaidOrPartiallyPaid(final MonetaryCurrency currency) {
@@ -641,10 +616,6 @@ public class LoanCharge extends AuditableModel implements Entity<LoanCharge, Lon
     return this.charge.getCurrencyCode();
   }
 
-  public ChargeProduct getCharge() {
-    return this.charge;
-  }
-
   /*
    * @Override public boolean equals(final Object obj) { if (obj == null) { return false; } if (obj == this) { return
    * true; } if (obj.getClass() != getClass()) { return false; } final LoanCharge rhs = (LoanCharge) obj; return new
@@ -659,18 +630,6 @@ public class LoanCharge extends AuditableModel implements Entity<LoanCharge, Lon
    *
    * }
    */
-
-  public ChargePaymentMode getChargePaymentMode() {
-    return this.chargePaymentMode;
-  }
-
-  public ChargeCalculationType getChargeCalculation() {
-    return this.chargeCalculation;
-  }
-
-  public BigDecimal getPercentage() {
-    return this.percentage;
-  }
 
   public void updateAmount(final BigDecimal amount) {
     this.amount = amount;
@@ -754,10 +713,6 @@ public class LoanCharge extends AuditableModel implements Entity<LoanCharge, Lon
     return chargePaidDetails;
   }
 
-  public boolean isActive() {
-    return this.active;
-  }
-
   public void setActive(boolean active) {
     this.active = active;
     if (!active) {
@@ -826,10 +781,6 @@ public class LoanCharge extends AuditableModel implements Entity<LoanCharge, Lon
 
   }
 
-  public LoanOverdueInstallmentCharge getOverdueInstallmentCharge() {
-    return this.overdueInstallmentCharge;
-  }
-
   public LoanTrancheDisbursementCharge getTrancheDisbursementCharge() {
     return this.loanTrancheDisbursementCharge;
   }
@@ -885,14 +836,6 @@ public class LoanCharge extends AuditableModel implements Entity<LoanCharge, Lon
     return paidChargePerInstallment;
   }
 
-  public Set<LoanChargePaidBy> getLoanChargePaidBySet() {
-    return this.loanChargePaidBySet;
-  }
-
-  public Loan getLoan() {
-    return this.loan;
-  }
-
   public boolean isDisbursementCharge() {
     return this.chargeTime.equals(ChargeTimeType.DISBURSEMENT);
   }
@@ -905,20 +848,8 @@ public class LoanCharge extends AuditableModel implements Entity<LoanCharge, Lon
     return this.dueDate != null;
   }
 
-  public void setAmountWaived(final BigDecimal amountWaived) {
-    this.amountWaived = amountWaived;
-  }
-
   public void undoWaived() {
     this.waived = false;
-  }
-
-  public String getExternalId() {
-    return externalId;
-  }
-
-  public void setExternalId(String externalId) {
-    this.externalId = externalId;
   }
 
   @Override

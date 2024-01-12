@@ -58,7 +58,7 @@ public class CreateLoanCommandHandler implements CommandSourceHandler<CreateLoan
     if (loanProduct.getLoanProductConfigurableAttributes() != null) {
       updateProductRelatedDetails(productRelatedDetail, newLoanApplication);
     }
-    newLoanApplication.setIsTopup(false);
+    newLoanApplication.setTopup(false);
     loanRepository.save(newLoanApplication);
     if (loanProduct.isInterestRecalculationEnabled()) {
       createAndPersistCalendarInstanceForInterestRecalculation(newLoanApplication);

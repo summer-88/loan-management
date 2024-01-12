@@ -8,6 +8,8 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Set;
+import lombok.Getter;
+import lombok.Setter;
 
 
 /**
@@ -15,7 +17,8 @@ import java.util.Set;
  * <p>
  * {@link LoanSummary} fields are updated through a scheduled job. see -
  */
-
+@Getter
+@Setter
 public final class LoanSummary implements Serializable {
 
   @Serial
@@ -111,30 +114,6 @@ public final class LoanSummary implements Serializable {
 
   public boolean isRepaidInFull(final MonetaryCurrency currency) {
     return getTotalOutstanding(currency).isZero();
-  }
-
-  public BigDecimal getTotalInterestCharged() {
-    return this.totalInterestCharged;
-  }
-
-  public BigDecimal getTotalPrincipalOutstanding() {
-    return this.totalPrincipalOutstanding;
-  }
-
-  public BigDecimal getTotalInterestOutstanding() {
-    return this.totalInterestOutstanding;
-  }
-
-  public BigDecimal getTotalFeeChargesOutstanding() {
-    return this.totalFeeChargesOutstanding;
-  }
-
-  public BigDecimal getTotalPenaltyChargesOutstanding() {
-    return this.totalPenaltyChargesOutstanding;
-  }
-
-  public BigDecimal getTotalOutstanding() {
-    return this.totalOutstanding;
   }
 
   /**
@@ -275,60 +254,5 @@ public final class LoanSummary implements Serializable {
         .plus(this.totalInterestOutstanding)
         .plus(this.totalFeeChargesOutstanding).plus(this.totalPenaltyChargesOutstanding);
     this.totalOutstanding = totalOutstanding.getAmount();
-  }
-
-  public BigDecimal getTotalPrincipalDisbursed() {
-    return this.totalPrincipalDisbursed;
-  }
-
-  public BigDecimal getTotalPrincipalRepaid() {
-    return this.totalPrincipalRepaid;
-  }
-
-  public BigDecimal getTotalWrittenOff() {
-    return this.totalWrittenOff;
-  }
-
-  /**
-   * @return total interest repaid
-   **/
-  public BigDecimal getTotalInterestRepaid() {
-    return this.totalInterestRepaid;
-  }
-
-  public BigDecimal getTotalFeeChargesCharged() {
-    return this.totalFeeChargesCharged;
-  }
-
-  public BigDecimal getTotalPenaltyChargesCharged() {
-    return this.totalPenaltyChargesCharged;
-  }
-
-  public BigDecimal getTotalPrincipalWrittenOff() {
-    return this.totalPrincipalWrittenOff;
-  }
-
-  public BigDecimal getTotalInterestWaived() {
-    return this.totalInterestWaived;
-  }
-
-  public BigDecimal getTotalFeeChargesRepaid() {
-    return this.totalFeeChargesRepaid;
-  }
-
-  public BigDecimal getTotalFeeChargesWaived() {
-    return this.totalFeeChargesWaived;
-  }
-
-  public BigDecimal getTotalPenaltyChargesRepaid() {
-    return this.totalPenaltyChargesRepaid;
-  }
-
-  public BigDecimal getTotalPenaltyChargesWaived() {
-    return this.totalPenaltyChargesWaived;
-  }
-
-  public BigDecimal getTotalExpectedRepayment() {
-    return this.totalExpectedRepayment;
   }
 }

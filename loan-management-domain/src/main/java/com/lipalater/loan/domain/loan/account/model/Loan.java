@@ -249,7 +249,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
 
   private boolean isTopup = false;
 
-  private LoanTopupDetails loanTopupDetails;
+  private LoanTopUpDetails loanTopupDetails;
 
   private List<Rate> rates;
 
@@ -449,15 +449,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
       }
     }
     return loanCharges;
-  }
-
-  public boolean isAccountNumberRequiresAutoGeneration() {
-    return this.accountNumberRequiresAutoGeneration;
-  }
-
-  public void setAccountNumberRequiresAutoGeneration(
-      final boolean accountNumberRequiresAutoGeneration) {
-    this.accountNumberRequiresAutoGeneration = accountNumberRequiresAutoGeneration;
   }
 
   public void addLoanCharge(final LoanCharge loanCharge) {
@@ -2198,7 +2189,7 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
 
       if (this.isTopup) {
         this.loanTopupDetails.setAccountTransferDetails(null);
-        this.loanTopupDetails.setTopupAmount(null);
+        this.loanTopupDetails.setTopUpAmount(null);
       }
 
       this.adjustNetDisbursalAmount(this.approvedPrincipal);
@@ -3170,14 +3161,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     return this.submittedOnDate == null ? false : this.submittedOnDate.isAfter(compareDate);
   }
 
-  public LocalDate getSubmittedOnDate() {
-    return this.submittedOnDate;
-  }
-
-  public LocalDate getApprovedOnDate() {
-    return this.approvedOnDate;
-  }
-
   public LocalDate getExpectedDisbursedOnLocalDate() {
     return this.expectedDisbursementDate;
   }
@@ -3188,10 +3171,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
       disbursementDate = this.actualDisbursementDate;
     }
     return disbursementDate;
-  }
-
-  public void setActualDisbursementDate(LocalDate actualDisbursementDate) {
-    this.actualDisbursementDate = actualDisbursementDate;
   }
 
   public LocalDate getWrittenOffDate() {
@@ -3227,14 +3206,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
       }
     }
     return principal;
-  }
-
-  public LocalDate getExpectedFirstRepaymentOnDate() {
-    return this.expectedFirstRepaymentOnDate;
-  }
-
-  public void setExpectedFirstRepaymentOnDate(LocalDate expectedFirstRepaymentOnDate) {
-    this.expectedFirstRepaymentOnDate = expectedFirstRepaymentOnDate;
   }
 
   private boolean isActualDisbursedOnDateEarlierOrLaterThanExpected(
@@ -3327,10 +3298,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     }
 
     return matchesCurrentLoanOfficer;
-  }
-
-  public LocalDate getInterestChargedFromDate() {
-    return this.interestChargedFromDate;
   }
 
   public Money getPrincpal() {
@@ -3532,18 +3499,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     return this.loanProduct.getId();
   }
 
-  public Staff getLoanOfficer() {
-    return this.loanOfficer;
-  }
-
-  public LoanSummary getSummary() {
-    return this.summary;
-  }
-
-  public BigDecimal getProposedPrincipal() {
-    return this.proposedPrincipal;
-  }
-
   public Map<String, Object> deriveAccountingBridgeData(final CurrencyDto currencyData,
       final List<Long> existingTransactionIds,
       final List<Long> existingReversedTransactionIds, boolean isAccountTransfer) {
@@ -3613,10 +3568,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
 
   public boolean isSyncDisbursementWithMeeting() {
     return this.syncDisbursementWithMeeting == null ? false : this.syncDisbursementWithMeeting;
-  }
-
-  public LocalDate getClosedOnDate() {
-    return this.closedOnDate;
   }
 
   public void updateLoanRepaymentScheduleDates(final LocalDate meetingStartDate,
@@ -3852,29 +3803,12 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
         this.loanProduct.getInterestPeriodFrequencyType());
   }
 
-  public Integer getTermFrequency() {
-    return this.termFrequency;
-  }
-
-  public Integer getTermPeriodFrequencyType() {
-    return this.termPeriodFrequencyType.getValue();
-  }
-
-  // This method returns copy of all transactions
-  public List<LoanTransaction> getLoanTransactions() {
-    return this.loanTransactions;
-  }
-
   public void addLoanTransaction(final LoanTransaction loanTransaction) {
     this.loanTransactions.add(loanTransaction);
   }
 
   public void removeLoanTransaction(final LoanTransaction loanTransaction) {
     this.loanTransactions.remove(loanTransaction);
-  }
-
-  public void setLoanStatus(final LoanStatus loanStatus) {
-    this.loanStatus = loanStatus;
   }
 
   public void validateExpectedDisbursementForHolidayAndNonWorkingDay(final WorkingDays workingDays,
@@ -4284,10 +4218,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     return list;
   }
 
-  public List<LoanDisbursementDetails> getDisbursementDetails() {
-    return this.disbursementDetails;
-  }
-
   public BigDecimal retrieveLastEmiAmount() {
     BigDecimal emiAmount = this.fixedEmiAmount;
     LocalDate startDate = this.getDisbursementDate();
@@ -4317,26 +4247,11 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     return installment;
   }
 
-  public BigDecimal getApprovedPrincipal() {
-    return this.approvedPrincipal;
-  }
-
-  public BigDecimal getNetDisbursalAmount() {
-    return netDisbursalAmount;
-  }
-
-  public void setNetDisbursalAmount(BigDecimal netDisbursalAmount) {
-    this.netDisbursalAmount = netDisbursalAmount;
-  }
-
   public BigDecimal deductFromNetDisbursalAmount(final BigDecimal subtrahend) {
     this.netDisbursalAmount = this.netDisbursalAmount.subtract(subtrahend);
     return netDisbursalAmount;
   }
 
-  public BigDecimal getTotalOverpaid() {
-    return this.totalOverpaid;
-  }
 
   public void updateIsInterestRecalculationEnabled() {
     this.loanRepaymentScheduleDetail.updateIsInterestRecalculationEnabled(
@@ -4352,10 +4267,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
       return this.loanInterestRecalculationDetails.getId();
     }
     return null;
-  }
-
-  public LocalDate getExpectedMaturityDate() {
-    return this.expectedMaturityDate;
   }
 
   public LocalDate getMaturityDate() {
@@ -4828,10 +4739,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
         compoundingDetails);
   }
 
-  public LocalDate getAccruedTill() {
-    return this.accruedTill;
-  }
-
   public LocalDate fetchInterestRecalculateFromDate() {
     LocalDate interestRecalculatedOn = null;
     if (this.interestRecalculatedOn == null) {
@@ -4870,12 +4777,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     return this.isNpa;
   }
 
-  /**
-   * @return List of loan repayments schedule objects
-   **/
-  public List<LoanRepaymentScheduleInstallment> getRepaymentScheduleInstallments() {
-    return this.repaymentScheduleInstallments;
-  }
 
   public Integer getLoanRepaymentScheduleInstallmentsSize() {
     return this.repaymentScheduleInstallments.size();
@@ -4887,26 +4788,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     this.repaymentScheduleInstallments.add(installment);
   }
 
-  /**
-   * @return Loan product minimum repayments schedule related detail
-   **/
-  public LoanProductRelatedDetail getLoanRepaymentScheduleDetail() {
-    return this.loanRepaymentScheduleDetail;
-  }
-
-  /**
-   * @return Loan Fixed Emi amount
-   **/
-  public BigDecimal getFixedEmiAmount() {
-    return this.fixedEmiAmount;
-  }
-
-  /**
-   * @return maximum outstanding loan balance
-   **/
-  public BigDecimal getMaxOutstandingLoanBalance() {
-    return this.maxOutstandingLoanBalance;
-  }
 
   /**
    * @param dueDate the due date of the installment
@@ -5127,14 +5008,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     return isEnabled;
   }
 
-  public String getAccountNumber() {
-    return this.accountNumber;
-  }
-
-  public Customer getClient() {
-    return this.client;
-  }
-
   public Boolean shouldCreateStandingInstructionAtDisbursement() {
     return this.createStandingInstructionAtDisbursement != null
         && this.createStandingInstructionAtDisbursement;
@@ -5151,18 +5024,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     }
 
     return loanCharges;
-  }
-
-  public void updateGuaranteeAmount(BigDecimal guaranteeAmount) {
-    this.guaranteeAmountDerived = getGuaranteeAmount().add(guaranteeAmount);
-  }
-
-  public BigDecimal getGuaranteeAmount() {
-    return this.guaranteeAmountDerived == null ? BigDecimal.ZERO : this.guaranteeAmountDerived;
-  }
-
-  public void setGuaranteeAmount(BigDecimal guaranteeAmountDerived) {
-    this.guaranteeAmountDerived = guaranteeAmountDerived;
   }
 
   public void creditBalanceRefund(LoanTransaction newCreditBalanceRefundTransaction,
@@ -5462,26 +5323,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     updateLoanSummaryDerivedFields();
   }
 
-  public Boolean getIsFloatingInterestRate() {
-    return this.isFloatingInterestRate;
-  }
-
-  public void setIsFloatingInterestRate(Boolean isFloatingInterestRate) {
-    this.isFloatingInterestRate = isFloatingInterestRate;
-  }
-
-  public BigDecimal getInterestRateDifferential() {
-    return this.interestRateDifferential;
-  }
-
-  public void setInterestRateDifferential(BigDecimal interestRateDifferential) {
-    this.interestRateDifferential = interestRateDifferential;
-  }
-
-  public List<LoanTermVariations> getLoanTermVariations() {
-    return this.loanTermVariations;
-  }
-
   private int adjustNumberOfRepayments() {
     int repaymetsForAdjust = 0;
     for (LoanTermVariations loanTermVariations : this.loanTermVariations) {
@@ -5561,16 +5402,8 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     this.postDatedChecks = postDatedChecks;
   }
 
-  public List<PostDatedChecks> getPostDatedChecks() {
-    return this.postDatedChecks;
-  }
-
   public void updateWriteOffReason(CodeValue writeOffReason) {
     this.writeOffReason = writeOffReason;
-  }
-
-  public LoanProduct getLoanProduct() {
-    return loanProduct;
   }
 
   public LoanRepaymentScheduleInstallment fetchLoanForeclosureDetail(final LocalDate closureDate) {
@@ -5922,10 +5755,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     }
   }
 
-  public LoanSubStatus getLoanSubStatus() {
-    return this.loanSubStatus;
-  }
-
   private boolean isForeclosure() {
     boolean isForeClosure = false;
     if (this.loanSubStatus != null) {
@@ -5947,10 +5776,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     return retData.size() > 0 ? retData : null;
   }
 
-  public void setIsTopup(final boolean isTopup) {
-    this.isTopup = isTopup;
-  }
-
   public boolean isTopup() {
     return this.isTopup;
   }
@@ -5968,13 +5793,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
     return firstDisbursalAmount;
   }
 
-  public LoanTopupDetails getTopupLoanDetails() {
-    return this.loanTopupDetails;
-  }
-
-  public void setTopupLoanDetails(LoanTopupDetails topupLoanDetails) {
-    this.loanTopupDetails = topupLoanDetails;
-  }
 
   public Collection<LoanCharge> getLoanCharges() {
     return this.charges;
@@ -6014,22 +5832,6 @@ public class Loan extends AuditableModel implements Entity<Loan, Long> {
 
   public boolean isIndividualLoan() {
     return this.loanType.isIndividualAccount();
-  }
-
-  public List<Rate> getRates() {
-    return rates;
-  }
-
-  public void setRates(List<Rate> rates) {
-    this.rates = rates;
-  }
-
-  public AccountType getLoanType() {
-    return loanType;
-  }
-
-  public void setLoanType(AccountType loanType) {
-    this.loanType = loanType;
   }
 
   public void adjustNetDisbursalAmount(BigDecimal adjustedAmount) {
