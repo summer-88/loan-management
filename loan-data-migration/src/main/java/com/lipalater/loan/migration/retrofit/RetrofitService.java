@@ -107,4 +107,7 @@ public interface RetrofitService {
     @GET(APIS.GLACCOUNTS_LIST_API)
     String queryGlaccountsList(@Query("offset") int offset, @Query("limit") int limit);
 
+    @GET(APIS.CENTERS_LIST_API)
+    String queryCentersList();
+
 }

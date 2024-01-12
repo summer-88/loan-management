@@ -132,6 +132,11 @@ public class BizService {
                 break;
             }
 
+            case "centers": {
+                doQuery("queryCentersList", false, CentersDTO.class, callbackFactory.getCallback(entity));
+                break;
+            }
+
             default: {
                 logger.warn("===> 找不到对应的Entity");
                 processing.set(false);

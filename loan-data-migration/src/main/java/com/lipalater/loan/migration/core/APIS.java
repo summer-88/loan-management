@@ -34,4 +34,5 @@ public class APIS {
     public static final String RECURRINGDEPOSITACCOUNTS_LIST_API = MUSONI_DEV_URL_PREFIX + "/recurringdepositaccounts";
     public static final String SAVINGSPRODUCTS_LIST_API = MUSONI_DEV_URL_PREFIX + "/savingsproducts";
     public static final String GLACCOUNTS_LIST_API = MUSONI_DEV_URL_PREFIX + "/glaccounts";
+    public static final String CENTERS_LIST_API = MUSONI_DEV_URL_PREFIX + "/centers";
 }
