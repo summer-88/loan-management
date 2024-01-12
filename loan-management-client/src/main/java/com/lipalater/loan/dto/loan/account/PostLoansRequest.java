@@ -132,8 +132,6 @@ public class PostLoansRequest implements Serializable {
   private Boolean allowPartialPeriodInterestCalculation;
   private Boolean isFloatingInterestRate;
   private List<PostLoansDisbursementData> disbursementData;
-  private List<PostLoansCollateralData> collateral;
-
   @Getter
   @Setter
   public static class PostLoansDisbursementData implements Serializable {
@@ -148,20 +146,6 @@ public class PostLoansRequest implements Serializable {
     @Schema(example = "1000.00")
     private BigDecimal netDisbursalAmount;
     private String loanChargeId;
-  }
-
-  @Getter
-  @Setter
-  public static class PostLoansCollateralData implements Serializable {
-
-    @Serial
-    private static final long serialVersionUID = 7694783337602830184L;
-    @Schema(example = "1")
-    private Long id;
-    @Schema(example = "1")
-    private Long clientCollateralId;
-    @Schema(example = "1000.00")
-    private BigDecimal quantity;
   }
 
 }
