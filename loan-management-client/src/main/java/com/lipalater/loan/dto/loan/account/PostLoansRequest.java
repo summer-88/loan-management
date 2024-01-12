@@ -131,6 +131,8 @@ public class PostLoansRequest implements Serializable {
   private Boolean createStandingInstructionAtDisbursement;
   private Boolean allowPartialPeriodInterestCalculation;
   private Boolean isFloatingInterestRate;
+  private Boolean isTopUp;
+  private Long loanIdToClose;
   private List<PostLoansDisbursementData> disbursementData;
   @Getter
   @Setter
