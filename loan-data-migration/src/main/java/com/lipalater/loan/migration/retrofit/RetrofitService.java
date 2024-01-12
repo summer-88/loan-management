@@ -110,4 +110,10 @@ public interface RetrofitService {
     @GET(APIS.CENTERS_LIST_API)
     String queryCentersList();
 
+    @GET(APIS.CHARGES_LIST_API)
+    String queryChargesList(@Query("offset") int offset, @Query("limit") int limit);
+
+    @GET(APIS.FUNDS_LIST_API)
+    String queryFundsList();
+
 }

@@ -137,6 +137,16 @@ public class BizService {
                 break;
             }
 
+            case "charges": {
+                doQuery("queryChargesList", true, ChargesDTO.class, callbackFactory.getCallback(entity));
+                break;
+            }
+
+            case "funds": {
+                doQuery("queryFundsList", false, FundsDTO.class, callbackFactory.getCallback(entity));
+                break;
+            }
+
             default: {
                 logger.warn("===> 找不到对应的Entity");
                 processing.set(false);
