@@ -117,6 +117,21 @@ public class BizService {
                 break;
             }
 
+            case "recurringdepositaccounts": {
+                doQuery("queryRecurringdepositaccountsList", false, RecurringdepositaccountsDTO.class, callbackFactory.getCallback(entity));
+                break;
+            }
+
+            case "savingsproducts": {
+                doQuery("querySavingsproductsList", false, SavingsproductsDTO.class, callbackFactory.getCallback(entity));
+                break;
+            }
+
+            case "glaccounts": {
+                doQuery("queryGlaccountsList", true, GlaccountsDTO.class, callbackFactory.getCallback(entity));
+                break;
+            }
+
             default: {
                 logger.warn("===> 找不到对应的Entity");
                 processing.set(false);

@@ -98,4 +98,13 @@ public interface RetrofitService {
     @GET(APIS.FIXEDDEPOSITACCOUNTS_LIST_API)
     String queryFixeddepositaccountsList();
 
+    @GET(APIS.RECURRINGDEPOSITACCOUNTS_LIST_API)
+    String queryRecurringdepositaccountsList();
+
+    @GET(APIS.SAVINGSPRODUCTS_LIST_API)
+    String querySavingsproductsList();
+
+    @GET(APIS.GLACCOUNTS_LIST_API)
+    String queryGlaccountsList(@Query("offset") int offset, @Query("limit") int limit);
+
 }
