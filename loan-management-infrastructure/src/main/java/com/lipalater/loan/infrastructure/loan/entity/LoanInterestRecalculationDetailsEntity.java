@@ -38,17 +38,17 @@ public class LoanInterestRecalculationDetailsEntity extends BaseEntity {
    * {@link InterestRecalculationCompoundingMethod}
    */
   @Enumerated(EnumType.STRING)
-  @Column(name = "compound_type_enum", nullable = false)
+  @Column(name = "compound_type", nullable = false)
   private InterestRecalculationCompoundingMethod interestRecalculationCompoundingMethod;
 
   /**
    * {@link LoanRescheduleStrategyMethod}
    */
   @Enumerated(EnumType.STRING)
-  @Column(name = "reschedule_strategy_enum", nullable = false)
+  @Column(name = "reschedule_strategy", nullable = false)
   private LoanRescheduleStrategyMethod rescheduleStrategyMethod;
 
-  @Column(name = "rest_frequency_type_enum", nullable = false)
+  @Column(name = "rest_frequency_type", nullable = false)
   private RecalculationFrequencyType restFrequencyType;
 
   @Column(name = "rest_frequency_interval", nullable = false)
@@ -64,7 +64,7 @@ public class LoanInterestRecalculationDetailsEntity extends BaseEntity {
   private Integer restFrequencyOnDay;
 
   @Enumerated(EnumType.STRING)
-  @Column(name = "compounding_frequency_type_enum", nullable = true)
+  @Column(name = "compounding_frequency_type", nullable = true)
   private RecalculationFrequencyType compoundingFrequencyType;
 
   @Column(name = "compounding_frequency_interval", nullable = true)

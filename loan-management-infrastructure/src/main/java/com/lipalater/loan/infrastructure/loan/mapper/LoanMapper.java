@@ -11,6 +11,7 @@ import com.lipalater.loan.domain.loan.model.LoanArrearsAging;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDto;
 import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
+import com.lipalater.loan.infrastructure.common.mapper.CycleAvoidingMappingContext;
 import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
 import com.lipalater.loan.infrastructure.loan.entity.LoanEntity;
 import com.lipalater.loan.infrastructure.loan.entity.LoanSummaryEntity;
@@ -20,6 +21,7 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
+import org.mapstruct.Context;
 import org.mapstruct.IterableMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -138,7 +140,7 @@ public interface LoanMapper {
     loanDetailDto.setSummary(loanSummaryInfoDto);
   }
 
-  void updateDomain(LoanEntity loanEntity,@MappingTarget Loan loan);
+  void updateDomain(LoanEntity loanEntity,@MappingTarget Loan loan,@Context CycleAvoidingMappingContext context);
 
-  LoanEntity toEntity(Loan loan);
+  LoanEntity toEntity(Loan loan,@Context CycleAvoidingMappingContext context);
 }

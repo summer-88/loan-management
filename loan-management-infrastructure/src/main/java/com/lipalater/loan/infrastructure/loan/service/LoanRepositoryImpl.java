@@ -8,6 +8,7 @@ import com.lipalater.loan.dto.loan.account.LoanQry;
 import com.lipalater.loan.dto.loan.product.LoanListByStatusQry;
 import com.lipalater.loan.dto.loan.product.LoanListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
+import com.lipalater.loan.infrastructure.common.mapper.CycleAvoidingMappingContext;
 import com.lipalater.loan.infrastructure.loan.entity.LoanEntity;
 import com.lipalater.loan.infrastructure.loan.mapper.LoanMapper;
 import com.lipalater.loan.infrastructure.loan.repository.LoanJpaRepository;
@@ -38,13 +39,14 @@ public class LoanRepositoryImpl implements LoanRepository {
   @Override
   @Transactional(rollbackFor = Exception.class)
   public Loan save(Loan loan) {
-
+    CycleAvoidingMappingContext cycleAvoidingMappingContext = new CycleAvoidingMappingContext();
+    loanMapper.updateDomain(loanJpaRepository.save(loanMapper.toEntity(loan,cycleAvoidingMappingContext)), loan,cycleAvoidingMappingContext);
     return loan;
   }
 
   @Override
   public Optional<Loan> find(Long id) {
-    return Optional.empty();
+    return loanJpaRepository.findById(id).map(loanMapper::toDomain);
   }
 
   @Override
