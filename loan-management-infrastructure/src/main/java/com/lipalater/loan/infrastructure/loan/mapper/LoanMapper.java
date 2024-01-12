@@ -15,6 +15,8 @@ import com.lipalater.loan.infrastructure.common.mapper.CycleAvoidingMappingConte
 import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
 import com.lipalater.loan.infrastructure.loan.entity.LoanEntity;
 import com.lipalater.loan.infrastructure.loan.entity.LoanSummaryEntity;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Comparator;
@@ -22,6 +24,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import org.mapstruct.Context;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.mapstruct.IterableMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -118,6 +121,22 @@ public interface LoanMapper {
           .max(Comparator.comparing(LoanRepaymentScheduleInstallment::getDueDate));
       loanSummaryInfoDto.setFinalPaymentExpected(loanRepaymentScheduleInstallmentMaxOptional
           .map(LoanRepaymentScheduleInstallment::getDueDate).orElse(null));
+
+      AtomicInteger overdueTermCnt = new AtomicInteger(0);
+      loanRepaymentScheduleInstallmentList.forEach(l -> {
+        if (l.getObligationsMetOnDate() == null) {
+          if (LocalDate.now().isAfter(l.getDueDate())) {
+            overdueTermCnt.incrementAndGet();
+          }
+        } else {
+          if (l.getObligationsMetOnDate().isAfter(l.getDueDate())) {
+            overdueTermCnt.incrementAndGet();
+          }
+        }
+      });
+      int successNum = loanRepaymentScheduleInstallmentList.size() - overdueTermCnt.get();
+      loanSummaryInfoDto.setTimelyRepayments(new BigDecimal(String.valueOf(successNum)).multiply(new BigDecimal("100"))
+          .divide(new BigDecimal(String.valueOf(loanRepaymentScheduleInstallmentList.size())), 6, RoundingMode.HALF_UP));
     }
 
     LoanSummary loanSummary = loan.getSummary();

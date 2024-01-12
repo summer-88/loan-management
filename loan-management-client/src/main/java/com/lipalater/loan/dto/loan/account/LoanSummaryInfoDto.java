@@ -22,6 +22,8 @@ public class LoanSummaryInfoDto implements Serializable {
 
   private BigDecimal amountInArrears;
 
+  private BigDecimal timelyRepayments;
+
   private Long daysInArrears;
 
   private LocalDate dateDisbursed;

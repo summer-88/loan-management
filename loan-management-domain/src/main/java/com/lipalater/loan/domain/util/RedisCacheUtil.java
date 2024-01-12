@@ -422,7 +422,6 @@ public class RedisCacheUtil {
    * @return the actual key.
    */
   private String getKey(String key) {
-    // TODO 要考虑多租户
     return String.format("loan-management-system:%s", key);
   }
 }
