@@ -1,11 +1,15 @@
 package com.lipalater.loan.dto.loan.account;
 
+import com.lipalater.loan.dto.loan.enums.DayOfWeekType;
+import com.lipalater.loan.dto.loan.enums.NthDayType;
 import com.lipalater.loan.dto.loan.product.enums.InterestType;
 import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -33,8 +37,23 @@ public class LoanDetailInfoDto implements Serializable {
 
   private PeriodFrequencyType repaymentPeriodFrequencyType;
 
-  private String linkedAccount; // TODO
+  private String linkedAccount; // no value yet
 
   private InterestType interestType;
 
+  private NthDayType nthDayType; // no value yet
+
+  private DayOfWeekType dayOfWeekType; // no value yet
+
+  private String signature; // no value yet
+
+  private String loanProductName;
+
+  private String loanPurpose;
+
+  private BigDecimal internalRateOfReturn; // no value yet, APR in page
+
+  private BigDecimal effectiveInterestRate; // no value yet, EIR in page
+
+  private List<LoanChargeDto> chargeList = new ArrayList<>();
 }

@@ -722,6 +722,10 @@ public class LoanCharge extends AuditableModel implements Entity<LoanCharge, Lon
     }
   }
 
+  public Boolean getActive() {
+    return this.active;
+  }
+
   public BigDecimal amountOrPercentage() {
     return this.amountOrPercentage;
   }

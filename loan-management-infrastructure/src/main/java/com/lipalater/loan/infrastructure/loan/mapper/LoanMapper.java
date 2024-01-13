@@ -8,7 +8,10 @@ import com.lipalater.loan.domain.loan.account.model.LoanRepaymentScheduleInstall
 import com.lipalater.loan.domain.loan.account.model.LoanSummary;
 import com.lipalater.loan.domain.loan.account.model.LoanTransaction;
 import com.lipalater.loan.domain.loan.model.LoanArrearsAging;
+import com.lipalater.loan.domain.loan.product.model.LoanProductRelatedDetail;
+import com.lipalater.loan.dto.loan.account.LoanChargeDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
+import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanDto;
 import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
 import com.lipalater.loan.infrastructure.common.mapper.CycleAvoidingMappingContext;
@@ -23,8 +26,8 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
-import org.mapstruct.Context;
 import java.util.concurrent.atomic.AtomicInteger;
+import org.mapstruct.Context;
 import org.mapstruct.IterableMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -65,6 +68,7 @@ public interface LoanMapper {
     LoanDetailDto loanDetailDto = toDetailDto(loan);
 
     setSummary(loan, loanDetailDto);
+    setDetail(loan, loanDetailDto);
 
     return loanDetailDto;
   }
@@ -157,6 +161,47 @@ public interface LoanMapper {
     }
 
     loanDetailDto.setSummary(loanSummaryInfoDto);
+  }
+
+  default void setDetail(Loan loan, LoanDetailDto loanDetailDto) {
+    LoanDetailInfoDto loanDetailInfoDto = new LoanDetailInfoDto();
+
+    LoanProductRelatedDetail loanRepaymentScheduleDetail = loan.getLoanProductRelatedDetail();
+
+    loanDetailInfoDto.setAccountNumber(loan.getAccountNumber());
+    loanDetailInfoDto.setApprovedPrincipal(loan.getApprovedPrincipal());
+
+    if (loanRepaymentScheduleDetail != null) {
+      loanDetailInfoDto.setInterestRatePerPeriod(loanRepaymentScheduleDetail.getNominalInterestRatePerPeriod());
+      loanDetailInfoDto.setInterestRatePeriodFrequencyType(loanRepaymentScheduleDetail.getInterestPeriodFrequencyType());
+      loanDetailInfoDto.setRepaymentEvery(loanRepaymentScheduleDetail.getRepayEvery());
+      loanDetailInfoDto.setRepaymentPeriodFrequencyType(loanRepaymentScheduleDetail.getRepaymentPeriodFrequencyType());
+      loanDetailInfoDto.setInterestType(loanRepaymentScheduleDetail.getInterestType());
+    }
+
+    loanDetailInfoDto.setTermFrequency(loan.getTermFrequency());
+    loanDetailInfoDto.setTermPeriodFrequencyType(loan.getTermPeriodFrequencyType());
+    loanDetailInfoDto.setLoanProductName(loan.getLoanProduct().getName());
+    loanDetailInfoDto.setLoanPurpose(loan.getLoanPurpose().getName());
+
+    if (CollUtil.isNotEmpty(loan.getCharges())) {
+      loan.getCharges().forEach(c -> {
+        if (c.getActive()) {
+          LoanChargeDto loanChargeDto = new LoanChargeDto();
+          loanChargeDto.setName(c.getCharge().getName());
+          loanChargeDto.setType(c.getChargeCalculation());
+          loanChargeDto.setAmount(c.getAmount());
+          loanChargeDto.setChargeTimeType(c.getChargeTime());
+          loanChargeDto.setDueDate(c.getDueDate());
+          loanChargeDto.setChargeType(c.getChargePaymentMode());
+          loanChargeDto.setPaid(c.isPaid());
+          loanChargeDto.setWaived(c.isWaived());
+          loanDetailInfoDto.getChargeList().add(loanChargeDto);
+        }
+      });
+    }
+
+    loanDetailDto.setDetail(loanDetailInfoDto);
   }
 
   void updateDomain(LoanEntity loanEntity,@MappingTarget Loan loan,@Context CycleAvoidingMappingContext context);
