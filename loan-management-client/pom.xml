@@ -1,37 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xmlns="http://maven.apache.org/POM/4.0.0"
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <artifactId>loan-management-parent</artifactId>
+    <groupId>com.lipalater.loan</groupId>
+    <relativePath>../pom.xml</relativePath>
+    <version>1.0.0-SNAPSHOT</version>
+  </parent>
   <artifactId>loan-management-client</artifactId>
-  <build>
-    <plugins>
-      <plugin>
-        <artifactId>maven-compiler-plugin</artifactId>
-        <configuration>
-          <annotationProcessorPaths>
-            <path>
-              <artifactId>lombok</artifactId>
-              <groupId>org.projectlombok</groupId>
-              <version>${lombok.version}</version>
-            </path>
-            <path>
-              <artifactId>mapstruct-processor</artifactId>
-              <groupId>org.mapstruct</groupId>
-              <version>${org.mapstruct.version}</version>
-            </path>
-            <!-- other annotation processors -->
-          </annotationProcessorPaths> <!-- depending on your project -->
-          <compilerArgs>
-            <arg>-parameters</arg>
-          </compilerArgs> <!-- depending on your project -->
-          <source>${java.version}</source>
-          <target>${java.version}</target>
-        </configuration>
-        <groupId>org.apache.maven.plugins</groupId>
-      </plugin>
-    </plugins>
-  </build>
-
+  <packaging>jar</packaging>
+  <name>loan-management-client</name>
+  <description>
+    This module serves as the client in the loan management system, facilitating communication between the
+    application and the user interface. It includes features such as REST controllers, Swagger documentation,
+    and the main application class.
+  </description>
   <dependencies>
     <dependency>
       <artifactId>jakarta.validation-api</artifactId>
@@ -61,14 +45,32 @@
       <groupId>com.alibaba</groupId>
     </dependency>
   </dependencies>
-  <modelVersion>4.0.0</modelVersion>
-  <name>loan-management-client</name>
-
-  <packaging>jar</packaging>
-  <parent>
-    <artifactId>loan-management-parent</artifactId>
-    <groupId>com.lipalater.loan</groupId>
-    <relativePath>../pom.xml</relativePath>
-    <version>1.0.0-SNAPSHOT</version>
-  </parent>
+  <build>
+    <plugins>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <configuration>
+          <annotationProcessorPaths>
+            <path>
+              <artifactId>lombok</artifactId>
+              <groupId>org.projectlombok</groupId>
+              <version>${lombok.version}</version>
+            </path>
+            <path>
+              <artifactId>mapstruct-processor</artifactId>
+              <groupId>org.mapstruct</groupId>
+              <version>${org.mapstruct.version}</version>
+            </path>
+            <!-- other annotation processors -->
+          </annotationProcessorPaths> <!-- depending on your project -->
+          <compilerArgs>
+            <arg>-parameters</arg>
+          </compilerArgs> <!-- depending on your project -->
+          <source>${java.version}</source>
+          <target>${java.version}</target>
+        </configuration>
+        <groupId>org.apache.maven.plugins</groupId>
+      </plugin>
+    </plugins>
+  </build>
 </project>

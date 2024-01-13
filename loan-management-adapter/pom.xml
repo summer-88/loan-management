@@ -1,13 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xmlns="http://maven.apache.org/POM/4.0.0"
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <artifactId>loan-management-parent</artifactId>
+    <groupId>com.lipalater.loan</groupId>
+    <relativePath>../pom.xml</relativePath>
+    <version>1.0.0-SNAPSHOT</version>
+  </parent>
   <artifactId>loan-management-adapter</artifactId>
+  <packaging>jar</packaging>
+  <name>loan-management-adapter</name>
+  <description>
+    This module serves as an adapter in the loan management system, facilitating communication
+    between different modules and external services. It includes features such as message queuing,
+    email communication, and web services.
+  </description>
+  <dependencies>
+    <dependency>
+      <groupId>com.lipalater.loan</groupId>
+      <artifactId>loan-management-app</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.github.xiaoymin</groupId>
+      <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.commons</groupId>
+      <artifactId>commons-pool2</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-activemq</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.apache.activemq</groupId>
+      <artifactId>activemq-pool</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>com.azure</groupId>
+      <artifactId>azure-communication-email</artifactId>
+    </dependency>
+  </dependencies>
   <build>
     <plugins>
       <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
         <configuration>
+          <source>${java.version}</source>
+          <target>${java.version}</target>
+          <compilerArgs>
+            <arg>-parameters</arg>
+          </compilerArgs>
           <annotationProcessorPaths>
             <path>
               <artifactId>lombok</artifactId>
@@ -19,71 +73,14 @@
               <groupId>org.mapstruct</groupId>
               <version>${org.mapstruct.version}</version>
             </path>
-            <!-- other annotation processors -->
             <path>
               <artifactId>spring-boot-configuration-processor</artifactId>
               <groupId>org.springframework.boot</groupId>
               <version>${spring-boot.version}</version>
             </path>
-          </annotationProcessorPaths> <!-- depending on your project -->
-          <compilerArgs>
-            <arg>-parameters</arg>
-          </compilerArgs> <!-- depending on your project -->
-          <source>${java.version}</source>
-          <target>${java.version}</target>
+          </annotationProcessorPaths>
         </configuration>
-        <groupId>org.apache.maven.plugins</groupId>
       </plugin>
     </plugins>
   </build>
-
-  <dependencies>
-    <dependency>
-      <artifactId>loan-management-app</artifactId>
-      <groupId>com.lipalater.loan</groupId>
-    </dependency>
-    <dependency>
-      <artifactId>spring-boot-starter-web</artifactId>
-      <groupId>org.springframework.boot</groupId>
-    </dependency>
-    <dependency>
-      <artifactId>spring-boot-starter-test</artifactId>
-      <groupId>org.springframework.boot</groupId>
-      <scope>test</scope>
-    </dependency>
-
-    <dependency>
-      <artifactId>knife4j-openapi3-jakarta-spring-boot-starter</artifactId>
-      <groupId>com.github.xiaoymin</groupId>
-    </dependency>
-
-    <!-- active mq-->
-    <dependency>
-      <artifactId>commons-pool2</artifactId>
-      <groupId>org.apache.commons</groupId>
-    </dependency>
-    <dependency>
-      <artifactId>spring-boot-starter-activemq</artifactId>
-      <groupId>org.springframework.boot</groupId>
-    </dependency>
-    <dependency>
-      <artifactId>activemq-pool</artifactId>
-      <groupId>org.apache.activemq</groupId>
-    </dependency>
-    <dependency>
-      <artifactId>azure-communication-email</artifactId>
-      <groupId>com.azure</groupId>
-    </dependency>
-  </dependencies>
-  <modelVersion>4.0.0</modelVersion>
-  <name>loan-management-adapter</name>
-
-  <packaging>jar</packaging>
-
-  <parent>
-    <artifactId>loan-management-parent</artifactId>
-    <groupId>com.lipalater.loan</groupId>
-    <relativePath>../pom.xml</relativePath>
-    <version>1.0.0-SNAPSHOT</version>
-  </parent>
 </project>

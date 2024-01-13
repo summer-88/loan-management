@@ -1,13 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xmlns="http://maven.apache.org/POM/4.0.0"
+<project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://maven.apache.org/POM/4.0.0"
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <parent>
+    <artifactId>loan-management-parent</artifactId>
+    <groupId>com.lipalater.loan</groupId>
+    <relativePath>../pom.xml</relativePath>
+    <version>1.0.0-SNAPSHOT</version>
+  </parent>
   <artifactId>loan-management-domain</artifactId>
+  <packaging>jar</packaging>
+  <name>loan-management-domain</name>
+  <description>
+    This module serves as the domain in the loan management system, facilitating communication between the
+    application and the database. It includes features such as entities, repositories, and services.
+  </description>
+  <dependencies>
+    <dependency>
+      <groupId>com.lipalater.loan</groupId>
+      <artifactId>loan-management-client</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-autoconfigure</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-configuration-processor</artifactId>
+      <scope>provided</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.mapstruct</groupId>
+      <artifactId>mapstruct</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.data</groupId>
+      <artifactId>spring-data-redis</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.mnode.ical4j</groupId>
+      <artifactId>ical4j</artifactId>
+    </dependency>
+  </dependencies>
   <build>
     <plugins>
       <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
         <configuration>
+          <source>${java.version}</source>
+          <target>${java.version}</target>
+          <compilerArgs>
+            <arg>-parameters</arg>
+          </compilerArgs>
           <annotationProcessorPaths>
             <path>
               <artifactId>lombok</artifactId>
@@ -19,66 +70,14 @@
               <groupId>org.mapstruct</groupId>
               <version>${org.mapstruct.version}</version>
             </path>
-            <!-- other annotation processors -->
             <path>
               <artifactId>spring-boot-configuration-processor</artifactId>
               <groupId>org.springframework.boot</groupId>
               <version>${spring-boot.version}</version>
             </path>
-          </annotationProcessorPaths> <!-- depending on your project -->
-          <compilerArgs>
-            <arg>-parameters</arg>
-          </compilerArgs> <!-- depending on your project -->
-          <source>${java.version}</source>
-          <target>${java.version}</target>
+          </annotationProcessorPaths>
         </configuration>
-        <groupId>org.apache.maven.plugins</groupId>
       </plugin>
     </plugins>
   </build>
-
-  <dependencies>
-    <dependency>
-      <artifactId>loan-management-client</artifactId>
-      <groupId>com.lipalater.loan</groupId>
-    </dependency>
-
-    <dependency>
-      <artifactId>spring-boot-autoconfigure</artifactId>
-      <groupId>org.springframework.boot</groupId>
-      <scope>provided</scope>
-    </dependency>
-    <dependency>
-      <artifactId>spring-boot-configuration-processor</artifactId>
-      <groupId>org.springframework.boot</groupId>
-      <scope>provided</scope>
-    </dependency>
-    <dependency>
-      <artifactId>mapstruct</artifactId>
-      <groupId>org.mapstruct</groupId>
-    </dependency>
-    <dependency>
-      <artifactId>spring-boot-starter-test</artifactId>
-      <groupId>org.springframework.boot</groupId>
-      <scope>test</scope>
-    </dependency>
-    <dependency>
-      <artifactId>spring-data-redis</artifactId>
-      <groupId>org.springframework.data</groupId>
-    </dependency>
-    <dependency>
-      <groupId>org.mnode.ical4j</groupId>
-      <artifactId>ical4j</artifactId>
-    </dependency>
-  </dependencies>
-  <modelVersion>4.0.0</modelVersion>
-  <name>loan-management-domain</name>
-
-  <packaging>jar</packaging>
-  <parent>
-    <artifactId>loan-management-parent</artifactId>
-    <groupId>com.lipalater.loan</groupId>
-    <relativePath>../pom.xml</relativePath>
-    <version>1.0.0-SNAPSHOT</version>
-  </parent>
 </project>
