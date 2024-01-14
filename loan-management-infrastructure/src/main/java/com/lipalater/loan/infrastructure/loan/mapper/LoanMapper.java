@@ -186,7 +186,7 @@ public interface LoanMapper {
 
     if (CollUtil.isNotEmpty(loan.getCharges())) {
       loan.getCharges().forEach(c -> {
-        if (c.getActive()) {
+        if (c.isActive()) {
           LoanChargeDto loanChargeDto = new LoanChargeDto();
           loanChargeDto.setName(c.getCharge().getName());
           loanChargeDto.setType(c.getChargeCalculation());
