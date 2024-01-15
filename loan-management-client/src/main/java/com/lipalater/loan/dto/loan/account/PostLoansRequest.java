@@ -20,6 +20,7 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
+import java.util.Set;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -134,6 +135,10 @@ public class PostLoansRequest implements Serializable {
   private Boolean isTopUp;
   private Long loanIdToClose;
   private List<PostLoansDisbursementData> disbursementData;
+  private String orderNumber;
+  private Long merchantId;
+  private Long storeId;
+  private Set<Long> productIds;
 
   @Getter
   @Setter
