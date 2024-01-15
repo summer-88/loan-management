@@ -3,6 +3,7 @@ package com.lipalater.loan.domain.calendar.domain;
 import com.lipalater.loan.domain.common.model.BaseEntity;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
@@ -16,7 +17,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @Setter
 @DynamicInsert
 @DynamicUpdate
-@jakarta.persistence.Entity
+@Entity
 @Table(name = "m_calendar_instance")
 public class CalendarInstance extends BaseEntity<CalendarInstance> {
 

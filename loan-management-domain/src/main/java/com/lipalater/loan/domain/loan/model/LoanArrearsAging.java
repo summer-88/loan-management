@@ -3,6 +3,7 @@ package com.lipalater.loan.domain.loan.model;
 import com.lipalater.loan.domain.common.model.BaseEntity;
 import com.lipalater.loan.domain.loan.account.model.Loan;
 import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
@@ -19,7 +20,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @Setter
 @DynamicInsert
 @DynamicUpdate
-@jakarta.persistence.Entity
+@Entity
 @Table(name = "m_loan_arrears_aging", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"loan_id"}, name = "loan"),
 })

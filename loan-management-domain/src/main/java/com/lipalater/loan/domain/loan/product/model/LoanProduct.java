@@ -1026,8 +1026,4 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
     return loanProductRelatedDetail.isEqualAmortization();
   }
 
-  @Override
-  public Long id() {
-    return getId();
-  }
 }

@@ -5,6 +5,7 @@ import com.lipalater.loan.dto.loan.product.FloatingRateDTO;
 import com.lipalater.loan.dto.loan.product.FloatingRatePeriodData;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.OrderBy;
@@ -25,7 +26,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @ToString(callSuper = true)
 @DynamicInsert
 @DynamicUpdate
-@jakarta.persistence.Entity
+@Entity
 @Table(name = "m_floating_rates", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"name"}, name = "unq_name")})
 public class FloatingRate extends AuditableEntity<FloatingRate> {

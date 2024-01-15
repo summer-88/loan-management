@@ -3,6 +3,7 @@ package com.lipalater.loan.domain.accounting.model;
 import com.lipalater.loan.domain.common.model.AuditableEntity;
 import com.lipalater.loan.domain.organisation.model.Office;
 import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -20,7 +21,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @Setter
 @DynamicInsert
 @DynamicUpdate
-@jakarta.persistence.Entity
+@Entity
 @Table(name = "acc_general_ledger_closure", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"office_id",
         "closing_date"}, name = "office_id_closing_date")})

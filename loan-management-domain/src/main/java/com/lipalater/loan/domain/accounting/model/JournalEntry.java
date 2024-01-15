@@ -5,6 +5,7 @@ import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.dto.accounting.enums.JournalEntryType;
 import com.lipalater.loan.dto.accounting.enums.PortfolioProductType;
 import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
@@ -24,7 +25,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @Setter
 @DynamicInsert
 @DynamicUpdate
-@jakarta.persistence.Entity
+@Entity
 @Table(name = "acc_gl_journal_entry")
 public class JournalEntry extends AuditableEntity<JournalEntry> {
 

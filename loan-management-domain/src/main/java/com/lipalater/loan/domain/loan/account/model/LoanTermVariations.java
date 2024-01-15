@@ -14,6 +14,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
+import java.io.Serial;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import lombok.Getter;
@@ -28,6 +29,9 @@ import org.hibernate.annotations.DynamicUpdate;
 @Entity
 @Table(name = "m_loan_term_variations")
 public class LoanTermVariations extends BaseEntity<LoanTermVariations> {
+
+  @Serial
+  private static final long serialVersionUID = -886230470320163744L;
 
   @ManyToOne(optional = false)
   @JoinColumn(name = "loan_id", nullable = false)

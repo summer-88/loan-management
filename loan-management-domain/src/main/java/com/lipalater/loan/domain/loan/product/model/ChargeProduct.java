@@ -146,11 +146,6 @@ public class ChargeProduct extends AuditableEntity<ChargeProduct> {
     return this.chargeTimeType.isAllowedLoanChargeTime();
   }
 
-  @Override
-  public Long id() {
-    return getId();
-  }
-
   public boolean isOverdueInstallment() {
     return this.chargeTimeType.isOverdueInstallment();
   }

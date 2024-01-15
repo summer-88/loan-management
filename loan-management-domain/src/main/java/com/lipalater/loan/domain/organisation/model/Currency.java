@@ -67,9 +67,4 @@ public class Currency extends BaseEntity<Currency> {
     return new CurrencyDto(this.code, this.name, digitsAfterDecimalSupported, inMultiplesOf,
         this.displaySymbol, this.nameCode, this.displayLabel);
   }
-
-  @Override
-  public Long id() {
-    return getId();
-  }
 }

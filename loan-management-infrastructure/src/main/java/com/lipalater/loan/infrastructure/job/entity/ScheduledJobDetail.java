@@ -2,6 +2,7 @@ package com.lipalater.loan.infrastructure.job.entity;
 
 import com.lipalater.loan.domain.common.model.BaseEntity;
 import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import java.util.Date;
 import lombok.Getter;
@@ -19,7 +20,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @ToString
 @DynamicInsert
 @DynamicUpdate
-@jakarta.persistence.Entity
+@Entity
 @Table(name = "scheduled_job_detail")
 public class ScheduledJobDetail extends BaseEntity<ScheduledJobDetail> {
 

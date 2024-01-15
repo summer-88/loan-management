@@ -801,11 +801,6 @@ public class LoanTransaction extends AuditableEntity<LoanTransaction> {
         || this.isNonMonetaryTransaction() || this.isIncomePosting());
   }
 
-  @Override
-  public Long id() {
-    return getId();
-  }
-
   // TODO missing hashCode(), equals(Object obj), but probably OK as long as
   // this is never stored in a Collection.
 }
