@@ -23,30 +23,28 @@ public class CurrencyRepositoryImpl implements CurrencyRepository {
 
   @Override
   public Optional<Currency> findByCode(String code) {
-    return currencyJpaRepository.findByCode(code)
-        .map(currencyMapper::toDomain);
+    return currencyJpaRepository.findByCode(code);
   }
 
   @Override
   public Optional<Currency> findAllByCode(String code) {
-    return allCurrencyRepository.findByCode(code)
-        .map(currencyMapper::toDomain);
+    return allCurrencyRepository.findByCode(code).map(currencyMapper::toCurrency);
   }
 
   @Override
   public List<Currency> findAll() {
-    return currencyMapper.allToDomainList(allCurrencyRepository.findAll());
+    return allCurrencyRepository.findAll().stream().map(currencyMapper::toCurrency).toList();
   }
 
   @Override
   public List<Currency> findSelected() {
-    return currencyMapper.toDomainList(currencyJpaRepository.findAll());
+    return currencyJpaRepository.findAll();
   }
 
   @Override
   public void saveSelected(Set<Currency> currencies) {
     currencyJpaRepository.deleteAll();
-    currencyJpaRepository.saveAll(currencyMapper.toEntitySet(currencies));
+    currencyJpaRepository.saveAll(currencies);
   }
 
   @Override

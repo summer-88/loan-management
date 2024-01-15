@@ -1,16 +1,37 @@
 package com.lipalater.loan.domain.loan.account.model;
 
-import com.lipalater.loan.domain.common.model.BaseModel;
+import com.lipalater.loan.domain.common.model.BaseEntity;
 import com.lipalater.loan.domain.loan.product.model.ChargeProduct;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import java.io.Serial;
+import lombok.Getter;
+import lombok.Setter;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
+@Getter
+@Setter
+@DynamicInsert
+@DynamicUpdate
+@Entity
+@Table(name = "m_loan_tranche_charges")
+public class LoanTrancheCharge extends BaseEntity<LoanTrancheCharge> {
 
-public class LoanTrancheCharge extends BaseModel {
+  @Serial
+  private static final long serialVersionUID = -614062887478881165L;
 
+  @ManyToOne(cascade = CascadeType.ALL, optional = false)
+  @JoinColumn(name = "loan_id", nullable = false)
   private Loan loan;
-
+  @ManyToOne(cascade = CascadeType.ALL, optional = false)
+  @JoinColumn(name = "charge_id", nullable = false)
   private ChargeProduct charge;
 
-  LoanTrancheCharge() {
+  public LoanTrancheCharge() {
 
   }
 
@@ -32,7 +53,4 @@ public class LoanTrancheCharge extends BaseModel {
     return new LoanTrancheCharge(chargeDefinition, loan);
   }
 
-  public ChargeProduct getCharge() {
-    return charge;
-  }
 }

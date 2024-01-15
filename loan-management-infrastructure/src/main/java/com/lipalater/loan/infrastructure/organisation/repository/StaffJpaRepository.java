@@ -1,18 +1,18 @@
 package com.lipalater.loan.infrastructure.organisation.repository;
 
-import com.lipalater.loan.infrastructure.organisation.entity.StaffEntity;
+import com.lipalater.loan.domain.organisation.model.Staff;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
-public interface StaffJpaRepository extends JpaRepository<StaffEntity, Long>,
-    JpaSpecificationExecutor<StaffEntity> {
+public interface StaffJpaRepository extends JpaRepository<Staff, Long>,
+    JpaSpecificationExecutor<Staff> {
 
-  Optional<StaffEntity> findByOfficeIdAndFirstNameIgnoreCaseAndLastNameIgnoreCase(
+  Optional<Staff> findByOfficeIdAndFirstNameIgnoreCaseAndLastNameIgnoreCase(
       Long officeId, String firstName, String lastName);
 
-  List<StaffEntity> findByOfficeId(Long officeId);
+  List<Staff> findByOfficeId(Long officeId);
 
-  List<StaffEntity> findByOfficeIdAndIsLoanOfficer(Long officeId, Boolean isLoanOfficer);
+  List<Staff> findByOfficeIdAndIsLoanOfficer(Long officeId, Boolean isLoanOfficer);
 }

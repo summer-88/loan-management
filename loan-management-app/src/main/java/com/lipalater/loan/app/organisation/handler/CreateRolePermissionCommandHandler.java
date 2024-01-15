@@ -41,10 +41,12 @@ public class CreateRolePermissionCommandHandler implements
     if (CharSequenceUtil.isNotBlank(postRolePermissionRequest.getPermissionIds())) {
       rolePermissionRepository.saveAll(
           Arrays.stream(postRolePermissionRequest.getPermissionIds().split(","))
-              .map(permissionId -> RolePermission.builder()
-                  .roleId(command.getId())
-                  .permissionId(Long.parseLong(permissionId))
-                  .build()
+              .map(permissionId -> {
+                    RolePermission rolePermission = new RolePermission();
+                    rolePermission.setRoleId(command.getId());
+                    rolePermission.setPermissionId(Long.parseLong(permissionId));
+                    return rolePermission;
+                  }
               ).toList());
     }
 

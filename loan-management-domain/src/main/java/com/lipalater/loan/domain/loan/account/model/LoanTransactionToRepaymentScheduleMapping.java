@@ -1,28 +1,46 @@
 package com.lipalater.loan.domain.loan.account.model;
 
-import com.lipalater.loan.domain.common.model.AuditableModel;
+import com.lipalater.loan.domain.common.model.BaseEntity;
 import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
 import com.lipalater.loan.domain.loan.model.Money;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import java.io.Serial;
 import java.math.BigDecimal;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
 @Getter
 @Setter
-public class LoanTransactionToRepaymentScheduleMapping extends AuditableModel {
+@DynamicInsert
+@DynamicUpdate
+@Entity
+@Table(name = "m_loan_transaction_repayment_schedule_mapping")
+public class LoanTransactionToRepaymentScheduleMapping extends BaseEntity<LoanTransactionToRepaymentScheduleMapping> {
 
+  @Serial
+  private static final long serialVersionUID = -8671794000449861265L;
+  @ManyToOne(optional = false, cascade = CascadeType.PERSIST)
+  @JoinColumn(name = "loan_transaction_id", nullable = false)
   private LoanTransaction loanTransaction;
-
+  @ManyToOne(optional = false, cascade = CascadeType.PERSIST)
+  @JoinColumn(name = "loan_repayment_schedule_id", nullable = false)
   private LoanRepaymentScheduleInstallment installment;
-
+  @Column(name = "principal_portion_derived", scale = 6, precision = 19, nullable = true)
   private BigDecimal principalPortion;
-
+  @Column(name = "interest_portion_derived", scale = 6, precision = 19, nullable = true)
   private BigDecimal interestPortion;
-
+  @Column(name = "fee_charges_portion_derived", scale = 6, precision = 19, nullable = true)
   private BigDecimal feeChargesPortion;
-
+  @Column(name = "penalty_charges_portion_derived", scale = 6, precision = 19, nullable = true)
   private BigDecimal penaltyChargesPortion;
-
+  @Column(name = "amount", scale = 6, precision = 19)
   private BigDecimal amount;
 
   public LoanTransactionToRepaymentScheduleMapping() {
@@ -125,27 +143,4 @@ public class LoanTransactionToRepaymentScheduleMapping extends AuditableModel {
     return Money.of(currency, this.penaltyChargesPortion);
   }
 
-  public LoanTransaction getLoanTransaction() {
-    return loanTransaction;
-  }
-
-  public void setLoanTransaction(LoanTransaction loanTransaction) {
-    this.loanTransaction = loanTransaction;
-  }
-
-  public BigDecimal getPrincipalPortion() {
-    return this.principalPortion;
-  }
-
-  public BigDecimal getInterestPortion() {
-    return this.interestPortion;
-  }
-
-  public BigDecimal getFeeChargesPortion() {
-    return this.feeChargesPortion;
-  }
-
-  public BigDecimal getPenaltyChargesPortion() {
-    return this.penaltyChargesPortion;
-  }
 }

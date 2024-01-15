@@ -1,45 +1,67 @@
 package com.lipalater.loan.domain.calendar.domain;
 
-import com.lipalater.loan.domain.common.model.BaseModel;
-import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.domain.common.model.BaseEntity;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import java.io.Serial;
 import java.time.LocalDate;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
 @Getter
 @Setter
-@EqualsAndHashCode(callSuper = true)
-public class CalendarHistory extends BaseModel implements Entity<CalendarHistory, Long> {
+@DynamicInsert
+@DynamicUpdate
+@Entity
+@Table(name = "m_calendar_history")
+public class CalendarHistory extends BaseEntity<CalendarHistory> {
 
   @Serial
   private static final long serialVersionUID = 8103778385825721126L;
 
+  @ManyToOne(optional = false)
+  @JoinColumn(name = "calendar_id", referencedColumnName = "id", nullable = false)
   private Calendar calendar;
 
+  @Column(name = "title", length = 50, nullable = false)
   private String title;
 
+  @Column(name = "description", length = 100, nullable = true)
   private String description;
 
+  @Column(name = "location", length = 100, nullable = true)
   private String location;
 
+  @Column(name = "start_date", nullable = false)
   private LocalDate startDate;
 
+  @Column(name = "end_date", nullable = true)
   private LocalDate endDate;
 
+  @Column(name = "duration", nullable = true)
   private Integer duration;
 
+  @Column(name = "calendar_type_enum", nullable = false)
   private Integer typeId;
 
+  @Column(name = "repeating", nullable = false)
   private boolean repeating = false;
 
+  @Column(name = "recurrence", length = 100, nullable = true)
   private String recurrence;
 
+  @Column(name = "remind_by_enum", nullable = true)
   private Integer remindById;
 
+  @Column(name = "first_reminder", nullable = true)
   private Integer firstReminder;
 
+  @Column(name = "second_reminder", nullable = true)
   private Integer secondReminder;
 
   protected CalendarHistory() {
@@ -61,10 +83,6 @@ public class CalendarHistory extends BaseModel implements Entity<CalendarHistory
     this.remindById = calendar.getRemindById();
     this.firstReminder = calendar.getFirstReminder();
     this.secondReminder = calendar.getSecondReminder();
-  }
-
-  public String getRecurrence() {
-    return this.recurrence;
   }
 
   public LocalDate getStartDateLocalDate() {
@@ -108,12 +126,4 @@ public class CalendarHistory extends BaseModel implements Entity<CalendarHistory
     this.endDate = historyCalEndDate;
   }
 
-  public Calendar getCalendar() {
-    return this.calendar;
-  }
-
-  @Override
-  public Long id() {
-    return getId();
-  }
 }

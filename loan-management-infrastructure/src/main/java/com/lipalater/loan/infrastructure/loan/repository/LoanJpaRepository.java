@@ -1,10 +1,10 @@
 package com.lipalater.loan.infrastructure.loan.repository;
 
-import com.lipalater.loan.infrastructure.loan.entity.LoanEntity;
+import com.lipalater.loan.domain.loan.account.model.Loan;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
-public interface LoanJpaRepository extends JpaRepository<LoanEntity, Long>,
-    JpaSpecificationExecutor<LoanEntity> {
+public interface LoanJpaRepository extends JpaRepository<Loan, Long>,
+    JpaSpecificationExecutor<Loan> {
 
 }

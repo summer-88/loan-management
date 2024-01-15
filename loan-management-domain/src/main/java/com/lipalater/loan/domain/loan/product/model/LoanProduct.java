@@ -2,7 +2,7 @@ package com.lipalater.loan.domain.loan.product.model;
 
 import static org.springframework.util.StringUtils.hasText;
 
-import com.lipalater.loan.domain.common.model.AuditableModel;
+import com.lipalater.loan.domain.common.model.AuditableEntity;
 import com.lipalater.loan.domain.exception.LoanProductGeneralRuleException;
 import com.lipalater.loan.domain.loan.comp.AprCalculator;
 import com.lipalater.loan.domain.loan.constant.LoanProductConstants;
@@ -11,7 +11,6 @@ import com.lipalater.loan.domain.loan.model.Fund;
 import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
 import com.lipalater.loan.domain.loan.model.Money;
 import com.lipalater.loan.domain.loan.model.Rate;
-import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.dto.loan.product.FloatingRateDTO;
 import com.lipalater.loan.dto.loan.product.FloatingRatePeriodData;
 import com.lipalater.loan.dto.loan.product.PostLoanProductsRequest;
@@ -27,6 +26,23 @@ import com.lipalater.loan.dto.loan.product.enums.LoanProductParamType;
 import com.lipalater.loan.dto.loan.product.enums.LoanProductValueConditionType;
 import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Embedded;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -38,94 +54,139 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
-@Setter
 @Getter
-@EqualsAndHashCode(callSuper = true)
-public class LoanProduct extends AuditableModel implements Entity<LoanProduct, Long> {
+@Setter
+@DynamicInsert
+@DynamicUpdate
+@Entity
+@Table(name = "m_product_loan", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"name"}, name = "unq_name"),
+    @UniqueConstraint(columnNames = {"short_name"}, name = "unq_short_name")})
+public class LoanProduct extends AuditableEntity<LoanProduct> {
 
   @Serial
   private static final long serialVersionUID = -8540762852216402318L;
-
-  private Fund fund;
-
-  private TransactionProcessingStrategy transactionProcessingStrategy;
-
+  @Size(max = 128)
+  @NotBlank
+  @Column(name = "name", nullable = false, unique = true, length = 128)
   private String name;
-
+  @Size(max = 32)
+  @NotBlank
+  @Column(name = "short_name", nullable = false, unique = true, length = 32)
   private String shortName;
-
+  @Size(max = 512)
+  @Column(name = "description", length = 512)
   private String description;
-
-  private List<ChargeProduct> charges;
-
-  private List<Rate> rates;
-
-  private LoanProductRelatedDetail loanProductRelatedDetail;
-
-  private LoanProductMinMaxConstraints loanProductMinMaxConstraints;
-
-  private AccountingRuleType accountingRule;
-
-  private boolean includeInBorrowerCycle;
-
-  private boolean useBorrowerCycle;
-
-  private LoanProductTrancheDetails loanProductTrancheDetails;
-
-  private LocalDate startDate;
-
-  private LocalDate closeDate;
-
+  @Size(max = 128)
+  @Column(name = "external_id", unique = true, length = 128)
   private String externalId;
-
-  private Set<LoanProductBorrowerCycleVariations> borrowerCycleVariations = new HashSet<>();
-
+  @Embedded
+  private LoanProductRelatedDetail loanProductRelatedDetail;
+  @Embedded
+  private LoanProductMinMaxConstraints loanProductMinMaxConstraints;
+  @Embedded
+  private LoanProductTrancheDetails loanProductTrancheDetails;
+  @Column(name = "overdue_days_for_npa", nullable = true)
   private Integer overdueDaysForNPA;
-
+  @Column(name = "min_days_between_disbursal_and_first_repayment", nullable = true)
   private Integer minimumDaysBetweenDisbursalAndFirstRepayment;
 
-  private LoanProductInterestRecalculationDetails loanProductInterestRecalculationDetails;
-
-  private boolean holdGuaranteeFunds;
-
-  private LoanProductGuaranteeDetails loanProductGuaranteeDetails;
-
-  private LoanProductConfigurableAttributes loanConfigurableAttributes;
-
-  private BigDecimal principalThresholdForLastInstallment;
-
-  private boolean accountMovesOutOfNPAOnlyOnArrearsCompletion;
-
-  private boolean canDefineInstallmentAmount;
-
+  @Column(name = "instalment_amount_in_multiples_of")
   private Integer installmentAmountInMultiplesOf;
 
-  private boolean isLinkedToFloatingInterestRate;
-
-  private LoanProductFloatingRates floatingRates;
-
-  private boolean allowVariableInstallments;
-
-  private LoanProductVariableInstallmentConfig variableInstallmentConfig;
-
-  private boolean syncExpectedWithDisbursementDate;
-
-  private boolean canUseForTopUp = false;
-
-  private BigDecimal fixedPrincipalPercentagePerInstallment;
-
-  private boolean disallowExpectedDisbursements;
-
-  private boolean allowApprovedDisbursedAmountsOverApplied;
-
-  private String overAppliedCalculationType;
-
+  @Column(name = "over_applied_number")
   private Integer overAppliedNumber;
 
+  @Column(name = "start_date")
+  private LocalDate startDate;
+
+  @Column(name = "close_date")
+  private LocalDate closeDate;
+
+  @Column(name = "principal_threshold_for_last_installment", scale = 6, precision = 10, nullable = false)
+  private BigDecimal principalThresholdForLastInstallment;
+
+  @Column(name = "fixed_principal_percentage_per_installment", scale = 2, precision = 5)
+  private BigDecimal fixedPrincipalPercentagePerInstallment;
+
+  @Enumerated(EnumType.STRING)
+  @Column(name = "loan_transaction_strategy", nullable = false)
+  private TransactionProcessingStrategy transactionProcessingStrategy;
+
+  @Enumerated(EnumType.STRING)
+  @Column(name = "accounting_rule", length = 32)
+  private AccountingRuleType accountingRule;
+
+  @Column(name = "hold_guarantee_funds")
+  private Boolean holdGuaranteeFunds;
+
+  @Column(name = "account_moves_out_of_npa_only_on_arrears_completion")
+  private Boolean accountMovesOutOfNPAOnlyOnArrearsCompletion;
+
+  @Column(name = "can_define_fixed_emi_amount")
+  private Boolean canDefineInstallmentAmount;
+
+  @Column(name = "allow_variable_installments", nullable = false)
+  private Boolean allowVariableInstallments;
+
+  @Column(name = "sync_expected_with_disbursement_date")
+  private Boolean syncExpectedWithDisbursementDate;
+
+  @Column(name = "can_use_for_top_up", nullable = false)
+  private Boolean canUseForTopUp = false;
+
+  @Column(name = "disallow_expected_disbursements", nullable = false)
+  private boolean disallowExpectedDisbursements;
+
+  @Column(name = "allow_approved_disbursed_amounts_over_applied", nullable = false)
+  private boolean allowApprovedDisbursedAmountsOverApplied;
+
+  @Column(name = "include_in_borrower_cycle")
+  private boolean includeInBorrowerCycle;
+
+  @Column(name = "use_borrower_cycle")
+  private boolean useBorrowerCycle;
+
+  @Column(name = "is_linked_to_floating_interest_rates", nullable = false)
+  private boolean isLinkedToFloatingInterestRate;
+
+  @Column(name = "over_applied_calculation_type")
+  private String overAppliedCalculationType;
+
+  @ManyToOne
+  @JoinColumn(name = "fund_id")
+  private Fund fund;
+
+  @OneToOne(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true, fetch = FetchType.EAGER)
+  private LoanProductInterestRecalculationDetails loanProductInterestRecalculationDetails;
+
+  @OneToOne(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true, fetch = FetchType.EAGER)
+  private LoanProductGuaranteeDetails loanProductGuaranteeDetails;
+
+  @OneToOne(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true)
+  private LoanProductConfigurableAttributes loanConfigurableAttributes;
+
+  @OneToOne(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true, fetch = FetchType.EAGER)
+  private LoanProductFloatingRates floatingRates;
+
+  @OneToOne(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true, fetch = FetchType.EAGER)
+  private LoanProductVariableInstallmentConfig variableInstallmentConfig;
+
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true, fetch = FetchType.EAGER)
+  private Set<LoanProductBorrowerCycleVariations> borrowerCycleVariations = new HashSet<>();
+
+  @ManyToMany(fetch = FetchType.LAZY)
+  @JoinTable(name = "m_product_loan_related_rate", joinColumns = @JoinColumn(name = "loan_product_id"), inverseJoinColumns = @JoinColumn(name = "rate_id"))
+  private List<Rate> rates;
+
+  @ManyToMany
+  @JoinTable(name = "m_product_loan_related_charge", joinColumns = @JoinColumn(name = "loan_product_id"), inverseJoinColumns = @JoinColumn(name = "charge_product_id"))
+  private List<ChargeProduct> charges = new ArrayList<>();
 
   public LoanProduct() {
     this.loanProductRelatedDetail = null;

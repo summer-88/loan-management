@@ -1,33 +1,45 @@
 package com.lipalater.loan.domain.loan.model;
 
-import com.lipalater.loan.domain.common.model.AuditableModel;
-import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.domain.common.model.AuditableEntity;
 import com.lipalater.loan.dto.loan.product.FloatingRateDTO;
 import com.lipalater.loan.dto.loan.product.FloatingRatePeriodData;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OrderBy;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import java.io.Serial;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
 @Setter
 @Getter
 @ToString(callSuper = true)
-@EqualsAndHashCode(callSuper = true)
-public class FloatingRate extends AuditableModel implements Entity<FloatingRate, Long> {
+@DynamicInsert
+@DynamicUpdate
+@jakarta.persistence.Entity
+@Table(name = "m_floating_rates", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"name"}, name = "unq_name")})
+public class FloatingRate extends AuditableEntity<FloatingRate> {
 
   @Serial
   private static final long serialVersionUID = -3115278087837671556L;
-
+  @Column(name = "name", length = 200, unique = true, nullable = false)
   private String name;
-
+  @Column(name = "is_base_lending_rate", nullable = false)
   private boolean baseLendingRate;
-
+  @Column(name = "is_active", nullable = false)
   private boolean active;
-
+  @OrderBy(value = "fromDate,id")
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "floatingRate", orphanRemoval = true, fetch = FetchType.EAGER)
   private List<FloatingRatePeriod> floatingRatePeriods;
 
   public Collection<FloatingRatePeriodData> fetchInterestRates(
@@ -59,10 +71,5 @@ public class FloatingRate extends AuditableModel implements Entity<FloatingRate,
       applicableRates.add(previousPeriod.toData(floatingRateDTO));
     }
     return applicableRates;
-  }
-
-  @Override
-  public Long id() {
-    return getId();
   }
 }

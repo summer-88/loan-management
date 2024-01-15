@@ -105,7 +105,7 @@ public class WebSecurityConfig {
 
           permissionRepository.findAll().forEach(
               permission -> authorizeHttpRequests.requestMatchers(
-                  HttpMethod.valueOf(permission.getType()),
+                  HttpMethod.valueOf(permission.getType().name()),
                   permission.getUrl()).hasAuthority("ROLE_" + permission.getCode()));
 
           // Allow arbitrary requests to be accessed by logged-in users without checking Authority

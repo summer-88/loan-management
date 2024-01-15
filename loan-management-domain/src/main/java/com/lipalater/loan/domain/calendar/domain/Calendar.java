@@ -3,10 +3,15 @@ package com.lipalater.loan.domain.calendar.domain;
 
 import com.lipalater.loan.domain.calendar.exception.CalendarDateException;
 import com.lipalater.loan.domain.calendar.service.CalendarUtils;
-import com.lipalater.loan.domain.common.model.AuditableModel;
-import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.domain.common.model.AuditableEntity;
 import com.lipalater.loan.domain.util.DateUtils;
 import com.lipalater.loan.dto.loan.enums.NthDayType;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
 import java.io.Serial;
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -15,45 +20,63 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Set;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import org.apache.commons.lang3.StringUtils;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
 @Getter
 @Setter
-@EqualsAndHashCode(callSuper = true)
-public class Calendar extends AuditableModel implements Entity<Calendar, Long> {
+@DynamicInsert
+@DynamicUpdate
+@Entity
+@Table(name = "m_calendar")
+public class Calendar extends AuditableEntity<Calendar> {
 
   @Serial
   private static final long serialVersionUID = -4853458469939292634L;
 
+  @Column(name = "title", length = 50, nullable = false)
   private String title;
 
+  @Column(name = "description", length = 100, nullable = true)
   private String description;
 
+  @Column(name = "location", length = 100, nullable = true)
   private String location;
 
+  @Column(name = "start_date", nullable = false)
   private LocalDate startDate;
 
+  @Column(name = "end_date", nullable = true)
   private LocalDate endDate;
 
+  @Column(name = "duration", nullable = true)
   private Integer duration;
 
+  @Column(name = "calendar_type_enum", nullable = false)
   private Integer typeId;
 
+  @Column(name = "repeating", nullable = false)
   private boolean repeating = false;
 
+  @Column(name = "recurrence", length = 100, nullable = true)
   private String recurrence;
 
+  @Column(name = "remind_by_enum", nullable = true)
   private Integer remindById;
 
+  @Column(name = "first_reminder", nullable = true)
   private Integer firstReminder;
 
+  @Column(name = "second_reminder", nullable = true)
   private Integer secondReminder;
 
+  @Column(name = "meeting_time", nullable = true)
   private LocalTime meetingTime;
 
+  @OneToMany(mappedBy = "calendar", fetch = FetchType.EAGER, cascade = CascadeType.ALL, orphanRemoval = true)
   private Set<CalendarHistory> calendarHistory = new HashSet<>();
 
   public Calendar() {
@@ -331,10 +354,5 @@ public class Calendar extends AuditableModel implements Entity<Calendar, Long> {
 
   public void updateCalendarHistory(final Set<CalendarHistory> calendarHistory) {
     this.calendarHistory = calendarHistory;
-  }
-
-  @Override
-  public Long id() {
-    return getId();
   }
 }

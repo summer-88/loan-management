@@ -1,38 +1,52 @@
 package com.lipalater.loan.domain.loan.account.model;
 
-import com.lipalater.loan.domain.common.model.AuditableModel;
+import com.lipalater.loan.domain.common.model.AuditableEntity;
 import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
 import com.lipalater.loan.domain.loan.model.Money;
-import com.lipalater.loan.domain.shared.Entity;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import java.io.Serial;
 import java.math.BigDecimal;
+import lombok.Getter;
+import lombok.Setter;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
-
-public class LoanInstallmentCharge extends AuditableModel implements
-    Comparable<LoanInstallmentCharge>,
-    Entity<LoanInstallmentCharge, Long> {
+@Getter
+@Setter
+@DynamicInsert
+@DynamicUpdate
+@Entity
+@Table(name = "m_loan_installment_charge")
+public class LoanInstallmentCharge extends AuditableEntity<LoanInstallmentCharge> implements
+    Comparable<LoanInstallmentCharge>{
 
   @Serial
   private static final long serialVersionUID = -2043219633916282913L;
-
+  @ManyToOne(optional = false)
+  @JoinColumn(name = "loan_charge_id", referencedColumnName = "id", nullable = false)
   private LoanCharge loancharge;
-
+  @ManyToOne
+  @JoinColumn(name = "loan_schedule_id", nullable = false)
   private LoanRepaymentScheduleInstallment installment;
-
+  @Column(name = "amount", scale = 6, precision = 19, nullable = false)
   private BigDecimal amount;
-
+  @Column(name = "amount_paid_derived", scale = 6, precision = 19, nullable = true)
   private BigDecimal amountPaid;
-
+  @Column(name = "amount_waived_derived", scale = 6, precision = 19, nullable = true)
   private BigDecimal amountWaived;
-
+  @Column(name = "amount_writtenoff_derived", scale = 6, precision = 19, nullable = true)
   private BigDecimal amountWrittenOff;
-
+  @Column(name = "amount_outstanding_derived", scale = 6, precision = 19, nullable = false)
   private BigDecimal amountOutstanding;
-
+  @Column(name = "amount_through_charge_payment", scale = 6, precision = 19, nullable = true)
   private BigDecimal amountThroughChargePayment;
-
+  @Column(name = "is_paid_derived", nullable = false)
   private boolean paid = false;
-
+  @Column(name = "waived", nullable = false)
   private boolean waived = false;
 
   public LoanInstallmentCharge() {
@@ -111,10 +125,6 @@ public class LoanInstallmentCharge extends AuditableModel implements
     return this.amount.subtract(totalAccountedFor);
   }
 
-  public BigDecimal getAmount() {
-    return this.amount;
-  }
-
   public Money getAmount(final MonetaryCurrency currency) {
     return Money.of(currency, this.amount);
   }
@@ -123,21 +133,9 @@ public class LoanInstallmentCharge extends AuditableModel implements
     return Money.of(currency, this.amountPaid);
   }
 
-  public BigDecimal getAmountOutstanding() {
-    return this.amountOutstanding;
-  }
-
   private BigDecimal calculateAmountOutstanding(final MonetaryCurrency currency) {
     return getAmount(currency).minus(getAmountWaived(currency)).minus(getAmountPaid(currency))
         .getAmount();
-  }
-
-  public boolean isPaid() {
-    return this.paid;
-  }
-
-  public boolean isWaived() {
-    return this.waived;
   }
 
   public boolean isPending() {
@@ -288,20 +286,4 @@ public class LoanInstallmentCharge extends AuditableModel implements
     return amountToDeductOnThisCharge;
   }
 
-  public LoanCharge getLoancharge() {
-    return this.loancharge;
-  }
-
-  public LoanRepaymentScheduleInstallment getInstallment() {
-    return this.installment;
-  }
-
-  public void setInstallment(LoanRepaymentScheduleInstallment installment) {
-    this.installment = installment;
-  }
-
-  @Override
-  public Long id() {
-    return getId();
-  }
 }

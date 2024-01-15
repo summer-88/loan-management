@@ -2,8 +2,6 @@ package com.lipalater.loan.infrastructure.organisation.service;
 
 import com.lipalater.loan.domain.organisation.model.UserRole;
 import com.lipalater.loan.domain.organisation.repository.UserRoleRepository;
-import com.lipalater.loan.infrastructure.organisation.entity.UserRoleEntity;
-import com.lipalater.loan.infrastructure.organisation.mapper.UserRoleMapper;
 import com.lipalater.loan.infrastructure.organisation.repository.UserRoleJpaRepository;
 import java.util.List;
 import java.util.Optional;
@@ -14,20 +12,16 @@ import org.springframework.stereotype.Repository;
 @Repository
 public class UserRoleRepositoryImpl implements UserRoleRepository {
 
-  private final UserRoleMapper userRoleMapper;
-
   private final UserRoleJpaRepository userRoleJpaRepository;
 
   @Override
   public UserRole save(UserRole userRole) {
-    UserRoleEntity entity = userRoleMapper.toEntity(userRole);
-    entity = userRoleJpaRepository.save(entity);
-    return userRoleMapper.toDomain(entity);
+    return userRoleJpaRepository.save(userRole);
   }
 
   @Override
   public Optional<UserRole> find(Long id) {
-    return userRoleJpaRepository.findById(id).map(userRoleMapper::toDomain);
+    return userRoleJpaRepository.findById(id);
   }
 
   @Override
@@ -38,8 +32,7 @@ public class UserRoleRepositoryImpl implements UserRoleRepository {
 
   @Override
   public List<UserRole> saveRoles(List<UserRole> userRoles) {
-    return userRoleMapper.toDomainList(
-        userRoleJpaRepository.saveAll(userRoleMapper.toEntityList(userRoles)));
+    return userRoleJpaRepository.saveAll(userRoles);
   }
 
   @Override

@@ -29,10 +29,10 @@ public class DeleteGLClosureCommandHandler implements
         .orElseThrow(() -> ExceptionFactory.notFound(EntityName.GL_CLOSURE, command.getId()));
 
     GLClosure latestGlclosure = glClosureRepository.findFirstByOfficeIdOrderByClosingDateDesc(
-        glClosure.getOfficeId());
+        glClosure.getOffice().getId());
     Assert.isFalse(latestGlclosure.getClosingDate().isAfter(glClosure.getClosingDate()),
-        "The latest closure for office with Id " + glClosure.getOfficeId() + " and name "
-            + glClosure.getOfficeName()
+        "The latest closure for office with Id " + glClosure.getOffice().getId() + " and name "
+            + glClosure.getOffice().getName()
             + " is on " + LocalDateTimeUtil.formatNormal(latestGlclosure.getClosingDate())
             + ", please delete this closure first");
 

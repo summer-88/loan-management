@@ -1,8 +1,8 @@
 package com.lipalater.loan.infrastructure.calendar.repository;
 
-import com.lipalater.loan.infrastructure.calendar.entity.CalendarInstanceEntity;
+import com.lipalater.loan.domain.calendar.domain.CalendarInstance;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface CalendarInstanceJpaRepository extends JpaRepository<CalendarInstanceEntity, Long> {
+public interface CalendarInstanceJpaRepository extends JpaRepository<CalendarInstance, Long> {
 
 }

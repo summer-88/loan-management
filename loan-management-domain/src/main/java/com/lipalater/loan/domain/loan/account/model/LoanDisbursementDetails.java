@@ -1,21 +1,41 @@
 package com.lipalater.loan.domain.loan.account.model;
 
-import com.lipalater.loan.domain.common.model.AuditableModel;
+import com.lipalater.loan.domain.common.model.BaseEntity;
 import com.lipalater.loan.domain.loan.account.data.DisbursementData;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import java.io.Serial;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Objects;
+import lombok.Getter;
+import lombok.Setter;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
-public class LoanDisbursementDetails extends AuditableModel {
+@Getter
+@Setter
+@DynamicInsert
+@DynamicUpdate
+@Entity
+@Table(name = "m_loan_disbursement_detail")
+public class LoanDisbursementDetails extends BaseEntity<LoanDisbursementDetails> {
 
+  @Serial
+  private static final long serialVersionUID = -8294707935612252141L;
+  @ManyToOne
+  @JoinColumn(name = "loan_id", nullable = false)
   private Loan loan;
-
+  @Column(name = "expected_disburse_date")
   private LocalDate expectedDisbursementDate;
-
+  @Column(name = "disbursedon_date")
   private LocalDate actualDisbursementDate;
-
+  @Column(name = "principal", scale = 6, precision = 19, nullable = false)
   private BigDecimal principal;
-
+  @Column(name = "net_disbursal_amount", scale = 6, precision = 19)
   private BigDecimal netDisbursalAmount;
 
   protected LoanDisbursementDetails() {

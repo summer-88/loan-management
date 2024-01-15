@@ -8,9 +8,6 @@ import com.lipalater.loan.dto.loan.account.LoanQry;
 import com.lipalater.loan.dto.loan.product.LoanListByStatusQry;
 import com.lipalater.loan.dto.loan.product.LoanListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
-import com.lipalater.loan.infrastructure.common.mapper.CycleAvoidingMappingContext;
-import com.lipalater.loan.infrastructure.loan.entity.LoanEntity;
-import com.lipalater.loan.infrastructure.loan.mapper.LoanMapper;
 import com.lipalater.loan.infrastructure.loan.repository.LoanJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
@@ -34,21 +31,15 @@ public class LoanRepositoryImpl implements LoanRepository {
 
   private final PageUtils pageUtils;
 
-  private final LoanMapper loanMapper;
-
   @Override
   @Transactional(rollbackFor = Exception.class)
   public Loan save(Loan loan) {
-    CycleAvoidingMappingContext cycleAvoidingMappingContext = new CycleAvoidingMappingContext();
-    loanMapper.updateDomain(
-        loanJpaRepository.save(loanMapper.toEntity(loan, cycleAvoidingMappingContext)), loan,
-        cycleAvoidingMappingContext);
-    return loan;
+    return loanJpaRepository.save(loan);
   }
 
   @Override
   public Optional<Loan> find(Long id) {
-    return loanJpaRepository.findById(id).map(loanMapper::toDomain);
+    return loanJpaRepository.findById(id);
   }
 
   @Override
@@ -58,15 +49,14 @@ public class LoanRepositoryImpl implements LoanRepository {
 
   @Override
   public PageResponse<Loan> findByStatus(LoanListByStatusQry loanListByStatusQry) {
-    Page<LoanEntity> page = loanJpaRepository.findAll(
-        getStatusConditionSpecification(loanListByStatusQry),
+    Page<Loan> page = loanJpaRepository.findAll(getStatusConditionSpecification(loanListByStatusQry),
         pageUtils.getPageRequest(loanListByStatusQry));
     return pageUtils.getPageResponse(page, null);
   }
 
   @Override
   public PageResponse<Loan> findAll(LoanListQry loanListQry) {
-    Page<LoanEntity> page = loanJpaRepository.findAll(getConditionSpecification(loanListQry),
+    Page<Loan> page = loanJpaRepository.findAll(getConditionSpecification(loanListQry),
         pageUtils.getPageRequest(loanListQry));
     return pageUtils.getPageResponse(page, null);
   }
@@ -78,12 +68,12 @@ public class LoanRepositoryImpl implements LoanRepository {
 
   @Override
   public PageResponse<Loan> findPage(LoanQry loanQry) {
-    Page<LoanEntity> page = loanJpaRepository.findAll(getConditionSpecification(loanQry),
+    Page<Loan> page = loanJpaRepository.findAll(getConditionSpecification(loanQry),
         pageUtils.getPageRequest(loanQry));
-    return pageUtils.getPageResponse(page, loanMapper.toDomainList(page.getContent()));
+    return pageUtils.getPageResponse(page, page.getContent());
   }
 
-  private Specification<LoanEntity> getStatusConditionSpecification(
+  private Specification<Loan> getStatusConditionSpecification(
       LoanListByStatusQry loanListByStatusQry) {
     return (root, query, cb) -> {
       List<Predicate> predicates = new ArrayList<>();
@@ -100,7 +90,7 @@ public class LoanRepositoryImpl implements LoanRepository {
     };
   }
 
-  private Specification<LoanEntity> getConditionSpecification(LoanListQry loanListQry) {
+  private Specification<Loan> getConditionSpecification(LoanListQry loanListQry) {
     return (root, query, cb) -> {
       List<Predicate> predicates = new ArrayList<>();
 
@@ -133,7 +123,7 @@ public class LoanRepositoryImpl implements LoanRepository {
     };
   }
 
-  private Specification<LoanEntity> getConditionSpecification(LoanQry loanQry) {
+  private Specification<Loan> getConditionSpecification(LoanQry loanQry) {
     return (root, query, cb) -> {
       List<Predicate> predicates = new ArrayList<>();
 

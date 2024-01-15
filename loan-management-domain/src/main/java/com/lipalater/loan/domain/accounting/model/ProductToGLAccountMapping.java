@@ -1,9 +1,8 @@
 package com.lipalater.loan.domain.accounting.model;
 
-import com.lipalater.loan.domain.common.model.BaseModel;
+import com.lipalater.loan.domain.common.model.BaseEntity;
 import com.lipalater.loan.domain.loan.product.model.ChargeProduct;
 import com.lipalater.loan.domain.organisation.model.PaymentType;
-import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.dto.accounting.enums.PortfolioProductType;
 import java.io.Serial;
 import lombok.AccessLevel;
@@ -20,8 +19,7 @@ import lombok.ToString;
 @NoArgsConstructor
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
-public class ProductToGLAccountMapping extends BaseModel implements
-    Entity<ProductToGLAccountMapping, Long> {
+public class ProductToGLAccountMapping extends BaseEntity<ProductToGLAccountMapping> {
 
   @Serial
   private static final long serialVersionUID = 5635062147561295447L;
@@ -62,8 +60,4 @@ public class ProductToGLAccountMapping extends BaseModel implements
     return new ProductToGLAccountMapping(glAccount, productId, productType, financialAccountType);
   }
 
-  @Override
-  public Long id() {
-    return getId();
-  }
 }

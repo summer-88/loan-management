@@ -8,8 +8,6 @@ import com.lipalater.loan.domain.organisation.repository.UserRepository;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.organization.user.UserListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
-import com.lipalater.loan.infrastructure.organisation.entity.UserEntity;
-import com.lipalater.loan.infrastructure.organisation.mapper.UserMapper;
 import com.lipalater.loan.infrastructure.organisation.repository.UserJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
@@ -30,8 +28,6 @@ public class UserRepositoryImpl implements UserRepository {
 
   private final UserJpaRepository userJpaRepository;
 
-  private final UserMapper userMapper;
-
   private final PageUtils pageUtils;
 
   @Override
@@ -42,15 +38,13 @@ public class UserRepositoryImpl implements UserRepository {
           .orElseThrow(() -> ExceptionFactory.notFound(EntityName.USER, user.getId()))
           .getPassword());
     }
-    UserEntity entity = userMapper.toEntity(user);
-    entity = userJpaRepository.save(entity);
-    return userMapper.toDomain(entity);
+    return userJpaRepository.save(user);
   }
 
   @Override
   @Transactional
   public Optional<User> find(Long id) {
-    return userJpaRepository.findById(id).map(userMapper::toDomain);
+    return userJpaRepository.findById(id);
   }
 
   @Override
@@ -64,13 +58,13 @@ public class UserRepositoryImpl implements UserRepository {
   @Override
   @Transactional
   public Optional<User> findByEmail(String email) {
-    return userJpaRepository.findByEmailIgnoreCase(email).map(userMapper::toDomain);
+    return userJpaRepository.findByEmailIgnoreCase(email);
   }
 
   @Override
   @Transactional
   public Optional<User> findByUserName(String userName) {
-    return userJpaRepository.findByUserNameIgnoreCase(userName).map(userMapper::toDomain);
+    return userJpaRepository.findByUserNameIgnoreCase(userName);
   }
 
   @Override
@@ -83,12 +77,12 @@ public class UserRepositoryImpl implements UserRepository {
   @Override
   @Transactional
   public PageResponse<User> findAll(UserListQry userListQry) {
-    Page<UserEntity> page = userJpaRepository.findAll(getConditionSpecification(userListQry),
+    Page<User> page = userJpaRepository.findAll(getConditionSpecification(userListQry),
         pageUtils.getPageRequest(userListQry));
-    return pageUtils.getPageResponse(page, userMapper.toDomainList(page.getContent()));
+    return pageUtils.getPageResponse(page,page.getContent());
   }
 
-  private Specification<UserEntity> getConditionSpecification(UserListQry userListQry) {
+  private Specification<User> getConditionSpecification(UserListQry userListQry) {
     return (root, query, cb) -> {
       List<Predicate> predicates = new ArrayList<>();
 

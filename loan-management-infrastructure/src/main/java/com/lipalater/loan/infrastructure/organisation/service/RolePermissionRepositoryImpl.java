@@ -2,8 +2,6 @@ package com.lipalater.loan.infrastructure.organisation.service;
 
 import com.lipalater.loan.domain.organisation.model.RolePermission;
 import com.lipalater.loan.domain.organisation.repository.RolePermissionRepository;
-import com.lipalater.loan.infrastructure.organisation.entity.RolePermissionEntity;
-import com.lipalater.loan.infrastructure.organisation.mapper.RolePermissionMapper;
 import com.lipalater.loan.infrastructure.organisation.repository.RolePermissionJpaRepository;
 import java.util.List;
 import java.util.Optional;
@@ -16,12 +14,9 @@ public class RolePermissionRepositoryImpl implements RolePermissionRepository {
 
   private final RolePermissionJpaRepository rolePermissionJpaRepository;
 
-  private final RolePermissionMapper rolePermissionMapper;
-
   @Override
   public List<RolePermission> saveAll(List<RolePermission> rolePermissions) {
-    return rolePermissionMapper.toDomainList(
-        rolePermissionJpaRepository.saveAll(rolePermissionMapper.toEntityList(rolePermissions)));
+    return rolePermissionJpaRepository.saveAll(rolePermissions);
   }
 
   @Override
@@ -31,14 +26,12 @@ public class RolePermissionRepositoryImpl implements RolePermissionRepository {
 
   @Override
   public RolePermission save(RolePermission rolePermission) {
-    RolePermissionEntity entity = rolePermissionMapper.toEntity(rolePermission);
-    entity = rolePermissionJpaRepository.save(entity);
-    return rolePermissionMapper.toDomain(entity);
+    return rolePermissionJpaRepository.save(rolePermission);
   }
 
   @Override
   public Optional<RolePermission> find(Long id) {
-    return rolePermissionJpaRepository.findById(id).map(rolePermissionMapper::toDomain);
+    return rolePermissionJpaRepository.findById(id);
   }
 
   @Override

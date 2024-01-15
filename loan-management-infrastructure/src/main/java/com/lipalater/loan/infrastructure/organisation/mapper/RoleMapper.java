@@ -7,13 +7,12 @@ import com.lipalater.loan.dto.organization.role.PutRoleRequest;
 import com.lipalater.loan.dto.organization.role.RoleDTO;
 import com.lipalater.loan.dto.organization.role.RoleDetailDTO;
 import com.lipalater.loan.infrastructure.common.mapper.BaseMapper;
-import com.lipalater.loan.infrastructure.organisation.entity.RoleEntity;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingConstants;
 import org.mapstruct.Named;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
-public abstract class RoleMapper extends BaseMapper<Role, RoleDTO, RoleEntity> {
+public abstract class RoleMapper extends BaseMapper<Role, RoleDTO> {
 
   public abstract Role postRequestToDomain(PostRoleRequest request);
 

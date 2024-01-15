@@ -1,40 +1,53 @@
 package com.lipalater.loan.domain.organisation.model;
 
 import com.lipalater.loan.domain.common.enums.CommonStatus;
-import com.lipalater.loan.domain.common.model.AuditableModel;
-import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.domain.common.model.AuditableEntity;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.time.LocalDate;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.ToString;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
 @Setter
 @Getter
-@ToString(callSuper = true)
-@EqualsAndHashCode(callSuper = true)
-public class Staff extends AuditableModel implements Entity<Staff, Long> {
+@DynamicInsert
+@DynamicUpdate
+@Entity
+@Table(name = "org_staff")
+public class Staff extends AuditableEntity<Staff> {
 
   @Serial
   private static final long serialVersionUID = 8028060970914332724L;
-
+  @Size(max = 64)
+  @Column(name = "first_name")
   private String firstName;
-
+  @Size(max = 64)
+  @Column(name = "last_name")
   private String lastName;
-
+  @Size(max = 64)
+  @Column(name = "account_nbr")
   private String accountNbr;
-
+  @Column(name = "is_loan_officer")
   private Boolean isLoanOfficer;
-
-  private Office office;
-
+  @Column(name = "joining_date")
   private LocalDate joiningDate;
-
+  @NotNull
+  @Enumerated(EnumType.STRING)
+  @Column(name = "status", nullable = false)
   private CommonStatus status = CommonStatus.ACTIVE;
-
-  @Override
-  public Long id() {
-    return getId();
-  }
+  @NotNull
+  @ManyToOne(fetch = FetchType.EAGER, optional = false)
+  @JoinColumn(name = "office_id", nullable = false)
+  private Office office;
 }

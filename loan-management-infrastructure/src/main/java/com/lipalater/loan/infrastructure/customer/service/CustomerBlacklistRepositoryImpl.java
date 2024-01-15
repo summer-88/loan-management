@@ -5,8 +5,6 @@ import com.lipalater.loan.domain.customer.repository.CustomerBlacklistRepository
 import com.lipalater.loan.dto.customer.enums.IdentifierType;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
-import com.lipalater.loan.infrastructure.customer.entity.CustomerBlacklistEntity;
-import com.lipalater.loan.infrastructure.customer.mapper.CustomerBlacklistMapper;
 import com.lipalater.loan.infrastructure.customer.repository.CustomerBlacklistJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
@@ -24,20 +22,16 @@ public class CustomerBlacklistRepositoryImpl implements CustomerBlacklistReposit
 
   private final CustomerBlacklistJpaRepository customerBlacklistJpaRepository;
 
-  private final CustomerBlacklistMapper customerBlacklistMapper;
-
   private final PageUtils pageUtils;
 
   @Override
   public CustomerBlacklist save(CustomerBlacklist customerBlacklist) {
-    CustomerBlacklistEntity entity = customerBlacklistMapper.toEntity(customerBlacklist);
-    entity = customerBlacklistJpaRepository.save(entity);
-    return customerBlacklistMapper.toDomain(entity);
+    return customerBlacklistJpaRepository.save(customerBlacklist);
   }
 
   @Override
   public Optional<CustomerBlacklist> find(Long id) {
-    return customerBlacklistJpaRepository.findById(id).map(customerBlacklistMapper::toDomain);
+    return customerBlacklistJpaRepository.findById(id);
   }
 
   @Override
@@ -49,20 +43,19 @@ public class CustomerBlacklistRepositoryImpl implements CustomerBlacklistReposit
   @Override
   public CustomerBlacklist findByIdentifierTypeAndDocumentKeyIgnoreCase(
       IdentifierType identifierType, String documentKey) {
-    return customerBlacklistMapper.toDomain(
-        customerBlacklistJpaRepository.findByIdentifierTypeAndDocumentKeyIgnoreCase(identifierType,
-            documentKey));
+    return customerBlacklistJpaRepository.findByIdentifierTypeAndDocumentKeyIgnoreCase(identifierType,
+            documentKey);
   }
 
   @Override
   public PageResponse<CustomerBlacklist> findAll(PageQuery pageQuery) {
-    Page<CustomerBlacklistEntity> page = customerBlacklistJpaRepository.findAll(
+    Page<CustomerBlacklist> page = customerBlacklistJpaRepository.findAll(
         getConditionSpecification(),
         pageUtils.getPageRequest(pageQuery));
-    return pageUtils.getPageResponse(page, customerBlacklistMapper.toDomainList(page.getContent()));
+    return pageUtils.getPageResponse(page, page.getContent());
   }
 
-  private Specification<CustomerBlacklistEntity> getConditionSpecification() {
+  private Specification<CustomerBlacklist> getConditionSpecification() {
     return (root, query, cb) -> {
       List<Predicate> predicates = new ArrayList<>();
 

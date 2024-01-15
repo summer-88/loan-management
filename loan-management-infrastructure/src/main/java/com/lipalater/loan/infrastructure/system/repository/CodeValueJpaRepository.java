@@ -1,17 +1,17 @@
 package com.lipalater.loan.infrastructure.system.repository;
 
-import com.lipalater.loan.infrastructure.system.entity.CodeValueEntity;
+import com.lipalater.loan.domain.system.model.CodeValue;
 import java.util.List;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface CodeValueJpaRepository extends JpaRepository<CodeValueEntity, Long> {
+public interface CodeValueJpaRepository extends JpaRepository<CodeValue, Long> {
 
-  Optional<CodeValueEntity> findByLabelIgnoreCase(String name);
+  Optional<CodeValue> findByLabelIgnoreCase(String name);
 
-  List<CodeValueEntity> findByCodeId(Long codeId);
+  List<CodeValue> findByCodeId(Long codeId);
 
-  CodeValueEntity findByCodeNameAndId(String codeName, Long id);
+  CodeValue findByCodeNameAndId(String codeName, Long id);
 
-  List<CodeValueEntity> findByCodeName(String codeName);
+  List<CodeValue> findByCodeName(String codeName);
 }

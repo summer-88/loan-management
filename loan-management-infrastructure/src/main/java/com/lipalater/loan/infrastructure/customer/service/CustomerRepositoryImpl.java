@@ -4,8 +4,6 @@ import com.lipalater.loan.domain.customer.model.Customer;
 import com.lipalater.loan.domain.customer.repository.CustomerRepository;
 import com.lipalater.loan.dto.customer.info.CustomerListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
-import com.lipalater.loan.infrastructure.customer.entity.CustomerEntity;
-import com.lipalater.loan.infrastructure.customer.mapper.CustomerMapper;
 import com.lipalater.loan.infrastructure.customer.repository.CustomerJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
@@ -26,22 +24,18 @@ public class CustomerRepositoryImpl implements CustomerRepository {
 
   private final CustomerJpaRepository customerJpaRepository;
 
-  private final CustomerMapper customerMapper;
-
   private final PageUtils pageUtils;
 
   @Override
   @Transactional
   public Customer save(Customer customer) {
-    CustomerEntity entity = customerMapper.toEntity(customer);
-    entity = customerJpaRepository.save(entity);
-    return customerMapper.toDomain(entity);
+    return customerJpaRepository.save(customer);
   }
 
   @Override
   @Transactional
   public Optional<Customer> find(Long id) {
-    return customerJpaRepository.findById(id).map(customerMapper::toDomain);
+    return customerJpaRepository.findById(id);
   }
 
   @Override
@@ -53,26 +47,25 @@ public class CustomerRepositoryImpl implements CustomerRepository {
   @Override
   @Transactional
   public Customer findByPhoneNumber(String phoneNumber) {
-    return customerJpaRepository.findByPhoneNumber(phoneNumber).map(customerMapper::toDomain)
-        .orElse(null);
+    return customerJpaRepository.findByPhoneNumber(phoneNumber).orElse(null);
   }
 
   @Override
   @Transactional
   public Customer findByEmail(String email) {
-    return customerJpaRepository.findByEmail(email).map(customerMapper::toDomain).orElse(null);
+    return customerJpaRepository.findByEmail(email).orElse(null);
   }
 
   @Override
   @Transactional
   public PageResponse<Customer> findAll(CustomerListQry customerListQry) {
-    Page<CustomerEntity> page = customerJpaRepository.findAll(
+    Page<Customer> page = customerJpaRepository.findAll(
         getConditionSpecification(customerListQry),
         pageUtils.getPageRequest(customerListQry));
-    return pageUtils.getPageResponse(page, customerMapper.toDomainList(page.getContent()));
+    return pageUtils.getPageResponse(page, page.getContent());
   }
 
-  private Specification<CustomerEntity> getConditionSpecification(CustomerListQry customerListQry) {
+  private Specification<Customer> getConditionSpecification(CustomerListQry customerListQry) {
     return (root, query, cb) -> {
       List<Predicate> predicates = new ArrayList<>();
 

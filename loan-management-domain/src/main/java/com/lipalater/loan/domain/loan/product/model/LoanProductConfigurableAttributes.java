@@ -1,33 +1,52 @@
 package com.lipalater.loan.domain.loan.product.model;
 
-import com.lipalater.loan.domain.common.model.BaseModel;
+import com.lipalater.loan.domain.common.model.BaseEntity;
 import com.lipalater.loan.dto.data.AllowAttributeOverrides;
 import com.lipalater.loan.dto.loan.product.PostLoanProductsRequest;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
 import java.io.Serial;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
 @Getter
 @Setter
 @NoArgsConstructor
 @ToString(callSuper = true)
-@EqualsAndHashCode(callSuper = false)
-public class LoanProductConfigurableAttributes extends BaseModel {
+@DynamicInsert
+@DynamicUpdate
+@Entity
+@Table(name = "m_product_loan_configurable_attributes")
+public class LoanProductConfigurableAttributes extends BaseEntity<LoanProductConfigurableAttributes> {
 
   @Serial
   private static final long serialVersionUID = 4162015494019259017L;
 
+  @OneToOne
+  @JoinColumn(name = "loan_product_id", nullable = false)
   private LoanProduct loanProduct;
+  @Column(name = "amortization_method_enum")
   private Boolean amortizationType;
+  @Column(name = "interest_method_enum")
   private Boolean interestType;
+  @Column(name = "loan_transaction_strategy_code")
   private Boolean transactionProcessingStrategy;
+  @Column(name = "interest_calculated_in_period_enum")
   private Boolean interestCalculationPeriodType;
+  @Column(name = "in_arrears_tolerance_amount")
   private Boolean inArrearsTolerance;
+  @Column(name = "repay_every")
   private Boolean repaymentEvery;
+  @Column(name = "moratorium")
   private Boolean graceOnPrincipalAndInterestPayment;
+  @Column(name = "grace_on_arrears_ageing")
   private Boolean graceOnArrearsAgeing;
 
   public LoanProductConfigurableAttributes(Boolean amortization, Boolean interestMethod,

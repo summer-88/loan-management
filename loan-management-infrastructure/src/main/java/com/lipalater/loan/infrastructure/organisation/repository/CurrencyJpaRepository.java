@@ -1,10 +1,10 @@
 package com.lipalater.loan.infrastructure.organisation.repository;
 
-import com.lipalater.loan.infrastructure.organisation.entity.CurrencyEntity;
+import com.lipalater.loan.domain.organisation.model.Currency;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface CurrencyJpaRepository extends JpaRepository<CurrencyEntity, Long> {
+public interface CurrencyJpaRepository extends JpaRepository<Currency, Long> {
 
-  Optional<CurrencyEntity> findByCode(String code);
+  Optional<Currency> findByCode(String code);
 }

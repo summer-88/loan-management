@@ -1,26 +1,34 @@
 package com.lipalater.loan.domain.organisation.model;
 
-import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.domain.common.model.BaseEntity;
+import jakarta.persistence.Entity;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import java.io.Serial;
-import java.io.Serializable;
-import lombok.Builder;
-import lombok.Data;
+import lombok.Getter;
+import lombok.Setter;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
-@Data
-@Builder
-public class UserRole implements Entity<UserRole, Long>, Serializable {
+
+@Getter
+@Setter
+@DynamicInsert
+@DynamicUpdate
+@Entity
+@Table(name = "org_user_role")
+public class UserRole extends BaseEntity<UserRole> {
 
   @Serial
   private static final long serialVersionUID = -2176217320514450458L;
 
-  private Long id;
-
+  @ManyToOne
+  @JoinColumn(name = "user_id")
   private User user;
 
+  @ManyToOne
+  @JoinColumn(name = "role_id")
   private Role role;
 
-  @Override
-  public Long id() {
-    return id;
-  }
 }

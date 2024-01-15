@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastructure.job.entity;
 
-import com.lipalater.loan.infrastructure.common.entity.BaseEntity;
+import com.lipalater.loan.domain.common.model.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Table;
 import java.util.Date;
@@ -21,7 +21,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @jakarta.persistence.Entity
 @Table(name = "scheduled_job_detail")
-public class ScheduledJobDetail extends BaseEntity {
+public class ScheduledJobDetail extends BaseEntity<ScheduledJobDetail> {
 
   @Column(name = "`name`")
   private String name;

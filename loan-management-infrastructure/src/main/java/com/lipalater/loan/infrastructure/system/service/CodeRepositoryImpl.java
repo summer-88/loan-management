@@ -2,8 +2,6 @@ package com.lipalater.loan.infrastructure.system.service;
 
 import com.lipalater.loan.domain.system.model.Code;
 import com.lipalater.loan.domain.system.repository.CodeRepository;
-import com.lipalater.loan.infrastructure.system.entity.CodeEntity;
-import com.lipalater.loan.infrastructure.system.mapper.CodeMapper;
 import com.lipalater.loan.infrastructure.system.repository.CodeJpaRepository;
 import java.util.List;
 import java.util.Optional;
@@ -17,20 +15,16 @@ public class CodeRepositoryImpl implements CodeRepository {
 
   private final CodeJpaRepository codeJpaRepository;
 
-  private final CodeMapper codeMapper;
-
   @Override
   @Transactional
   public Code save(Code code) {
-    CodeEntity entity = codeMapper.toEntity(code);
-    entity = codeJpaRepository.save(entity);
-    return codeMapper.toDomain(entity);
+    return codeJpaRepository.save(code);
   }
 
   @Override
   @Transactional
   public Optional<Code> find(Long id) {
-    return codeJpaRepository.findById(id).map(codeMapper::toDomain);
+    return codeJpaRepository.findById(id);
   }
 
   @Override
@@ -43,12 +37,12 @@ public class CodeRepositoryImpl implements CodeRepository {
   @Override
   @Transactional
   public Code findByNameIgnoreCase(String name) {
-    return codeJpaRepository.findByNameIgnoreCase(name).map(codeMapper::toDomain).orElse(null);
+    return codeJpaRepository.findByNameIgnoreCase(name).orElse(null);
   }
 
   @Override
   @Transactional
   public List<Code> findAll() {
-    return codeMapper.toDomainList(codeJpaRepository.findAll());
+    return codeJpaRepository.findAll();
   }
 }

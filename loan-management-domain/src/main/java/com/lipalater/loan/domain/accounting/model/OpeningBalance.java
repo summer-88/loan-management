@@ -1,8 +1,7 @@
 package com.lipalater.loan.domain.accounting.model;
 
-import com.lipalater.loan.domain.common.model.AuditableModel;
+import com.lipalater.loan.domain.common.model.AuditableEntity;
 import com.lipalater.loan.domain.organisation.model.Office;
-import com.lipalater.loan.domain.shared.Entity;
 import java.io.Serial;
 import java.time.LocalDate;
 import java.util.List;
@@ -15,7 +14,7 @@ import lombok.ToString;
 @Getter
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
-public class OpeningBalance extends AuditableModel implements Entity<OpeningBalance, Long> {
+public class OpeningBalance extends AuditableEntity<OpeningBalance> {
 
   @Serial
   private static final long serialVersionUID = -4050500285943730432L;
@@ -35,9 +34,4 @@ public class OpeningBalance extends AuditableModel implements Entity<OpeningBala
   private List<JournalEntry> equityAccountOpeningBalances;
 
   private List<JournalEntry> expenseAccountOpeningBalances;
-
-  @Override
-  public Long id() {
-    return getId();
-  }
 }

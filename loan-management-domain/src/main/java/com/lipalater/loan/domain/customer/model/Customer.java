@@ -1,90 +1,78 @@
 package com.lipalater.loan.domain.customer.model;
 
 
-import com.lipalater.loan.domain.common.model.AuditableModel;
+import com.lipalater.loan.domain.common.model.AuditableEntity;
 import com.lipalater.loan.domain.organisation.model.Office;
-import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.domain.organisation.model.Staff;
 import com.lipalater.loan.dto.customer.enums.CustomerStatus;
 import com.lipalater.loan.dto.customer.enums.CustomerType;
 import com.lipalater.loan.dto.customer.enums.Gender;
 import com.lipalater.loan.dto.customer.enums.MaritalStatus;
 import com.lipalater.loan.dto.customer.enums.OriginChannel;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 import java.io.Serial;
 import java.time.LocalDate;
 import java.util.List;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.ToString;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
 @Setter
 @Getter
-@ToString(callSuper = true)
-@EqualsAndHashCode(callSuper = true)
-public class Customer extends AuditableModel implements Entity<Customer, Long> {
+@DynamicInsert
+@DynamicUpdate
+@Entity
+@Table(name = "customer", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"account_no"}, name = "account_no_UNIQUE"),
+    @UniqueConstraint(columnNames = {"phone_number"}, name = "phone_number_UNIQUE"),
+    @UniqueConstraint(columnNames = {"email"}, name = "email_UNIQUE")})
+public class Customer extends AuditableEntity<Customer> {
 
   @Serial
   private static final long serialVersionUID = 840250984556918009L;
-
-  /**
-   * accountNo
-   */
+  @Column(name = "account_no", length = 20, unique = true, nullable = false)
   private String accountNo;
-  /**
-   * externalId
-   */
+  @Column(name = "external_id", length = 128, unique = true)
   private String externalId;
-  /**
-   * firstName
-   */
+  @Column(name = "first_name", length = 64)
   private String firstName;
-  /**
-   * middleName
-   */
+  @Column(name = "middle_name", length = 64)
   private String middleName;
-  /**
-   * lastName
-   */
+  @Column(name = "last_name", length = 64)
   private String lastName;
-  /**
-   * displayName
-   */
+  @Column(name = "display_name", length = 128, nullable = false)
   private String displayName;
-  /**
-   * phoneNumber
-   */
+  @Column(name = "phone_number", length = 64, unique = true)
   private String phoneNumber;
-  /**
-   * email
-   */
+  @Column(name = "email", length = 128, unique = true)
   private String email;
-  /**
-   * dateOfBirth
-   */
+  @Column(name = "date_of_birth")
   private LocalDate dateOfBirth;
-  /**
-   * gender
-   */
+  @Enumerated(EnumType.STRING)
+  @Column(name = "gender")
   private Gender gender;
-  /**
-   * maritalStatus
-   */
+  @Enumerated(EnumType.STRING)
+  @Column(name = "marital_status")
   private MaritalStatus maritalStatus;
-  /**
-   * status
-   */
+  @Enumerated(EnumType.STRING)
+  @Column(name = "status", nullable = false)
   private CustomerStatus status;
-  /**
-   * clientType
-   */
+  @Enumerated(EnumType.STRING)
+  @Column(name = "customer_type")
   private CustomerType customerType;
-  /**
-   * countryIsoCode
-   */
+  @Column(name = "country_iso_code", length = 8)
   private String countryIsoCode;
-  /**
-   * originChannel
-   */
+  @Enumerated(EnumType.STRING)
+  @Column(name = "origin_channel")
   private OriginChannel originChannel;
   /**
    * officeId
@@ -102,25 +90,23 @@ public class Customer extends AuditableModel implements Entity<Customer, Long> {
    * staffName
    */
   private String staffName;
-  /**
-   * activationDate
-   */
+
+  @ManyToOne
+  @JoinColumn(name = "office_id", nullable = false)
+  private Office office;
+
+  @ManyToOne
+  @JoinColumn(name = "staff_id")
+  private Staff staff;
+
+  @Column(name = "activation_date")
   private LocalDate activationDate;
 
+  @OneToMany(mappedBy = "customer")
   private List<CustomerIdentification> identifiers;
-
-  @Override
-  public Long id() {
-    return getId();
-  }
 
   public boolean isActivatedAfter(final LocalDate submittedOn) {
     return getActivationDate().isAfter(submittedOn);
   }
 
-  public Office getOffice() {
-    Office office = new Office();
-    office.setId(getOfficeId());
-    return office;
-  }
 }

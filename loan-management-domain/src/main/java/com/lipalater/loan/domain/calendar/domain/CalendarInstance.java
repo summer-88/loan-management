@@ -1,24 +1,36 @@
 package com.lipalater.loan.domain.calendar.domain;
 
-import com.lipalater.loan.domain.common.model.BaseModel;
-import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.domain.common.model.BaseEntity;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import java.io.Serial;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
 @Getter
 @Setter
-@EqualsAndHashCode(callSuper = true)
-public class CalendarInstance extends BaseModel implements Entity<CalendarInstance, Long> {
+@DynamicInsert
+@DynamicUpdate
+@jakarta.persistence.Entity
+@Table(name = "m_calendar_instance")
+public class CalendarInstance extends BaseEntity<CalendarInstance> {
 
   @Serial
   private static final long serialVersionUID = -4111438243869458154L;
 
+  @ManyToOne(cascade = CascadeType.PERSIST)
+  @JoinColumn(name = "calendar_id", nullable = false)
   private Calendar calendar;
 
+  @Column(name = "entity_id", nullable = false)
   private Long entityId;
 
+  @Column(name = "entity_type_enum", nullable = false)
   private Integer entityTypeId;
 
   public CalendarInstance(final Calendar calendar, final Long entityId,
@@ -41,8 +53,4 @@ public class CalendarInstance extends BaseModel implements Entity<CalendarInstan
     this.calendar = calendar;
   }
 
-  @Override
-  public Long id() {
-    return getId();
-  }
 }

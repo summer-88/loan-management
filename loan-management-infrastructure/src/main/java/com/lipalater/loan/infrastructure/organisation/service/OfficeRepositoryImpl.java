@@ -6,8 +6,6 @@ import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.organization.office.OfficeListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
-import com.lipalater.loan.infrastructure.organisation.entity.OfficeEntity;
-import com.lipalater.loan.infrastructure.organisation.mapper.OfficeMapper;
 import com.lipalater.loan.infrastructure.organisation.repository.OfficeJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
@@ -27,29 +25,25 @@ public class OfficeRepositoryImpl implements OfficeRepository {
 
   private final OfficeJpaRepository officeJpaRepository;
 
-  private final OfficeMapper officeMapper;
-
   private final PageUtils pageUtils;
 
   @Override
   @Transactional
   public Office save(Office office) {
     if (office.getParentId() != null) {
-      OfficeEntity officeEntity = officeJpaRepository.findById(office.getParentId())
+      Office parentOffice = officeJpaRepository.findById(office.getParentId())
           .orElseThrow(() -> ExceptionFactory.notFound(EntityName.OFFICE, office.getParentId()));
-      office.setHierarchy(officeEntity.getHierarchy() + 1);
+      office.setHierarchy(parentOffice.getHierarchy() + 1);
     } else {
       office.setHierarchy(1);
     }
-    OfficeEntity entity = officeMapper.toEntity(office);
-    entity = officeJpaRepository.save(entity);
-    return officeMapper.toDomain(entity);
+    return officeJpaRepository.save(office);
   }
 
   @Override
   @Transactional
   public Optional<Office> find(Long officeId) {
-    return officeJpaRepository.findById(officeId).map(officeMapper::toDomain);
+    return officeJpaRepository.findById(officeId);
   }
 
   @Override
@@ -63,24 +57,24 @@ public class OfficeRepositoryImpl implements OfficeRepository {
   @Override
   @Transactional
   public Office findByNameIgnoreCase(String name) {
-    return officeJpaRepository.findByNameIgnoreCase(name).map(officeMapper::toDomain).orElse(null);
+    return officeJpaRepository.findByNameIgnoreCase(name).orElse(null);
   }
 
   @Override
   @Transactional
   public PageResponse<Office> findAll(OfficeListQry officeListQry) {
-    Page<OfficeEntity> page = officeJpaRepository.findAll(getConditionSpecification(officeListQry),
+    Page<Office> page = officeJpaRepository.findAll(getConditionSpecification(officeListQry),
         pageUtils.getPageRequest(officeListQry));
-    return pageUtils.getPageResponse(page, officeMapper.toDomainList(page.getContent()));
+    return pageUtils.getPageResponse(page, page.getContent());
   }
 
   @Override
   @Transactional
   public List<Office> findList() {
-    return officeMapper.toDomainList(officeJpaRepository.findAll());
+    return officeJpaRepository.findAll();
   }
 
-  private Specification<OfficeEntity> getConditionSpecification(OfficeListQry officeListQry) {
+  private Specification<Office> getConditionSpecification(OfficeListQry officeListQry) {
     return (root, query, cb) -> {
       List<Predicate> predicates = new ArrayList<>();
 

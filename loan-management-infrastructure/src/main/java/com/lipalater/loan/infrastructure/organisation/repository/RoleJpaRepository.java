@@ -1,12 +1,12 @@
 package com.lipalater.loan.infrastructure.organisation.repository;
 
-import com.lipalater.loan.infrastructure.organisation.entity.RoleEntity;
+import com.lipalater.loan.domain.organisation.model.Role;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
-public interface RoleJpaRepository extends JpaRepository<RoleEntity, Long>,
-    JpaSpecificationExecutor<RoleEntity> {
+public interface RoleJpaRepository extends JpaRepository<Role, Long>,
+    JpaSpecificationExecutor<Role> {
 
-  Optional<RoleEntity> findByNameIgnoreCase(String name);
+  Optional<Role> findByNameIgnoreCase(String name);
 }

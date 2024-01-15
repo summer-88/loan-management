@@ -7,8 +7,6 @@ import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
 import com.lipalater.loan.dto.loan.product.enums.InterestType;
 import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
 import com.lipalater.loan.dto.shared.PageResponse;
-import com.lipalater.loan.infrastructure.loan.entity.LoanProductEntity;
-import com.lipalater.loan.infrastructure.loan.mapper.LoanProductMapper;
 import com.lipalater.loan.infrastructure.loan.repository.LoanProductJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
@@ -29,14 +27,12 @@ public class LoanProductRepositoryImpl implements LoanProductRepository {
 
   private final LoanProductJpaRepository loanProductJpaRepository;
 
-  private final LoanProductMapper loanProductMapper;
-
   private final PageUtils pageUtils;
 
   @Transactional
   @Override
   public PageResponse<LoanProduct> findAll(LoanProductListQry loanProductListQry) {
-    Page<LoanProductEntity> page = loanProductJpaRepository.findAll(
+    Page<LoanProduct> page = loanProductJpaRepository.findAll(
         getConditionSpecification(loanProductListQry),
         pageUtils.getPageRequest(loanProductListQry));
     return pageUtils.getPageResponse(page, null);
@@ -44,11 +40,10 @@ public class LoanProductRepositoryImpl implements LoanProductRepository {
 
   @Override
   public Page<LoanProduct> findAll(Pageable pageable) {
-    Page<LoanProductEntity> all = loanProductJpaRepository.findAll(pageable);
-    return all.map(loanProductMapper::toDomain);
+    return loanProductJpaRepository.findAll(pageable);
   }
 
-  private Specification<LoanProductEntity> getConditionSpecification(
+  private Specification<LoanProduct> getConditionSpecification(
       LoanProductListQry loanProductListQry) {
     return (root, query, cb) -> {
       List<Predicate> predicates = new ArrayList<>();
@@ -91,16 +86,13 @@ public class LoanProductRepositoryImpl implements LoanProductRepository {
 
   @Override
   public LoanProduct save(LoanProduct loanProduct) {
-    LoanProductEntity loanProductEntity = loanProductMapper.toEntity(loanProduct);
-    loanProductEntity = loanProductJpaRepository.saveAndFlush(loanProductEntity);
-    loanProductMapper.updateDomain(loanProductEntity, loanProduct);
-    return loanProduct;
+    return loanProductJpaRepository.saveAndFlush(loanProduct);
   }
 
   @Transactional
   @Override
   public Optional<LoanProduct> find(Long id) {
-    return loanProductJpaRepository.findById(id).map(loanProductMapper::toDomain);
+    return loanProductJpaRepository.findById(id);
   }
 
   @Override

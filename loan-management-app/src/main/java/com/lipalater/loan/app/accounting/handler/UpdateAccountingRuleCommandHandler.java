@@ -91,15 +91,23 @@ public class UpdateAccountingRuleCommandHandler implements
     if (CharSequenceUtil.isNotBlank(putAccountingRuleRequest.getCreditTags())) {
       domain.getAccountingRuleTags().addAll(
           Arrays.stream(putAccountingRuleRequest.getCreditTags().split(","))
-              .map(t -> AccountingRuleTag.builder().tagId(Long.parseLong(t)).journalEntryType(
-                  JournalEntryType.CREDIT).build()).toList());
+              .map(t -> {
+                AccountingRuleTag accountingRuleTag = new AccountingRuleTag();
+                accountingRuleTag.setTagId(Long.parseLong(t));
+                accountingRuleTag.setJournalEntryType(JournalEntryType.CREDIT);
+                return accountingRuleTag;
+              }).toList());
     }
 
     if (CharSequenceUtil.isNotBlank(putAccountingRuleRequest.getDebitTags())) {
       domain.getAccountingRuleTags().addAll(
           Arrays.stream(putAccountingRuleRequest.getDebitTags().split(","))
-              .map(t -> AccountingRuleTag.builder().tagId(Long.parseLong(t)).journalEntryType(
-                  JournalEntryType.DEBIT).build()).toList());
+              .map(t -> {
+                AccountingRuleTag accountingRuleTag = new AccountingRuleTag();
+                accountingRuleTag.setTagId(Long.parseLong(t));
+                accountingRuleTag.setJournalEntryType(JournalEntryType.DEBIT);
+                return accountingRuleTag;
+              }).toList());
     }
 
     return SingleResponse.of(

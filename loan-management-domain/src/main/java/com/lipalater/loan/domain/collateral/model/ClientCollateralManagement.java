@@ -1,21 +1,48 @@
 package com.lipalater.loan.domain.collateral.model;
 
-import com.lipalater.loan.domain.common.model.AuditableModel;
+import com.lipalater.loan.domain.common.model.BaseEntity;
 import com.lipalater.loan.domain.customer.model.Customer;
 import com.lipalater.loan.domain.loan.account.model.LoanCollateralManagement;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import java.io.Serial;
 import java.math.BigDecimal;
 import java.util.HashSet;
 import java.util.Set;
+import lombok.Getter;
+import lombok.Setter;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
+@Getter
+@Setter
+@DynamicInsert
+@DynamicUpdate
+@Entity
+@Table(name = "m_client_collateral_management")
+public class ClientCollateralManagement extends BaseEntity<ClientCollateralManagement> {
 
-public class ClientCollateralManagement extends AuditableModel {
+  @Serial
+  private static final long serialVersionUID = 8352864559081037352L;
 
+  @Column(name = "quantity", nullable = false, scale = 5, precision = 20)
   private BigDecimal quantity;
 
+  @ManyToOne(optional = false)
+  @JoinColumn(name = "client_id", nullable = false)
   private Customer client;
 
+  @ManyToOne(optional = false)
+  @JoinColumn(name = "collateral_id", nullable = false)
   private CollateralManagementDomain collateral;
 
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "clientCollateralManagement", fetch = FetchType.EAGER)
   private Set<LoanCollateralManagement> loanCollateralManagementSet = new HashSet<>();
 
   public ClientCollateralManagement() {
@@ -66,16 +93,8 @@ public class ClientCollateralManagement extends AuditableModel {
     this.quantity = this.quantity.add(quantity);
   }
 
-  public BigDecimal getQuantity() {
-    return this.quantity;
-  }
-
   public CollateralManagementDomain getCollaterals() {
     return this.collateral;
-  }
-
-  public Set<LoanCollateralManagement> getLoanCollateralManagementSet() {
-    return this.loanCollateralManagementSet;
   }
 
 }

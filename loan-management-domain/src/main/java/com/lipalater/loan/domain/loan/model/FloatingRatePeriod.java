@@ -1,35 +1,43 @@
 package com.lipalater.loan.domain.loan.model;
 
-import com.lipalater.loan.domain.common.model.AuditableModel;
-import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.domain.common.model.AuditableEntity;
 import com.lipalater.loan.dto.loan.product.FloatingRateDTO;
 import com.lipalater.loan.dto.loan.product.FloatingRatePeriodData;
+import jakarta.persistence.Column;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
 import java.io.Serial;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
 @Setter
 @Getter
 @ToString(callSuper = true)
-@EqualsAndHashCode(callSuper = true)
-public class FloatingRatePeriod extends AuditableModel implements Entity<FloatingRatePeriod, Long> {
+@DynamicInsert
+@DynamicUpdate
+@jakarta.persistence.Entity
+@Table(name = "m_floating_rates_periods")
+public class FloatingRatePeriod extends AuditableEntity<FloatingRatePeriod> {
 
   @Serial
   private static final long serialVersionUID = 878730168031915440L;
-
+  @ManyToOne
+  @JoinColumn(name = "floating_rates_id", nullable = false)
   private FloatingRate floatingRate;
-
+  @Column(name = "from_date", nullable = false)
   private LocalDate fromDate;
-
+  @Column(name = "interest_rate", scale = 6, precision = 19, nullable = false)
   private BigDecimal interestRate;
-
+  @Column(name = "is_differential_to_base_lending_rate", nullable = false)
   private boolean isDifferentialToBaseLendingRate;
-
+  @Column(name = "is_active", nullable = false)
   private boolean isActive;
 
   public FloatingRatePeriodData toData(final FloatingRateDTO floatingRateDTO) {
@@ -47,10 +55,5 @@ public class FloatingRatePeriod extends AuditableModel implements Entity<Floatin
     return new FloatingRatePeriodData(getId(), fromDate, interest,
         isDifferentialToBaseLendingRate(), isActive(), createdBy, createdAt,
         updateBy, updatedAt);
-  }
-
-  @Override
-  public Long id() {
-    return getId();
   }
 }

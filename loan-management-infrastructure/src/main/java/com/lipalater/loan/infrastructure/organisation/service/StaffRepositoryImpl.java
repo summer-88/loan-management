@@ -6,8 +6,6 @@ import com.lipalater.loan.domain.organisation.repository.StaffRepository;
 import com.lipalater.loan.dto.organization.staff.StaffListQry;
 import com.lipalater.loan.dto.organization.staff.StaffOfficeListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
-import com.lipalater.loan.infrastructure.organisation.entity.StaffEntity;
-import com.lipalater.loan.infrastructure.organisation.mapper.StaffMapper;
 import com.lipalater.loan.infrastructure.organisation.repository.StaffJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
@@ -26,20 +24,16 @@ public class StaffRepositoryImpl implements StaffRepository {
 
   private final StaffJpaRepository staffJpaRepository;
 
-  private final StaffMapper staffMapper;
-
   private final PageUtils pageUtils;
 
   @Override
   public Staff save(Staff staff) {
-    StaffEntity entity = staffMapper.toEntity(staff);
-    entity = staffJpaRepository.save(entity);
-    return staffMapper.toDomain(entity);
+    return staffJpaRepository.save(staff);
   }
 
   @Override
   public Optional<Staff> find(Long id) {
-    return staffJpaRepository.findById(id).map(staffMapper::toDomain);
+    return staffJpaRepository.findById(id);
   }
 
   @Override
@@ -53,28 +47,26 @@ public class StaffRepositoryImpl implements StaffRepository {
   public Staff findByOfficeIdAndFirstNameIgnoreCaseAndLastNameIgnoreCase(Long officeId,
       String firstName, String lastName) {
     return staffJpaRepository.findByOfficeIdAndFirstNameIgnoreCaseAndLastNameIgnoreCase(officeId,
-        firstName, lastName).map(staffMapper::toDomain).orElse(null);
+        firstName, lastName).orElse(null);
   }
 
   @Override
   public PageResponse<Staff> findAll(StaffListQry staffListQry) {
-    Page<StaffEntity> page = staffJpaRepository.findAll(getConditionSpecification(staffListQry),
+    Page<Staff> page = staffJpaRepository.findAll(getConditionSpecification(staffListQry),
         pageUtils.getPageRequest(staffListQry));
-    return pageUtils.getPageResponse(page, staffMapper.toDomainList(page.getContent()));
+    return pageUtils.getPageResponse(page, page.getContent());
   }
 
   @Override
   public List<Staff> findByOffice(StaffOfficeListQry staffOfficeListQry) {
     if (staffOfficeListQry.getIsLoanOfficer() != null) {
-      return staffMapper.toDomainList(
-          staffJpaRepository.findByOfficeIdAndIsLoanOfficer(staffOfficeListQry.getOfficeId(),
-              staffOfficeListQry.getIsLoanOfficer()));
+      return staffJpaRepository.findByOfficeIdAndIsLoanOfficer(staffOfficeListQry.getOfficeId(),
+              staffOfficeListQry.getIsLoanOfficer());
     }
-    return staffMapper.toDomainList(
-        staffJpaRepository.findByOfficeId(staffOfficeListQry.getOfficeId()));
+    return staffJpaRepository.findByOfficeId(staffOfficeListQry.getOfficeId());
   }
 
-  private Specification<StaffEntity> getConditionSpecification(StaffListQry staffListQry) {
+  private Specification<Staff> getConditionSpecification(StaffListQry staffListQry) {
     return (root, query, cb) -> {
       List<Predicate> predicates = new ArrayList<>();
 

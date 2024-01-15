@@ -4,8 +4,6 @@ import com.lipalater.loan.domain.accounting.model.AccountingRule;
 import com.lipalater.loan.domain.accounting.repository.AccountingRuleRepository;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
-import com.lipalater.loan.infrastructure.accounting.entity.AccountingRuleEntity;
-import com.lipalater.loan.infrastructure.accounting.mapper.AccountingRuleMapper;
 import com.lipalater.loan.infrastructure.accounting.repository.AccountingRuleJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
@@ -24,22 +22,18 @@ public class AccountingRuleRepositoryImpl implements AccountingRuleRepository {
 
   private final AccountingRuleJpaRepository accountingRuleJpaRepository;
 
-  private final AccountingRuleMapper accountingRuleMapper;
-
   private final PageUtils pageUtils;
 
   @Override
   @Transactional
   public AccountingRule save(AccountingRule accountingRule) {
-    AccountingRuleEntity entity = accountingRuleMapper.transferRule(accountingRule);
-    entity = accountingRuleJpaRepository.save(entity);
-    return accountingRuleMapper.toDomain(entity);
+    return accountingRuleJpaRepository.save(accountingRule);
   }
 
   @Override
   @Transactional
   public Optional<AccountingRule> find(Long id) {
-    return accountingRuleJpaRepository.findById(id).map(accountingRuleMapper::toDomain);
+    return accountingRuleJpaRepository.findById(id);
   }
 
   @Override
@@ -53,26 +47,25 @@ public class AccountingRuleRepositoryImpl implements AccountingRuleRepository {
   @Override
   @Transactional
   public AccountingRule findByNameIgnoreCase(String name) {
-    return accountingRuleJpaRepository.findByNameIgnoreCase(name)
-        .map(accountingRuleMapper::toDomain).orElse(null);
+    return accountingRuleJpaRepository.findByNameIgnoreCase(name).orElse(null);
   }
 
   @Override
   @Transactional
   public List<AccountingRule> findAll() {
-    return accountingRuleMapper.toDomainList(accountingRuleJpaRepository.findAll());
+    return accountingRuleJpaRepository.findAll();
   }
 
   @Override
   @Transactional
   public PageResponse<AccountingRule> getPage(PageQuery pageQuery) {
-    Page<AccountingRuleEntity> page = accountingRuleJpaRepository.findAll(
+    Page<AccountingRule> page = accountingRuleJpaRepository.findAll(
         getConditionSpecification(),
         pageUtils.getPageRequest(pageQuery));
-    return pageUtils.getPageResponse(page, accountingRuleMapper.toDomainList(page.getContent()));
+    return pageUtils.getPageResponse(page,page.getContent());
   }
 
-  private Specification<AccountingRuleEntity> getConditionSpecification() {
+  private Specification<AccountingRule> getConditionSpecification() {
     return (root, query, cb) -> {
       List<Predicate> predicates = new ArrayList<>();
 

@@ -4,8 +4,6 @@ import com.lipalater.loan.domain.accounting.model.GLClosure;
 import com.lipalater.loan.domain.accounting.repository.GLClosureRepository;
 import com.lipalater.loan.dto.accounting.glclosure.GLClosureListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
-import com.lipalater.loan.infrastructure.accounting.entity.GLClosureEntity;
-import com.lipalater.loan.infrastructure.accounting.mapper.GLClosureMapper;
 import com.lipalater.loan.infrastructure.accounting.repository.GLClosureJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
@@ -24,22 +22,18 @@ public class GLClosureRepositoryImpl implements GLClosureRepository {
 
   private final GLClosureJpaRepository glClosureJpaRepository;
 
-  private final GLClosureMapper glClosureMapper;
-
   private final PageUtils pageUtils;
 
   @Override
   @Transactional
   public GLClosure save(GLClosure glClosure) {
-    GLClosureEntity entity = glClosureMapper.toEntity(glClosure);
-    entity = glClosureJpaRepository.save(entity);
-    return glClosureMapper.toDomain(entity);
+    return glClosureJpaRepository.save(glClosure);
   }
 
   @Override
   @Transactional
   public Optional<GLClosure> find(Long id) {
-    return glClosureJpaRepository.findById(id).map(glClosureMapper::toDomain);
+    return glClosureJpaRepository.findById(id);
   }
 
   @Override
@@ -53,27 +47,25 @@ public class GLClosureRepositoryImpl implements GLClosureRepository {
   @Override
   @Transactional
   public GLClosure findFirstByOfficeIdOrderByClosingDateDesc(Long officeId) {
-    return glClosureJpaRepository.findFirstByOfficeIdOrderByClosingDateDesc(officeId)
-        .map(glClosureMapper::toDomain).orElse(null);
+    return glClosureJpaRepository.findFirstByOfficeIdOrderByClosingDateDesc(officeId).orElse(null);
   }
 
   @Override
   @Transactional
   public List<GLClosure> findAll(GLClosureListQry glClosureListQry) {
-    return glClosureMapper.toDomainList(
-        glClosureJpaRepository.findAll(getConditionSpecification(glClosureListQry)));
+    return glClosureJpaRepository.findAll(getConditionSpecification(glClosureListQry));
   }
 
   @Override
   @Transactional
   public PageResponse<GLClosure> getPage(GLClosureListQry glClosureListQry) {
-    Page<GLClosureEntity> page = glClosureJpaRepository.findAll(
+    Page<GLClosure> page = glClosureJpaRepository.findAll(
         getConditionSpecification(glClosureListQry),
         pageUtils.getPageRequest(glClosureListQry));
-    return pageUtils.getPageResponse(page, glClosureMapper.toDomainList(page.getContent()));
+    return pageUtils.getPageResponse(page, page.getContent());
   }
 
-  private Specification<GLClosureEntity> getConditionSpecification(
+  private Specification<GLClosure> getConditionSpecification(
       GLClosureListQry glClosureListQry) {
     return (root, query, cb) -> {
       List<Predicate> predicates = new ArrayList<>();

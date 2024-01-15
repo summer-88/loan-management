@@ -2,8 +2,6 @@ package com.lipalater.loan.infrastructure.system.service;
 
 import com.lipalater.loan.domain.system.model.Configuration;
 import com.lipalater.loan.domain.system.repository.ConfigurationRepository;
-import com.lipalater.loan.infrastructure.system.entity.ConfigurationEntity;
-import com.lipalater.loan.infrastructure.system.mapper.ConfigurationMapper;
 import com.lipalater.loan.infrastructure.system.repository.ConfigurationJpaRepository;
 import java.util.List;
 import java.util.Optional;
@@ -16,18 +14,14 @@ public class ConfigurationRepositoryImpl implements ConfigurationRepository {
 
   private final ConfigurationJpaRepository configurationJpaRepository;
 
-  private final ConfigurationMapper configurationMapper;
-
   @Override
   public Configuration save(Configuration configuration) {
-    ConfigurationEntity entity = configurationMapper.toEntity(configuration);
-    entity = configurationJpaRepository.save(entity);
-    return configurationMapper.toDomain(entity);
+    return configurationJpaRepository.saveAndFlush(configuration);
   }
 
   @Override
   public Optional<Configuration> find(Long id) {
-    return configurationJpaRepository.findById(id).map(configurationMapper::toDomain);
+    return configurationJpaRepository.findById(id);
   }
 
   @Override
@@ -37,11 +31,11 @@ public class ConfigurationRepositoryImpl implements ConfigurationRepository {
 
   @Override
   public Optional<Configuration> findByNameIgnoreCase(String name) {
-    return configurationJpaRepository.findByNameIgnoreCase(name).map(configurationMapper::toDomain);
+    return configurationJpaRepository.findByNameIgnoreCase(name);
   }
 
   @Override
   public List<Configuration> findAll() {
-    return configurationMapper.toDomainList(configurationJpaRepository.findAll());
+    return configurationJpaRepository.findAll();
   }
 }

@@ -5,9 +5,6 @@ import com.lipalater.loan.domain.organisation.model.Role;
 import com.lipalater.loan.domain.organisation.repository.RoleRepository;
 import com.lipalater.loan.dto.organization.role.RoleListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
-import com.lipalater.loan.infrastructure.organisation.entity.RoleEntity;
-import com.lipalater.loan.infrastructure.organisation.mapper.PermissionMapper;
-import com.lipalater.loan.infrastructure.organisation.mapper.RoleMapper;
 import com.lipalater.loan.infrastructure.organisation.repository.RoleJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
@@ -25,10 +22,6 @@ import org.springframework.util.StringUtils;
 @Repository
 public class RoleRepositoryImpl implements RoleRepository {
 
-  private final RoleMapper roleMapper;
-
-  private final PermissionMapper permissionMapper;
-
   private final RoleJpaRepository roleJpaRepository;
 
   private final PageUtils pageUtils;
@@ -36,19 +29,13 @@ public class RoleRepositoryImpl implements RoleRepository {
   @Override
   @Transactional
   public Role save(Role role) {
-    RoleEntity entity = roleMapper.toEntity(role);
-    entity = roleJpaRepository.save(entity);
-    return roleMapper.toDomain(entity);
+    return roleJpaRepository.save(role);
   }
 
   @Override
   @Transactional
   public Optional<Role> find(Long id) {
-    return roleJpaRepository.findById(id).map(r -> {
-      Role role = roleMapper.toDomain(r);
-      role.setPermissions(permissionMapper.toDomainList(r.getPermissions()));
-      return role;
-    });
+    return roleJpaRepository.findById(id);
   }
 
   @Override
@@ -61,25 +48,24 @@ public class RoleRepositoryImpl implements RoleRepository {
   @Override
   @Transactional
   public Role findByNameIgnoreCase(String name) {
-    return roleJpaRepository.findByNameIgnoreCase(name).map(roleMapper::toDomain).orElse(null);
+    return roleJpaRepository.findByNameIgnoreCase(name).orElse(null);
   }
 
   @Override
   @Transactional
   public PageResponse<Role> findAll(RoleListQry roleListQry) {
-    Page<RoleEntity> page = roleJpaRepository.findAll(getConditionSpecification(roleListQry),
+    Page<Role> page = roleJpaRepository.findAll(getConditionSpecification(roleListQry),
         pageUtils.getPageRequest(roleListQry));
-    return pageUtils.getPageResponse(page, roleMapper.toDomainList(page.getContent()));
+    return pageUtils.getPageResponse(page, page.getContent());
   }
 
   @Override
   @Transactional
   public List<Role> findList(RoleListQry roleListQry) {
-    return roleMapper.toDomainList(
-        roleJpaRepository.findAll(getConditionSpecification(roleListQry)));
+    return roleJpaRepository.findAll(getConditionSpecification(roleListQry));
   }
 
-  private Specification<RoleEntity> getConditionSpecification(RoleListQry roleListQry) {
+  private Specification<Role> getConditionSpecification(RoleListQry roleListQry) {
     return (root, query, cb) -> {
       List<Predicate> predicates = new ArrayList<>();
 

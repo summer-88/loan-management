@@ -17,10 +17,7 @@ import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
 import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanTransactionDto;
 import com.lipalater.loan.dto.loan.account.PeriodDto;
-import com.lipalater.loan.infrastructure.common.mapper.CycleAvoidingMappingContext;
 import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
-import com.lipalater.loan.infrastructure.loan.entity.LoanEntity;
-import com.lipalater.loan.infrastructure.loan.entity.LoanSummaryEntity;
 import com.lipalater.loan.infrastructure.util.DateUtils;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -31,11 +28,9 @@ import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
-import org.mapstruct.Context;
 import org.mapstruct.IterableMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
-import org.mapstruct.MappingTarget;
 import org.mapstruct.Named;
 import org.mapstruct.ReportingPolicy;
 
@@ -60,13 +55,6 @@ public interface LoanMapper {
   @Mapping(target = "originalOfficer", source = "client.officeName")
   LoanDetailDto toDetailDto(Loan loan);
 
-  @Named("toDomain")
-  Loan toDomain(LoanEntity entity);
-
-  @IterableMapping(qualifiedByName = "toDomain")
-  List<Loan> toDomainList(List<LoanEntity> entities);
-
-  LoanSummary summaryMap(LoanSummaryEntity value);
 
   default LoanDetailDto getLoanDetail(Loan loan) {
     LoanDetailDto loanDetailDto = toDetailDto(loan);
@@ -193,7 +181,7 @@ public interface LoanMapper {
     loanDetailInfoDto.setTermFrequency(loan.getTermFrequency());
     loanDetailInfoDto.setTermPeriodFrequencyType(loan.getTermPeriodFrequencyType());
     loanDetailInfoDto.setLoanProductName(loan.getLoanProduct().getName());
-    loanDetailInfoDto.setLoanPurpose(loan.getLoanPurpose().getName());
+    loanDetailInfoDto.setLoanPurpose(loan.getLoanPurpose().getLabel());
 
     if (CollUtil.isNotEmpty(loan.getCharges())) {
       loan.getCharges().forEach(c -> {
@@ -334,8 +322,4 @@ public interface LoanMapper {
     return transactions;
   }
 
-  void updateDomain(LoanEntity loanEntity, @MappingTarget Loan loan,
-      @Context CycleAvoidingMappingContext context);
-
-  LoanEntity toEntity(Loan loan, @Context CycleAvoidingMappingContext context);
 }

@@ -1,16 +1,16 @@
 package com.lipalater.loan.infrastructure.customer.repository;
 
+import com.lipalater.loan.domain.customer.model.CustomerIdentification;
 import com.lipalater.loan.dto.customer.enums.IdentifierType;
-import com.lipalater.loan.infrastructure.customer.entity.CustomerIdentificationEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CustomerIdentificationJpaRepository extends
-    JpaRepository<CustomerIdentificationEntity, Long> {
+    JpaRepository<CustomerIdentification, Long> {
 
-  CustomerIdentificationEntity findByCustomerIdAndIdentifierType(Long customerId,
+  CustomerIdentification findByCustomerIdAndIdentifierType(Long customerId,
       IdentifierType identifierType);
 
-  CustomerIdentificationEntity findByIdentifierTypeAndDocumentKeyIgnoreCase(
+  CustomerIdentification findByIdentifierTypeAndDocumentKeyIgnoreCase(
       IdentifierType identifierType,
       String documentKey);
 }

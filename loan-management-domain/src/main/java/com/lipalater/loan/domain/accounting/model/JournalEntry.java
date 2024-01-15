@@ -1,73 +1,103 @@
 package com.lipalater.loan.domain.accounting.model;
 
-import com.lipalater.loan.domain.common.model.AuditableModel;
+import com.lipalater.loan.domain.common.model.AuditableEntity;
 import com.lipalater.loan.domain.organisation.model.Office;
-import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.dto.accounting.enums.JournalEntryType;
 import com.lipalater.loan.dto.accounting.enums.PortfolioProductType;
+import jakarta.persistence.Column;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import jakarta.validation.constraints.NotNull;
 import java.io.Serial;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.ToString;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
-@Setter
 @Getter
-@ToString(callSuper = true)
-@EqualsAndHashCode(callSuper = true)
-public class JournalEntry extends AuditableModel implements Entity<JournalEntry, Long> {
+@Setter
+@DynamicInsert
+@DynamicUpdate
+@jakarta.persistence.Entity
+@Table(name = "acc_gl_journal_entry")
+public class JournalEntry extends AuditableEntity<JournalEntry> {
 
   @Serial
   private static final long serialVersionUID = -1448090408448942922L;
 
+  @NotNull
+  @ManyToOne
+  @JoinColumn(name = "office_id", nullable = false)
   private Office office;
 
+  @ManyToOne
+  @JoinColumn(name = "payment_details_id", nullable = true)
   private PaymentDetail paymentDetail;
 
+  @NotNull
+  @ManyToOne
+  @JoinColumn(name = "account_id", nullable = false)
   private GLAccount glAccount;
 
+  @Column(name = "entry_date", nullable = false)
+  @NotNull
   private LocalDate transactionDate;
 
-  private JournalEntryType journalEntryType;
-
-  private BigDecimal amount;
-
-  private String currency;
-
-  private String transactionId;
-
-  private Boolean manualEntry = false;
-
-  private PortfolioProductType entityType;
-
-  private Long entityId;
-
-  private String comments;
-
-  private Boolean reversed = false;
-
-  private JournalEntry reversalJournalEntry;
-
-  private String referenceNumber;
-
-  private Long paymentTypeId;
-
+  @Column(name = "currency_code")
   private String currencyCode;
 
-  private String accountNumber;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "reversal_id")
+  private JournalEntry reversalJournalEntry;
 
-  private String checkNumber;
+  @Column(name = "transaction_id", nullable = false, length = 64)
+  private String transactionId;
 
-  private String routingCode;
+  @NotNull
+  @Column(name = "reversed")
+  private Boolean reversed;
 
-  private String receiptNumber;
+  @NotNull
+  @Column(name = "manual_entry")
+  private Boolean manualEntry;
 
-  private String bankNumber;
+  @Column(name = "loan_transaction_id")
+  private Boolean loanTransactionId;
 
-  @Override
-  public Long id() {
-    return getId();
-  }
+  @Column(name = "savings_transaction_id")
+  private Long savingsTransactionId;
+
+  @Column(name = "client_transaction_id")
+  private Long clientTransactionId;
+
+  @Column(name = "share_transaction_id")
+  private Long shareTransactionId;
+
+  @NotNull
+  @Enumerated(EnumType.STRING)
+  @Column(name = "journal_entry_type", length = 32)
+  private JournalEntryType journalEntryType;
+
+  @NotNull
+  @Column(name = "amount", precision = 16, scale = 6)
+  private BigDecimal amount;
+
+  @Column(name = "description", length = 512)
+  private String comments;
+
+  @Enumerated(EnumType.STRING)
+  @Column(name = "entity_type", length = 32)
+  private PortfolioProductType entityType;
+
+  @Column(name = "entity_id")
+  private Long entityId;
+
+  @Column(name = "ref_num", length = 512)
+  private String referenceNumber;
 }

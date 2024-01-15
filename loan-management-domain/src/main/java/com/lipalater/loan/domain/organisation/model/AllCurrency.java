@@ -1,6 +1,6 @@
-package com.lipalater.loan.infrastructure.organisation.entity;
+package com.lipalater.loan.domain.organisation.model;
 
-import com.lipalater.loan.infrastructure.common.entity.BaseEntity;
+import com.lipalater.loan.domain.common.model.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -20,8 +20,8 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Entity
-@Table(name = "org_currency")
-public class CurrencyEntity extends BaseEntity {
+@Table(name = "org_all_currency")
+public class AllCurrency extends BaseEntity<AllCurrency> {
 
   @Serial
   private static final long serialVersionUID = 436525989753824721L;
@@ -38,7 +38,7 @@ public class CurrencyEntity extends BaseEntity {
 
   @NotNull
   @Column(name = "decimal_places", nullable = false)
-  private int decimalPlaces;
+  private Integer decimalPlaces;
 
   @Column(name = "currency_multiples_of")
   private Integer inMultiplesOf;

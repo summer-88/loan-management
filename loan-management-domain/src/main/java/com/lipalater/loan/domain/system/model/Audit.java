@@ -1,62 +1,78 @@
 package com.lipalater.loan.domain.system.model;
 
-import com.lipalater.loan.domain.common.model.BaseModel;
-import com.lipalater.loan.domain.shared.Entity;
+import com.lipalater.loan.domain.common.model.BaseEntity;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.system.CommandProcessingResultType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Table;
 import java.io.Serial;
 import java.time.Instant;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.ToString;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
-@Setter
 @Getter
-@ToString(callSuper = true)
-@NoArgsConstructor
-@EqualsAndHashCode(callSuper = true)
-public class Audit extends BaseModel implements Entity<Audit, Long> {
+@Setter
+@DynamicInsert
+@DynamicUpdate
+@Entity
+@Table(name = "sys_audit")
+public class Audit extends BaseEntity<Audit> {
 
   @Serial
   private static final long serialVersionUID = 3255430886288117995L;
 
+  @Column(name = "global_unique_no")
   private String globalUniqueNo;
 
+  @Enumerated(EnumType.STRING)
+  @Column(name = "action_name")
   private ActionName actionName;
 
+  @Enumerated(EnumType.STRING)
+  @Column(name = "entity_name")
   private EntityName entityName;
 
+  @Column(name = "resource_id")
   private Long resourceId;
 
+  @Column(name = "command_as_json")
   private String commandAsJson;
 
+  @Enumerated(EnumType.STRING)
+  @Column(name = "processing_result")
   private CommandProcessingResultType processingResult;
 
+  @Column(name = "maker_ip")
   private String makerIp;
 
+  @Column(name = "maker_id")
   private Long makerId;
 
+  @Column(name = "made_on")
   private Instant madeOn;
 
+  @Column(name = "response_at")
   private Instant responseAt;
 
+  @Column(name = "url")
   private String url;
 
+  @Column(name = "customer_id")
   private Long customerId;
 
+  @Column(name = "loan_id")
   private Long loanId;
 
+  @Column(name = "office_id")
   private Long officeId;
 
+  @Column(name = "origin_channel")
   private String originChannel;
-
-  @Override
-  public Long id() {
-    return getId();
-  }
-
 
 }

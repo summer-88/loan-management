@@ -1,66 +1,77 @@
 package com.lipalater.loan.domain.loan.product.model;
 
-import com.lipalater.loan.domain.common.model.AuditableModel;
+import com.lipalater.loan.domain.common.model.AuditableEntity;
 import com.lipalater.loan.domain.exception.BizException;
-import com.lipalater.loan.domain.shared.Entity;
 import com.lipalater.loan.dto.loan.charge.PutChargeProductRequest;
 import com.lipalater.loan.dto.loan.product.enums.ChargeAppliesTo;
 import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
 import com.lipalater.loan.dto.loan.product.enums.ChargePaymentMode;
 import com.lipalater.loan.dto.loan.product.enums.ChargeTimeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.math.BigDecimal;
-import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
 @Setter
 @Getter
 @ToString(callSuper = true)
-@EqualsAndHashCode(callSuper = true)
-public class ChargeProduct extends AuditableModel implements Entity<ChargeProduct, Long> {
+@DynamicInsert
+@DynamicUpdate
+@Entity
+@Table(name = "m_product_charge")
+public class ChargeProduct extends AuditableEntity<ChargeProduct> {
 
   @Serial
   private static final long serialVersionUID = 2968417989949994230L;
 
   @Size(max = 255)
   @NotBlank
+  @Column(name = "name", nullable = false)
   private String name;
 
   @NotNull
+  @Column(name = "amount", nullable = false, precision = 16, scale = 6)
   private BigDecimal amount;
 
   @Size(max = 16)
   @NotBlank
+  @Column(name = "currency_code", nullable = false, length = 16)
   private String currencyCode;
-
-  @Size(max = 64)
+  @Enumerated(EnumType.STRING)
+  @Column(name = "charge_applies_to", length = 64)
   private ChargeAppliesTo chargeAppliesTo;
-
-  @Size(max = 64)
+  @Enumerated(EnumType.STRING)
+  @Column(name = "charge_time_type", length = 64)
   private ChargeTimeType chargeTimeType;
-
-  @Size(max = 64)
+  @Enumerated(EnumType.STRING)
+  @Column(name = "charge_calculation_type", length = 64)
   private ChargeCalculationType chargeCalculationType;
-
-  @Size(max = 64)
+  @Enumerated(EnumType.STRING)
+  @Column(name = "charge_payment_mode", length = 64)
   private ChargePaymentMode chargePaymentMode;
-
   @NotNull
+  @Column(name = "active", nullable = false)
   private boolean active;
-
   @NotNull
+  @Column(name = "penalty", nullable = false)
   private boolean penalty;
-
   @NotNull
+  @Column(name = "allowed_override", nullable = false)
   private boolean allowedOverride;
-
+  @Column(name = "min_cap", scale = 6, precision = 19, nullable = true)
   private BigDecimal minCap;
-
+  @Column(name = "max_cap", scale = 6, precision = 19, nullable = true)
   private BigDecimal maxCap;
 
   public ChargeProduct() {

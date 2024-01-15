@@ -61,9 +61,12 @@ public class UpdateUserCommandHandler implements
     userRoleRepository.deleteByUserId(user.getId());
 
     userRoleRepository.saveRoles(Arrays.stream(putUserRequest.getRoleIds().split(",")).map(
-        r -> UserRole.builder().user(IdToModelHandler.handle(User.class, user.getId()))
-            .role(IdToModelHandler.handle(
-                Role.class, Long.parseLong(r))).build()).toList());
+        r -> {
+          UserRole userRole = new UserRole();
+          userRole.setUser(user);
+          userRole.setRole(IdToModelHandler.handle(Role.class, Long.parseLong(r)));
+          return userRole;
+        }).toList());
 
     cacheUser.evictCacheByEmail(user.getEmail());
 

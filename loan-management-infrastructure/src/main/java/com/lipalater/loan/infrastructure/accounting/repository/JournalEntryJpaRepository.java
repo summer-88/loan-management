@@ -1,34 +1,34 @@
 package com.lipalater.loan.infrastructure.accounting.repository;
 
-import com.lipalater.loan.infrastructure.accounting.entity.GLAccountEntity;
-import com.lipalater.loan.infrastructure.accounting.entity.JournalEntryEntity;
-import com.lipalater.loan.infrastructure.organisation.entity.OfficeEntity;
+import com.lipalater.loan.domain.accounting.model.GLAccount;
+import com.lipalater.loan.domain.accounting.model.JournalEntry;
+import com.lipalater.loan.domain.organisation.model.Office;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 
-public interface JournalEntryJpaRepository extends JpaRepository<JournalEntryEntity, Long>,
-    JpaSpecificationExecutor<JournalEntryEntity> {
+public interface JournalEntryJpaRepository extends JpaRepository<JournalEntry, Long>,
+    JpaSpecificationExecutor<JournalEntry> {
 
-  List<JournalEntryEntity> findByTransactionIdAndReversedAndManualEntry(String transactionId,
+  List<JournalEntry> findByTransactionIdAndReversedAndManualEntry(String transactionId,
       Boolean reversed, Boolean manualEntry);
 
-  Boolean existsByGlAccountNot(GLAccountEntity glAccount);
+  Boolean existsByGlAccountNot(GLAccount glAccount);
 
-  Boolean existsByGlAccount(GLAccountEntity glAccount);
+  Boolean existsByGlAccount(GLAccount glAccount);
 
-  List<JournalEntryEntity> findByOfficeAndGlAccountAndReversed(OfficeEntity office,
-      GLAccountEntity glAccount,
+  List<JournalEntry> findByOfficeAndGlAccountAndReversed(Office office,
+      GLAccount glAccount,
       Boolean reversed);
 
-  JournalEntryEntity findFirstByOfficeAndGlAccountAndCurrencyCodeOrderByIdDesc(OfficeEntity office,
-      GLAccountEntity glAccount, String currencyCode);
+  JournalEntry findFirstByOfficeAndGlAccountAndCurrencyCodeOrderByIdDesc(Office office,
+      GLAccount glAccount, String currencyCode);
 
-  JournalEntryEntity findFirstByOfficeAndGlAccountOrderByIdDesc(OfficeEntity office,
-      GLAccountEntity glAccount);
+  JournalEntry findFirstByOfficeAndGlAccountOrderByIdDesc(Office office,
+      GLAccount glAccount);
 
-  List<JournalEntryEntity> findByOfficeAndTransactionIdAndCurrencyCode(OfficeEntity office,
+  List<JournalEntry> findByOfficeAndTransactionIdAndCurrencyCode(Office office,
       String transactionId, String currencyCode);
 
-  List<JournalEntryEntity> findByOfficeAndTransactionId(OfficeEntity office, String transactionId);
+  List<JournalEntry> findByOfficeAndTransactionId(Office office, String transactionId);
 }

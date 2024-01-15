@@ -1,46 +1,85 @@
 package com.lipalater.loan.domain.loan.rescheduleloan.model;
 
-import com.lipalater.loan.domain.common.model.BaseModel;
+import com.lipalater.loan.domain.common.model.BaseEntity;
 import com.lipalater.loan.domain.loan.account.model.Loan;
 import com.lipalater.loan.domain.loan.account.model.LoanRescheduleRequestToTermVariationMapping;
-import com.lipalater.loan.domain.loan.account.model.LoanTermVariations;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.system.model.CodeValue;
 import com.lipalater.loan.dto.loan.enums.LoanStatus;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.Table;
+import java.io.Serial;
 import java.time.LocalDate;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import lombok.Getter;
+import lombok.Setter;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
+@Getter
+@Setter
+@DynamicInsert
+@DynamicUpdate
+@Entity
+@Table(name = "m_loan_reschedule_request_term_variations_mapping")
+public class LoanRescheduleRequest extends BaseEntity<LoanRescheduleRequest> {
 
-public class LoanRescheduleRequest extends BaseModel {
+  @Serial
+  private static final long serialVersionUID = -8154486939494116248L;
 
+  @ManyToOne
+  @JoinColumn(name = "loan_id", nullable = false)
   private Loan loan;
 
+  @Column(name = "status_enum", nullable = false)
   private Integer statusEnum;
 
+  @Column(name = "reschedule_from_installment")
   private Integer rescheduleFromInstallment;
 
+  @Column(name = "reschedule_from_date")
   private LocalDate rescheduleFromDate;
 
+  @Column(name = "recalculate_interest")
   private Boolean recalculateInterest;
 
+  @ManyToOne
+  @JoinColumn(name = "reschedule_reason_cv_id")
   private CodeValue rescheduleReasonCodeValue;
 
+  @Column(name = "reschedule_reason_comment")
   private String rescheduleReasonComment;
 
+  @Column(name = "submitted_on_date")
   private LocalDate submittedOnDate;
 
+  @ManyToOne
+  @JoinColumn(name = "submitted_by_user_id")
   private User submittedByUser;
 
+  @Column(name = "approved_on_date")
   private LocalDate approvedOnDate;
 
+  @ManyToOne
+  @JoinColumn(name = "approved_by_user_id")
   private User approvedByUser;
 
+  @Column(name = "rejected_on_date")
   private LocalDate rejectedOnDate;
 
+  @ManyToOne
+  @JoinColumn(name = "rejected_by_user_id")
   private User rejectedByUser;
 
+  @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER, mappedBy = "loanRescheduleRequest")
   private Set<LoanRescheduleRequestToTermVariationMapping> loanRescheduleRequestToTermVariationMappings = new HashSet<>();
 
   /**
@@ -94,82 +133,6 @@ public class LoanRescheduleRequest extends BaseModel {
         rejectedOnDate, rejectedByUser);
   }
 
-  /**
-   * @return the reschedule request loan object
-   **/
-  public Loan getLoan() {
-    return this.loan;
-  }
-
-  /**
-   * @return the status enum
-   **/
-  public Integer getStatusEnum() {
-    return this.statusEnum;
-  }
-
-  /**
-   * @return installment number of the rescheduling start point
-   **/
-  public Integer getRescheduleFromInstallment() {
-    return this.rescheduleFromInstallment;
-  }
-
-  /**
-   * @return due date of the rescheduling start point
-   **/
-  public LocalDate getRescheduleFromDate() {
-    return this.rescheduleFromDate;
-  }
-
-  /**
-   * @return the reschedule reason code value object
-   **/
-  public CodeValue getRescheduleReasonCodeValue() {
-    return this.rescheduleReasonCodeValue;
-  }
-
-  /**
-   * @return the reschedule reason comment added by the "submittedByUser"
-   **/
-  public String getRescheduleReasonComment() {
-    return this.rescheduleReasonComment;
-  }
-
-  /**
-   * @return the date the request was submitted
-   **/
-  public LocalDate getSubmittedOnDate() {
-    return this.submittedOnDate;
-  }
-
-  /**
-   * @return the user that submitted the request
-   **/
-  public User getSubmittedByUser() {
-    return this.submittedByUser;
-  }
-
-  /**
-   * @return the date the request was approved
-   **/
-  public LocalDate getApprovedOnDate() {
-    return this.approvedOnDate;
-  }
-
-  /**
-   * @return the user that approved the request
-   **/
-  public User getApprovedByUser() {
-    return this.approvedByUser;
-  }
-
-  /**
-   * @return the date the request was rejected
-   **/
-  public LocalDate getRejectedOnDate() {
-    return this.rejectedOnDate;
-  }
 
   /**
    * @return the recalculate interest option (true/false)
@@ -184,12 +147,6 @@ public class LoanRescheduleRequest extends BaseModel {
     return recalculateInterest;
   }
 
-  /**
-   * @return the user that rejected the request
-   **/
-  public User getRejectedByUser() {
-    return this.rejectedByUser;
-  }
 
   /**
    * change the status of the loan reschedule request to approved, also updating the approvedByUser
@@ -228,19 +185,4 @@ public class LoanRescheduleRequest extends BaseModel {
     this.loanRescheduleRequestToTermVariationMappings.addAll(mapping);
   }
 
-  public Set<LoanRescheduleRequestToTermVariationMapping> getLoanRescheduleRequestToTermVariationMappings() {
-    return this.loanRescheduleRequestToTermVariationMappings;
-  }
-
-  public LoanTermVariations getDueDateTermVariationIfExists() {
-    if (this.loanRescheduleRequestToTermVariationMappings != null
-        && this.loanRescheduleRequestToTermVariationMappings.size() > 0) {
-      for (LoanRescheduleRequestToTermVariationMapping mapping : this.loanRescheduleRequestToTermVariationMappings) {
-        if (mapping.getLoanTermVariations().getTermType().isDueDateVariation()) {
-          return mapping.getLoanTermVariations();
-        }
-      }
-    }
-    return null;
-  }
 }

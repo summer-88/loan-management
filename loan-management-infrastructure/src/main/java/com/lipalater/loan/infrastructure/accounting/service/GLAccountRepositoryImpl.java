@@ -5,8 +5,6 @@ import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
 import com.lipalater.loan.dto.accounting.enums.GLAccountUsage;
 import com.lipalater.loan.dto.accounting.glaccount.GLAccountListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
-import com.lipalater.loan.infrastructure.accounting.entity.GLAccountEntity;
-import com.lipalater.loan.infrastructure.accounting.mapper.GLAccountMapper;
 import com.lipalater.loan.infrastructure.accounting.repository.GLAccountJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
@@ -25,22 +23,18 @@ public class GLAccountRepositoryImpl implements GLAccountRepository {
 
   private final GLAccountJpaRepository glAccountJpaRepository;
 
-  private final GLAccountMapper glAccountMapper;
-
   private final PageUtils pageUtils;
 
   @Override
   @Transactional
   public GLAccount save(GLAccount glAccount) {
-    GLAccountEntity entity = glAccountMapper.toEntity(glAccount);
-    entity = glAccountJpaRepository.save(entity);
-    return glAccountMapper.toDomain(entity);
+    return glAccountJpaRepository.save(glAccount);
   }
 
   @Override
   @Transactional
   public Optional<GLAccount> find(Long id) {
-    return glAccountJpaRepository.findById(id).map(glAccountMapper::toDomain);
+    return glAccountJpaRepository.findById(id);
   }
 
   @Override
@@ -54,41 +48,38 @@ public class GLAccountRepositoryImpl implements GLAccountRepository {
   @Override
   @Transactional
   public List<GLAccount> findByGlCodeOrNameIgnoreCase(String glCode, String name) {
-    return glAccountMapper.toDomainList(
-        glAccountJpaRepository.findByGlCodeOrNameIgnoreCase(glCode, name));
+    return glAccountJpaRepository.findByGlCodeOrNameIgnoreCase(glCode, name);
   }
 
   @Override
   @Transactional
   public List<GLAccount> findAll(GLAccountListQry glAccountListQry) {
-    return glAccountMapper.toDomainList(
-        glAccountJpaRepository.findAll(getConditionSpecification(glAccountListQry)));
+    return glAccountJpaRepository.findAll(getConditionSpecification(glAccountListQry));
   }
 
   @Override
   @Transactional
   public PageResponse<GLAccount> getPage(GLAccountListQry glAccountListQry) {
-    Page<GLAccountEntity> page = glAccountJpaRepository.findAll(
+    Page<GLAccount> page = glAccountJpaRepository.findAll(
         getConditionSpecification(glAccountListQry),
         pageUtils.getPageRequest(glAccountListQry));
-    return pageUtils.getPageResponse(page, glAccountMapper.toDomainList(page.getContent()));
+    return pageUtils.getPageResponse(page, page.getContent());
   }
 
   @Override
   @Transactional
   public List<GLAccount> findByTagIdIn(List<Long> tagIdList) {
-    return glAccountMapper.toDomainList(glAccountJpaRepository.findByTagIdIn(tagIdList));
+    return glAccountJpaRepository.findByTagIdIn(tagIdList);
   }
 
   @Override
   @Transactional
   public List<GLAccount> findByDisabledAndUsageAndIdNot(Boolean disabled, GLAccountUsage usage,
       Long id) {
-    return glAccountMapper.toDomainList(
-        glAccountJpaRepository.findByDisabledAndUsageAndIdNot(disabled, usage, id));
+    return glAccountJpaRepository.findByDisabledAndUsageAndIdNot(disabled, usage, id);
   }
 
-  private Specification<GLAccountEntity> getConditionSpecification(
+  private Specification<GLAccount> getConditionSpecification(
       GLAccountListQry glAccountListQry) {
     return (root, query, cb) -> {
       List<Predicate> predicates = new ArrayList<>();

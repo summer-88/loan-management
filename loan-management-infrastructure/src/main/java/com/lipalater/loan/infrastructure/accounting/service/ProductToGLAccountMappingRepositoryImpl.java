@@ -2,9 +2,7 @@ package com.lipalater.loan.infrastructure.accounting.service;
 
 import com.lipalater.loan.domain.accounting.model.ProductToGLAccountMapping;
 import com.lipalater.loan.domain.accounting.repository.ProductToGLAccountMappingRepository;
-import com.lipalater.loan.infrastructure.accounting.entity.ProductToGLAccountMappingEntity;
-import com.lipalater.loan.infrastructure.accounting.mapper.ProductToGLAccountMappingMapper;
-import com.lipalater.loan.infrastructure.accounting.repository.ProductToGLAccountMappingEntityJpaRepository;
+import com.lipalater.loan.infrastructure.accounting.repository.ProductToGLAccountMappingJpaRepository;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -14,28 +12,21 @@ import org.springframework.stereotype.Repository;
 public class ProductToGLAccountMappingRepositoryImpl implements
     ProductToGLAccountMappingRepository {
 
-  private final ProductToGLAccountMappingEntityJpaRepository productToGLAccountMappingEntityJpaRepository;
-
-  private final ProductToGLAccountMappingMapper productToGLAccountMappingMapper;
+  private final ProductToGLAccountMappingJpaRepository productToGLAccountMappingJpaRepository;
 
   @Override
   public ProductToGLAccountMapping save(ProductToGLAccountMapping productToGLAccountMapping) {
-    ProductToGLAccountMappingEntity entity = productToGLAccountMappingMapper.toEntity(
-        productToGLAccountMapping);
-    entity = productToGLAccountMappingEntityJpaRepository.saveAndFlush(entity);
-    productToGLAccountMappingMapper.updateDomain(entity, productToGLAccountMapping);
-    return productToGLAccountMapping;
+    return productToGLAccountMappingJpaRepository.saveAndFlush(productToGLAccountMapping);
   }
 
   @Override
   public Optional<ProductToGLAccountMapping> find(Long id) {
-    return productToGLAccountMappingEntityJpaRepository.findById(id)
-        .map(productToGLAccountMappingMapper::toDomain);
+    return productToGLAccountMappingJpaRepository.findById(id);
   }
 
   @Override
   public Long delete(Long id) {
-    productToGLAccountMappingEntityJpaRepository.deleteById(id);
+    productToGLAccountMappingJpaRepository.deleteById(id);
     return id;
   }
 }
