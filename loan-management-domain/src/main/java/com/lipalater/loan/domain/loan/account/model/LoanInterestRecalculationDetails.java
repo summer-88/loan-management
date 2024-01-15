@@ -21,7 +21,8 @@ import lombok.Setter;
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = true)
-public class LoanInterestRecalculationDetails extends BaseModel implements Entity<LoanInterestRecalculationDetails,Long> {
+public class LoanInterestRecalculationDetails extends BaseModel implements
+    Entity<LoanInterestRecalculationDetails, Long> {
 
   @Serial
   private static final long serialVersionUID = 613813661689172017L;
@@ -68,7 +69,8 @@ public class LoanInterestRecalculationDetails extends BaseModel implements Entit
       final LoanRescheduleStrategyMethod rescheduleStrategyMethod,
       final RecalculationFrequencyType restFrequencyType, final Integer restInterval,
       final Integer restFrequencyNthDay, Integer restFrequencyWeekday,
-      Integer restFrequencyOnDay, RecalculationFrequencyType compoundingFrequencyType, Integer compoundingInterval,
+      Integer restFrequencyOnDay, RecalculationFrequencyType compoundingFrequencyType,
+      Integer compoundingInterval,
       Integer compoundingFrequencyNthDay,
       Integer compoundingFrequencyWeekday, Integer compoundingFrequencyOnDay,
       final boolean isCompoundingToBePostedAsTransaction,
@@ -111,7 +113,6 @@ public class LoanInterestRecalculationDetails extends BaseModel implements Entit
   public void updateLoan(final Loan loan) {
     this.loan = loan;
   }
-
 
 
   public boolean isCompoundingToBePostedAsTransaction() {

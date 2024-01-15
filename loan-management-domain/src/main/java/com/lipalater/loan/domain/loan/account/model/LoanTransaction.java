@@ -35,7 +35,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = true)
-public class LoanTransaction extends AuditableModel implements Entity<LoanTransaction,Long> {
+public class LoanTransaction extends AuditableModel implements Entity<LoanTransaction, Long> {
 
   @Serial
   private static final long serialVersionUID = -8800016860827458511L;

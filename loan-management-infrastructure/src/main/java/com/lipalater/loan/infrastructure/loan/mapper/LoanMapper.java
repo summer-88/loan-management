@@ -1,9 +1,9 @@
 package com.lipalater.loan.infrastructure.loan.mapper;
 
 import cn.hutool.core.collection.CollUtil;
-import cn.hutool.core.date.DateUnit;
 import cn.hutool.core.date.DateUtil;
 import com.lipalater.loan.domain.loan.account.model.Loan;
+import com.lipalater.loan.domain.loan.account.model.LoanCharge;
 import com.lipalater.loan.domain.loan.account.model.LoanRepaymentScheduleInstallment;
 import com.lipalater.loan.domain.loan.account.model.LoanSummary;
 import com.lipalater.loan.domain.loan.account.model.LoanTransaction;
@@ -13,15 +13,17 @@ import com.lipalater.loan.dto.loan.account.LoanChargeDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanDto;
+import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
 import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
+import com.lipalater.loan.dto.loan.account.PeriodDto;
 import com.lipalater.loan.infrastructure.common.mapper.CycleAvoidingMappingContext;
 import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
 import com.lipalater.loan.infrastructure.loan.entity.LoanEntity;
 import com.lipalater.loan.infrastructure.loan.entity.LoanSummaryEntity;
+import com.lipalater.loan.infrastructure.util.DateUtils;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
-import java.time.ZoneId;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
@@ -64,16 +66,17 @@ public interface LoanMapper {
 
   LoanSummary summaryMap(LoanSummaryEntity value);
 
-  default LoanDetailDto getDetail(Loan loan) {
+  default LoanDetailDto getLoanDetail(Loan loan) {
     LoanDetailDto loanDetailDto = toDetailDto(loan);
 
-    setSummary(loan, loanDetailDto);
-    setDetail(loan, loanDetailDto);
+    loanDetailDto.setSummary(getSummary(loan));
+    loanDetailDto.setDetail(getDetail(loan));
+    loanDetailDto.setRepaymentSchedule(getRepaymentSchedule(loan));
 
     return loanDetailDto;
   }
 
-  default void setSummary(Loan loan, LoanDetailDto loanDetailDto) {
+  default LoanSummaryInfoDto getSummary(Loan loan) {
     LoanSummaryInfoDto loanSummaryInfoDto = new LoanSummaryInfoDto();
     loanSummaryInfoDto.setLoanCycle(loan.getLoanCounter());
     loanSummaryInfoDto.setLoanProductCycle(loan.getLoanProductCounter());
@@ -82,10 +85,10 @@ public interface LoanMapper {
     if (loanArrearsAging != null) {
       loanSummaryInfoDto.setAmountInArrears(loan.getLoanArrearsAging().getTotalOverdueDerived());
       loanSummaryInfoDto.setDaysInArrears(
-          DateUtil.between(
-              Date.from(loan.getLoanArrearsAging().getOverdueSinceDateDerived().atStartOfDay(
-                  ZoneId.systemDefault()).toInstant()), new Date(),
-              DateUnit.DAY, true));
+          DateUtil.betweenDay(
+              DateUtils.transferLocalDateToDate(
+                  loan.getLoanArrearsAging().getOverdueSinceDateDerived()), new Date(),
+              true));
 
       loanSummaryInfoDto.setTotalPrincipalOverdue(loanArrearsAging.getPrincipalOverdueDerived());
       loanSummaryInfoDto.setTotalInterestOverdue(loanArrearsAging.getInterestOverdueDerived());
@@ -139,8 +142,10 @@ public interface LoanMapper {
         }
       });
       int successNum = loanRepaymentScheduleInstallmentList.size() - overdueTermCnt.get();
-      loanSummaryInfoDto.setTimelyRepayments(new BigDecimal(String.valueOf(successNum)).multiply(new BigDecimal("100"))
-          .divide(new BigDecimal(String.valueOf(loanRepaymentScheduleInstallmentList.size())), 6, RoundingMode.HALF_UP));
+      loanSummaryInfoDto.setTimelyRepayments(
+          new BigDecimal(String.valueOf(successNum)).multiply(new BigDecimal("100"))
+              .divide(new BigDecimal(String.valueOf(loanRepaymentScheduleInstallmentList.size())),
+                  6, RoundingMode.HALF_UP));
     }
 
     LoanSummary loanSummary = loan.getSummary();
@@ -160,10 +165,10 @@ public interface LoanMapper {
           loanSummary.getTotalPenaltyChargesOutstanding());
     }
 
-    loanDetailDto.setSummary(loanSummaryInfoDto);
+    return loanSummaryInfoDto;
   }
 
-  default void setDetail(Loan loan, LoanDetailDto loanDetailDto) {
+  default LoanDetailInfoDto getDetail(Loan loan) {
     LoanDetailInfoDto loanDetailInfoDto = new LoanDetailInfoDto();
 
     LoanProductRelatedDetail loanRepaymentScheduleDetail = loan.getLoanProductRelatedDetail();
@@ -172,10 +177,13 @@ public interface LoanMapper {
     loanDetailInfoDto.setApprovedPrincipal(loan.getApprovedPrincipal());
 
     if (loanRepaymentScheduleDetail != null) {
-      loanDetailInfoDto.setInterestRatePerPeriod(loanRepaymentScheduleDetail.getNominalInterestRatePerPeriod());
-      loanDetailInfoDto.setInterestRatePeriodFrequencyType(loanRepaymentScheduleDetail.getInterestPeriodFrequencyType());
+      loanDetailInfoDto.setInterestRatePerPeriod(
+          loanRepaymentScheduleDetail.getNominalInterestRatePerPeriod());
+      loanDetailInfoDto.setInterestRatePeriodFrequencyType(
+          loanRepaymentScheduleDetail.getInterestPeriodFrequencyType());
       loanDetailInfoDto.setRepaymentEvery(loanRepaymentScheduleDetail.getRepayEvery());
-      loanDetailInfoDto.setRepaymentPeriodFrequencyType(loanRepaymentScheduleDetail.getRepaymentPeriodFrequencyType());
+      loanDetailInfoDto.setRepaymentPeriodFrequencyType(
+          loanRepaymentScheduleDetail.getRepaymentPeriodFrequencyType());
       loanDetailInfoDto.setInterestType(loanRepaymentScheduleDetail.getInterestType());
     }
 
@@ -201,10 +209,99 @@ public interface LoanMapper {
       });
     }
 
-    loanDetailDto.setDetail(loanDetailInfoDto);
+    return loanDetailInfoDto;
   }
 
-  void updateDomain(LoanEntity loanEntity,@MappingTarget Loan loan,@Context CycleAvoidingMappingContext context);
+  default LoanRepaymentScheduleDto getRepaymentSchedule(Loan loan) {
+    LoanRepaymentScheduleDto loanRepaymentScheduleDto = new LoanRepaymentScheduleDto();
 
-  LoanEntity toEntity(Loan loan,@Context CycleAvoidingMappingContext context);
+    if (CollUtil.isNotEmpty(loan.getRepaymentScheduleInstallments())) {
+      if (loan.getSummary() != null) {
+        LoanSummary summary = loan.getSummary();
+        loanRepaymentScheduleDto.setTotalPrincipalDisbursed(summary.getTotalPrincipalDisbursed());
+        loanRepaymentScheduleDto.setTotalPrincipalDue(
+            loanRepaymentScheduleDto.getTotalPrincipalDisbursed());
+        loanRepaymentScheduleDto.setTotalInterestCharged(summary.getTotalInterestCharged());
+        loanRepaymentScheduleDto.setTotalFeeChargesCharged(summary.getTotalFeeChargesCharged());
+        loanRepaymentScheduleDto.setTotalPenaltyChargesCharged(
+            summary.getTotalPenaltyChargesCharged());
+        loanRepaymentScheduleDto.setTotalRepaymentExpected(summary.getTotalExpectedRepayment());
+        loanRepaymentScheduleDto.setTotalRepayment(summary.getTotalRepayment());
+        loanRepaymentScheduleDto.setTotalOutstanding(summary.getTotalOutstanding());
+      }
+
+      loan.getRepaymentScheduleInstallments().forEach(r -> {
+        PeriodDto periodDto = new PeriodDto();
+        periodDto.setPeriod(r.getInstallmentNumber());
+        periodDto.setFromDate(r.getFromDate());
+        periodDto.setDueDate(r.getDueDate());
+        periodDto.setDaysInPeriod(r.getFromDate() == null ? 0L
+            : DateUtil.betweenDay(DateUtils.transferLocalDateToDate(r.getFromDate()),
+                DateUtils.transferLocalDateToDate(r.getDueDate()), false));
+        periodDto.setObligationsMetOnDate(r.getObligationsMetOnDate());
+        periodDto.setComplete(r.getObligationsMet());
+        periodDto.setPrincipalDue(r.getPrincipal());
+        periodDto.setInterestDue(r.getInterestCharged());
+        periodDto.setFeeChargesDue(r.getFeeChargesCharged());
+        periodDto.setPenaltyChargesDue(r.getPenaltyCharges());
+        periodDto.setTotalDueForPeriod(periodDto.getPrincipalDue().add(periodDto.getInterestDue())
+            .add(periodDto.getFeeChargesDue()).add(periodDto.getPenaltyChargesDue()));
+        periodDto.setTotalPaidForPeriod(
+            r.getPrincipalCompleted().add(r.getInterestPaid()).add(r.getFeeChargesPaid())
+                .add(r.getPenaltyChargesPaid()));
+        periodDto.setTotalOutstandingForPeriod(
+            periodDto.getTotalDueForPeriod().subtract(periodDto.getTotalPaidForPeriod()));
+
+        loanRepaymentScheduleDto.getPeriods().add(periodDto);
+      });
+
+      loanRepaymentScheduleDto.setLoanTermInDays(
+          loanRepaymentScheduleDto.getPeriods().stream().mapToLong(PeriodDto::getDaysInPeriod)
+              .sum());
+
+      List<PeriodDto> periods = loanRepaymentScheduleDto.getPeriods().stream()
+          .sorted(Comparator.comparing(PeriodDto::getPeriod)).toList();
+      for (int i = 0; i < periods.size(); i++) {
+        if (i == 0) {
+          periods.get(i).setPrincipalLoanBalanceOutstanding(
+              loan.getSummary().getTotalPrincipalDisbursed()
+                  .subtract(periods.get(i).getPrincipalDue()));
+        } else {
+          periods.get(i).setPrincipalLoanBalanceOutstanding(
+              periods.get(i - 1).getPrincipalLoanBalanceOutstanding()
+                  .subtract(periods.get(i).getPrincipalDue()));
+        }
+      }
+
+      PeriodDto sumPeriod = new PeriodDto();
+      sumPeriod.setDueDate(loan.getActualDisbursementDate());
+      sumPeriod.setPrincipalDisbursed(loan.getSummary().getTotalPrincipalDisbursed());
+      sumPeriod.setPrincipalLoanBalanceOutstanding(sumPeriod.getPrincipalDisbursed());
+
+      if (CollUtil.isEmpty(loan.getCharges())) {
+        sumPeriod.setFeeChargesDue(BigDecimal.ZERO);
+        sumPeriod.setTotalDueForPeriod(BigDecimal.ZERO);
+        sumPeriod.setTotalPaidForPeriod(BigDecimal.ZERO);
+        sumPeriod.setTotalOutstandingForPeriod(BigDecimal.ZERO);
+      } else {
+        sumPeriod.setFeeChargesDue(loan.getCharges().stream()
+            .filter(c -> c.isActive() && c.getChargeTime().isTimeOfDisbursement()).map(
+                LoanCharge::getAmount).reduce(BigDecimal.ZERO, BigDecimal::add));
+        sumPeriod.setTotalDueForPeriod(sumPeriod.getFeeChargesDue());
+        sumPeriod.setTotalPaidForPeriod(sumPeriod.getTotalDueForPeriod());
+        sumPeriod.setTotalOutstandingForPeriod(BigDecimal.ZERO);
+      }
+
+      periods.addFirst(sumPeriod);
+
+      loanRepaymentScheduleDto.setPeriods(periods);
+    }
+
+    return loanRepaymentScheduleDto;
+  }
+
+  void updateDomain(LoanEntity loanEntity, @MappingTarget Loan loan,
+      @Context CycleAvoidingMappingContext context);
+
+  LoanEntity toEntity(Loan loan, @Context CycleAvoidingMappingContext context);
 }

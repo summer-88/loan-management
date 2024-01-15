@@ -107,6 +107,6 @@ public class LoanServiceImpl implements LoanService {
 
   @Override
   public SingleResponse<LoanDetailDto> retrieveLoan(Long id) {
-    return SingleResponse.of(loanMapper.getDetail(loanQueryExecutor.find(id)));
+    return SingleResponse.of(loanMapper.getLoanDetail(loanQueryExecutor.find(id)));
   }
 }

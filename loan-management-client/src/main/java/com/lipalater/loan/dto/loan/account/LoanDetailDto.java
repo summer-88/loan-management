@@ -35,4 +35,6 @@ public class LoanDetailDto implements Serializable {
   private LoanSummaryInfoDto summary;
 
   private LoanDetailInfoDto detail;
+
+  private LoanRepaymentScheduleDto repaymentSchedule;
 }

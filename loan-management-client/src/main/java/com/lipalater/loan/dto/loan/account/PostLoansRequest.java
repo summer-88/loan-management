@@ -134,6 +134,7 @@ public class PostLoansRequest implements Serializable {
   private Boolean isTopUp;
   private Long loanIdToClose;
   private List<PostLoansDisbursementData> disbursementData;
+
   @Getter
   @Setter
   public static class PostLoansDisbursementData implements Serializable {

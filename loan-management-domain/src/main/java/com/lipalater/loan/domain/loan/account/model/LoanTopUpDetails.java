@@ -12,7 +12,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @EqualsAndHashCode(callSuper = true)
-public class LoanTopUpDetails extends BaseModel implements Entity<LoanTopUpDetails,Long> {
+public class LoanTopUpDetails extends BaseModel implements Entity<LoanTopUpDetails, Long> {
 
   @Serial
   private static final long serialVersionUID = 4289937778971749249L;

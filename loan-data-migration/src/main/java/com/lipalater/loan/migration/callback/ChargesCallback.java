@@ -3,13 +3,11 @@ package com.lipalater.loan.migration.callback;
 import com.lipalater.loan.migration.callback.core.Callback;
 import com.lipalater.loan.migration.callback.core.DtoCallback;
 import com.lipalater.loan.migration.dto.ChargesDTO;
-import com.lipalater.loan.migration.dto.OfficeDTO;
 import com.lipalater.loan.migration.util.FastjsonUtil;
+import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
-
-import java.util.List;
 
 @Component
 @DtoCallback(entity = "charges")

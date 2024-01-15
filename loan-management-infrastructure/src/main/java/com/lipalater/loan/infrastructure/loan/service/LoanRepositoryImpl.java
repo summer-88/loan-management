@@ -40,7 +40,9 @@ public class LoanRepositoryImpl implements LoanRepository {
   @Transactional(rollbackFor = Exception.class)
   public Loan save(Loan loan) {
     CycleAvoidingMappingContext cycleAvoidingMappingContext = new CycleAvoidingMappingContext();
-    loanMapper.updateDomain(loanJpaRepository.save(loanMapper.toEntity(loan,cycleAvoidingMappingContext)), loan,cycleAvoidingMappingContext);
+    loanMapper.updateDomain(
+        loanJpaRepository.save(loanMapper.toEntity(loan, cycleAvoidingMappingContext)), loan,
+        cycleAvoidingMappingContext);
     return loan;
   }
 
