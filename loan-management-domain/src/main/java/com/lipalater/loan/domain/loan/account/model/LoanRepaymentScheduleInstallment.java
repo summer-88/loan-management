@@ -27,7 +27,8 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "m_loan_repayment_schedule")
-public final class LoanRepaymentScheduleInstallment extends AuditableEntity<LoanRepaymentScheduleInstallment>
+public final class LoanRepaymentScheduleInstallment extends
+    AuditableEntity<LoanRepaymentScheduleInstallment>
     implements Comparable<LoanRepaymentScheduleInstallment> {
 
   public static Comparator<LoanRepaymentScheduleInstallment> installmentNumberComparator = Comparator.comparing(

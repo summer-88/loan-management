@@ -43,8 +43,9 @@ public class CustomerBlacklistRepositoryImpl implements CustomerBlacklistReposit
   @Override
   public CustomerBlacklist findByIdentifierTypeAndDocumentKeyIgnoreCase(
       IdentifierType identifierType, String documentKey) {
-    return customerBlacklistJpaRepository.findByIdentifierTypeAndDocumentKeyIgnoreCase(identifierType,
-            documentKey);
+    return customerBlacklistJpaRepository.findByIdentifierTypeAndDocumentKeyIgnoreCase(
+        identifierType,
+        documentKey);
   }
 
   @Override

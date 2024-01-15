@@ -85,7 +85,7 @@ public class CreateAccountingRuleCommandHandler implements
     if (CharSequenceUtil.isNotBlank(postAccountingRuleRequest.getCreditTags())) {
       domain.getAccountingRuleTags().addAll(
           Arrays.stream(postAccountingRuleRequest.getCreditTags().split(","))
-              .map(t ->{
+              .map(t -> {
                 AccountingRuleTag accountingRuleTag = new AccountingRuleTag();
                 accountingRuleTag.setTagId(Long.parseLong(t));
                 accountingRuleTag.setJournalEntryType(JournalEntryType.CREDIT);

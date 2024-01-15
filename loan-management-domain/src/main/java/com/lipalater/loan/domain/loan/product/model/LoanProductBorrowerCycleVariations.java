@@ -27,7 +27,8 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "m_product_loan_variations_borrower_cycle")
-public class LoanProductBorrowerCycleVariations extends BaseEntity<LoanProductBorrowerCycleVariations> {
+public class LoanProductBorrowerCycleVariations extends
+    BaseEntity<LoanProductBorrowerCycleVariations> {
 
   @Serial
   private static final long serialVersionUID = 3941778248690424302L;

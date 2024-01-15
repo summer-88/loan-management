@@ -34,7 +34,8 @@ import org.hibernate.annotations.DynamicUpdate;
 @NoArgsConstructor
 @Entity
 @Table(name = "m_product_loan_recalculation_details")
-public class LoanProductInterestRecalculationDetails extends BaseEntity<LoanProductInterestRecalculationDetails> {
+public class LoanProductInterestRecalculationDetails extends
+    BaseEntity<LoanProductInterestRecalculationDetails> {
 
   @Serial
   private static final long serialVersionUID = -1791769519134515159L;

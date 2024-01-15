@@ -22,7 +22,8 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "m_loan_transaction_repayment_schedule_mapping")
-public class LoanTransactionToRepaymentScheduleMapping extends BaseEntity<LoanTransactionToRepaymentScheduleMapping> {
+public class LoanTransactionToRepaymentScheduleMapping extends
+    BaseEntity<LoanTransactionToRepaymentScheduleMapping> {
 
   @Serial
   private static final long serialVersionUID = -8671794000449861265L;

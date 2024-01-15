@@ -49,7 +49,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "m_loan_transaction", uniqueConstraints = {
-        @UniqueConstraint(columnNames = {"external_id"}, name = "external_id_UNIQUE")})
+    @UniqueConstraint(columnNames = {"external_id"}, name = "external_id_UNIQUE")})
 public class LoanTransaction extends AuditableEntity<LoanTransaction> {
 
   @Serial

@@ -8,6 +8,7 @@ import org.mapstruct.Mapper;
 
 @Mapper(config = MapstructMapperConfig.class)
 public interface RateMapper {
+
   RateDto toDto(Rate rate);
 
   List<RateDto> toDtoList(List<Rate> rates);
