@@ -74,22 +74,6 @@ public class Customer extends AuditableEntity<Customer> {
   @Enumerated(EnumType.STRING)
   @Column(name = "origin_channel")
   private OriginChannel originChannel;
-  /**
-   * officeId
-   */
-  private Long officeId;
-  /**
-   * officeName
-   */
-  private String officeName;
-  /**
-   * staffId
-   */
-  private Long staffId;
-  /**
-   * staffName
-   */
-  private String staffName;
 
   @ManyToOne
   @JoinColumn(name = "office_id", nullable = false)

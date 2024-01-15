@@ -12,7 +12,6 @@ import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.office.PutOfficeRequest;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.infrastructure.organisation.mapper.OfficeMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -24,8 +23,6 @@ public class UpdateOfficeCommandHandler implements
 
   private final OfficeRepository officeRepository;
 
-  private final OfficeMapper officeMapper;
-
   @Override
   public SingleResponse<Result> processCommand(UpdateOfficeCommand command) {
     PutOfficeRequest putOfficeRequest = command.getPutOfficeRequest();
@@ -34,10 +31,9 @@ public class UpdateOfficeCommandHandler implements
         .orElseThrow(() -> ExceptionFactory.notFound(EntityName.OFFICE, command.getId()));
     Assert.isTrue(office == null || office.getId().equals(exist.getId()),
         "Office already exists");
-
-    Office domain = officeMapper.putRequestToDomain(putOfficeRequest);
-    domain.setId(command.getId());
+    exist.setName(putOfficeRequest.getName());
+    exist.setOpeningDate(putOfficeRequest.getOpeningDate());
     return SingleResponse.of(
-        Result.builder().resourceId(officeRepository.save(domain).getId()).build());
+        Result.builder().resourceId(officeRepository.save(exist).getId()).build());
   }
 }

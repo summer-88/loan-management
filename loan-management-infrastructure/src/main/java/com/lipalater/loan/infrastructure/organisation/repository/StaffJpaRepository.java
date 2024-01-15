@@ -9,10 +9,10 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 public interface StaffJpaRepository extends JpaRepository<Staff, Long>,
     JpaSpecificationExecutor<Staff> {
 
-  Optional<Staff> findByOfficeIdAndFirstNameIgnoreCaseAndLastNameIgnoreCase(
+  Optional<Staff> findByOffice_IdAndFirstNameIgnoreCaseAndLastNameIgnoreCase(
       Long officeId, String firstName, String lastName);
 
-  List<Staff> findByOfficeId(Long officeId);
+  List<Staff> findByOffice_Id(Long officeId);
 
-  List<Staff> findByOfficeIdAndIsLoanOfficer(Long officeId, Boolean isLoanOfficer);
+  List<Staff> findByOffice_IdAndIsLoanOfficer(Long officeId, Boolean isLoanOfficer);
 }

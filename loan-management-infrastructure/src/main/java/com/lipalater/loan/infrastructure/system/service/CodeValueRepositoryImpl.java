@@ -43,18 +43,18 @@ public class CodeValueRepositoryImpl implements CodeValueRepository {
   @Override
   @Transactional
   public List<CodeValue> findByCodeId(Long codeId) {
-    return codeValueJpaRepository.findByCodeId(codeId);
+    return codeValueJpaRepository.findByCode_Id(codeId);
   }
 
   @Override
   @Transactional
   public CodeValue findByCodeNameAndId(String codeName, Long id) {
-    return codeValueJpaRepository.findByCodeNameAndId(codeName, id);
+    return codeValueJpaRepository.findByCode_NameAndId(codeName, id);
   }
 
   @Override
   @Transactional
   public List<CodeValue> findByCodeName(String codeName) {
-    return codeValueJpaRepository.findByCodeName(codeName);
+    return codeValueJpaRepository.findByCode_Name(codeName);
   }
 }

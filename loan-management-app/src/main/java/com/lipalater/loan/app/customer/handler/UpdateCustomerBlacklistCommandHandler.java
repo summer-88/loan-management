@@ -48,8 +48,8 @@ public class UpdateCustomerBlacklistCommandHandler implements
         customerIdentificationRepository.findByIdentifierTypeAndDocumentKeyIgnoreCase(
             putCustomerBlacklistRequest.getIdentifierType(),
             putCustomerBlacklistRequest.getDocumentKey())).ifPresent(c -> {
-      putCustomerBlacklistRequest.setCustomerId(c.getCustomerId());
-      putCustomerBlacklistRequest.setDisplayName(c.getDisplayName());
+      putCustomerBlacklistRequest.setCustomerId(c.getCustomer().getId());
+      putCustomerBlacklistRequest.setDisplayName(c.getCustomer().getDisplayName());
     });
 
     CustomerBlacklist domain = customerBlacklistMapper.putRequestToDomain(

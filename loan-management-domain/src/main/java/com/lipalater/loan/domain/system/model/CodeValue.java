@@ -6,7 +6,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import jakarta.persistence.Transient;
 import jakarta.persistence.UniqueConstraint;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -29,8 +28,6 @@ public class CodeValue extends BaseEntity<CodeValue> {
 
   @Serial
   private static final long serialVersionUID = -6110782904086220344L;
-  @Transient
-  private Long codeId;
 
   @NotNull
   @ManyToOne

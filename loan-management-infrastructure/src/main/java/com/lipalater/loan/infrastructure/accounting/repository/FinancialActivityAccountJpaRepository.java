@@ -9,7 +9,7 @@ public interface FinancialActivityAccountJpaRepository extends
     JpaRepository<FinancialActivityAccount, Long>,
     JpaSpecificationExecutor<FinancialActivityAccount> {
 
-  FinancialActivityAccount findFirstByGlAccountIdAndFinancialActivityType(Long glAccountId,
+  FinancialActivityAccount findFirstByGlAccount_IdAndFinancialActivityType(Long glAccountId,
       FinancialActivityType financialActivityType);
 
   FinancialActivityAccount findFirstByFinancialActivityType(

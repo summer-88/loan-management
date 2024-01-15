@@ -5,7 +5,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserRoleJpaRepository extends JpaRepository<UserRole, Long> {
 
-  void deleteByUserId(Long userId);
+  void deleteByUser_Id(Long userId);
 
-  boolean existsByRoleId(Long roleId);
+  boolean existsByRole_Id(Long roleId);
+
 }

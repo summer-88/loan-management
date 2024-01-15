@@ -423,7 +423,7 @@ public class LoanAssembler {
     }
     Customer customer = findDomainService.findCustomerByIdIfProvided(
         postLoansRequest.getCustomerId());
-    Long officeId = customer.getOfficeId();
+    Long officeId = customer.getOffice().getId();
     boolean isHolidayEnabled = this.configurationDomainService.isRescheduleRepaymentsOnHolidaysEnabled();
     List<Holiday> holidays = this.holidayRepository.findByOfficeIdAndGreaterThanDate(officeId,
         expectedDisbursementDate,

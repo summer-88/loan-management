@@ -30,7 +30,7 @@ public class CollateralManagementDomain extends BaseEntity<CollateralManagementD
   @Serial
   private static final long serialVersionUID = 4742018855497449390L;
 
-  @Column(name = "name", length = 20, columnDefinition = " ")
+  @Column(name = "name", length = 20)
   private String name;
 
   @Column(name = "quality", nullable = false, length = 40)

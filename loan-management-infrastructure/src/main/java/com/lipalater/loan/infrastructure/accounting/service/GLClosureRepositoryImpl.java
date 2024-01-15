@@ -47,7 +47,7 @@ public class GLClosureRepositoryImpl implements GLClosureRepository {
   @Override
   @Transactional
   public GLClosure findFirstByOfficeIdOrderByClosingDateDesc(Long officeId) {
-    return glClosureJpaRepository.findFirstByOfficeIdOrderByClosingDateDesc(officeId).orElse(null);
+    return glClosureJpaRepository.findFirstByOffice_IdOrderByClosingDateDesc(officeId).orElse(null);
   }
 
   @Override

@@ -41,7 +41,7 @@ public class PostDatedChecks extends BaseEntity<PostDatedChecks> {
   private BigDecimal amount;
   @Column(name = "repayment_date", nullable = false)
   private LocalDate repaymentDate;
-  @Column(name = "status", columnDefinition = "0")
+  @Column(name = "status")
   private Integer status;
   @Column(name = "check_no", nullable = false, unique = true)
   private Long checkNo;

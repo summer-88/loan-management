@@ -43,8 +43,8 @@ public class CreateCustomerBlacklistCommandHandler implements
         customerIdentificationRepository.findByIdentifierTypeAndDocumentKeyIgnoreCase(
             postCustomerBlacklistRequest.getIdentifierType(),
             postCustomerBlacklistRequest.getDocumentKey())).ifPresent(c -> {
-      postCustomerBlacklistRequest.setCustomerId(c.getCustomerId());
-      postCustomerBlacklistRequest.setDisplayName(c.getDisplayName());
+      postCustomerBlacklistRequest.setCustomerId(c.getCustomer().getId());
+      postCustomerBlacklistRequest.setDisplayName(c.getCustomer().getDisplayName());
     });
 
     return SingleResponse.of(Result.builder().resourceId(

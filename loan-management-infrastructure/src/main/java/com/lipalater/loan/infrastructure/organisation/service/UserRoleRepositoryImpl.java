@@ -37,11 +37,11 @@ public class UserRoleRepositoryImpl implements UserRoleRepository {
 
   @Override
   public void deleteByUserId(Long userId) {
-    userRoleJpaRepository.deleteByUserId(userId);
+    userRoleJpaRepository.deleteByUser_Id(userId);
   }
 
   @Override
   public boolean existsByRoleId(Long roleId) {
-    return userRoleJpaRepository.existsByRoleId(roleId);
+    return userRoleJpaRepository.existsByRole_Id(roleId);
   }
 }

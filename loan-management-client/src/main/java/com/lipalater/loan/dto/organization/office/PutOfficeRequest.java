@@ -2,8 +2,10 @@ package com.lipalater.loan.dto.organization.office;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.LocalDate;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -18,8 +20,8 @@ public class PutOfficeRequest implements Serializable {
   @NotBlank
   private String name;
 
-  @NotBlank
-  private String openingDate;
+  @NotNull
+  private LocalDate openingDate;
 
   private Integer parentId;
 }

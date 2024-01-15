@@ -9,9 +9,9 @@ public interface CodeValueJpaRepository extends JpaRepository<CodeValue, Long> {
 
   Optional<CodeValue> findByLabelIgnoreCase(String name);
 
-  List<CodeValue> findByCodeId(Long codeId);
+  List<CodeValue> findByCode_Id(Long codeId);
 
-  CodeValue findByCodeNameAndId(String codeName, Long id);
+  CodeValue findByCode_NameAndId(String codeName, Long id);
 
-  List<CodeValue> findByCodeName(String codeName);
+  List<CodeValue> findByCode_Name(String codeName);
 }

@@ -3502,7 +3502,7 @@ public class Loan extends AuditableEntity<Loan> {
   public Long getOfficeId() {
     Long officeId = null;
     if (this.client != null) {
-      officeId = this.client.getOfficeId();
+      officeId = this.client.getOffice().getId();
     }
     return officeId;
   }
@@ -4420,7 +4420,7 @@ public class Loan extends AuditableEntity<Loan> {
         Integer installmentNumber = null == loanInstallmentCharge.getInstallment() ? null
             : loanInstallmentCharge.getInstallment().getInstallmentNumber();
         final LoanChargePaidBy loanChargePaidBy = new LoanChargePaidBy(accrual,
-            loanInstallmentCharge.getLoancharge(),
+            loanInstallmentCharge.getLoanCharge(),
             loanInstallmentCharge.getAmount(getCurrency()).getAmount(), installmentNumber);
         accrual.getLoanChargesPaid().add(loanChargePaidBy);
       }

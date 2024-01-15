@@ -8,5 +8,5 @@ import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 public interface GLClosureJpaRepository extends JpaRepository<GLClosure, Long>,
     JpaSpecificationExecutor<GLClosure> {
 
-  Optional<GLClosure> findFirstByOfficeIdOrderByClosingDateDesc(Long officeId);
+  Optional<GLClosure> findFirstByOffice_IdOrderByClosingDateDesc(Long officeId);
 }

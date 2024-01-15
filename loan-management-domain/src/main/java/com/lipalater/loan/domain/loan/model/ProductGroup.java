@@ -48,10 +48,6 @@ public class ProductGroup extends AuditableEntity<ProductGroup> {
   @JoinColumn(name = "parent_id")
   private ProductGroup parent;
 
-  private Long parentId;
-
-  private String parentName;
-
   @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
   @JoinColumn(name = "parent_id")
   private List<ProductGroup> children;

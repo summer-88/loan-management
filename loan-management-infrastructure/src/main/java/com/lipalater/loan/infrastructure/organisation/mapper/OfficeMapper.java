@@ -1,20 +1,17 @@
 package com.lipalater.loan.infrastructure.organisation.mapper;
 
 import com.lipalater.loan.domain.organisation.model.Office;
-import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.organization.office.OfficeDTO;
-import com.lipalater.loan.dto.organization.office.PostOfficeRequest;
-import com.lipalater.loan.dto.organization.office.PutOfficeRequest;
-import com.lipalater.loan.infrastructure.common.mapper.BaseMapper;
+import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
+import java.util.List;
 import org.mapstruct.Mapper;
-import org.mapstruct.MappingConstants;
+import org.mapstruct.Mapping;
 
-@Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
-public abstract class OfficeMapper extends
-    BaseMapper<Office, OfficeDTO> {
+@Mapper(config = MapstructMapperConfig.class)
+public interface OfficeMapper {
+  @Mapping(target = "parentName", source = "parent.name")
+  @Mapping(target = "parentId", source = "parent.id")
+  OfficeDTO toDTO(Office office);
 
-  public abstract Office postRequestToDomain(PostOfficeRequest request);
-
-  public abstract Office putRequestToDomain(PutOfficeRequest request);
-
+  List<OfficeDTO> toDTOList(List<Office> officeList);
 }

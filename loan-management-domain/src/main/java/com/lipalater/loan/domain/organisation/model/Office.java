@@ -45,10 +45,6 @@ public class Office extends AuditableEntity<Office> {
   @Column(name = "hierarchy", length = 64)
   private Integer hierarchy;
 
-  private Long parentId;
-
-  private String parentName;
-
   @OneToMany(fetch = FetchType.LAZY)
   @JoinColumn(name = "parent_id")
   private List<Office> children = new ArrayList<>();
@@ -56,4 +52,14 @@ public class Office extends AuditableEntity<Office> {
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "parent_id")
   private Office parent;
+
+
+  public static Office create(Office parent, String name, LocalDate openingDate) {
+    Office office = new Office();
+    office.setParent(parent);
+    office.setName(name);
+    office.setOpeningDate(openingDate);
+    return office;
+  }
+
 }

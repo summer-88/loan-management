@@ -16,7 +16,6 @@ import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
-import org.springframework.data.annotation.Transient;
 
 @Setter
 @Getter
@@ -28,16 +27,11 @@ public class CustomerIdentification extends AuditableEntity<CustomerIdentificati
 
   @Serial
   private static final long serialVersionUID = 840250984556918009L;
-  @Transient
-  private Long customerId;
 
   @ManyToOne
   @JoinColumn(name = "customer_id")
   private Customer customer;
-  @NotNull
-  @Column(name = "identifier_type", nullable = false)
-  @Enumerated(EnumType.STRING)
-  private String displayName;
+
   @NotNull
   @Column(name = "identifier_type", nullable = false)
   @Enumerated(EnumType.STRING)

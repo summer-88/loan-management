@@ -46,7 +46,7 @@ public class StaffRepositoryImpl implements StaffRepository {
   @Override
   public Staff findByOfficeIdAndFirstNameIgnoreCaseAndLastNameIgnoreCase(Long officeId,
       String firstName, String lastName) {
-    return staffJpaRepository.findByOfficeIdAndFirstNameIgnoreCaseAndLastNameIgnoreCase(officeId,
+    return staffJpaRepository.findByOffice_IdAndFirstNameIgnoreCaseAndLastNameIgnoreCase(officeId,
         firstName, lastName).orElse(null);
   }
 
@@ -60,10 +60,10 @@ public class StaffRepositoryImpl implements StaffRepository {
   @Override
   public List<Staff> findByOffice(StaffOfficeListQry staffOfficeListQry) {
     if (staffOfficeListQry.getIsLoanOfficer() != null) {
-      return staffJpaRepository.findByOfficeIdAndIsLoanOfficer(staffOfficeListQry.getOfficeId(),
+      return staffJpaRepository.findByOffice_IdAndIsLoanOfficer(staffOfficeListQry.getOfficeId(),
           staffOfficeListQry.getIsLoanOfficer());
     }
-    return staffJpaRepository.findByOfficeId(staffOfficeListQry.getOfficeId());
+    return staffJpaRepository.findByOffice_Id(staffOfficeListQry.getOfficeId());
   }
 
   private Specification<Staff> getConditionSpecification(StaffListQry staffListQry) {

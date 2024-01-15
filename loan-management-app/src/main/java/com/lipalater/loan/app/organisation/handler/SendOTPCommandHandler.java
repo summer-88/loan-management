@@ -8,7 +8,7 @@ import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.organisation.enums.OTPBusinessType;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
-import com.lipalater.loan.domain.util.RedisCacheUtil;
+import com.lipalater.loan.app.utils.RedisCacheUtil;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.shared.SingleResponse;

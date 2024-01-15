@@ -11,7 +11,6 @@ public class AuthenticationRestController {
   private final AuthenticationManagerBuilder authenticationManagerBuilder;
   @Resource
   RedisCacheUtil redisCacheUtil;
-  ...
 }
 ```
 
@@ -30,7 +29,6 @@ public class AuthenticationRestController {
 @ApiVersion("1")
 @PostMapping("/authenticate")
 public ResponseEntity<Response> authorize(@RequestBody LoginDto postAuthenticationRequest) {
-  ...
 }
 ```
 

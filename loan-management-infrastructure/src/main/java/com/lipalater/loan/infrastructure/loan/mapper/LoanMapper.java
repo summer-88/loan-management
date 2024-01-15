@@ -52,7 +52,7 @@ public interface LoanMapper {
   @Mapping(target = "customerId", source = "client.id")
   @Mapping(target = "customerName", expression = "java(loan.getClient().getFirstName() + (loan.getClient().getMiddleName() != null && !loan.getClient().getMiddleName().equals(\"\") ? \" \" + loan.getClient().getMiddleName() : \"\") + \" \" + loan.getClient().getLastName())")
   @Mapping(target = "loanOfficer", expression = "java(loan.getLoanOfficer().getFirstName() + \" \" + loan.getLoanOfficer().getLastName())")
-  @Mapping(target = "originalOfficer", source = "client.officeName")
+  @Mapping(target = "originalOfficer", source = "client.office.name")
   LoanDetailDto toDetailDto(Loan loan);
 
 

@@ -5,6 +5,7 @@ import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 import java.io.Serial;
 import lombok.Getter;
@@ -23,9 +24,9 @@ public class LoanTrancheDisbursementCharge extends BaseEntity<LoanTrancheDisburs
   @Serial
   private static final long serialVersionUID = -2648437307175948123L;
 
-  @ManyToOne
+  @OneToOne
   @JoinColumn(name = "loan_charge_id", referencedColumnName = "id", nullable = false)
-  private LoanCharge loancharge;
+  private LoanCharge loanCharge;
   @ManyToOne(cascade = CascadeType.ALL, optional = false)
   @JoinColumn(name = "disbursement_detail_id", referencedColumnName = "id", nullable = false)
   private LoanDisbursementDetails loanDisbursementDetails;
@@ -34,9 +35,9 @@ public class LoanTrancheDisbursementCharge extends BaseEntity<LoanTrancheDisburs
 
   }
 
-  public LoanTrancheDisbursementCharge(final LoanCharge loancharge,
+  public LoanTrancheDisbursementCharge(final LoanCharge loanCharge,
       final LoanDisbursementDetails loanDisbursementDetails) {
-    this.loancharge = loancharge;
+    this.loanCharge = loanCharge;
     this.loanDisbursementDetails = loanDisbursementDetails;
   }
 

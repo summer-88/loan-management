@@ -5,6 +5,7 @@ import com.lipalater.loan.app.command.annotation.CommandType;
 import com.lipalater.loan.app.command.handler.CommandSourceHandler;
 import com.lipalater.loan.app.organisation.command.CreateOfficeCommand;
 import com.lipalater.loan.domain.exception.Assert;
+import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
 import com.lipalater.loan.dto.data.ActionName;
@@ -12,7 +13,6 @@ import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.organization.office.PostOfficeRequest;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import com.lipalater.loan.infrastructure.organisation.mapper.OfficeMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -24,16 +24,16 @@ public class CreateOfficeCommandHandler implements
 
   private final OfficeRepository officeRepository;
 
-  private final OfficeMapper officeMapper;
-
   @Override
   public SingleResponse<Result> processCommand(CreateOfficeCommand command) {
     PostOfficeRequest postOfficeRequest = command.getPostOfficeRequest();
-    Office office = officeRepository.findByNameIgnoreCase(postOfficeRequest.getName());
-    Assert.isTrue(office == null, "Office already exists");
-
+    Office byNameIgnoreCase = officeRepository.findByNameIgnoreCase(postOfficeRequest.getName());
+    Assert.isTrue(byNameIgnoreCase == null, "Office already exists");
+    Office parent = officeRepository.find(postOfficeRequest.getParentId())
+        .orElseThrow(() -> ExceptionFactory.notFound(EntityName.OFFICE, postOfficeRequest.getParentId()));
+    Office office = Office.create(parent, postOfficeRequest.getName(), postOfficeRequest.getOpeningDate());
     return SingleResponse.of(Result.builder().resourceId(
-            officeRepository.save(officeMapper.postRequestToDomain(postOfficeRequest)).getId())
+            officeRepository.save(office).getId())
         .build());
   }
 }

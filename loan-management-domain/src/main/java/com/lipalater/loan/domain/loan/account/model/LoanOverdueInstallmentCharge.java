@@ -26,7 +26,7 @@ public class LoanOverdueInstallmentCharge extends BaseEntity<LoanOverdueInstallm
 
   @OneToOne(optional = false)
   @JoinColumn(name = "loan_charge_id", referencedColumnName = "id", nullable = false)
-  private LoanCharge loancharge;
+  private LoanCharge loanCharge;
 
   @ManyToOne(optional = false)
   @JoinColumn(name = "loan_schedule_id", referencedColumnName = "id", nullable = false)
@@ -38,10 +38,10 @@ public class LoanOverdueInstallmentCharge extends BaseEntity<LoanOverdueInstallm
 
   }
 
-  public LoanOverdueInstallmentCharge(final LoanCharge loancharge,
+  public LoanOverdueInstallmentCharge(final LoanCharge loanCharge,
       final LoanRepaymentScheduleInstallment installment,
       final Integer frequencyNumber) {
-    this.loancharge = loancharge;
+    this.loanCharge = loanCharge;
     this.installment = installment;
     this.frequencyNumber = frequencyNumber;
   }

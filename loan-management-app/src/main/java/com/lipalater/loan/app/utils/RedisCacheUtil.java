@@ -1,4 +1,4 @@
-package com.lipalater.loan.domain.util;
+package com.lipalater.loan.app.utils;
 
 import java.util.Arrays;
 import java.util.List;

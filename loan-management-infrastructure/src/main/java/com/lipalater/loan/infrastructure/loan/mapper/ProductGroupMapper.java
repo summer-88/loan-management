@@ -14,7 +14,6 @@ public interface ProductGroupMapper {
 
   @Mapping(target = "updatedBy", ignore = true)
   @Mapping(target = "updatedAt", ignore = true)
-  @Mapping(target = "parentName", ignore = true)
   @Mapping(target = "parent", ignore = true)
   @Mapping(target = "id", ignore = true)
   @Mapping(target = "hierarchy", ignore = true)
@@ -25,7 +24,6 @@ public interface ProductGroupMapper {
 
   @Mapping(target = "updatedBy", ignore = true)
   @Mapping(target = "updatedAt", ignore = true)
-  @Mapping(target = "parentName", ignore = true)
   @Mapping(target = "parent", ignore = true)
   @Mapping(target = "id", ignore = true)
   @Mapping(target = "hierarchy", ignore = true)
@@ -34,6 +32,8 @@ public interface ProductGroupMapper {
   @Mapping(target = "children", ignore = true)
   ProductGroup putRequestToDomain(PutProductGroupRequest request);
 
+  @Mapping(target = "parentName", source = "parent.name")
+  @Mapping(target = "parentId", source = "parent.id")
   ProductGroupDTO toDTO(ProductGroup productGroup);
 
   List<ProductGroupDTO> toDTOList(List<ProductGroup> productGroupList);

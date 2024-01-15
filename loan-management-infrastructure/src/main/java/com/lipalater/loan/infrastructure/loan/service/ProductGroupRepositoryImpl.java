@@ -24,12 +24,12 @@ public class ProductGroupRepositoryImpl implements ProductGroupRepository {
   @Override
   @Transactional
   public ProductGroup save(ProductGroup productGroup) {
-    if (productGroup.getParentId() != null) {
+    if (productGroup.getParent() != null) {
       ProductGroup productGroupEntity = productGroupJpaRepository.findById(
-              productGroup.getParentId())
+              productGroup.getParent().getId())
           .orElseThrow(
               () -> ExceptionFactory.notFound(EntityName.PRODUCT_GROUP,
-                  productGroup.getParentId()));
+                  productGroup.getParent().getId()));
       productGroup.setHierarchy(productGroupEntity.getHierarchy() + 1);
     } else {
       productGroup.setHierarchy(1);

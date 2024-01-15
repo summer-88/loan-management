@@ -21,7 +21,7 @@ public class FinancialActivityAccountRepositoryImpl implements FinancialActivity
   public FinancialActivityAccount findFirstByGlAccountIdAndFinancialActivityType(Long glAccountId,
       FinancialActivityType financialActivityType) {
     return financialActivityAccountJpaRepository
-        .findFirstByGlAccountIdAndFinancialActivityType(glAccountId, financialActivityType);
+        .findFirstByGlAccount_IdAndFinancialActivityType(glAccountId, financialActivityType);
   }
 
   @Override

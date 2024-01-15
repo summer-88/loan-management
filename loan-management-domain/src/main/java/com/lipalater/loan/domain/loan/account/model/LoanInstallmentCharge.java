@@ -28,7 +28,7 @@ public class LoanInstallmentCharge extends AuditableEntity<LoanInstallmentCharge
   private static final long serialVersionUID = -2043219633916282913L;
   @ManyToOne(optional = false)
   @JoinColumn(name = "loan_charge_id", referencedColumnName = "id", nullable = false)
-  private LoanCharge loancharge;
+  private LoanCharge loanCharge;
   @ManyToOne
   @JoinColumn(name = "loan_schedule_id", nullable = false)
   private LoanRepaymentScheduleInstallment installment;
@@ -53,9 +53,9 @@ public class LoanInstallmentCharge extends AuditableEntity<LoanInstallmentCharge
     // TODO Auto-generated constructor stub
   }
 
-  public LoanInstallmentCharge(final BigDecimal amount, final LoanCharge loancharge,
+  public LoanInstallmentCharge(final BigDecimal amount, final LoanCharge loanCharge,
       final LoanRepaymentScheduleInstallment installment) {
-    this.loancharge = loancharge;
+    this.loanCharge = loanCharge;
     this.installment = installment;
     this.amount = amount;
     this.amountOutstanding = amount;
