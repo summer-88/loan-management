@@ -5,6 +5,7 @@ import com.lipalater.loan.dto.loan.enums.LoanSubStatus;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;
+import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -37,4 +38,6 @@ public class LoanDetailDto implements Serializable {
   private LoanDetailInfoDto detail;
 
   private LoanRepaymentScheduleDto repaymentSchedule;
+
+  private List<LoanTransactionDto> transactions;
 }

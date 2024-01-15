@@ -15,6 +15,7 @@ import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanDto;
 import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
 import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
+import com.lipalater.loan.dto.loan.account.LoanTransactionDto;
 import com.lipalater.loan.dto.loan.account.PeriodDto;
 import com.lipalater.loan.infrastructure.common.mapper.CycleAvoidingMappingContext;
 import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
@@ -24,6 +25,7 @@ import com.lipalater.loan.infrastructure.util.DateUtils;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
@@ -72,6 +74,7 @@ public interface LoanMapper {
     loanDetailDto.setSummary(getSummary(loan));
     loanDetailDto.setDetail(getDetail(loan));
     loanDetailDto.setRepaymentSchedule(getRepaymentSchedule(loan));
+    loanDetailDto.setTransactions(getTransactions(loan));
 
     return loanDetailDto;
   }
@@ -298,6 +301,37 @@ public interface LoanMapper {
     }
 
     return loanRepaymentScheduleDto;
+  }
+
+  default List<LoanTransactionDto> getTransactions(Loan loan) {
+    List<LoanTransactionDto> transactions = new ArrayList<>();
+
+    if (CollUtil.isNotEmpty(loan.getLoanTransactions())) {
+      loan.getLoanTransactions().forEach(t -> {
+        LoanTransactionDto loanTransactionDto = new LoanTransactionDto();
+        loanTransactionDto.setId(t.getId());
+        loanTransactionDto.setDate(t.getTransactionDate());
+        loanTransactionDto.setSubmittedOnDate(t.getSubmittedOnDate());
+        loanTransactionDto.setType(t.getTypeOf());
+        loanTransactionDto.setAmount(t.getAmount());
+        loanTransactionDto.setIsReversed(t.isReversed());
+        loanTransactionDto.setPrincipalPortion(t.getPrincipalPortion());
+        loanTransactionDto.setInterestPortion(t.getInterestPortion());
+        loanTransactionDto.setFeeChargesPortion(t.getFeeChargesPortion());
+        loanTransactionDto.setPenaltyChargesPortion(t.getPenaltyChargesPortion());
+        loanTransactionDto.setOverpaymentPortion(t.getOverPaymentPortion());
+        loanTransactionDto.setUnrecognizedIncomePortion(t.getUnrecognizedIncomePortion());
+        loanTransactionDto.setOutstandingLoanBalance(t.getOutstandingLoanBalance());
+
+        if (t.getPaymentDetail() != null) {
+          loanTransactionDto.setReceiptNumber(t.getPaymentDetail().getReceiptNumber());
+        }
+
+        transactions.add(loanTransactionDto);
+      });
+    }
+
+    return transactions;
   }
 
   void updateDomain(LoanEntity loanEntity, @MappingTarget Loan loan,
