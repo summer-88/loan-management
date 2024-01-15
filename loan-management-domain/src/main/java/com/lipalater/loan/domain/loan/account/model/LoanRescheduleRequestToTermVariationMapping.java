@@ -20,7 +20,8 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "m_loan_reschedule_request_term_variations_mapping")
-public class LoanRescheduleRequestToTermVariationMapping extends BaseEntity<LoanRescheduleRequestToTermVariationMapping> {
+public class LoanRescheduleRequestToTermVariationMapping extends
+    BaseEntity<LoanRescheduleRequestToTermVariationMapping> {
 
   @Serial
   private static final long serialVersionUID = 5114603052622539919L;

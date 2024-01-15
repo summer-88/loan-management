@@ -86,7 +86,6 @@ public class LoanCollateralManagement extends BaseEntity<LoanCollateralManagemen
   }
 
 
-
   public boolean isReleased() {
     return this.isReleased;
   }

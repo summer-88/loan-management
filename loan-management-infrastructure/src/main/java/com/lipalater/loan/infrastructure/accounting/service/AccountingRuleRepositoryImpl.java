@@ -62,7 +62,7 @@ public class AccountingRuleRepositoryImpl implements AccountingRuleRepository {
     Page<AccountingRule> page = accountingRuleJpaRepository.findAll(
         getConditionSpecification(),
         pageUtils.getPageRequest(pageQuery));
-    return pageUtils.getPageResponse(page,page.getContent());
+    return pageUtils.getPageResponse(page, page.getContent());
   }
 
   private Specification<AccountingRule> getConditionSpecification() {

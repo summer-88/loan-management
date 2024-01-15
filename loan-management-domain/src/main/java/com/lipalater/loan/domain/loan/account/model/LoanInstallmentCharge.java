@@ -22,7 +22,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @Entity
 @Table(name = "m_loan_installment_charge")
 public class LoanInstallmentCharge extends AuditableEntity<LoanInstallmentCharge> implements
-    Comparable<LoanInstallmentCharge>{
+    Comparable<LoanInstallmentCharge> {
 
   @Serial
   private static final long serialVersionUID = -2043219633916282913L;

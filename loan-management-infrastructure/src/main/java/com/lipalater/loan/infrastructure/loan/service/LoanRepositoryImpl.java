@@ -49,7 +49,8 @@ public class LoanRepositoryImpl implements LoanRepository {
 
   @Override
   public PageResponse<Loan> findByStatus(LoanListByStatusQry loanListByStatusQry) {
-    Page<Loan> page = loanJpaRepository.findAll(getStatusConditionSpecification(loanListByStatusQry),
+    Page<Loan> page = loanJpaRepository.findAll(
+        getStatusConditionSpecification(loanListByStatusQry),
         pageUtils.getPageRequest(loanListByStatusQry));
     return pageUtils.getPageResponse(page, null);
   }

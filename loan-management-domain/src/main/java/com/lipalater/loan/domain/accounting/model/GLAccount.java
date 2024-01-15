@@ -39,7 +39,7 @@ public class GLAccount extends AuditableEntity<GLAccount> {
 
   @NotBlank
   @Size(max = 255)
-  @Column(name = "name",nullable = false)
+  @Column(name = "name", nullable = false)
   private String name;
 
   @Size(max = 255)

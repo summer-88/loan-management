@@ -108,7 +108,8 @@ public class JournalEntryRepositoryImpl implements JournalEntryRepository {
   @Transactional
   public List<JournalEntry> findByOfficeAndTransactionIdAndCurrencyCode(Office office,
       String transactionId, String currencyCode) {
-    return journalEntryJpaRepository.findByOfficeAndTransactionIdAndCurrencyCode(office, transactionId, currencyCode);
+    return journalEntryJpaRepository.findByOfficeAndTransactionIdAndCurrencyCode(office,
+        transactionId, currencyCode);
   }
 
   @Override

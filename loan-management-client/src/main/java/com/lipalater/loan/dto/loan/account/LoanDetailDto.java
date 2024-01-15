@@ -2,6 +2,7 @@ package com.lipalater.loan.dto.loan.account;
 
 import com.lipalater.loan.dto.loan.enums.LoanStatus;
 import com.lipalater.loan.dto.loan.enums.LoanSubStatus;
+import com.lipalater.loan.dto.system.audit.AuditDto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;
@@ -40,4 +41,6 @@ public class LoanDetailDto implements Serializable {
   private LoanRepaymentScheduleDto repaymentSchedule;
 
   private List<LoanTransactionDto> transactions;
+
+  private List<AuditDto> audits;
 }

@@ -34,7 +34,7 @@ public class CustomerIdentificationRepositoryImpl implements CustomerIdentificat
   public CustomerIdentification findByCustomerIdAndType(Long customerId,
       IdentifierType identifierType) {
     return customerIdentificationJpaRepository.findByCustomerIdAndIdentifierType(customerId,
-            identifierType);
+        identifierType);
   }
 
   @Override
@@ -42,7 +42,7 @@ public class CustomerIdentificationRepositoryImpl implements CustomerIdentificat
       IdentifierType identifierType,
       String documentKey) {
     return customerIdentificationJpaRepository.findByIdentifierTypeAndDocumentKeyIgnoreCase(
-            identifierType,
-            documentKey);
+        identifierType,
+        documentKey);
   }
 }

@@ -61,7 +61,7 @@ public class StaffRepositoryImpl implements StaffRepository {
   public List<Staff> findByOffice(StaffOfficeListQry staffOfficeListQry) {
     if (staffOfficeListQry.getIsLoanOfficer() != null) {
       return staffJpaRepository.findByOfficeIdAndIsLoanOfficer(staffOfficeListQry.getOfficeId(),
-              staffOfficeListQry.getIsLoanOfficer());
+          staffOfficeListQry.getIsLoanOfficer());
     }
     return staffJpaRepository.findByOfficeId(staffOfficeListQry.getOfficeId());
   }

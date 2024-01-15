@@ -23,7 +23,8 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "m_product_loan_variable_installment_config")
-public class LoanProductVariableInstallmentConfig extends BaseEntity<LoanProductVariableInstallmentConfig> {
+public class LoanProductVariableInstallmentConfig extends
+    BaseEntity<LoanProductVariableInstallmentConfig> {
 
   @Serial
   private static final long serialVersionUID = 6107196543958879357L;

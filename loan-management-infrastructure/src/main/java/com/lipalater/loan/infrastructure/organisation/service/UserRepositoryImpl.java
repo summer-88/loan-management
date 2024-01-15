@@ -79,7 +79,7 @@ public class UserRepositoryImpl implements UserRepository {
   public PageResponse<User> findAll(UserListQry userListQry) {
     Page<User> page = userJpaRepository.findAll(getConditionSpecification(userListQry),
         pageUtils.getPageRequest(userListQry));
-    return pageUtils.getPageResponse(page,page.getContent());
+    return pageUtils.getPageResponse(page, page.getContent());
   }
 
   private Specification<User> getConditionSpecification(UserListQry userListQry) {

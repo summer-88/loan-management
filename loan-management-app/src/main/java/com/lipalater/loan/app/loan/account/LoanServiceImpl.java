@@ -4,7 +4,9 @@ import com.lipalater.loan.api.loan.LoanService;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
 import com.lipalater.loan.app.loan.account.command.CreateLoanCommand;
 import com.lipalater.loan.app.loan.executor.LoanQueryExecutor;
+import com.lipalater.loan.app.system.executor.AuditQueryExecutor;
 import com.lipalater.loan.domain.loan.account.model.Loan;
+import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
 import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
@@ -22,7 +24,10 @@ import com.lipalater.loan.dto.loan.product.LoanListByStatusQry;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.dto.system.audit.AuditDto;
 import com.lipalater.loan.infrastructure.loan.mapper.LoanMapper;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -35,6 +40,8 @@ public class LoanServiceImpl implements LoanService {
   private final LoanMapper loanMapper;
 
   private final SynchronousCommandProcessingService<CreateLoanCommand, Result> create;
+
+  private final AuditQueryExecutor auditQueryExecutor;
 
   @Override
   public MultiResponse<LoanDto> listByStatus(LoanListByStatusQry loanListByStatusQry) {
@@ -107,6 +114,18 @@ public class LoanServiceImpl implements LoanService {
 
   @Override
   public SingleResponse<LoanDetailDto> retrieveLoan(Long id) {
-    return SingleResponse.of(loanMapper.getLoanDetail(loanQueryExecutor.find(id)));
+    LoanDetailDto detailDto = loanMapper.getLoanDetail(loanQueryExecutor.find(id));
+
+    detailDto.setAudits(
+        auditQueryExecutor.findByLoanIdAndEntityName(id, EntityName.LOAN).stream().map(a -> {
+          AuditDto auditDto = new AuditDto();
+          auditDto.setLoanId(id);
+          auditDto.setEntityName(EntityName.LOAN);
+          auditDto.setActionName(a.getActionName());
+          auditDto.setDate(LocalDate.ofInstant(a.getMadeOn(), ZoneId.systemDefault()));
+          return auditDto;
+        }).toList());
+
+    return SingleResponse.of(detailDto);
   }
 }
