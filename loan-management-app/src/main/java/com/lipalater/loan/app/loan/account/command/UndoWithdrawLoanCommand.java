@@ -8,14 +8,14 @@ import java.io.Serial;
 import lombok.Getter;
 
 @Getter
-public class UndoWithdrawnLoanCommand extends UpdateCommand {
+public class UndoWithdrawLoanCommand extends UpdateCommand {
 
   @Serial
   private static final long serialVersionUID = -5270033682403159376L;
 
   private final UndoWithdrawnByApplicantLoanRequest undoWithdrawnByApplicantLoanRequest;
 
-  public UndoWithdrawnLoanCommand(Long id,
+  public UndoWithdrawLoanCommand(Long id,
       UndoWithdrawnByApplicantLoanRequest undoWithdrawnByApplicantLoanRequest) {
     super(id);
     this.undoWithdrawnByApplicantLoanRequest = undoWithdrawnByApplicantLoanRequest;

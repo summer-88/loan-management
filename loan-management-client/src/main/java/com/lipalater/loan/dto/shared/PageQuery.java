@@ -57,6 +57,11 @@ public class PageQuery extends Query {
     return orderByList;
   }
 
+  public PageQuery setOrderByList(String orderByList) {
+    this.orderByList = orderByList;
+    return this;
+  }
+
   public JSONArray getOrderByJSONArray() {
     JSONArray jsonArray = new JSONArray();
     if (CharSequenceUtil.isBlank(orderByList) && CharSequenceUtil.isNotBlank(orderBy)) {
@@ -71,11 +76,6 @@ public class PageQuery extends Query {
     }
 
     return jsonArray;
-  }
-
-  public PageQuery setOrderByList(String orderByList) {
-    this.orderByList = orderByList;
-    return this;
   }
 
   public int getOffset() {

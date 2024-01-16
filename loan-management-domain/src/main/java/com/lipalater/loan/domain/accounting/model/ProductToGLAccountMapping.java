@@ -28,8 +28,9 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Entity
-@Table(name = "acc_product_mapping", uniqueConstraints = { @UniqueConstraint(columnNames = { "product_id", "product_type",
-    "financial_account_type", "payment_type" }, name = "financial_action") })
+@Table(name = "acc_product_mapping", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"product_id", "product_type",
+        "financial_account_type", "payment_type"}, name = "financial_action")})
 public class ProductToGLAccountMapping extends BaseEntity<ProductToGLAccountMapping> {
 
   @Serial

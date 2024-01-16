@@ -9,15 +9,15 @@ public class PageResult {
     return totalFilteredRecords;
   }
 
-  public void setPageItems(String pageItems) {
-    this.pageItems = pageItems;
+  public void setTotalFilteredRecords(Integer totalFilteredRecords) {
+    this.totalFilteredRecords = totalFilteredRecords;
   }
 
   public String getPageItems() {
     return pageItems;
   }
 
-  public void setTotalFilteredRecords(Integer totalFilteredRecords) {
-    this.totalFilteredRecords = totalFilteredRecords;
+  public void setPageItems(String pageItems) {
+    this.pageItems = pageItems;
   }
 }

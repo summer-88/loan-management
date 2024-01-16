@@ -30,8 +30,10 @@ public class CreateOfficeCommandHandler implements
     Office byNameIgnoreCase = officeRepository.findByNameIgnoreCase(postOfficeRequest.getName());
     Assert.isTrue(byNameIgnoreCase == null, "Office already exists");
     Office parent = officeRepository.find(postOfficeRequest.getParentId())
-        .orElseThrow(() -> ExceptionFactory.notFound(EntityName.OFFICE, postOfficeRequest.getParentId()));
-    Office office = Office.create(parent, postOfficeRequest.getName(), postOfficeRequest.getOpeningDate());
+        .orElseThrow(
+            () -> ExceptionFactory.notFound(EntityName.OFFICE, postOfficeRequest.getParentId()));
+    Office office = Office.create(parent, postOfficeRequest.getName(),
+        postOfficeRequest.getOpeningDate());
     return SingleResponse.of(Result.builder().resourceId(
             officeRepository.save(office).getId())
         .build());

@@ -3,7 +3,7 @@ package com.lipalater.loan.app.loan.account.command;
 import com.lipalater.loan.app.command.shared.UpdateCommand;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
-import com.lipalater.loan.dto.loan.account.UndoApproveLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoRejectLoanRequest;
 import java.io.Serial;
 import lombok.Getter;
 
@@ -11,12 +11,13 @@ import lombok.Getter;
 public class UndoRejectLoanCommand extends UpdateCommand {
 
   @Serial
-  private static final long serialVersionUID = 8347349979764881057L;
-  private final UndoApproveLoanRequest undoApproveLoanRequest;
+  private static final long serialVersionUID = -2006746208319976325L;
 
-  public UndoRejectLoanCommand(Long id, UndoApproveLoanRequest undoApproveLoanRequest) {
+  private final UndoRejectLoanRequest undoRejectLoanRequest;
+
+  public UndoRejectLoanCommand(Long id, UndoRejectLoanRequest undoRejectLoanRequest) {
     super(id);
-    this.undoApproveLoanRequest = undoApproveLoanRequest;
+    this.undoRejectLoanRequest = undoRejectLoanRequest;
   }
 
   @Override

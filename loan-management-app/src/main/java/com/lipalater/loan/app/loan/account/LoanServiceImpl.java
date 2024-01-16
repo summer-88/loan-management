@@ -2,7 +2,15 @@ package com.lipalater.loan.app.loan.account;
 
 import com.lipalater.loan.api.loan.LoanService;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
+import com.lipalater.loan.app.loan.account.command.ApproveLoanCommand;
 import com.lipalater.loan.app.loan.account.command.CreateLoanCommand;
+import com.lipalater.loan.app.loan.account.command.DisburseLoanCommand;
+import com.lipalater.loan.app.loan.account.command.RejectLoanCommand;
+import com.lipalater.loan.app.loan.account.command.UndoApproveLoanCommand;
+import com.lipalater.loan.app.loan.account.command.UndoDisburseLoanCommand;
+import com.lipalater.loan.app.loan.account.command.UndoRejectLoanCommand;
+import com.lipalater.loan.app.loan.account.command.UndoWithdrawLoanCommand;
+import com.lipalater.loan.app.loan.account.command.WithdrawLoanCommand;
 import com.lipalater.loan.app.loan.executor.LoanQueryExecutor;
 import com.lipalater.loan.app.system.executor.AuditQueryExecutor;
 import com.lipalater.loan.domain.loan.account.model.Loan;
@@ -40,6 +48,14 @@ public class LoanServiceImpl implements LoanService {
   private final LoanMapper loanMapper;
 
   private final SynchronousCommandProcessingService<CreateLoanCommand, Result> create;
+  private final SynchronousCommandProcessingService<ApproveLoanCommand, Result> approve;
+  private final SynchronousCommandProcessingService<UndoApproveLoanCommand, Result> undoApprove;
+  private final SynchronousCommandProcessingService<RejectLoanCommand, Result> reject;
+  private final SynchronousCommandProcessingService<UndoRejectLoanCommand, Result> undoReject;
+  private final SynchronousCommandProcessingService<WithdrawLoanCommand, Result> withdrawnByApplicant;
+  private final SynchronousCommandProcessingService<UndoWithdrawLoanCommand, Result> undoWithdrawnByApplicant;
+  private final SynchronousCommandProcessingService<DisburseLoanCommand, Result> disburse;
+  private final SynchronousCommandProcessingService<UndoDisburseLoanCommand, Result> undoDisburse;
 
   private final AuditQueryExecutor auditQueryExecutor;
 
@@ -61,48 +77,51 @@ public class LoanServiceImpl implements LoanService {
   @Override
   public SingleResponse<Result> approveLoanApplication(Long id,
       ApproveLoanRequest approveLoanRequest) {
-    return null;
+    return approve.processAndLogCommand(new ApproveLoanCommand(id, approveLoanRequest));
   }
 
   @Override
   public SingleResponse<Result> undoApproveLoanApplication(Long id,
       UndoApproveLoanRequest undoApproveLoanRequest) {
-    return null;
+    return undoApprove.processAndLogCommand(new UndoApproveLoanCommand(id, undoApproveLoanRequest));
   }
 
   @Override
   public SingleResponse<Result> rejectLoanApplication(Long id,
       RejectLoanRequest rejectLoanRequest) {
-    return null;
+    return reject.processAndLogCommand(new RejectLoanCommand(id, rejectLoanRequest));
   }
 
   @Override
   public SingleResponse<Result> undoRejectLoanApplication(Long id,
       UndoRejectLoanRequest undoRejectLoanRequest) {
-    return null;
+    return undoReject.processAndLogCommand(new UndoRejectLoanCommand(id, undoRejectLoanRequest));
   }
 
   @Override
   public SingleResponse<Result> withdrawnByApplicant(Long id,
       WithdrawnByApplicantLoanRequest withdrawnByApplicantLoanRequest) {
-    return null;
+    return withdrawnByApplicant
+        .processAndLogCommand(new WithdrawLoanCommand(id, withdrawnByApplicantLoanRequest));
   }
 
   @Override
   public SingleResponse<Result> undoWithdrawnByApplicant(Long id,
       UndoWithdrawnByApplicantLoanRequest undoWithdrawnByApplicantLoanRequest) {
-    return null;
+    return undoWithdrawnByApplicant
+        .processAndLogCommand(new UndoWithdrawLoanCommand(id, undoWithdrawnByApplicantLoanRequest));
   }
 
   @Override
   public SingleResponse<Result> disburseLoan(Long id, DisburseLoanRequest disburseLoanRequest) {
-    return null;
+    return disburse.processAndLogCommand(new DisburseLoanCommand(id, disburseLoanRequest));
   }
 
   @Override
   public SingleResponse<Result> undoDisburseLoan(Long id,
       UndoDisburseLoanRequest undoDisburseLoanRequest) {
-    return null;
+    return undoDisburse.processAndLogCommand(
+        new UndoDisburseLoanCommand(id, undoDisburseLoanRequest));
   }
 
   @Override

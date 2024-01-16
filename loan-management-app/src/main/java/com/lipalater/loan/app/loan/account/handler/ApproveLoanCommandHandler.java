@@ -17,7 +17,7 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-@CommandType(entity = EntityName.LOAN, action = ActionName.CREATE)
+@CommandType(entity = EntityName.LOAN, action = ActionName.APPROVE)
 public class ApproveLoanCommandHandler implements CommandSourceHandler<ApproveLoanCommand, Result> {
 
   private final LoanRepository loanRepository;
@@ -32,9 +32,6 @@ public class ApproveLoanCommandHandler implements CommandSourceHandler<ApproveLo
 
     ApproveLoanRequest approveLoanRequest = command.getApproveLoanRequest();
 
-
-
-
-    return null;
+    return SingleResponse.of(Result.builder().resourceId(loanId).build());
   }
 }

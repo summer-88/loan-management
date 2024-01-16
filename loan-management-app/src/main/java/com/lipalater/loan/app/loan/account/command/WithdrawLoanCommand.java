@@ -8,13 +8,13 @@ import java.io.Serial;
 import lombok.Getter;
 
 @Getter
-public class WithdrawnLoanCommand extends UpdateCommand {
+public class WithdrawLoanCommand extends UpdateCommand {
 
   @Serial
   private static final long serialVersionUID = -2615826619969327941L;
   private final WithdrawnByApplicantLoanRequest withdrawnByApplicantLoanRequest;
 
-  public WithdrawnLoanCommand(Long id,
+  public WithdrawLoanCommand(Long id,
       WithdrawnByApplicantLoanRequest withdrawnByApplicantLoanRequest) {
     super(id);
     this.withdrawnByApplicantLoanRequest = withdrawnByApplicantLoanRequest;
@@ -27,7 +27,7 @@ public class WithdrawnLoanCommand extends UpdateCommand {
 
   @Override
   public ActionName getActionName() {
-    return ActionName.WITHDRAWN;
+    return ActionName.WITHDRAW;
   }
 
 }

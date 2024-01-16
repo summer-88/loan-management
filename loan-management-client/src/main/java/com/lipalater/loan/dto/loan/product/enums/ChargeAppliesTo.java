@@ -35,6 +35,12 @@ public enum ChargeAppliesTo {
     return chargeAppliesToType;
   }
 
+  public static Object[] validValues() {
+    return new Object[]{ChargeAppliesTo.LOAN.getValue(), ChargeAppliesTo.SAVINGS.getValue(),
+        ChargeAppliesTo.CLIENT.getValue(),
+        ChargeAppliesTo.SHARES.getValue()};
+  }
+
   public boolean isLoanCharge() {
     return this.value.equals(ChargeAppliesTo.LOAN.getValue());
   }
@@ -49,11 +55,5 @@ public enum ChargeAppliesTo {
 
   public boolean isSharesCharge() {
     return this.value.equals(SHARES.getValue());
-  }
-
-  public static Object[] validValues() {
-    return new Object[]{ChargeAppliesTo.LOAN.getValue(), ChargeAppliesTo.SAVINGS.getValue(),
-        ChargeAppliesTo.CLIENT.getValue(),
-        ChargeAppliesTo.SHARES.getValue()};
   }
 }
