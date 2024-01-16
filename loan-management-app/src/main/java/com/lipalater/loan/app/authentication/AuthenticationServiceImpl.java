@@ -16,6 +16,7 @@ import org.springframework.security.config.annotation.authentication.builders.Au
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Slf4j
 @Service
@@ -31,6 +32,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
   private final UserMapper userMapper;
 
   @Override
+  @Transactional
   public SingleResponse<PostAuthenticationResponse> authenticate(
       PostAuthenticationRequest postAuthenticationRequest) {
     UsernamePasswordAuthenticationToken authenticationToken =

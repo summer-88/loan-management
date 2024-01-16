@@ -45,8 +45,8 @@ public class CustomUser implements UserDetails, CredentialsContainer {
     this.lastName = user.getLastName();
     this.email = user.getEmail();
     this.password = user.getPassword();
-    this.officeId = user.getOffice().getId();
-    this.officeName = user.getOffice().getName();
+    this.officeId = user.getOfficeId();
+    this.officeName = user.getOfficeName();
     this.accountNonExpired = true;
     this.accountNonLocked = user.isAccountNonLocked();
     this.credentialsNonExpired = true;

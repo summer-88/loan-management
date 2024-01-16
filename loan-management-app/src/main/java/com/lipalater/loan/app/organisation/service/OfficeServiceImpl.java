@@ -17,6 +17,7 @@ import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastructure.organisation.mapper.OfficeMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @RequiredArgsConstructor
 @Service
@@ -30,23 +31,27 @@ public class OfficeServiceImpl implements OfficeService {
 
   private final OfficeMapper officeMapper;
 
+  @Transactional
   @Override
   public SingleResponse<Result> createOffice(PostOfficeRequest postOfficeRequest) {
     return create.processAndLogCommand(
         new CreateOfficeCommand(postOfficeRequest));
   }
 
+  @Transactional
   @Override
   public SingleResponse<Result> updateOffice(Long id, PutOfficeRequest putOfficeRequest) {
     return update.processAndLogCommand(
         new UpdateOfficeCommand(id, putOfficeRequest));
   }
 
+  @Transactional
   @Override
   public SingleResponse<OfficeDTO> findOfficeById(Long id) {
     return SingleResponse.of(officeMapper.toDTO(officeQueryExecutor.execute(id)));
   }
 
+  @Transactional
   @Override
   public PageResponse<OfficeDTO> page(OfficeListQry officeListQry) {
     PageResponse<Office> pageResponse = officeQueryExecutor.page(officeListQry);
@@ -54,6 +59,7 @@ public class OfficeServiceImpl implements OfficeService {
         pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
   }
 
+  @Transactional
   @Override
   public MultiResponse<OfficeDTO> list() {
     return MultiResponse.of(officeMapper.toDTOList(officeQueryExecutor.list()));

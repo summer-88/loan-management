@@ -29,7 +29,7 @@ public class ApproveLoanCommandHandler implements CommandSourceHandler<ApproveLo
     Long loanId = command.getId();
     Loan loan = loanRepository.find(loanId)
         .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN, loanId));
-    
+
     ApproveLoanRequest approveLoanRequest = command.getApproveLoanRequest();
 
 

@@ -89,6 +89,14 @@ public class User extends AuditableEntity<User> {
     return !status.equals(UserStatus.LOCKED);
   }
 
+  public Long getOfficeId() {
+    return office != null ? office.getId() : null;
+  }
+
+  public String getOfficeName() {
+    return office != null ? office.getName() : null;
+  }
+
   public Set<String> permissions() {
     return roles.stream().flatMap(role -> role.getPermissions().stream())
         .map(p -> "ROLE_" + p.getCode()).collect(Collectors.toSet());

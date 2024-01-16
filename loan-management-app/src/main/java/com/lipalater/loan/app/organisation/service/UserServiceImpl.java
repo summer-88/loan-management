@@ -39,6 +39,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -68,6 +69,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
   private final SynchronousCommandProcessingService<ChangeUserPasswordCommand, Result> changePassword;
 
   @Override
+  @Transactional
   public UserDetails loadUserByUsername(final String login) throws UsernameNotFoundException {
     log.debug("Authenticating user '{}'", login);
     User user;
