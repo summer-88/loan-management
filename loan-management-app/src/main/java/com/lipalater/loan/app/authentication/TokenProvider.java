@@ -1,13 +1,9 @@
 package com.lipalater.loan.app.authentication;
 
 
-import com.lipalater.loan.domain.common.cache.CacheUser;
-import com.lipalater.loan.domain.exception.Assert;
-import com.lipalater.loan.domain.exception.BizException;
-import com.lipalater.loan.domain.organisation.model.User;
+import com.lipalater.loan.app.organisation.cache.CacheUser;
 import com.lipalater.loan.domain.organisation.repository.PermissionRepository;
 import com.lipalater.loan.dto.organization.user.data.UserData;
-import com.lipalater.loan.dto.organization.user.enums.UserStatus;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
@@ -23,10 +19,14 @@ import java.util.stream.Collectors;
 import javax.crypto.SecretKey;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.InitializingBean;
+import org.springframework.security.authentication.AccountExpiredException;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.LockedException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Component;
 
 @Slf4j
@@ -68,7 +68,7 @@ public class TokenProvider implements InitializingBean {
       return Jwts.builder().subject(customUser.getEmail()).signWith(key, Jwts.SIG.HS512)
           .expiration(validity).compact();
     } else {
-      throw new BizException("wrong principal type");
+      throw new BadCredentialsException("wrong principal type");
     }
   }
 
@@ -76,9 +76,15 @@ public class TokenProvider implements InitializingBean {
     Claims claims = Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload();
 
     UserData user = cacheUser.getUserByEmail(claims.getSubject());
-    Assert.isTrue(user != null, "user does not exist");
-    Assert.isTrue(user.getStatus().equals(UserStatus.ACTIVE), "user status is not active");
-
+    if(user == null){
+      throw new UsernameNotFoundException("user does not exist");
+    }
+    if(!user.isEnabled()){
+      throw new LockedException("user is not enabled");
+    }
+    if(!user.isAccountNonLocked()){
+      throw new AccountExpiredException("user account is locked");
+    }
     Set<String> codeSet;
     if (user.getUserName().equals("admin")) {
       codeSet = permissionRepository.findAll().stream().map(p -> "ROLE_" + p.getCode())

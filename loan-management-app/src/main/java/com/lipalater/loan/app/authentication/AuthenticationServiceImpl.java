@@ -1,7 +1,7 @@
 package com.lipalater.loan.app.authentication;
 
 import com.lipalater.loan.api.organization.AuthenticationService;
-import com.lipalater.loan.domain.common.cache.CacheUser;
+import com.lipalater.loan.app.organisation.cache.CacheUser;
 import com.lipalater.loan.dto.organization.permission.data.PermissionData;
 import com.lipalater.loan.dto.organization.user.PostAuthenticationRequest;
 import com.lipalater.loan.dto.organization.user.PostAuthenticationResponse;

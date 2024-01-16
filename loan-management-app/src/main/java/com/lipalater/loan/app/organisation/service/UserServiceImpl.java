@@ -4,6 +4,7 @@ import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.api.organization.UserService;
 import com.lipalater.loan.app.authentication.CustomUser;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
+import com.lipalater.loan.app.organisation.cache.CacheUser;
 import com.lipalater.loan.app.organisation.command.ChangeUserPasswordCommand;
 import com.lipalater.loan.app.organisation.command.CheckEmailOTPCommand;
 import com.lipalater.loan.app.organisation.command.CreateUserCommand;
@@ -12,9 +13,6 @@ import com.lipalater.loan.app.organisation.command.ResetUserPasswordCommand;
 import com.lipalater.loan.app.organisation.command.SendOTPCommand;
 import com.lipalater.loan.app.organisation.command.UpdateUserCommand;
 import com.lipalater.loan.app.organisation.executor.UserQueryExecutor;
-import com.lipalater.loan.domain.common.cache.CacheUser;
-import com.lipalater.loan.domain.exception.Assert;
-import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
@@ -28,7 +26,6 @@ import com.lipalater.loan.dto.organization.user.UserDTO;
 import com.lipalater.loan.dto.organization.user.UserDetailDTO;
 import com.lipalater.loan.dto.organization.user.UserListQry;
 import com.lipalater.loan.dto.organization.user.data.UserData;
-import com.lipalater.loan.dto.organization.user.enums.UserStatus;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastructure.organisation.mapper.UserMapper;
@@ -76,9 +73,8 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     if (new EmailValidator().isValid(login, null) || (login.equals("admin"))) {
       user = cacheUser.getUserByEmail(login);
     } else {
-      throw new BizException("Only email can login");
+      throw new UsernameNotFoundException("Only email can login");
     }
-    Assert.isTrue(user.getStatus().equals(UserStatus.ACTIVE), "User is not active");
     return new CustomUser(user);
   }
 

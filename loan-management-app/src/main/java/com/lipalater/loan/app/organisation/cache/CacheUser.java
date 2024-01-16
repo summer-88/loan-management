@@ -1,13 +1,13 @@
-package com.lipalater.loan.domain.common.cache;
+package com.lipalater.loan.app.organisation.cache;
 
 import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.domain.common.constant.CacheName;
-import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
 import com.lipalater.loan.dto.organization.user.data.UserData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -22,7 +22,7 @@ public class CacheUser {
       return null;
     }
 
-    return userRepository.findByEmail(email).orElseThrow(() -> new BizException(
+    return userRepository.findByEmail(email).orElseThrow(() -> new UsernameNotFoundException(
         "User with email " + email + " was not found in the database")).toData();
   }
 

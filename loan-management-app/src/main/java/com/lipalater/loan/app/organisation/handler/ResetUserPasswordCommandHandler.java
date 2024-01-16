@@ -3,7 +3,7 @@ package com.lipalater.loan.app.organisation.handler;
 import com.lipalater.loan.app.command.annotation.CommandType;
 import com.lipalater.loan.app.command.handler.CommandSourceHandler;
 import com.lipalater.loan.app.organisation.command.ResetUserPasswordCommand;
-import com.lipalater.loan.domain.common.cache.CacheUser;
+import com.lipalater.loan.app.organisation.cache.CacheUser;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
