@@ -38,6 +38,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -60,51 +61,60 @@ public class LoanServiceImpl implements LoanService {
   private final AuditQueryExecutor auditQueryExecutor;
 
   @Override
+  @Transactional
   public MultiResponse<LoanDto> listByStatus(LoanListByStatusQry loanListByStatusQry) {
     return null;
   }
 
   @Override
+  @Transactional
   public SingleResponse<LoanDto> calculateLoanSchedule(PostLoansRequest postLoansRequest) {
     return null;
   }
 
   @Override
+  @Transactional
   public SingleResponse<Result> submitLoanApplication(PostLoansRequest postLoansRequest) {
     return create.processAndLogCommand(new CreateLoanCommand(postLoansRequest));
   }
 
   @Override
+  @Transactional
   public SingleResponse<Result> approveLoanApplication(Long id,
       ApproveLoanRequest approveLoanRequest) {
     return approve.processAndLogCommand(new ApproveLoanCommand(id, approveLoanRequest));
   }
 
   @Override
+  @Transactional
   public SingleResponse<Result> undoApprovalLoanApplication(Long id,
       UndoApprovalLoanRequest undoApprovalLoanRequest) {
     return undoApprove.processAndLogCommand(new UndoApprovalLoanCommand(id, undoApprovalLoanRequest));
   }
 
   @Override
+  @Transactional
   public SingleResponse<Result> rejectLoanApplication(Long id,
       RejectLoanRequest rejectLoanRequest) {
     return reject.processAndLogCommand(new RejectLoanCommand(id, rejectLoanRequest));
   }
 
   @Override
+  @Transactional
   public SingleResponse<Result> undoRejectLoanApplication(Long id,
       UndoRejectLoanRequest undoRejectLoanRequest) {
     return undoReject.processAndLogCommand(new UndoRejectLoanCommand(id, undoRejectLoanRequest));
   }
 
   @Override
+  @Transactional
   public SingleResponse<Result> withdrawnByApplicant(Long id,
       WithdrawnByApplicantLoanRequest withdrawnByApplicantLoanRequest) {
     return withdrawnByApplicant
         .processAndLogCommand(new WithdrawLoanCommand(id, withdrawnByApplicantLoanRequest));
   }
 
+  @Transactional
   @Override
   public SingleResponse<Result> undoWithdrawnByApplicant(Long id,
       UndoWithdrawnByApplicantLoanRequest undoWithdrawnByApplicantLoanRequest) {
@@ -112,11 +122,13 @@ public class LoanServiceImpl implements LoanService {
         .processAndLogCommand(new UndoWithdrawLoanCommand(id, undoWithdrawnByApplicantLoanRequest));
   }
 
+  @Transactional
   @Override
   public SingleResponse<Result> disburseLoan(Long id, DisburseLoanRequest disburseLoanRequest) {
     return disburse.processAndLogCommand(new DisburseLoanCommand(id, disburseLoanRequest));
   }
 
+  @Transactional
   @Override
   public SingleResponse<Result> undoDisbursalLoan(Long id,
       UndoDisbursalLoanRequest undoDisbursalLoanRequest) {
@@ -125,12 +137,14 @@ public class LoanServiceImpl implements LoanService {
   }
 
   @Override
+  @Transactional
   public PageResponse<LoanDto> retrieveLoans(LoanQry loanQry) {
     PageResponse<Loan> pageResponse = loanQueryExecutor.findAll(loanQry);
     return PageResponse.of(loanMapper.toDtoList(pageResponse.getData()),
         pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
   }
 
+  @Transactional
   @Override
   public SingleResponse<LoanDetailDto> retrieveLoan(Long id) {
     LoanDetailDto detailDto = loanMapper.getLoanDetail(loanQueryExecutor.find(id));
