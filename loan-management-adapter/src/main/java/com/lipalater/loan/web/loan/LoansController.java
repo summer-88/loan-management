@@ -175,7 +175,7 @@ public class LoansController {
     return loanService.undoRejectLoanApplication(id, undoRejectLoanRequest);
   }
 
-  @Operation(summary = "Withdraw By Applicant a Loan Application", description = "Withdrawn By Applicant a loan application.")
+  @Operation(summary = "Withdrawn By Applicant a Loan Application", description = "Withdrawn By Applicant a loan application.")
   @PutMapping(value = "/{id}/withdrawnByApplicant")
   public SingleResponse<Result> withdrawnByApplicant(@PathVariable("id") Long id,
       @RequestBody @Valid WithdrawnByApplicantLoanRequest withdrawnByApplicantLoanRequest) {
@@ -196,7 +196,7 @@ public class LoansController {
     return loanService.disburseLoan(id, disburseLoanRequest);
   }
 
-  @Operation(summary = "Undo Disburse a Loan", description = "Undo Disburses a loan.")
+  @Operation(summary = "Undo Disbursal a Loan", description = "Undo Disbursal a loan.")
   @PutMapping(value = "/{id}/undoDisbursal")
   public SingleResponse<Result> undoDisbursalLoan(@PathVariable("id") Long id,
       @RequestBody @Valid UndoDisbursalLoanRequest undoDisbursalLoanRequest) {

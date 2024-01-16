@@ -46,7 +46,7 @@ public class Role extends AuditableEntity<Role> {
   @Column(name = "status", nullable = false, length = 32)
   @Enumerated(EnumType.STRING)
   private CommonStatus status = CommonStatus.ACTIVE;
-  @ManyToMany(fetch = FetchType.LAZY)
+  @ManyToMany(fetch = FetchType.EAGER)
   @JoinTable(
       name = "org_role_permission",
       joinColumns = @JoinColumn(name = "role_id"),
