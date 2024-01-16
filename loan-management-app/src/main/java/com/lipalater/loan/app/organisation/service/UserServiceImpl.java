@@ -16,7 +16,6 @@ import com.lipalater.loan.domain.common.cache.CacheUser;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.exception.NotFoundException;
-import com.lipalater.loan.domain.organisation.enums.UserStatus;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.util.UserIdNameHandler;
 import com.lipalater.loan.dto.data.Result;
@@ -28,6 +27,8 @@ import com.lipalater.loan.dto.organization.user.PutUserRequest;
 import com.lipalater.loan.dto.organization.user.UserDTO;
 import com.lipalater.loan.dto.organization.user.UserDetailDTO;
 import com.lipalater.loan.dto.organization.user.UserListQry;
+import com.lipalater.loan.dto.organization.user.data.UserData;
+import com.lipalater.loan.dto.organization.user.enums.UserStatus;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastructure.organisation.mapper.UserMapper;
@@ -39,7 +40,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 @Slf4j
 @RequiredArgsConstructor
@@ -69,10 +69,9 @@ public class UserServiceImpl implements UserService, UserDetailsService {
   private final SynchronousCommandProcessingService<ChangeUserPasswordCommand, Result> changePassword;
 
   @Override
-  @Transactional
   public UserDetails loadUserByUsername(final String login) throws UsernameNotFoundException {
     log.debug("Authenticating user '{}'", login);
-    User user;
+    UserData user;
     cacheUser.evictCacheByEmail(login);
     if (new EmailValidator().isValid(login, null) || (login.equals("admin"))) {
       user = cacheUser.getUserByEmail(login);

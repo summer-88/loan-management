@@ -2,11 +2,11 @@ package com.lipalater.loan.infrastructure.organisation.service;
 
 import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
-import com.lipalater.loan.domain.organisation.enums.UserStatus;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.organization.user.UserListQry;
+import com.lipalater.loan.dto.organization.user.enums.UserStatus;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastructure.organisation.repository.UserJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;

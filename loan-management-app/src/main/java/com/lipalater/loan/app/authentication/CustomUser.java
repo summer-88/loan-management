@@ -1,6 +1,7 @@
 package com.lipalater.loan.app.authentication;
 
 import com.lipalater.loan.domain.organisation.model.User;
+import com.lipalater.loan.dto.organization.user.data.UserData;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.util.Collection;
@@ -38,7 +39,7 @@ public class CustomUser implements UserDetails, CredentialsContainer {
   @Size(max = 255)
   private String password;
 
-  public CustomUser(User user) {
+  public CustomUser(UserData user) {
     this.id = user.getId();
     this.userName = user.getUserName();
     this.firstName = user.getFirstName();

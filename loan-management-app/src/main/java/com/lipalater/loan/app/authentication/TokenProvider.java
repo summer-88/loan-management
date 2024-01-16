@@ -4,9 +4,10 @@ package com.lipalater.loan.app.authentication;
 import com.lipalater.loan.domain.common.cache.CacheUser;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.BizException;
-import com.lipalater.loan.domain.organisation.enums.UserStatus;
 import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.PermissionRepository;
+import com.lipalater.loan.dto.organization.user.data.UserData;
+import com.lipalater.loan.dto.organization.user.enums.UserStatus;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.Jwts;
@@ -74,7 +75,7 @@ public class TokenProvider implements InitializingBean {
   public UsernamePasswordAuthenticationToken getAuthentication(String token) {
     Claims claims = Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload();
 
-    User user = cacheUser.getUserByEmail(claims.getSubject());
+    UserData user = cacheUser.getUserByEmail(claims.getSubject());
     Assert.isTrue(user != null, "user does not exist");
     Assert.isTrue(user.getStatus().equals(UserStatus.ACTIVE), "user status is not active");
 

@@ -3,20 +3,20 @@ package com.lipalater.loan.app.loan.account.command;
 import com.lipalater.loan.app.command.shared.UpdateCommand;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
-import com.lipalater.loan.dto.loan.account.UndoDisburseLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoDisbursalLoanRequest;
 import java.io.Serial;
 import lombok.Getter;
 
 @Getter
-public class UndoDisburseLoanCommand extends UpdateCommand {
+public class UndoDisbursalLoanCommand extends UpdateCommand {
 
   @Serial
   private static final long serialVersionUID = -5373493218012822558L;
-  private final UndoDisburseLoanRequest undoDisburseLoanRequest;
+  private final UndoDisbursalLoanRequest undoDisbursalLoanRequest;
 
-  public UndoDisburseLoanCommand(Long id, UndoDisburseLoanRequest undoDisburseLoanRequest) {
+  public UndoDisbursalLoanCommand(Long id, UndoDisbursalLoanRequest undoDisbursalLoanRequest) {
     super(id);
-    this.undoDisburseLoanRequest = undoDisburseLoanRequest;
+    this.undoDisbursalLoanRequest = undoDisbursalLoanRequest;
   }
 
   @Override
@@ -26,7 +26,7 @@ public class UndoDisburseLoanCommand extends UpdateCommand {
 
   @Override
   public ActionName getActionName() {
-    return ActionName.UNDO_DISBURSE;
+    return ActionName.UNDO_DISBURSAL;
   }
 
 }

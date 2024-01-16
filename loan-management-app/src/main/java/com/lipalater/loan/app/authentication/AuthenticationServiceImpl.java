@@ -2,10 +2,10 @@ package com.lipalater.loan.app.authentication;
 
 import com.lipalater.loan.api.organization.AuthenticationService;
 import com.lipalater.loan.domain.common.cache.CacheUser;
-import com.lipalater.loan.domain.organisation.model.Permission;
-import com.lipalater.loan.domain.organisation.model.User;
+import com.lipalater.loan.dto.organization.permission.data.PermissionData;
 import com.lipalater.loan.dto.organization.user.PostAuthenticationRequest;
 import com.lipalater.loan.dto.organization.user.PostAuthenticationResponse;
+import com.lipalater.loan.dto.organization.user.data.UserData;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastructure.organisation.mapper.UserMapper;
 import java.util.stream.Collectors;
@@ -47,10 +47,10 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     String jwt = tokenProvider.createToken(authentication,
         postAuthenticationRequest.isRememberMe());
 
-    User user = cacheUser.getUserByEmail(postAuthenticationRequest.getEmail());
+    UserData user = cacheUser.getUserByEmail(postAuthenticationRequest.getEmail());
     String permissionCodes = user.getRoles().stream()
         .flatMap(role -> role.getPermissions().stream())
-        .map(Permission::getCode).distinct()
+        .map(PermissionData::getCode).distinct()
         .collect(Collectors.joining(","));
     return SingleResponse.of(
         new PostAuthenticationResponse(userMapper.toDTO(user), jwt, permissionCodes));

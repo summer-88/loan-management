@@ -1,7 +1,8 @@
 package com.lipalater.loan.domain.organisation.model;
 
-import com.lipalater.loan.domain.common.enums.CommonStatus;
+import com.lipalater.loan.dto.data.CommonStatus;
 import com.lipalater.loan.domain.common.model.AuditableEntity;
+import com.lipalater.loan.dto.organization.role.data.RoleData;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -15,7 +16,9 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.DynamicInsert;
@@ -49,8 +52,15 @@ public class Role extends AuditableEntity<Role> {
       joinColumns = @JoinColumn(name = "role_id"),
       inverseJoinColumns = @JoinColumn(name = "permission_id")
   )
-  private List<Permission> permissions;
+  private List<Permission> permissions = new ArrayList<>();
 
-  @ManyToMany(mappedBy = "roles")
-  private List<User> users;
+  public RoleData toData() {
+    return new RoleData(
+        getId(),
+        getName(),
+        getDescription(),
+        getStatus(),
+        getPermissions().stream().map(Permission::toData).collect(Collectors.toSet())
+    );
+  }
 }

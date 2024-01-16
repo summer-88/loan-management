@@ -1,7 +1,8 @@
 package com.lipalater.loan.domain.organisation.model;
 
-import com.lipalater.loan.domain.common.enums.CommonStatus;
+import com.lipalater.loan.dto.data.CommonStatus;
 import com.lipalater.loan.domain.common.model.AuditableEntity;
+import com.lipalater.loan.dto.organization.staff.data.StaffData;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -50,4 +51,18 @@ public class Staff extends AuditableEntity<Staff> {
   @ManyToOne(fetch = FetchType.EAGER, optional = false)
   @JoinColumn(name = "office_id", nullable = false)
   private Office office;
+
+
+  public StaffData toData() {
+    return new StaffData(
+        getId(),
+        getFirstName(),
+        getLastName(),
+        getAccountNbr(),
+        getIsLoanOfficer(),
+        getJoiningDate(),
+        getStatus(),
+        getOffice().toData()
+    );
+  }
 }

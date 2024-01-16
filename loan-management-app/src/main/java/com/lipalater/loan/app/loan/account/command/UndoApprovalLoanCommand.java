@@ -3,21 +3,21 @@ package com.lipalater.loan.app.loan.account.command;
 import com.lipalater.loan.app.command.shared.UpdateCommand;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
-import com.lipalater.loan.dto.loan.account.UndoApproveLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoApprovalLoanRequest;
 import java.io.Serial;
 import lombok.Getter;
 
 @Getter
-public class UndoApproveLoanCommand extends UpdateCommand {
+public class UndoApprovalLoanCommand extends UpdateCommand {
 
   @Serial
   private static final long serialVersionUID = -4213528776736355812L;
 
-  private final UndoApproveLoanRequest undoApproveLoanRequest;
+  private final UndoApprovalLoanRequest undoApprovalLoanRequest;
 
-  public UndoApproveLoanCommand(Long id, UndoApproveLoanRequest undoApproveLoanRequest) {
+  public UndoApprovalLoanCommand(Long id, UndoApprovalLoanRequest undoApprovalLoanRequest) {
     super(id);
-    this.undoApproveLoanRequest = undoApproveLoanRequest;
+    this.undoApprovalLoanRequest = undoApprovalLoanRequest;
   }
 
 
@@ -28,7 +28,7 @@ public class UndoApproveLoanCommand extends UpdateCommand {
 
   @Override
   public ActionName getActionName() {
-    return ActionName.UNDO_APPROVE;
+    return ActionName.UNDO_APPROVAL;
   }
 
 }

@@ -6,8 +6,8 @@ import com.lipalater.loan.app.loan.account.command.ApproveLoanCommand;
 import com.lipalater.loan.app.loan.account.command.CreateLoanCommand;
 import com.lipalater.loan.app.loan.account.command.DisburseLoanCommand;
 import com.lipalater.loan.app.loan.account.command.RejectLoanCommand;
-import com.lipalater.loan.app.loan.account.command.UndoApproveLoanCommand;
-import com.lipalater.loan.app.loan.account.command.UndoDisburseLoanCommand;
+import com.lipalater.loan.app.loan.account.command.UndoApprovalLoanCommand;
+import com.lipalater.loan.app.loan.account.command.UndoDisbursalLoanCommand;
 import com.lipalater.loan.app.loan.account.command.UndoRejectLoanCommand;
 import com.lipalater.loan.app.loan.account.command.UndoWithdrawLoanCommand;
 import com.lipalater.loan.app.loan.account.command.WithdrawLoanCommand;
@@ -23,8 +23,8 @@ import com.lipalater.loan.dto.loan.account.LoanDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
 import com.lipalater.loan.dto.loan.account.RejectLoanRequest;
-import com.lipalater.loan.dto.loan.account.UndoApproveLoanRequest;
-import com.lipalater.loan.dto.loan.account.UndoDisburseLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoApprovalLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoDisbursalLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoRejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoWithdrawnByApplicantLoanRequest;
 import com.lipalater.loan.dto.loan.account.WithdrawnByApplicantLoanRequest;
@@ -49,13 +49,13 @@ public class LoanServiceImpl implements LoanService {
 
   private final SynchronousCommandProcessingService<CreateLoanCommand, Result> create;
   private final SynchronousCommandProcessingService<ApproveLoanCommand, Result> approve;
-  private final SynchronousCommandProcessingService<UndoApproveLoanCommand, Result> undoApprove;
+  private final SynchronousCommandProcessingService<UndoApprovalLoanCommand, Result> undoApprove;
   private final SynchronousCommandProcessingService<RejectLoanCommand, Result> reject;
   private final SynchronousCommandProcessingService<UndoRejectLoanCommand, Result> undoReject;
   private final SynchronousCommandProcessingService<WithdrawLoanCommand, Result> withdrawnByApplicant;
   private final SynchronousCommandProcessingService<UndoWithdrawLoanCommand, Result> undoWithdrawnByApplicant;
   private final SynchronousCommandProcessingService<DisburseLoanCommand, Result> disburse;
-  private final SynchronousCommandProcessingService<UndoDisburseLoanCommand, Result> undoDisburse;
+  private final SynchronousCommandProcessingService<UndoDisbursalLoanCommand, Result> undoDisburse;
 
   private final AuditQueryExecutor auditQueryExecutor;
 
@@ -81,9 +81,9 @@ public class LoanServiceImpl implements LoanService {
   }
 
   @Override
-  public SingleResponse<Result> undoApproveLoanApplication(Long id,
-      UndoApproveLoanRequest undoApproveLoanRequest) {
-    return undoApprove.processAndLogCommand(new UndoApproveLoanCommand(id, undoApproveLoanRequest));
+  public SingleResponse<Result> undoApprovalLoanApplication(Long id,
+      UndoApprovalLoanRequest undoApprovalLoanRequest) {
+    return undoApprove.processAndLogCommand(new UndoApprovalLoanCommand(id, undoApprovalLoanRequest));
   }
 
   @Override
@@ -118,10 +118,10 @@ public class LoanServiceImpl implements LoanService {
   }
 
   @Override
-  public SingleResponse<Result> undoDisburseLoan(Long id,
-      UndoDisburseLoanRequest undoDisburseLoanRequest) {
+  public SingleResponse<Result> undoDisbursalLoan(Long id,
+      UndoDisbursalLoanRequest undoDisbursalLoanRequest) {
     return undoDisburse.processAndLogCommand(
-        new UndoDisburseLoanCommand(id, undoDisburseLoanRequest));
+        new UndoDisbursalLoanCommand(id, undoDisbursalLoanRequest));
   }
 
   @Override

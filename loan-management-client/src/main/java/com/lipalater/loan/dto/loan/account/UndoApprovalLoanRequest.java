@@ -7,10 +7,10 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class UndoDisburseLoanRequest implements Serializable {
+public class UndoApprovalLoanRequest implements Serializable {
 
   @Serial
-  private static final long serialVersionUID = 494462653307953892L;
+  private static final long serialVersionUID = 915236121186440943L;
 
   private String notes;
 }

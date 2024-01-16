@@ -1,6 +1,7 @@
 package com.lipalater.loan.domain.organisation.model;
 
 import com.lipalater.loan.domain.common.model.AuditableEntity;
+import com.lipalater.loan.dto.organization.office.data.OfficeData;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -53,6 +54,19 @@ public class Office extends AuditableEntity<Office> {
     office.setName(name);
     office.setOpeningDate(openingDate);
     return office;
+  }
+
+  public Long getParentId() {
+    return parent != null ? parent.getId() : null;
+  }
+
+  public String getParentName() {
+    return parent != null ? parent.getName() : null;
+  }
+
+  public OfficeData toData() {
+    return new OfficeData(getId(), getName(), getNameDecorated(),getOpeningDate(), getHierarchy(), getParentId(),
+        getParentName());
   }
 
 }

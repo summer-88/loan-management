@@ -1,18 +1,17 @@
 package com.lipalater.loan.domain.organisation.model;
 
-import com.lipalater.loan.domain.common.enums.HttpType;
+import com.lipalater.loan.dto.organization.permission.data.PermissionData;
+import com.lipalater.loan.dto.organization.permission.enums.HttpType;
 import com.lipalater.loan.domain.common.model.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
-import java.util.List;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.DynamicInsert;
@@ -45,6 +44,13 @@ public class Permission extends BaseEntity<Permission> {
   @Column(name = "url")
   private String url;
 
-  @ManyToMany(mappedBy = "permissions")
-  private List<Role> roles;
+  public PermissionData toData() {
+    return new PermissionData(
+        getId(),
+        getCode(),
+        getName(),
+        getType(),
+        getUrl()
+    );
+  }
 }

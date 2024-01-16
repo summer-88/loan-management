@@ -8,8 +8,8 @@ import com.lipalater.loan.dto.loan.account.LoanDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
 import com.lipalater.loan.dto.loan.account.RejectLoanRequest;
-import com.lipalater.loan.dto.loan.account.UndoApproveLoanRequest;
-import com.lipalater.loan.dto.loan.account.UndoDisburseLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoApprovalLoanRequest;
+import com.lipalater.loan.dto.loan.account.UndoDisbursalLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoRejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoWithdrawnByApplicantLoanRequest;
 import com.lipalater.loan.dto.loan.account.WithdrawnByApplicantLoanRequest;
@@ -28,8 +28,8 @@ public interface LoanService {
 
   SingleResponse<Result> approveLoanApplication(Long id, ApproveLoanRequest approveLoanRequest);
 
-  SingleResponse<Result> undoApproveLoanApplication(Long id,
-      UndoApproveLoanRequest undoApproveLoanRequest);
+  SingleResponse<Result> undoApprovalLoanApplication(Long id,
+      UndoApprovalLoanRequest undoApprovalLoanRequest);
 
   SingleResponse<Result> rejectLoanApplication(Long id, RejectLoanRequest rejectLoanRequest);
 
@@ -44,8 +44,8 @@ public interface LoanService {
 
   SingleResponse<Result> disburseLoan(Long id, DisburseLoanRequest disburseLoanRequest);
 
-  SingleResponse<Result> undoDisburseLoan(Long id,
-      UndoDisburseLoanRequest undoDisburseLoanRequest);
+  SingleResponse<Result> undoDisbursalLoan(Long id,
+      UndoDisbursalLoanRequest undoDisbursalLoanRequest);
 
   PageResponse<LoanDto> retrieveLoans(LoanQry loanQry);
 

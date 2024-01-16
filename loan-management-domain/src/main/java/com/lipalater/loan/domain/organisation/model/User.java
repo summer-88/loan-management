@@ -2,7 +2,8 @@ package com.lipalater.loan.domain.organisation.model;
 
 
 import com.lipalater.loan.domain.common.model.AuditableEntity;
-import com.lipalater.loan.domain.organisation.enums.UserStatus;
+import com.lipalater.loan.dto.organization.user.data.UserData;
+import com.lipalater.loan.dto.organization.user.enums.UserStatus;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -18,6 +19,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -73,13 +75,13 @@ public class User extends AuditableEntity<User> {
   @ManyToOne(fetch = FetchType.EAGER)
   @JoinColumn(name = "staff_id")
   private Staff staff;
-  @ManyToMany
+  @ManyToMany(fetch = FetchType.EAGER)
   @JoinTable(
       name = "org_user_role",
       joinColumns = @JoinColumn(name = "user_id"),
       inverseJoinColumns = @JoinColumn(name = "role_id")
   )
-  private List<Role> roles;
+  private List<Role> roles = new ArrayList<>();
 
   public boolean isEnabled() {
     return status.equals(UserStatus.ACTIVE);
@@ -100,5 +102,20 @@ public class User extends AuditableEntity<User> {
   public Set<String> permissions() {
     return roles.stream().flatMap(role -> role.getPermissions().stream())
         .map(p -> "ROLE_" + p.getCode()).collect(Collectors.toSet());
+  }
+
+  public UserData toData() {
+    return new UserData(
+        getId(),
+        getUserName(),
+        getFirstName(),
+        getLastName(),
+        getEmail(),
+        getPassword(),
+        getStatus(),
+        getOffice()!= null ? getOffice().toData() : null,
+        getStaff() != null ? getStaff().toData() : null,
+        getRoles().stream().map(Role::toData).collect(Collectors.toSet())
+    );
   }
 }

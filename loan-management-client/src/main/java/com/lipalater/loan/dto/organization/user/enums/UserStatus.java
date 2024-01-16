@@ -1,4 +1,4 @@
-package com.lipalater.loan.domain.organisation.enums;
+package com.lipalater.loan.dto.organization.user.enums;
 
 public enum UserStatus {
   ACTIVE,

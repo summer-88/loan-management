@@ -3,8 +3,8 @@ package com.lipalater.loan.domain.common.cache;
 import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.domain.common.constant.CacheName;
 import com.lipalater.loan.domain.exception.BizException;
-import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.UserRepository;
+import com.lipalater.loan.dto.organization.user.data.UserData;
 import lombok.RequiredArgsConstructor;
 import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.cache.annotation.Cacheable;
@@ -17,13 +17,13 @@ public class CacheUser {
   private final UserRepository userRepository;
 
   @Cacheable(value = CacheName.USER, key = "T(com.lipalater.loan.domain.common.constant.CacheKey).AUTHORIZE + #email", unless = "#result == null")
-  public User getUserByEmail(String email) {
+  public UserData getUserByEmail(String email) {
     if (CharSequenceUtil.isBlank(email)) {
       return null;
     }
 
     return userRepository.findByEmail(email).orElseThrow(() -> new BizException(
-        "User with email " + email + " was not found in the database"));
+        "User with email " + email + " was not found in the database")).toData();
   }
 
   @CacheEvict(value = CacheName.USER, key = "T(com.lipalater.loan.domain.common.constant.CacheKey).AUTHORIZE + #email")

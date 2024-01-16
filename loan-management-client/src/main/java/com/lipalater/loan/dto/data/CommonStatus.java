@@ -1,4 +1,4 @@
-package com.lipalater.loan.domain.common.enums;
+package com.lipalater.loan.dto.data;
 
 public enum CommonStatus {
   ACTIVE,

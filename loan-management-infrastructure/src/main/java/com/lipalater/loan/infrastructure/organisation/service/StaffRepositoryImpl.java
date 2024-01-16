@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastructure.organisation.service;
 
-import com.lipalater.loan.domain.common.enums.CommonStatus;
+import com.lipalater.loan.dto.data.CommonStatus;
 import com.lipalater.loan.domain.organisation.model.Staff;
 import com.lipalater.loan.domain.organisation.repository.StaffRepository;
 import com.lipalater.loan.dto.organization.staff.StaffListQry;

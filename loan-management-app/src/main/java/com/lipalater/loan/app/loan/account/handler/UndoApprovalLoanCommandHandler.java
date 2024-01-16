@@ -2,7 +2,7 @@ package com.lipalater.loan.app.loan.account.handler;
 
 import com.lipalater.loan.app.command.annotation.CommandType;
 import com.lipalater.loan.app.command.handler.CommandSourceHandler;
-import com.lipalater.loan.app.loan.account.command.UndoDisburseLoanCommand;
+import com.lipalater.loan.app.loan.account.command.UndoApprovalLoanCommand;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.account.model.Loan;
 import com.lipalater.loan.domain.loan.account.repository.LoanRepository;
@@ -16,16 +16,16 @@ import org.springframework.stereotype.Service;
 
 @Service
 @RequiredArgsConstructor
-@CommandType(entity = EntityName.LOAN, action = ActionName.DISBURSE)
-public class UndoDisburseLoanCommandHandler implements
-    CommandSourceHandler<UndoDisburseLoanCommand, Result> {
+@CommandType(entity = EntityName.LOAN, action = ActionName.UNDO_APPROVAL)
+public class UndoApprovalLoanCommandHandler implements
+    CommandSourceHandler<UndoApprovalLoanCommand, Result> {
 
   private final LoanRepository loanRepository;
 
   private final LoanSummaryWrapper loanSummaryWrapper;
 
   @Override
-  public SingleResponse<Result> processCommand(UndoDisburseLoanCommand command) {
+  public SingleResponse<Result> processCommand(UndoApprovalLoanCommand command) {
     Long loanId = command.getId();
     Loan loan = loanRepository.find(loanId)
         .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN, loanId));

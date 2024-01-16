@@ -3,7 +3,7 @@ package com.lipalater.loan.app.organisation.handler;
 import com.lipalater.loan.app.command.annotation.CommandType;
 import com.lipalater.loan.app.command.handler.CommandSourceHandler;
 import com.lipalater.loan.app.organisation.command.UpdateRoleStatusCommand;
-import com.lipalater.loan.domain.common.enums.CommonStatus;
+import com.lipalater.loan.dto.data.CommonStatus;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.organisation.model.Role;
