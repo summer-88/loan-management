@@ -31,7 +31,7 @@ public class SendOTPCommandHandler implements
         .orElseThrow(() -> ExceptionFactory.notFound(EntityName.USER, command.getEmail()));
     redisCacheUtil.del(OTPBusinessType.FORGET_PASSWORD + ":" + user.getEmail());
     String otpCode = RandomUtil.randomNumbers(6);
-    redisCacheUtil.set(OTPBusinessType.FORGET_PASSWORD + ":" + user.getEmail(), otpCode, 300l);
+    redisCacheUtil.set(OTPBusinessType.FORGET_PASSWORD + ":" + user.getEmail(), otpCode, 300L);
     return SingleResponse.of(otpCode);
   }
 }

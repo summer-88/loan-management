@@ -251,9 +251,9 @@ public class Loan extends AuditableEntity<Loan> {
   private BigDecimal approvedPrincipal;
   @Column(name = "net_disbursal_amount", scale = 6, precision = 19, nullable = false)
   private BigDecimal netDisbursalAmount;
-  @Column(name = "fixed_emi_amount", scale = 6, precision = 19, nullable = true)
+  @Column(name = "fixed_emi_amount", scale = 6, precision = 19)
   private BigDecimal fixedEmiAmount;
-  @Column(name = "max_outstanding_loan_balance", scale = 6, precision = 19, nullable = true)
+  @Column(name = "max_outstanding_loan_balance", scale = 6, precision = 19)
   private BigDecimal maxOutstandingLoanBalance;
   @OrderBy(value = "expectedDisbursementDate, id")
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "loan", orphanRemoval = true, fetch = FetchType.LAZY)
@@ -265,38 +265,38 @@ public class Loan extends AuditableEntity<Loan> {
   private List<LoanTermVariations> loanTermVariations = new ArrayList<>();
   @Column(name = "total_recovered_derived", scale = 6, precision = 19)
   private BigDecimal totalRecovered;
-  @OneToOne(cascade = CascadeType.ALL, mappedBy = "loan", optional = true, orphanRemoval = true)
+  @OneToOne(cascade = CascadeType.ALL, mappedBy = "loan", orphanRemoval = true)
   private LoanInterestRecalculationDetails loanInterestRecalculationDetails;
   @Column(name = "is_npa", nullable = false)
   private boolean isNpa;
   @Column(name = "accrued_till")
   private LocalDate accruedTill;
-  @Column(name = "create_standing_instruction_at_disbursement", nullable = true)
+  @Column(name = "create_standing_instruction_at_disbursement")
   private Boolean createStandingInstructionAtDisbursement;
-  @Column(name = "guarantee_amount_derived", scale = 6, precision = 19, nullable = true)
+  @Column(name = "guarantee_amount_derived", scale = 6, precision = 19)
   private BigDecimal guaranteeAmountDerived;
   @Column(name = "interest_recalcualated_on")
   private LocalDate interestRecalculatedOn;
-  @Column(name = "is_floating_interest_rate", nullable = true)
+  @Column(name = "is_floating_interest_rate")
   private Boolean isFloatingInterestRate;
-  @Column(name = "interest_rate_differential", scale = 6, precision = 19, nullable = true)
+  @Column(name = "interest_rate_differential", scale = 6, precision = 19)
   private BigDecimal interestRateDifferential;
   @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "writeoff_reason_cv_id", nullable = true)
+  @JoinColumn(name = "writeoff_reason_cv_id")
   private CodeValue writeOffReason;
   @Enumerated(EnumType.STRING)
-  @Column(name = "loan_sub_status", nullable = true)
+  @Column(name = "loan_sub_status")
   private LoanSubStatus loanSubStatus;
   @Column(name = "is_topup", nullable = false)
   private boolean isTopup = false;
-  @OneToOne(cascade = CascadeType.ALL, mappedBy = "loan", optional = true, orphanRemoval = true, fetch = FetchType.LAZY)
+  @OneToOne(cascade = CascadeType.ALL, mappedBy = "loan", orphanRemoval = true)
   private LoanTopUpDetails loanTopupDetails;
   @OneToMany(fetch = FetchType.LAZY)
   @JoinTable(name = "m_loan_rate", joinColumns = @JoinColumn(name = "loan_id"), inverseJoinColumns = @JoinColumn(name = "rate_id"))
   private List<Rate> rates;
-  @Column(name = "fixed_principal_percentage_per_installment", scale = 2, precision = 5, nullable = true)
+  @Column(name = "fixed_principal_percentage_per_installment", scale = 2, precision = 5)
   private BigDecimal fixedPrincipalPercentagePerInstallment;
-  @OneToOne(cascade = CascadeType.ALL, mappedBy = "loan", optional = true, orphanRemoval = true, fetch = FetchType.LAZY)
+  @OneToOne(cascade = CascadeType.ALL, mappedBy = "loan", orphanRemoval = true)
   private LoanArrearsAging loanArrearsAging;
 
   public Loan() {
