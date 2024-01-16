@@ -89,7 +89,8 @@ public class LoanServiceImpl implements LoanService {
   @Transactional
   public SingleResponse<Result> undoApprovalLoanApplication(Long id,
       UndoApprovalLoanRequest undoApprovalLoanRequest) {
-    return undoApprove.processAndLogCommand(new UndoApprovalLoanCommand(id, undoApprovalLoanRequest));
+    return undoApprove.processAndLogCommand(
+        new UndoApprovalLoanCommand(id, undoApprovalLoanRequest));
   }
 
   @Override

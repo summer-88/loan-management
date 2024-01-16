@@ -76,13 +76,13 @@ public class TokenProvider implements InitializingBean {
     Claims claims = Jwts.parser().verifyWith(key).build().parseSignedClaims(token).getPayload();
 
     UserData user = cacheUser.getUserByEmail(claims.getSubject());
-    if(user == null){
+    if (user == null) {
       throw new UsernameNotFoundException("user does not exist");
     }
-    if(!user.isEnabled()){
+    if (!user.isEnabled()) {
       throw new LockedException("user is not enabled");
     }
-    if(!user.isAccountNonLocked()){
+    if (!user.isAccountNonLocked()) {
       throw new AccountExpiredException("user account is locked");
     }
     Set<String> codeSet;

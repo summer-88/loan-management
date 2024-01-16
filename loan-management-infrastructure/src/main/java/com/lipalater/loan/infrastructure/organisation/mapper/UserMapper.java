@@ -13,7 +13,7 @@ import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
 import org.mapstruct.Named;
 
-@Mapper(config = MapstructMapperConfig.class, uses = {OfficeMapper.class,StaffMapper.class})
+@Mapper(config = MapstructMapperConfig.class, uses = {OfficeMapper.class, StaffMapper.class})
 public interface UserMapper {
 
   @Named("toDTO")

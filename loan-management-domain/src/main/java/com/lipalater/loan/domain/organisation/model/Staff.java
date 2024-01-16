@@ -1,7 +1,7 @@
 package com.lipalater.loan.domain.organisation.model;
 
-import com.lipalater.loan.dto.data.CommonStatus;
 import com.lipalater.loan.domain.common.model.AuditableEntity;
+import com.lipalater.loan.dto.data.CommonStatus;
 import com.lipalater.loan.dto.organization.staff.data.StaffData;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

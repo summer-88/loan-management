@@ -25,9 +25,11 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.stream.Collectors;
 import org.mapstruct.IterableMapping;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -51,7 +53,7 @@ public interface LoanMapper {
 
   @Mapping(target = "customerId", source = "client.id")
   @Mapping(target = "customerName", expression = "java(loan.getClient().getFirstName() + (loan.getClient().getMiddleName() != null && !loan.getClient().getMiddleName().equals(\"\") ? \" \" + loan.getClient().getMiddleName() : \"\") + \" \" + loan.getClient().getLastName())")
-  @Mapping(target = "loanOfficer", expression = "java(loan.getLoanOfficer().getFirstName() + \" \" + loan.getLoanOfficer().getLastName())")
+  @Mapping(target = "loanOfficer", expression = "java(loan.getLoanOfficer() != null ? loan.getLoanOfficer().getFirstName() + \" \" + loan.getLoanOfficer().getLastName() : null)")
   @Mapping(target = "originalOfficer", source = "client.office.name")
   LoanDetailDto toDetailDto(Loan loan);
 
@@ -181,7 +183,8 @@ public interface LoanMapper {
     loanDetailInfoDto.setTermFrequency(loan.getTermFrequency());
     loanDetailInfoDto.setTermPeriodFrequencyType(loan.getTermPeriodFrequencyType());
     loanDetailInfoDto.setLoanProductName(loan.getLoanProduct().getName());
-    loanDetailInfoDto.setLoanPurpose(loan.getLoanPurpose().getLabel());
+    loanDetailInfoDto.setLoanPurpose(
+        loan.getLoanPurpose() == null ? null : loan.getLoanPurpose().getLabel());
 
     if (CollUtil.isNotEmpty(loan.getCharges())) {
       loan.getCharges().forEach(c -> {
@@ -231,15 +234,20 @@ public interface LoanMapper {
                 DateUtils.transferLocalDateToDate(r.getDueDate()), false));
         periodDto.setObligationsMetOnDate(r.getObligationsMetOnDate());
         periodDto.setComplete(r.getObligationsMet());
-        periodDto.setPrincipalDue(r.getPrincipal());
-        periodDto.setInterestDue(r.getInterestCharged());
-        periodDto.setFeeChargesDue(r.getFeeChargesCharged());
-        periodDto.setPenaltyChargesDue(r.getPenaltyCharges());
+        periodDto.setPrincipalDue(Optional.ofNullable(r.getPrincipal()).orElse(BigDecimal.ZERO));
+        periodDto.setInterestDue(
+            Optional.ofNullable(r.getInterestCharged()).orElse(BigDecimal.ZERO));
+        periodDto.setFeeChargesDue(
+            Optional.ofNullable(r.getFeeChargesCharged()).orElse(BigDecimal.ZERO));
+        periodDto.setPenaltyChargesDue(
+            Optional.ofNullable(r.getPenaltyCharges()).orElse(BigDecimal.ZERO));
         periodDto.setTotalDueForPeriod(periodDto.getPrincipalDue().add(periodDto.getInterestDue())
             .add(periodDto.getFeeChargesDue()).add(periodDto.getPenaltyChargesDue()));
         periodDto.setTotalPaidForPeriod(
-            r.getPrincipalCompleted().add(r.getInterestPaid()).add(r.getFeeChargesPaid())
-                .add(r.getPenaltyChargesPaid()));
+            Optional.ofNullable(r.getPrincipalCompleted()).orElse(BigDecimal.ZERO)
+                .add(Optional.ofNullable(r.getInterestPaid()).orElse(BigDecimal.ZERO))
+                .add(Optional.ofNullable(r.getFeeChargesPaid()).orElse(BigDecimal.ZERO))
+                .add(Optional.ofNullable(r.getPenaltyChargesPaid()).orElse(BigDecimal.ZERO)));
         periodDto.setTotalOutstandingForPeriod(
             periodDto.getTotalDueForPeriod().subtract(periodDto.getTotalPaidForPeriod()));
 
@@ -250,8 +258,9 @@ public interface LoanMapper {
           loanRepaymentScheduleDto.getPeriods().stream().mapToLong(PeriodDto::getDaysInPeriod)
               .sum());
 
-      List<PeriodDto> periods = loanRepaymentScheduleDto.getPeriods().stream()
-          .sorted(Comparator.comparing(PeriodDto::getPeriod)).toList();
+      LinkedList<PeriodDto> periods = loanRepaymentScheduleDto.getPeriods().stream()
+          .sorted(Comparator.comparing(PeriodDto::getPeriod))
+          .collect(Collectors.toCollection(LinkedList::new));
       for (int i = 0; i < periods.size(); i++) {
         if (i == 0) {
           periods.get(i).setPrincipalLoanBalanceOutstanding(

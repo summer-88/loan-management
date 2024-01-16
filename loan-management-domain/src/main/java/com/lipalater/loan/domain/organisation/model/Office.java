@@ -65,7 +65,8 @@ public class Office extends AuditableEntity<Office> {
   }
 
   public OfficeData toData() {
-    return new OfficeData(getId(), getName(), getNameDecorated(),getOpeningDate(), getHierarchy(), getParentId(),
+    return new OfficeData(getId(), getName(), getNameDecorated(), getOpeningDate(), getHierarchy(),
+        getParentId(),
         getParentName());
   }
 

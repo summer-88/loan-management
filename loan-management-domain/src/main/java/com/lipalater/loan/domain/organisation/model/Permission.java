@@ -1,8 +1,8 @@
 package com.lipalater.loan.domain.organisation.model;
 
+import com.lipalater.loan.domain.common.model.BaseEntity;
 import com.lipalater.loan.dto.organization.permission.data.PermissionData;
 import com.lipalater.loan.dto.organization.permission.enums.HttpType;
-import com.lipalater.loan.domain.common.model.BaseEntity;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

@@ -70,7 +70,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     log.debug("Authenticating user '{}'", login);
     UserData user;
     cacheUser.evictCacheByEmail(login);
-    if (new EmailValidator().isValid(login, null) || (login.equals("admin"))) {
+    if (new EmailValidator().isValid(login, null)) {
       user = cacheUser.getUserByEmail(login);
     } else {
       throw new UsernameNotFoundException("Only email can login");

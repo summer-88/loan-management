@@ -113,7 +113,7 @@ public class User extends AuditableEntity<User> {
         getEmail(),
         getPassword(),
         getStatus(),
-        getOffice()!= null ? getOffice().toData() : null,
+        getOffice() != null ? getOffice().toData() : null,
         getStaff() != null ? getStaff().toData() : null,
         getRoles().stream().map(Role::toData).collect(Collectors.toSet())
     );

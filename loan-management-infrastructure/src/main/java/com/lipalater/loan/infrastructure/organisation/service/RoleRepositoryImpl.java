@@ -1,8 +1,8 @@
 package com.lipalater.loan.infrastructure.organisation.service;
 
-import com.lipalater.loan.dto.data.CommonStatus;
 import com.lipalater.loan.domain.organisation.model.Role;
 import com.lipalater.loan.domain.organisation.repository.RoleRepository;
+import com.lipalater.loan.dto.data.CommonStatus;
 import com.lipalater.loan.dto.organization.role.RoleListQry;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastructure.organisation.repository.RoleJpaRepository;
