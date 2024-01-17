@@ -9,6 +9,7 @@ import com.lipalater.loan.dto.loan.product.GetLoanProductPageResponse;
 import com.lipalater.loan.dto.loan.product.GetLoanProductsResponse;
 import com.lipalater.loan.dto.loan.product.PostLoanProductsRequest;
 import com.lipalater.loan.dto.loan.product.PutLoanProductsRequest;
+import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -101,7 +102,7 @@ public class LoanProductsController {
       loanProducts?fields=name,description,interestRateFrequencyType,amortizationType""")
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(value = "", produces = APPLICATION_JSON_VALUE)
-  public PageResponse<GetLoanProductPageResponse> getProductPage(int pageSize, int pageIndex) {
-    return loanProductService.retrieveAllLoanProducts(pageSize, pageIndex);
+  public PageResponse<GetLoanProductPageResponse> getProductPage(PageQuery pageQuery) {
+    return loanProductService.retrieveAllLoanProducts(pageQuery.getPageSize(), pageQuery.getPageIndex());
   }
 }
