@@ -5,7 +5,7 @@ import java.util.stream.Collectors;
 
 public class StringUtil {
 
-    public static String list2dateStr(List<Integer> date) {
-        return date.stream().map(Object::toString).collect(Collectors.joining("-"));
-    }
+  public static String list2dateStr(List<Integer> date) {
+    return date.stream().map(Object::toString).collect(Collectors.joining("-"));
+  }
 }

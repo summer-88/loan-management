@@ -8,7 +8,9 @@ import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanDto;
 import com.lipalater.loan.dto.loan.account.LoanInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
+import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
 import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
+import com.lipalater.loan.dto.loan.account.LoanTransactionDto;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
 import com.lipalater.loan.dto.loan.account.RejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoApprovalLoanRequest;
@@ -59,4 +61,8 @@ public interface LoanService {
   SingleResponse<LoanSummaryInfoDto> retrieveLoanSummary(Long id);
 
   SingleResponse<LoanDetailInfoDto> retrieveLoanDetail(Long id);
+
+  SingleResponse<LoanRepaymentScheduleDto> retrieveLoanReschedulePayment(Long id);
+
+  MultiResponse<LoanTransactionDto> retrieveLoanTransaction(Long id);
 }
