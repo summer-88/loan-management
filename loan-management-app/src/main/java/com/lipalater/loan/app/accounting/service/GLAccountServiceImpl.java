@@ -17,6 +17,7 @@ import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastructure.accounting.mapper.GLAccountMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -33,23 +34,27 @@ public class GLAccountServiceImpl implements GLAccountService {
   private final SynchronousCommandProcessingService<DeleteGLAccountCommand, Result> delete;
 
   @Override
+  @Transactional
   public SingleResponse<Result> createGLAccount(PostGLAccountRequest postGLAccountRequest) {
     return create.processAndLogCommand(
         new CreateGLAccountCommand(postGLAccountRequest));
   }
 
   @Override
+  @Transactional
   public SingleResponse<Result> updateGLAccount(Long id, PutGLAccountRequest putGLAccountRequest) {
     return update.processAndLogCommand(
         new UpdateGLAccountCommand(id, putGLAccountRequest));
   }
 
   @Override
+  @Transactional
   public SingleResponse<GLAccountDTO> retrieveAccount(Long id) {
     return SingleResponse.of(glAccountMapper.toDTO(glAccountQueryExecutor.find(id)));
   }
 
   @Override
+  @Transactional
   public PageResponse<GLAccountDTO> retrieveAllAccounts(GLAccountListQry glAccountListQry) {
     PageResponse<GLAccount> pageResponse = glAccountQueryExecutor.page(glAccountListQry);
 
@@ -58,6 +63,7 @@ public class GLAccountServiceImpl implements GLAccountService {
   }
 
   @Override
+  @Transactional
   public SingleResponse<Result> delete(Long id) {
     return delete.processAndLogCommand(
         new DeleteGLAccountCommand(id));

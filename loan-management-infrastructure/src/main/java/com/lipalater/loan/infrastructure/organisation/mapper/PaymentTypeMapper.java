@@ -16,15 +16,19 @@ public abstract class PaymentTypeMapper extends
     BaseMapper<PaymentType, PaymentTypeDTO> {
 
   @Mapping(target = "id", ignore = true)
-  public abstract PaymentType postRequestToDomain(PostPaymentTypeRequest request);
-
-  @Mapping(target = "id", ignore = true)
-  public abstract PaymentType putRequestToDomain(PutPaymentTypeRequest request);
-
   @Mapping(target = "updatedBy", ignore = true)
   @Mapping(target = "updatedAt", ignore = true)
   @Mapping(target = "createdBy", ignore = true)
   @Mapping(target = "createdAt", ignore = true)
+  public abstract PaymentType postRequestToDomain(PostPaymentTypeRequest request);
+
+  @Mapping(target = "id", ignore = true)
+  @Mapping(target = "updatedBy", ignore = true)
+  @Mapping(target = "updatedAt", ignore = true)
+  @Mapping(target = "createdBy", ignore = true)
+  @Mapping(target = "createdAt", ignore = true)
+  public abstract PaymentType putRequestToDomain(PutPaymentTypeRequest request);
+
   @Override
   public abstract PaymentTypeDTO toDTO(PaymentType domain);
 

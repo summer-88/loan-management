@@ -1,7 +1,5 @@
 package com.lipalater.loan.dto.loan.account;
 
-import com.lipalater.loan.dto.loan.enums.LoanStatus;
-import com.lipalater.loan.dto.loan.enums.LoanSubStatus;
 import com.lipalater.loan.dto.system.audit.AuditDto;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
@@ -18,21 +16,7 @@ public class LoanDetailDto implements Serializable {
   @Serial
   private static final long serialVersionUID = -300984847329277005L;
 
-  private LoanStatus status;
-
-  private LoanSubStatus subStatus;
-
-  private String customerName;
-
-  private String customerId;
-
-  private String originalOfficer;
-
-  private String loanOfficer;
-
-  private Boolean isNpa;
-
-  private String currencyCode;
+  private LoanInfoDto info;
 
   private LoanSummaryInfoDto summary;
 

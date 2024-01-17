@@ -8,8 +8,11 @@ import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
 import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
+import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanDto;
+import com.lipalater.loan.dto.loan.account.LoanInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
+import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
 import com.lipalater.loan.dto.loan.account.RejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoApprovalLoanRequest;
@@ -19,6 +22,7 @@ import com.lipalater.loan.dto.loan.account.UndoWithdrawnByApplicantLoanRequest;
 import com.lipalater.loan.dto.loan.account.WithdrawnByApplicantLoanRequest;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -210,10 +214,32 @@ public class LoansController {
     return loanService.retrieveLoans(loanQry);
   }
 
+  @Hidden
   @Operation(summary = "Retrieve a Loan")
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(value = "/{id}", produces = APPLICATION_JSON_VALUE)
   public SingleResponse<LoanDetailDto> retrieveLoan(@PathVariable("id") Long id) {
     return loanService.retrieveLoan(id);
+  }
+
+  @Operation(summary = "Retrieve a Loan Info")
+  @ApiResponse(responseCode = "200", description = "OK")
+  @GetMapping(value = "/info/{id}", produces = APPLICATION_JSON_VALUE)
+  public SingleResponse<LoanInfoDto> retrieveLoanInfo(@PathVariable("id") Long id) {
+    return loanService.retrieveLoanInfo(id);
+  }
+
+  @Operation(summary = "Retrieve a Loan Summary")
+  @ApiResponse(responseCode = "200", description = "OK")
+  @GetMapping(value = "/summary/{id}", produces = APPLICATION_JSON_VALUE)
+  public SingleResponse<LoanSummaryInfoDto> retrieveLoanSummary(@PathVariable("id") Long id) {
+    return loanService.retrieveLoanSummary(id);
+  }
+
+  @Operation(summary = "Retrieve a Loan Detail")
+  @ApiResponse(responseCode = "200", description = "OK")
+  @GetMapping(value = "/detail/{id}", produces = APPLICATION_JSON_VALUE)
+  public SingleResponse<LoanDetailInfoDto> retrieveLoanDetail(@PathVariable("id") Long id) {
+    return loanService.retrieveLoanDetail(id);
   }
 }

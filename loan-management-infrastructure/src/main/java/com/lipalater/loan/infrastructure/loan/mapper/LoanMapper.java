@@ -13,6 +13,7 @@ import com.lipalater.loan.dto.loan.account.LoanChargeDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanDto;
+import com.lipalater.loan.dto.loan.account.LoanInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
 import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanTransactionDto;
@@ -51,16 +52,17 @@ public interface LoanMapper {
   @IterableMapping(qualifiedByName = "toDto")
   List<LoanDto> toDtoList(List<Loan> domains);
 
+  @Mapping(target = "name", source = "loanProduct.name")
   @Mapping(target = "customerId", source = "client.id")
   @Mapping(target = "customerName", expression = "java(loan.getClient().getFirstName() + (loan.getClient().getMiddleName() != null && !loan.getClient().getMiddleName().equals(\"\") ? \" \" + loan.getClient().getMiddleName() : \"\") + \" \" + loan.getClient().getLastName())")
   @Mapping(target = "loanOfficer", expression = "java(loan.getLoanOfficer() != null ? loan.getLoanOfficer().getFirstName() + \" \" + loan.getLoanOfficer().getLastName() : null)")
   @Mapping(target = "originalOfficer", source = "client.office.name")
-  LoanDetailDto toDetailDto(Loan loan);
-
+  LoanInfoDto toInfoDto(Loan loan);
 
   default LoanDetailDto getLoanDetail(Loan loan) {
-    LoanDetailDto loanDetailDto = toDetailDto(loan);
+    LoanDetailDto loanDetailDto = new LoanDetailDto();
 
+    loanDetailDto.setInfo(toInfoDto(loan));
     loanDetailDto.setSummary(getSummary(loan));
     loanDetailDto.setDetail(getDetail(loan));
     loanDetailDto.setRepaymentSchedule(getRepaymentSchedule(loan));

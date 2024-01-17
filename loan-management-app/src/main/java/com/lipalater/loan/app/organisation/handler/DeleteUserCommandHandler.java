@@ -15,7 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-@CommandType(entity = EntityName.ROLE, action = ActionName.DELETE)
+@CommandType(entity = EntityName.USER, action = ActionName.DELETE)
 public class DeleteUserCommandHandler implements
     CommandSourceHandler<DeleteUserCommand, Result> {
 
