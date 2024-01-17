@@ -643,7 +643,7 @@ public class SavingsAccountCharge extends BaseEntity<SavingsAccountCharge> {
                 waived, status, inactivationDate);
     }
 
-    public BigDecimal calculateWithdralFeeAmount(@NotNull BigDecimal transactionAmount) {
+    public BigDecimal calculateWithdrawalFeeAmount(@NotNull BigDecimal transactionAmount) {
         BigDecimal amountPaybale = BigDecimal.ZERO;
         if (this.chargeCalculation.isFlat()) {
             amountPaybale = this.amount;
