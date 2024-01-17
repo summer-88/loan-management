@@ -18,6 +18,7 @@ import com.lipalater.loan.dto.loan.account.UndoDisbursalLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoRejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoWithdrawnByApplicantLoanRequest;
 import com.lipalater.loan.dto.loan.account.WithdrawnByApplicantLoanRequest;
+import com.lipalater.loan.dto.loan.account.data.LoanScheduleData;
 import com.lipalater.loan.dto.loan.product.LoanListByStatusQry;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
@@ -27,7 +28,7 @@ public interface LoanService {
 
   MultiResponse<LoanDto> listByStatus(LoanListByStatusQry loanListByStatusQry);
 
-  SingleResponse<LoanDto> calculateLoanSchedule(PostLoansRequest postLoansRequest);
+  SingleResponse<LoanScheduleData> calculateLoanSchedule(PostLoansRequest postLoansRequest);
 
   SingleResponse<Result> submitLoanApplication(PostLoansRequest postLoansRequest);
 

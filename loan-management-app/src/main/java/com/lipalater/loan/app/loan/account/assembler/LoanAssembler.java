@@ -206,12 +206,20 @@ public class LoanAssembler {
     return loanApplication;
   }
 
+  public HolidayDetailDTO fetchHolidayDetailDTO(Long officeId, LocalDate expectedDisbursementDate) {
+    final boolean isHolidayEnabled = this.configurationDomainService.isRescheduleRepaymentsOnHolidaysEnabled();
+    final List<Holiday> holidays = this.holidayRepository.findByOfficeIdAndGreaterThanDate(
+        officeId, expectedDisbursementDate, HolidayStatusType.ACTIVE.getValue());
+    final WorkingDays workingDays = this.findDomainService.findWorkingDays();
+    return new HolidayDetailDTO(isHolidayEnabled, holidays, workingDays);
+  }
+
   private LoanLifecycleStateMachine defaultLoanLifecycleStateMachine() {
     final List<LoanStatus> allowedLoanStatuses = Arrays.asList(LoanStatus.values());
     return new DefaultLoanLifecycleStateMachine(allowedLoanStatuses);
   }
 
-  private LoanScheduleModel assembleLoanScheduleFrom(LoanApplicationTerms loanApplicationTerms,
+  public LoanScheduleModel assembleLoanScheduleFrom(LoanApplicationTerms loanApplicationTerms,
       HolidayDetailDTO detailDTO, Set<LoanCharge> loanCharges) {
     final RoundingMode roundingMode = MoneyHelper.getRoundingMode();
     final MathContext mc = new MathContext(8, roundingMode);
@@ -237,7 +245,7 @@ public class LoanAssembler {
     return loanScheduleGenerator.generate(mc, loanApplicationTerms, loanCharges, detailDTO);
   }
 
-  private LoanApplicationTerms assembleLoanApplicationTermsFrom(PostLoansRequest postLoansRequest,
+  public LoanApplicationTerms assembleLoanApplicationTermsFrom(PostLoansRequest postLoansRequest,
       LoanProduct loanProduct) {
     MonetaryCurrency monetaryCurrency = loanProduct.getCurrency();
     Currency currency = findDomainService.findCurrencyByCodeIfProvided(monetaryCurrency.getCode());
@@ -688,7 +696,7 @@ public class LoanAssembler {
     return disbursementDataList;
   }
 
-  private List<LoanDisbursementDetails> fetchDisbursementDetails(
+  public List<LoanDisbursementDetails> fetchDisbursementDetails(
       List<PostLoansDisbursementData> disbursementData) {
     List<LoanDisbursementDetails> disbursementDetailsList = new ArrayList<>();
     if (!CollectionUtils.isEmpty(disbursementData)) {

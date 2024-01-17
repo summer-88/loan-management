@@ -22,6 +22,7 @@ import com.lipalater.loan.dto.loan.account.UndoDisbursalLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoRejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoWithdrawnByApplicantLoanRequest;
 import com.lipalater.loan.dto.loan.account.WithdrawnByApplicantLoanRequest;
+import com.lipalater.loan.dto.loan.account.data.LoanScheduleData;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
@@ -142,7 +143,7 @@ public class LoansController {
 
   @Operation(summary = "Calculate loan repayment schedule", description = "Returns the loan schedule for a given loan application.")
   @PostMapping(value = "/calculateLoanSchedule")
-  public SingleResponse<LoanDto> calculateLoanSchedule(
+  public SingleResponse<LoanScheduleData> calculateLoanSchedule(
       @RequestBody @Valid PostLoansRequest postLoansRequest) {
     return loanService.calculateLoanSchedule(postLoansRequest);
   }

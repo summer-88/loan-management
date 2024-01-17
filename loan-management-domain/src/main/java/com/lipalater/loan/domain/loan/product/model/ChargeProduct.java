@@ -224,8 +224,7 @@ public class ChargeProduct extends AuditableEntity<ChargeProduct> {
   }
 
   public static ChargeProduct create(PostChargeProductRequest postChargeProductRequest,
-      GLAccount account, TaxGroup taxGroup,
-      PaymentType paymentType) {
+      GLAccount account, TaxGroup taxGroup, PaymentType paymentType) {
     return new ChargeProduct(postChargeProductRequest.getName(),
         postChargeProductRequest.getAmount(), postChargeProductRequest.getCurrencyCode(),
         postChargeProductRequest.getChargeAppliesTo(), postChargeProductRequest.getChargeTimeType(),

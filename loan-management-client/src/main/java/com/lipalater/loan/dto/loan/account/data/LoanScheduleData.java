@@ -1,6 +1,7 @@
 package com.lipalater.loan.dto.loan.account.data;
 
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.Collection;
 import lombok.Getter;
@@ -16,7 +17,7 @@ import lombok.Getter;
  */
 @Getter
 @SuppressWarnings("unused")
-public class LoanScheduleData {
+public class LoanScheduleData implements Serializable {
 
   /**
    * The currency associated with all monetary values in loan schedule.
