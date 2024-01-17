@@ -546,7 +546,7 @@ public class SavingsAccountCharge extends BaseEntity<SavingsAccountCharge> {
     }
 
     public Integer getRestartFrequencyEnum() { // enum day/week/month for restarting the count.
-        return charge.getRestartFrequencyEnum();
+        return charge.getRestartFrequencyEnum().getValue();
     }
 
     public Integer getFreeWithdrawalCount() {

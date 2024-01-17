@@ -3,11 +3,12 @@ package com.lipalater.loan.app.product.charge.handler;
 import com.lipalater.loan.app.command.annotation.CommandType;
 import com.lipalater.loan.app.command.handler.CommandSourceHandler;
 import com.lipalater.loan.app.product.charge.command.CreateChargeProductCommand;
-import com.lipalater.loan.domain.exception.ExceptionFactory;
+import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.loan.product.model.ChargeProduct;
 import com.lipalater.loan.domain.loan.product.repository.ChargeProductRepository;
-import com.lipalater.loan.domain.organisation.model.Currency;
-import com.lipalater.loan.domain.organisation.repository.CurrencyRepository;
+import com.lipalater.loan.domain.loan.service.FindDomainService;
+import com.lipalater.loan.domain.organisation.model.PaymentType;
+import com.lipalater.loan.domain.tax.entity.TaxGroup;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
@@ -24,21 +25,23 @@ public class CreateChargeProductCommandHandler implements
 
   private final ChargeProductRepository chargeProductRepository;
 
-  private final CurrencyRepository currencyRepository;
+  private final FindDomainService findDomainService;
 
   @Override
   public SingleResponse<Result> processCommand(CreateChargeProductCommand cmd) {
     PostChargeProductRequest postChargeProductRequest = cmd.getPostChargeProductRequest();
     String currencyCode = postChargeProductRequest.getCurrencyCode();
-    Currency currency = currencyRepository.findByCode(currencyCode)
-        .orElseThrow(() -> ExceptionFactory.notFound(EntityName.CURRENCY, currencyCode));
-    ChargeProduct chargeProduct = ChargeProduct.loanChargeProduct(
-        postChargeProductRequest.getName(),
-        postChargeProductRequest.getAmount(), currency.getCode(),
-        postChargeProductRequest.getChargeAppliesTo(), postChargeProductRequest.getChargeTimeType(),
-        postChargeProductRequest.getChargeCalculationType(),
-        postChargeProductRequest.getChargePaymentMode(), postChargeProductRequest.isActive(),
-        postChargeProductRequest.isPenalty(), false);
+    findDomainService.findCurrencyByCodeIfProvided(currencyCode);
+    GLAccount glAccount = findDomainService.findGLAccountByIdIfProvided(
+        postChargeProductRequest.getIncomeAccountId());
+    TaxGroup taxGroup = null;
+    PaymentType paymentType = null;
+    if (postChargeProductRequest.isEnablePaymentType()) {
+      paymentType = findDomainService.findPaymentTypeByIdIfProvided(
+          postChargeProductRequest.getPaymentTypeId());
+    }
+    ChargeProduct chargeProduct = ChargeProduct.create(postChargeProductRequest, glAccount,
+        taxGroup, paymentType);
     chargeProduct = chargeProductRepository.save(chargeProduct);
     return SingleResponse.of(Result.builder().resourceId(chargeProduct.getId()).build());
   }

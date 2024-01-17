@@ -4,12 +4,15 @@ import com.lipalater.loan.dto.loan.product.enums.ChargeAppliesTo;
 import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
 import com.lipalater.loan.dto.loan.product.enums.ChargePaymentMode;
 import com.lipalater.loan.dto.loan.product.enums.ChargeTimeType;
+import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.MonthDay;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -63,5 +66,29 @@ public class PostChargeProductRequest implements Serializable {
 
   @Schema(example = "10")
   private BigDecimal maxCap;
+
+  @Min(1)
+  private Long incomeAccountId;
+
+  @Min(1)
+  private Long taxGroupId;
+
+  private boolean enablePaymentType;
+
+  private Long paymentTypeId;
+
+  private MonthDay feeOnMonthDay;
+
+  private Integer feeInterval;
+
+  private Integer feeFrequency;
+
+  private boolean enableFreeWithdrawal;
+
+  private Integer freeWithdrawalFrequency;
+
+  private Integer restartFrequency;
+
+  private PeriodFrequencyType restartFrequencyEnum;
 
 }
