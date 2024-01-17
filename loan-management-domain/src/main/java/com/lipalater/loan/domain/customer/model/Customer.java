@@ -86,6 +86,9 @@ public class Customer extends AuditableEntity<Customer> {
   @Column(name = "activation_date")
   private LocalDate activationDate;
 
+  @Column(name = "office_joining_date", nullable = true)
+  private LocalDate officeJoiningDate;
+
   @OneToMany(mappedBy = "customer")
   private List<CustomerIdentification> identifiers;
 
@@ -93,4 +96,11 @@ public class Customer extends AuditableEntity<Customer> {
     return getActivationDate().isAfter(submittedOn);
   }
 
+  public boolean isClosed() {
+    return this.status.isClosed();
+  }
+
+  public boolean isActive() {
+    return this.status.isActive();
+  }
 }

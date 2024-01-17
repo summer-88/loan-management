@@ -56,6 +56,10 @@ public class Office extends AuditableEntity<Office> {
     return office;
   }
 
+  public boolean identifiedBy(final Long id) {
+    return getId().equals(id);
+  }
+
   public Long getParentId() {
     return parent != null ? parent.getId() : null;
   }
@@ -70,4 +74,7 @@ public class Office extends AuditableEntity<Office> {
         getParentName());
   }
 
+  public boolean isOpeningDateAfter(final LocalDate activationLocalDate) {
+    return getOpeningDate().isAfter(activationLocalDate);
+  }
 }

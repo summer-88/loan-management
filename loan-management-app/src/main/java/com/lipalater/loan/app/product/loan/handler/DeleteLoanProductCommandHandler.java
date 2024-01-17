@@ -10,6 +10,7 @@ import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -19,6 +20,7 @@ public class DeleteLoanProductCommandHandler implements
 
   private final LoanProductRepository loanProductRepository;
 
+  @Transactional
   @Override
   public SingleResponse<Result> processCommand(DeleteLoanProductCommand command) {
     loanProductRepository.delete(command.getId());

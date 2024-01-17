@@ -1,8 +1,9 @@
-package com.lipalater.loan.domain.loan.account.data;
+package com.lipalater.loan.dto.loan.account.data;
 
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
 import java.math.BigDecimal;
 import java.util.Collection;
+import lombok.Getter;
 
 /**
  * Immutable data object to represent aspects of a loan schedule such as:
@@ -13,6 +14,7 @@ import java.util.Collection;
  * (both fees and penalties)</li>
  * </ul>
  */
+@Getter
 @SuppressWarnings("unused")
 public class LoanScheduleData {
 
@@ -94,10 +96,6 @@ public class LoanScheduleData {
     this.totalPaidInAdvance = null;
     this.totalPaidLate = null;
     this.totalOutstanding = null;
-  }
-
-  public Collection<LoanSchedulePeriodData> getPeriods() {
-    return this.periods;
   }
 
   public void updateFuturePeriods(Collection<LoanSchedulePeriodData> futurePeriods) {

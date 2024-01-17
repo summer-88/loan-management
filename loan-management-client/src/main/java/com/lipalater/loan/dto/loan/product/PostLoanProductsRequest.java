@@ -47,6 +47,9 @@ public class PostLoanProductsRequest implements Serializable {
   @Schema(example = "LPAA")
   private String shortName;
 
+  @Min(1)
+  private Long productGroupId;
+
   @Size(max = 500)
   @Schema(example = "non-interest bearing product")
   private String description;

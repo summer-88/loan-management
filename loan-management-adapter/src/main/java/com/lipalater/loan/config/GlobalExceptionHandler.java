@@ -89,6 +89,7 @@ public class GlobalExceptionHandler {
     return Response.buildFailure(HttpStatus.BAD_REQUEST.toString(), errorMessage);
   }
 
+  @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
   @ExceptionHandler({Exception.class})
   public Response handleException(Exception e) {
     log.error("internal error:", e);

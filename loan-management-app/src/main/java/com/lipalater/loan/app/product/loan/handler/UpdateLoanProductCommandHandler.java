@@ -13,6 +13,7 @@ import com.lipalater.loan.dto.loan.product.PutLoanProductsRequest;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -22,6 +23,7 @@ public class UpdateLoanProductCommandHandler implements
 
   private final LoanProductRepository loanProductRepository;
 
+  @Transactional
   @Override
   public SingleResponse<Result> processCommand(UpdateLoanProductCommand command) {
     PutLoanProductsRequest putLoanProductsRequest = command.getPutLoanProductsRequest();

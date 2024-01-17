@@ -2,6 +2,7 @@ package com.lipalater.loan.domain.loan.model;
 
 import com.lipalater.loan.domain.loan.comp.MoneyHelper;
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
+import com.lipalater.loan.dto.organization.currency.data.CurrencyData;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Iterator;
@@ -91,6 +92,10 @@ public class Money implements Comparable<Money> {
   public static Money zero(final CurrencyDto currency) {
     return new Money(currency.getCode(), currency.getDecimalPlaces(), BigDecimal.ZERO,
         currency.getInMultiplesOf());
+  }
+
+  public static Money zero(final CurrencyData currency) {
+    return new Money(currency.getCode(), currency.getDecimalPlaces(), BigDecimal.ZERO, currency.getInMultiplesOf());
   }
 
   public static double roundToMultiplesOf(final double existingVal, final Integer inMultiplesOf) {
@@ -363,7 +368,6 @@ public class Money implements Comparable<Money> {
     return new MonetaryCurrency(this.currencyCode, this.currencyDigitsAfterDecimal,
         this.inMultiplesOf);
   }
-
   public Money zero() {
     return Money.zero(getCurrency());
   }

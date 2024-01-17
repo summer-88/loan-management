@@ -11,6 +11,7 @@ import com.lipalater.loan.domain.customer.repository.CustomerRepository;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.model.FloatingRate;
 import com.lipalater.loan.domain.loan.model.Fund;
+import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.loan.model.Rate;
 import com.lipalater.loan.domain.loan.product.model.ChargeProduct;
 import com.lipalater.loan.domain.loan.product.model.LoanProduct;
@@ -18,6 +19,7 @@ import com.lipalater.loan.domain.loan.product.repository.ChargeProductRepository
 import com.lipalater.loan.domain.loan.product.repository.LoanProductRepository;
 import com.lipalater.loan.domain.loan.repository.FloatingRateRepository;
 import com.lipalater.loan.domain.loan.repository.FundRepository;
+import com.lipalater.loan.domain.loan.repository.ProductGroupRepository;
 import com.lipalater.loan.domain.loan.repository.RateRepository;
 import com.lipalater.loan.domain.organisation.model.Currency;
 import com.lipalater.loan.domain.organisation.model.PaymentType;
@@ -69,6 +71,8 @@ public class FindDomainService {
   private final CalendarRepository calendarRepository;
 
   private final WorkingDaysRepository workingDaysRepository;
+
+  private final ProductGroupRepository productGroupRepository;
 
   public WorkingDays findWorkingDays() {
     return workingDaysRepository.findOne();
@@ -208,4 +212,12 @@ public class FindDomainService {
     return rates;
   }
 
+  public ProductGroup findProductGroupByIdIfProvided(Long productGroupId) {
+    ProductGroup productGroup = null;
+    if (productGroupId != null) {
+      productGroup = this.productGroupRepository.find(productGroupId)
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.PRODUCT_GROUP, productGroupId));
+    }
+    return productGroup;
+  }
 }

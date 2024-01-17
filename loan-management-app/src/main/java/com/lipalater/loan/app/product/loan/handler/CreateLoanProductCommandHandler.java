@@ -10,6 +10,7 @@ import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.comp.AprCalculator;
 import com.lipalater.loan.domain.loan.model.FloatingRate;
 import com.lipalater.loan.domain.loan.model.Fund;
+import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.loan.model.Rate;
 import com.lipalater.loan.domain.loan.product.model.ChargeProduct;
 import com.lipalater.loan.domain.loan.product.model.LoanProduct;
@@ -37,6 +38,7 @@ import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -52,6 +54,7 @@ public class CreateLoanProductCommandHandler implements
 
   private final ProductToGLAccountMappingRepository productToGLAccountMappingRepository;
 
+  @Transactional
   @Override
   public SingleResponse<Result> processCommand(CreateLoanProductCommand command) {
     PostLoanProductsRequest postLoanProductsRequest = command.getPostLoanProductsRequest();
@@ -66,11 +69,12 @@ public class CreateLoanProductCommandHandler implements
             "Currency code for charge product must be the same as the loan product");
       }
     }
+    ProductGroup productGroup = findDomainService.findProductGroupByIdIfProvided(postLoanProductsRequest.getProductGroupId());
     List<Rate> rates = findDomainService.assembleListOfProductRates(
         postLoanProductsRequest.getRates());
     FloatingRate floatingRate = findDomainService.findFloatingRateByIdIfProvided(
         postLoanProductsRequest.getFloatingRatesId());
-    LoanProduct loanProduct = LoanProduct.assembleFromJson(fund, chargeProducts,
+    LoanProduct loanProduct = LoanProduct.assembleFromJson(fund,productGroup, chargeProducts,
         postLoanProductsRequest, aprCalculator, floatingRate, rates);
     loanProduct.updateLoanProductInRelatedClasses();
     loanProduct = loanProductRepository.save(loanProduct);

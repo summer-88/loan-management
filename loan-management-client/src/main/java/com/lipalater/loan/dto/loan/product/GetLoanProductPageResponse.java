@@ -1,5 +1,9 @@
 package com.lipalater.loan.dto.loan.product;
 
+import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
+import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
+import com.lipalater.loan.dto.loan.product.enums.InterestType;
+import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;
@@ -25,4 +29,12 @@ public class GetLoanProductPageResponse implements Serializable {
   private String description;
 
   private String productGroup;
+
+  private AmortizationType amortizationType;
+
+  private InterestType interestType;
+
+  private InterestCalculationPeriodType interestCalculationPeriodType;
+
+  private TransactionProcessingStrategy transactionProcessingStrategy;
 }

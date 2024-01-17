@@ -39,7 +39,10 @@ public interface LoanProductMapper {
   @Mapping(target = "currency", ignore = true)
   GetLoanProductsResponse toGetLoanProductsResponse(LoanProduct loanProduct);
 
-  @Mapping(target = "productGroup", ignore = true)
+  @Mapping(target = "interestType", source = "loanProductRelatedDetail.interestType")
+  @Mapping(target = "interestCalculationPeriodType", source = "loanProductRelatedDetail.interestCalculationPeriodType")
+  @Mapping(target = "amortizationType", source = "loanProductRelatedDetail.amortizationType")
+  @Mapping(target = "productGroup", source = "productGroup.name")
   GetLoanProductPageResponse toGetLoanProductPageResponse(LoanProduct loanProduct);
 
 }

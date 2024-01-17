@@ -10,6 +10,7 @@ import com.lipalater.loan.domain.loan.model.FloatingRate;
 import com.lipalater.loan.domain.loan.model.Fund;
 import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
 import com.lipalater.loan.domain.loan.model.Money;
+import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.loan.model.Rate;
 import com.lipalater.loan.dto.loan.product.FloatingRateDTO;
 import com.lipalater.loan.dto.loan.product.FloatingRatePeriodData;
@@ -162,6 +163,10 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
   @JoinColumn(name = "fund_id")
   private Fund fund;
 
+  @ManyToOne
+  @JoinColumn(name = "product_group_id")
+  private ProductGroup productGroup;
+
   @OneToOne(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true, fetch = FetchType.EAGER)
   private LoanProductInterestRecalculationDetails loanProductInterestRecalculationDetails;
 
@@ -195,7 +200,7 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
 
   public LoanProduct(final Fund fund,
       final TransactionProcessingStrategy transactionProcessingStrategy, final String name,
-      final String shortName, final String description, final MonetaryCurrency currency,
+      final String shortName,final ProductGroup productGroup, final String description, final MonetaryCurrency currency,
       final BigDecimal defaultPrincipal,
       final BigDecimal defaultMinPrincipal, final BigDecimal defaultMaxPrincipal,
       final BigDecimal defaultNominalInterestRatePerPeriod,
@@ -246,6 +251,7 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
     this.transactionProcessingStrategy = transactionProcessingStrategy;
     this.name = name.trim();
     this.shortName = shortName.trim();
+    this.productGroup = productGroup;
     if (hasText(description)) {
       this.description = description.trim();
     } else {
@@ -337,6 +343,7 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
   }
 
   public static LoanProduct assembleFromJson(final Fund fund,
+      final ProductGroup productGroup,
       final List<ChargeProduct> productCharges,
       final PostLoanProductsRequest postLoanProductsRequest,
       final AprCalculator aprCalculator, FloatingRate floatingRate,
@@ -517,7 +524,8 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
 
     final Integer overAppliedNumber = postLoanProductsRequest.getOverAppliedNumber();
 
-    return new LoanProduct(fund, loanTransactionProcessingStrategy, name, shortName, description,
+    return new LoanProduct(fund, loanTransactionProcessingStrategy, name, shortName,
+        productGroup, description,
         currency, principal, minPrincipal,
         maxPrincipal, interestRatePerPeriod, minInterestRatePerPeriod, maxInterestRatePerPeriod,
         interestFrequencyType,

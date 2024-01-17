@@ -13,6 +13,7 @@ import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -24,6 +25,7 @@ public class DisburseLoanCommandHandler implements
 
   private final LoanSummaryWrapper loanSummaryWrapper;
 
+  @Transactional
   @Override
   public SingleResponse<Result> processCommand(DisburseLoanCommand command) {
     Long loanId = command.getId();

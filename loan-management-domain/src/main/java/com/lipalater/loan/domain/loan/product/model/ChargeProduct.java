@@ -2,6 +2,8 @@ package com.lipalater.loan.domain.loan.product.model;
 
 import com.lipalater.loan.domain.common.model.AuditableEntity;
 import com.lipalater.loan.domain.exception.BizException;
+import com.lipalater.loan.domain.organisation.model.PaymentType;
+import com.lipalater.loan.domain.util.DateUtils;
 import com.lipalater.loan.dto.loan.charge.PutChargeProductRequest;
 import com.lipalater.loan.dto.loan.product.enums.ChargeAppliesTo;
 import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
@@ -11,12 +13,15 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.math.BigDecimal;
+import java.time.MonthDay;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.ToString;
@@ -73,6 +78,25 @@ public class ChargeProduct extends AuditableEntity<ChargeProduct> {
   private BigDecimal minCap;
   @Column(name = "max_cap", scale = 6, precision = 19, nullable = true)
   private BigDecimal maxCap;
+  @Column(name = "fee_on_day", nullable = true)
+  private Integer feeOnDay;
+  @Column(name = "fee_interval", nullable = true)
+  private Integer feeInterval;
+  @Column(name = "fee_on_month", nullable = true)
+  private Integer feeOnMonth;
+  @Column(name = "is_free_withdrawal", nullable = false)
+  private boolean enableFreeWithdrawal;
+  @Column(name = "is_payment_type", nullable = false)
+  private boolean enablePaymentType;
+  @Column(name = "free_withdrawal_charge_frequency", nullable = true)
+  private Integer freeWithdrawalFrequency;
+  @Column(name = "restart_frequency", nullable = true)
+  private Integer restartFrequency;
+  @Column(name = "restart_frequency_enum", nullable = true)
+  private Integer restartFrequencyEnum;
+  @ManyToOne
+  @JoinColumn(name = "payment_type_id", nullable = false)
+  private PaymentType paymentType;
 
   public ChargeProduct() {
   }
@@ -152,5 +176,13 @@ public class ChargeProduct extends AuditableEntity<ChargeProduct> {
 
   public boolean isPercentageOfApprovedAmount() {
     return this.chargeCalculationType.isPercentageOfAmount();
+  }
+
+  public MonthDay getFeeOnMonthDay() {
+    MonthDay feeOnMonthDay = null;
+    if (this.feeOnDay != null && this.feeOnMonth != null) {
+      feeOnMonthDay = MonthDay.now(DateUtils.getDateTimeZoneOfTenant()).withMonth(this.feeOnMonth).withDayOfMonth(this.feeOnDay);
+    }
+    return feeOnMonthDay;
   }
 }

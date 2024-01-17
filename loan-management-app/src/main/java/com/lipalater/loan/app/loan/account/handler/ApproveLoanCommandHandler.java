@@ -14,6 +14,7 @@ import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -24,6 +25,7 @@ public class ApproveLoanCommandHandler implements CommandSourceHandler<ApproveLo
 
   private final LoanSummaryWrapper loanSummaryWrapper;
 
+  @Transactional
   @Override
   public SingleResponse<Result> processCommand(ApproveLoanCommand command) {
     Long loanId = command.getId();

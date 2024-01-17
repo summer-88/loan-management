@@ -19,6 +19,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @RequiredArgsConstructor
 @Service
@@ -32,11 +33,13 @@ public class LoanProductServiceImpl implements LoanProductService {
 
   private final LoanProductMapper loanProductMapper;
 
+  @Transactional
   @Override
   public SingleResponse<Result> createLoanProduct(PostLoanProductsRequest postLoanProductsRequest) {
     return create.processAndLogCommand(new CreateLoanProductCommand(postLoanProductsRequest));
   }
 
+  @Transactional
   @Override
   public SingleResponse<Result> updateLoanProduct(Long loanProductId,
       PutLoanProductsRequest putLoanProductsRequest) {
@@ -44,6 +47,7 @@ public class LoanProductServiceImpl implements LoanProductService {
         new UpdateLoanProductCommand(loanProductId, putLoanProductsRequest));
   }
 
+  @Transactional
   @Override
   public SingleResponse<GetLoanProductsResponse> retrieveLoanProduct(Long loanProductId) {
     return SingleResponse.of(
@@ -51,6 +55,7 @@ public class LoanProductServiceImpl implements LoanProductService {
             .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN_PRODUCT, loanProductId)));
   }
 
+  @Transactional
   @Override
   public PageResponse<GetLoanProductPageResponse> retrieveAllLoanProducts(int pageSize,
       int pageIndex) {

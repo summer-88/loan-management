@@ -138,7 +138,7 @@ public class PostLoansRequest implements Serializable {
   private String orderNumber;
   private Long merchantId;
   private Long storeId;
-  private Set<Long> productIds;
+  private Set<Long> itemIds;
 
   @Getter
   @Setter

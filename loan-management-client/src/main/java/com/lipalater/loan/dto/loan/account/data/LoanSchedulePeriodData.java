@@ -1,13 +1,14 @@
-package com.lipalater.loan.domain.loan.account.data;
+package com.lipalater.loan.dto.loan.account.data;
 
-import com.lipalater.loan.domain.util.DateUtils;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
+import lombok.Getter;
 
 /**
  * Immutable data object that represents a period of a loan schedule.
  */
+@Getter
 public final class LoanSchedulePeriodData {
 
   private final Integer period;
@@ -115,7 +116,7 @@ public final class LoanSchedulePeriodData {
     this.totalOutstandingForPeriod = this.feeChargesOutstanding;
     this.totalActualCostOfLoanForPeriod = this.feeChargesDue;
     this.totalInstallmentAmountForPeriod = null;
-    if (dueDate.isBefore(DateUtils.getBusinessLocalDate())) {
+    if (dueDate.isBefore(LocalDate.now())) {
       this.totalOverdue = this.totalOutstandingForPeriod;
     } else {
       this.totalOverdue = null;
@@ -180,7 +181,7 @@ public final class LoanSchedulePeriodData {
         feeChargesDueForPeriod);
     this.totalInstallmentAmountForPeriod = totalInstallmentAmountForPeriod;
 
-    if (dueDate.isBefore(DateUtils.getBusinessLocalDate())) {
+    if (dueDate.isBefore(LocalDate.now())) {
       this.totalOverdue = this.totalOutstandingForPeriod;
     } else {
       this.totalOverdue = null;
@@ -263,7 +264,7 @@ public final class LoanSchedulePeriodData {
     this.totalActualCostOfLoanForPeriod = totalActualCostOfLoanForPeriod;
     this.totalInstallmentAmountForPeriod = totalInstallmentAmountForPeriod;
 
-    if (dueDate.isBefore(DateUtils.getBusinessLocalDate())) {
+    if (dueDate.isBefore(LocalDate.now())) {
       this.totalOverdue = this.totalOutstandingForPeriod;
     } else {
       this.totalOverdue = null;
@@ -476,7 +477,4 @@ public final class LoanSchedulePeriodData {
     return this.principalLoanBalanceOutstanding;
   }
 
-  public Boolean getComplete() {
-    return this.complete;
-  }
 }
