@@ -50,10 +50,10 @@
             <artifactId>gson</artifactId>
         </dependency>
 
-        <!--<dependency>
+        <dependency>
             <groupId>com.lipalater.loan</groupId>
             <artifactId>loan-management-infrastructure</artifactId>
-        </dependency>-->
+        </dependency>
 
     </dependencies>
 
