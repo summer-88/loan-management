@@ -89,6 +89,9 @@ public interface RetrofitService {
     @GET(APIS.USER_LIST_API)
     String queryUserList();
 
+    @GET(APIS.USER_DETAIL_API)
+    String queryUserDetail(@Path("id") int id);
+
     @GET(APIS.OFFICE_LIST_API)
     String queryOfficeList();
 

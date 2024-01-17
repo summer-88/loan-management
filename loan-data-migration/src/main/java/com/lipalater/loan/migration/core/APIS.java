@@ -37,6 +37,7 @@ public class APIS {
   public static final String GROUP_LIST_API = MUSONI_DEV_URL_PREFIX + "/groups";
   public static final String ROLE_LIST_API = MUSONI_DEV_URL_PREFIX + "/roles";
   public static final String USER_LIST_API = MUSONI_DEV_URL_PREFIX + "/users";
+  public static final String USER_DETAIL_API = MUSONI_DEV_URL_PREFIX + "/users/{id}";
   public static final String OFFICE_LIST_API = MUSONI_DEV_URL_PREFIX + "/offices";
   public static final String OFFICE_DETAIL_API = MUSONI_DEV_URL_PREFIX + "/offices/{id}";
   public static final String STAFF_LIST_API = MUSONI_DEV_URL_PREFIX + "/staff";
