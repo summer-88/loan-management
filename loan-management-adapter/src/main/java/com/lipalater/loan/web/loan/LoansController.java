@@ -12,7 +12,9 @@ import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanDto;
 import com.lipalater.loan.dto.loan.account.LoanInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
+import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
 import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
+import com.lipalater.loan.dto.loan.account.LoanTransactionDto;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
 import com.lipalater.loan.dto.loan.account.RejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoApprovalLoanRequest;
@@ -20,6 +22,7 @@ import com.lipalater.loan.dto.loan.account.UndoDisbursalLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoRejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoWithdrawnByApplicantLoanRequest;
 import com.lipalater.loan.dto.loan.account.WithdrawnByApplicantLoanRequest;
+import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Hidden;
@@ -241,5 +244,20 @@ public class LoansController {
   @GetMapping(value = "/detail/{id}", produces = APPLICATION_JSON_VALUE)
   public SingleResponse<LoanDetailInfoDto> retrieveLoanDetail(@PathVariable("id") Long id) {
     return loanService.retrieveLoanDetail(id);
+  }
+
+  @Operation(summary = "Retrieve a Loan Reschedule Payment")
+  @ApiResponse(responseCode = "200", description = "OK")
+  @GetMapping(value = "/reschedule/{id}", produces = APPLICATION_JSON_VALUE)
+  public SingleResponse<LoanRepaymentScheduleDto> retrieveLoanReschedulePayment(
+      @PathVariable("id") Long id) {
+    return loanService.retrieveLoanReschedulePayment(id);
+  }
+
+  @Operation(summary = "Retrieve a Loan Transaction")
+  @ApiResponse(responseCode = "200", description = "OK")
+  @GetMapping(value = "/transaction/{id}", produces = APPLICATION_JSON_VALUE)
+  public MultiResponse<LoanTransactionDto> retrieveLoanTransaction(@PathVariable("id") Long id) {
+    return loanService.retrieveLoanTransaction(id);
   }
 }

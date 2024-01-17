@@ -23,7 +23,9 @@ import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanDto;
 import com.lipalater.loan.dto.loan.account.LoanInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
+import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
 import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
+import com.lipalater.loan.dto.loan.account.LoanTransactionDto;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
 import com.lipalater.loan.dto.loan.account.RejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoApprovalLoanRequest;
@@ -182,5 +184,17 @@ public class LoanServiceImpl implements LoanService {
   @Transactional
   public SingleResponse<LoanDetailInfoDto> retrieveLoanDetail(Long id) {
     return SingleResponse.of(loanMapper.getDetail(loanQueryExecutor.find(id)));
+  }
+
+  @Override
+  @Transactional
+  public SingleResponse<LoanRepaymentScheduleDto> retrieveLoanReschedulePayment(Long id) {
+    return SingleResponse.of(loanMapper.getRepaymentSchedule(loanQueryExecutor.find(id)));
+  }
+
+  @Override
+  @Transactional
+  public MultiResponse<LoanTransactionDto> retrieveLoanTransaction(Long id) {
+    return MultiResponse.of(loanMapper.getTransactions(loanQueryExecutor.find(id)));
   }
 }

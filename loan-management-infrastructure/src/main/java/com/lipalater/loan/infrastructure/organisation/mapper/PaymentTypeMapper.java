@@ -6,27 +6,16 @@ import com.lipalater.loan.dto.loan.paymenttype.PaymentTypeDTO;
 import com.lipalater.loan.dto.loan.paymenttype.PostPaymentTypeRequest;
 import com.lipalater.loan.dto.loan.paymenttype.PutPaymentTypeRequest;
 import com.lipalater.loan.infrastructure.common.mapper.BaseMapper;
-import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
 import java.util.List;
 import org.mapstruct.Mapper;
-import org.mapstruct.Mapping;
+import org.mapstruct.MappingConstants;
 
-@Mapper(config = MapstructMapperConfig.class, uses = {UserIdNameHandler.class})
+@Mapper(componentModel = MappingConstants.ComponentModel.SPRING, uses = {UserIdNameHandler.class})
 public abstract class PaymentTypeMapper extends
     BaseMapper<PaymentType, PaymentTypeDTO> {
 
-  @Mapping(target = "id", ignore = true)
-  @Mapping(target = "updatedBy", ignore = true)
-  @Mapping(target = "updatedAt", ignore = true)
-  @Mapping(target = "createdBy", ignore = true)
-  @Mapping(target = "createdAt", ignore = true)
   public abstract PaymentType postRequestToDomain(PostPaymentTypeRequest request);
 
-  @Mapping(target = "id", ignore = true)
-  @Mapping(target = "updatedBy", ignore = true)
-  @Mapping(target = "updatedAt", ignore = true)
-  @Mapping(target = "createdBy", ignore = true)
-  @Mapping(target = "createdAt", ignore = true)
   public abstract PaymentType putRequestToDomain(PutPaymentTypeRequest request);
 
   @Override
