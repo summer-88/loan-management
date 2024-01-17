@@ -1,6 +1,6 @@
 package com.lipalater.loan.domain.organisation.model;
 
-import com.lipalater.loan.domain.common.model.BaseEntity;
+import com.lipalater.loan.domain.common.model.AuditableEntity;
 import com.lipalater.loan.dto.loan.paymenttype.PaymentTypeData;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -20,7 +20,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "org_payment_type")
-public class PaymentType extends BaseEntity<PaymentType> {
+public class PaymentType extends AuditableEntity<PaymentType> {
 
   @Serial
   private static final long serialVersionUID = 6425715611240065685L;
