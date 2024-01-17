@@ -1729,7 +1729,6 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
         }
 
         validateAttemptToUndoTransferRelatedTransactions(transactionToUndo);
-        validateActivityNotBeforeCustomerOrGroupTransferDate(SavingsEvent.SAVINGS_UNDO_TRANSACTION, transactionToUndo.transactionLocalDate());
         transactionToUndo.reverse();
         if (transactionToUndo.isChargeTransaction() || transactionToUndo.isWaiveCharge()) {
             // undo charge
@@ -1759,7 +1758,6 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
         }
 
         validateAttemptToUndoTransferRelatedTransactions(transactionToUndo);
-        validateActivityNotBeforeCustomerOrGroupTransferDate(SavingsEvent.SAVINGS_UNDO_TRANSACTION, transactionToUndo.transactionLocalDate());
         transactionToUndo.reverse();
         if (transactionToUndo.isChargeTransaction() || transactionToUndo.isWaiveCharge()) {
             // undo charge
@@ -1782,7 +1780,6 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
         }
 
         validateAttemptToUndoTransferRelatedTransactions(transactionToUndo);
-        validateActivityNotBeforeCustomerOrGroupTransferDate(SavingsEvent.SAVINGS_UNDO_TRANSACTION, transactionToUndo.transactionLocalDate());
         transactionToUndo.reverse();
         if (transactionToUndo.isChargeTransaction() || transactionToUndo.isWaiveCharge()) {
             // undo charge
@@ -1901,15 +1898,6 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
                 final LocalDate today = DateUtils.getBusinessLocalDate();
                 this.calculateInterestUsing(mc, today, isInterestTransfer, isSavingsInterestPostingAtCurrentPeriodEnd,
                         financialYearBeginningMonth, postInterestAsOnDate, backdatedTxnsAllowedTill, postReversals);
-            }
-        }
-    }
-
-    protected void validateActivityNotBeforeCustomerOrGroupTransferDate(final SavingsEvent event, final LocalDate activityDate) {
-        if (this.client != null && this.client.getOfficeJoiningDate() != null) {
-            final LocalDate clientOfficeJoiningDate = this.client.getOfficeJoiningDate();
-            if (activityDate.isBefore(clientOfficeJoiningDate)) {
-                throw new SavingsActivityPriorToClientTransferException(event.toString(), clientOfficeJoiningDate);
             }
         }
     }

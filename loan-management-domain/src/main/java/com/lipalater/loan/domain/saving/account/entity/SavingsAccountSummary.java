@@ -78,7 +78,7 @@ public final class SavingsAccountSummary {
     @Transient
     private BigDecimal runningBalanceOnInterestPostingTillDate = BigDecimal.ZERO;
 
-    SavingsAccountSummary() {
+    public SavingsAccountSummary() {
         //
     }
 
