@@ -19,8 +19,11 @@ import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
 import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
+import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanDto;
+import com.lipalater.loan.dto.loan.account.LoanInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
+import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
 import com.lipalater.loan.dto.loan.account.RejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoApprovalLoanRequest;
@@ -161,5 +164,23 @@ public class LoanServiceImpl implements LoanService {
         }).toList());
 
     return SingleResponse.of(detailDto);
+  }
+
+  @Transactional
+  @Override
+  public SingleResponse<LoanInfoDto> retrieveLoanInfo(Long id) {
+    return SingleResponse.of(loanMapper.toInfoDto(loanQueryExecutor.find(id)));
+  }
+
+  @Override
+  @Transactional
+  public SingleResponse<LoanSummaryInfoDto> retrieveLoanSummary(Long id) {
+    return SingleResponse.of(loanMapper.getSummary(loanQueryExecutor.find(id)));
+  }
+
+  @Override
+  @Transactional
+  public SingleResponse<LoanDetailInfoDto> retrieveLoanDetail(Long id) {
+    return SingleResponse.of(loanMapper.getDetail(loanQueryExecutor.find(id)));
   }
 }
