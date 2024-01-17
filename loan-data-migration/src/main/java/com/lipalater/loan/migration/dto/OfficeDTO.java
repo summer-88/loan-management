@@ -4,63 +4,81 @@ import java.util.List;
 
 public class OfficeDTO {
 
-  /**
-   * id : 1 name : Nairobi HQ nameDecorated : Nairobi HQ externalId : 00000001 openingDate :
-   * [2000,1,1] hierarchy : .
-   */
+    /**
+     * id : 1 name : Nairobi HQ nameDecorated : Nairobi HQ externalId : 00000001 openingDate : [2000,1,1] hierarchy : .
+     */
 
-  private int id;
-  private String name;
-  private String nameDecorated;
-  private String externalId;
-  private String hierarchy;
-  private List<Integer> openingDate;
+    private int id;
+    private String name;
+    private String nameDecorated;
+    private String externalId;
+    private String hierarchy;
+    private List<Integer> openingDate;
 
-  public int getId() {
-    return id;
-  }
+    private Integer parentId;
+    private String parentName;
 
-  public void setId(int id) {
-    this.id = id;
-  }
+    public int getId() {
+        return id;
+    }
 
-  public String getName() {
-    return name;
-  }
+    public void setId(int id) {
+        this.id = id;
+    }
 
-  public void setName(String name) {
-    this.name = name;
-  }
+    public String getName() {
+        return name;
+    }
 
-  public String getNameDecorated() {
-    return nameDecorated;
-  }
+    public void setName(String name) {
+        this.name = name;
+    }
 
-  public void setNameDecorated(String nameDecorated) {
-    this.nameDecorated = nameDecorated;
-  }
+    public String getNameDecorated() {
+        return nameDecorated;
+    }
 
-  public String getExternalId() {
-    return externalId;
-  }
+    public void setNameDecorated(String nameDecorated) {
+        this.nameDecorated = nameDecorated;
+    }
 
-  public void setExternalId(String externalId) {
-    this.externalId = externalId;
-  }
+    public String getExternalId() {
+        return externalId;
+    }
 
-  public String getHierarchy() {
-    return hierarchy;
-  }
+    public void setExternalId(String externalId) {
+        this.externalId = externalId;
+    }
 
-  public void setHierarchy(String hierarchy) {
-    this.hierarchy = hierarchy;
-  }
+    public String getHierarchy() {
+        return hierarchy;
+    }
 
-  public List<Integer> getOpeningDate() {
-    return openingDate;
-  }
+    public void setHierarchy(String hierarchy) {
+        this.hierarchy = hierarchy;
+    }
 
-  public void setOpeningDate(List<Integer> openingDate) {
-    this.openingDate = openingDate;
-  }
+    public List<Integer> getOpeningDate() {
+        return openingDate;
+    }
+
+    public void setOpeningDate(List<Integer> openingDate) {
+        this.openingDate = openingDate;
+    }
+
+    public Integer getParentId() {
+        return parentId;
+    }
+
+    public void setParentId(Integer parentId) {
+        this.parentId = parentId;
+    }
+
+    public String getParentName() {
+        return parentName;
+    }
+
+    public void setParentName(String parentName) {
+        this.parentName = parentName;
+    }
 }
