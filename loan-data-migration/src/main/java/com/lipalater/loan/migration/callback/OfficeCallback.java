@@ -11,6 +11,7 @@ import com.lipalater.loan.migration.util.StringUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.annotation.Resource;
 import java.time.Instant;
@@ -29,6 +30,7 @@ public class OfficeCallback implements Callback<OfficeDTO> {
     @Resource
     private OfficeJpaRepository officeJpaRepository;
 
+    @Transactional(rollbackFor = Exception.class)
     @Override
     public void process(List<OfficeDTO> data) {
         logger.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
@@ -41,7 +43,7 @@ public class OfficeCallback implements Callback<OfficeDTO> {
             office.setId(( long ) dto.getId());
             office.setName(dto.getName());
             office.setNameDecorated(dto.getNameDecorated());
-            office.setOpeningDate(StringUtil.list2localdater(dto.getOpeningDate()));
+            office.setOpeningDate(StringUtil.list2localdate(dto.getOpeningDate()));
 
             if (Objects.nonNull(dto.getParentId())) {
                 Office parent = new Office();
