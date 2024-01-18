@@ -39,6 +39,13 @@ public interface LoanProductMapper {
   @Mapping(target = "currency", ignore = true)
   GetLoanProductsResponse toGetLoanProductsResponse(LoanProduct loanProduct);
 
+  @Mapping(target = "repaymentFrequencyType", source = "loanProductRelatedDetail.repaymentFrequencyType")
+  @Mapping(target = "productGroupId", source = "productGroup.id")
+  @Mapping(target = "principal", source = "loanProductRelatedDetail.principal")
+  @Mapping(target = "minInterestRatePerPeriod", source = "loanProductRelatedDetail.minInterestRatePerPeriod")
+  @Mapping(target = "maxInterestRatePerPeriod", source = "loanProductRelatedDetail.maxInterestRatePerPeriod")
+  @Mapping(target = "interestRatePerPeriod", source = "loanProductRelatedDetail.interestRatePerPeriod")
+  @Mapping(target = "interestRateFrequencyType", source = "loanProductRelatedDetail.interestRateFrequencyType")
   @Mapping(target = "interestType", source = "loanProductRelatedDetail.interestType")
   @Mapping(target = "interestCalculationPeriodType", source = "loanProductRelatedDetail.interestCalculationPeriodType")
   @Mapping(target = "amortizationType", source = "loanProductRelatedDetail.amortizationType")

@@ -13,6 +13,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import java.io.Serial;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.DynamicInsert;
@@ -25,6 +26,9 @@ import org.hibernate.annotations.DynamicUpdate;
 @Entity
 @Table(name = "m_note")
 public class Note extends AuditableEntity<Note> {
+
+    @Serial
+    private static final long serialVersionUID = -3139891385537131350L;
 
     @ManyToOne
     @JoinColumn(name = "client_id", nullable = true)

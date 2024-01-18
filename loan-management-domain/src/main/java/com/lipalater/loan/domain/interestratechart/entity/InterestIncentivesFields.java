@@ -7,6 +7,8 @@ import com.lipalater.loan.dto.interestratechart.enums.InterestIncentiveEntityTyp
 import com.lipalater.loan.dto.interestratechart.enums.InterestIncentiveType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
+import java.io.Serial;
+import java.io.Serializable;
 import java.math.BigDecimal;
 import lombok.Getter;
 import lombok.Setter;
@@ -18,7 +20,10 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Embeddable
-public class InterestIncentivesFields {
+public class InterestIncentivesFields implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1788145112660556967L;
 
     @Column(name = "entiry_type", nullable = false)
     private Integer entityType;

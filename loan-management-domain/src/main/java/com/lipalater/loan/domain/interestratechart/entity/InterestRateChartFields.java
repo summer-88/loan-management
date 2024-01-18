@@ -5,6 +5,8 @@ import com.lipalater.loan.domain.common.model.LocalDateInterval;
 import com.lipalater.loan.domain.util.DateUtils;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
+import java.io.Serial;
+import java.io.Serializable;
 import java.time.LocalDate;
 import lombok.Getter;
 import lombok.Setter;
@@ -16,7 +18,10 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Embeddable
-public class InterestRateChartFields {
+public class InterestRateChartFields implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = 1015011341621209996L;
 
     @Column(name = "name", length = 100, unique = false, nullable = false)
     private String name;

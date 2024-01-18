@@ -8,10 +8,22 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
+import java.io.Serial;
+import lombok.Getter;
+import lombok.Setter;
+import org.hibernate.annotations.DynamicInsert;
+import org.hibernate.annotations.DynamicUpdate;
 
+@Getter
+@Setter
+@DynamicInsert
+@DynamicUpdate
 @Entity
 @Table(name = "m_portfolio_account_associations")
 public class AccountAssociations extends BaseEntity<AccountAssociations> {
+
+    @Serial
+    private static final long serialVersionUID = 4318149394681469697L;
 
     @ManyToOne
     @JoinColumn(name = "loan_account_id", nullable = true)
