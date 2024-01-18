@@ -366,7 +366,7 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
 
     final InterestType interestType = postLoanProductsRequest.getInterestType();
     final InterestCalculationPeriodType interestCalculationPeriodType = postLoanProductsRequest.getInterestCalculationPeriodType();
-    final boolean allowPartialPeriodInterestCalculation = postLoanProductsRequest.getAllowPartialPeriodInterestCalculation();
+    final boolean allowPartialPeriodInterestCalculation = postLoanProductsRequest.isAllowPartialPeriodInterestCalculation();
     final AmortizationType amortizationType = postLoanProductsRequest.getAmortizationType();
     final PeriodFrequencyType repaymentFrequencyType = postLoanProductsRequest.getRepaymentFrequencyType();
     PeriodFrequencyType interestFrequencyType = PeriodFrequencyType.INVALID;
@@ -419,13 +419,13 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
     final Integer minimumDaysBetweenDisbursalAndFirstRepayment = postLoanProductsRequest.getMinimumDaysBetweenDisbursalAndFirstRepayment();
 
     final AccountingRuleType accountingRuleType = postLoanProductsRequest.getAccountingRule();
-    final boolean includeInBorrowerCycle = postLoanProductsRequest.getIncludeInBorrowerCycle();
+    final boolean includeInBorrowerCycle = postLoanProductsRequest.isIncludeInBorrowerCycle();
 
     final LocalDate startDate = postLoanProductsRequest.getStartDate();
     final LocalDate closeDate = postLoanProductsRequest.getCloseDate();
     final String externalId = postLoanProductsRequest.getExternalId();
 
-    final boolean useBorrowerCycle = postLoanProductsRequest.getUseBorrowerCycle();
+    final boolean useBorrowerCycle = postLoanProductsRequest.isUseBorrowerCycle();
     final Set<LoanProductBorrowerCycleVariations> loanProductBorrowerCycleVariations = new HashSet<>();
 
     if (useBorrowerCycle) {
@@ -458,7 +458,7 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
                   borrowerCycleVariation.getDefaultValue())));
     }
 
-    final boolean multiDisburseLoan = postLoanProductsRequest.getMultiDisburseLoan();
+    final boolean multiDisburseLoan = postLoanProductsRequest.isMultiDisburseLoan();
     Integer maxTrancheCount = null;
     BigDecimal outstandingLoanBalance = null;
     if (multiDisburseLoan) {
@@ -483,7 +483,7 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
           postLoanProductsRequest);
     }
 
-    final boolean holdGuarantorFunds = postLoanProductsRequest.getHoldGuaranteeFunds();
+    final boolean holdGuarantorFunds = postLoanProductsRequest.isHoldGuaranteeFunds();
     LoanProductGuaranteeDetails loanProductGuaranteeDetails = null;
     if (holdGuarantorFunds) {
       loanProductGuaranteeDetails = LoanProductGuaranteeDetails.createFrom(postLoanProductsRequest);
@@ -504,11 +504,11 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
           ? LoanProductConstants.DEFAULT_PRINCIPAL_THRESHOLD_FOR_MULTI_DISBURSE_LOAN
           : LoanProductConstants.DEFAULT_PRINCIPAL_THRESHOLD_FOR_SINGLE_DISBURSE_LOAN;
     }
-    final boolean accountMovesOutOfNPAOnlyOnArrearsCompletion = postLoanProductsRequest.getAccountMovesOutOfNPAOnlyOnArrearsCompletion();
-    final boolean canDefineEmiAmount = postLoanProductsRequest.getCanDefineInstallmentAmount();
+    final boolean accountMovesOutOfNPAOnlyOnArrearsCompletion = postLoanProductsRequest.isAccountMovesOutOfNPAOnlyOnArrearsCompletion();
+    final boolean canDefineEmiAmount = postLoanProductsRequest.isCanDefineInstallmentAmount();
     final Integer installmentAmountInMultiplesOf = postLoanProductsRequest.getInstallmentAmountInMultiplesOf();
 
-    final boolean syncExpectedWithDisbursementDate = postLoanProductsRequest.getSyncExpectedWithDisbursementDate();
+    final boolean syncExpectedWithDisbursementDate = postLoanProductsRequest.isSyncExpectedWithDisbursementDate();
 
     final boolean canUseForTopUp = postLoanProductsRequest.isCanUseForTopUp();
 

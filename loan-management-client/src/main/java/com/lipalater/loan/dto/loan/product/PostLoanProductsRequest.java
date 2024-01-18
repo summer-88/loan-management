@@ -71,11 +71,14 @@ public class PostLoanProductsRequest implements Serializable {
   private String currencyCode;
   @Min(0)
   @Max(6)
+  @NotNull
   @Schema(example = "2")
   private Integer digitsAfterDecimal;
+
   @Min(0)
   @Schema(example = "1")
   private Integer installmentAmountInMultiplesOf;
+
   @Schema(example = "1")
   private Integer inMultiplesOf;
 
@@ -132,14 +135,14 @@ public class PostLoanProductsRequest implements Serializable {
   private PeriodFrequencyType repaymentFrequencyType;
   @Schema(example = "5.5")
   private BigDecimal fixedPrincipalPercentagePerInstallment;
-  @Schema(example = "true")
-  private Boolean canDefineInstallmentAmount;
+  @Schema(example = "false")
+  private boolean canDefineInstallmentAmount;
 
   // Settings
   @Schema(example = "false")
-  private Boolean includeInBorrowerCycle;
+  private boolean includeInBorrowerCycle;
   @Schema(example = "false")
-  private Boolean useBorrowerCycle;
+  private boolean useBorrowerCycle;
   @Schema(example = "MONTHS")
   private PeriodFrequencyType interestRateFrequencyType;
   @Schema(example = "1")
@@ -190,7 +193,7 @@ public class PostLoanProductsRequest implements Serializable {
   @Schema(example = "ACTUAL")
   private DaysInYearType daysInYearType;
   @Schema(example = "true")
-  private Boolean allowPartialPeriodInterestCalculation;
+  private boolean allowPartialPeriodInterestCalculation;
   @Min(0)
   @Schema(example = "90")
   private Integer overdueDaysForNPA;
@@ -211,13 +214,13 @@ public class PostLoanProductsRequest implements Serializable {
   private Integer graceOnArrearsAgeing;
   @NotNull
   @Schema(example = "false")
-  private Boolean accountMovesOutOfNPAOnlyOnArrearsCompletion;
+  private boolean accountMovesOutOfNPAOnlyOnArrearsCompletion;
   @Schema(example = "false")
   private boolean isEqualAmortization;
   @Schema(example = "false")
   private boolean canUseForTopUp;
   @Schema(example = "false")
-  private Boolean holdGuaranteeFunds;
+  private boolean holdGuaranteeFunds;
   @Schema(example = "10")
   private BigDecimal mandatoryGuarantee;
   @Schema(example = "10")
@@ -243,7 +246,7 @@ public class PostLoanProductsRequest implements Serializable {
   @Schema(example = "false")
   private Boolean disableScheduleExtensionForDownPayment;
   @Schema(example = "false")
-  private Boolean syncExpectedWithDisbursementDate;
+  private boolean syncExpectedWithDisbursementDate;
 
   // Interest Recalculation
   @NotNull
@@ -342,7 +345,7 @@ public class PostLoanProductsRequest implements Serializable {
 
   // Multi Disburse
   @Schema(example = "true")
-  private Boolean multiDisburseLoan;
+  private boolean multiDisburseLoan;
   @Schema(example = "50")
   private BigDecimal principalThresholdForLastInstallment;
   @Schema(example = "true")

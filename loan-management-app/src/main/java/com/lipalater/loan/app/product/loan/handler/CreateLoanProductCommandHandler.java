@@ -278,13 +278,15 @@ public class CreateLoanProductCommandHandler implements
   private void saveProductToAccountMapping(final Long accountId, final Long productId,
       final int placeHolderTypeId, final GLAccountType expectedAccountType,
       final PortfolioProductType portfolioProductType) {
-    GLAccount glAccount = findDomainService.findGLAccountByIdIfProvided(accountId);
-    if (glAccount.getType() != expectedAccountType) {
-      throw ExceptionFactory.validationFailed("Account type must be " + expectedAccountType);
+    if (accountId != null) {
+      GLAccount glAccount = findDomainService.findGLAccountByIdIfProvided(accountId);
+      if (glAccount.getType() != expectedAccountType) {
+        throw ExceptionFactory.validationFailed("Account type must be " + expectedAccountType);
+      }
+      ProductToGLAccountMapping accountMapping = new ProductToGLAccountMapping(glAccount, productId,
+          portfolioProductType, placeHolderTypeId);
+      productToGLAccountMappingRepository.save(accountMapping);
     }
-    ProductToGLAccountMapping accountMapping = new ProductToGLAccountMapping(glAccount, productId,
-        portfolioProductType, placeHolderTypeId);
-    productToGLAccountMappingRepository.save(accountMapping);
   }
 
   private void savePaymentChannelToFundSourceMappings(final Long loanProductId,
