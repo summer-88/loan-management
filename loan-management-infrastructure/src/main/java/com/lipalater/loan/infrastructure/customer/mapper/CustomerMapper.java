@@ -19,5 +19,12 @@ public abstract class CustomerMapper extends
   public abstract Customer postRequestToDomain(PostCustomerRequest request);
 
   @Named("toDetail")
+  @Mapping(target = "officeId", source = "office.id")
+  @Mapping(target = "officeName", source = "office.name")
   public abstract CustomerDetailDTO toDetail(Customer customer);
+
+  @Named("toDTO")
+  @Mapping(target = "officeId", source = "office.id")
+  @Mapping(target = "officeName", source = "office.name")
+  public abstract CustomerDTO toDTO(Customer customer);
 }
