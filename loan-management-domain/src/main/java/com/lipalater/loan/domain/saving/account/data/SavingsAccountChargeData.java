@@ -1,8 +1,8 @@
 package com.lipalater.loan.domain.saving.account.data;
 
 import com.lipalater.loan.domain.common.model.EnumOptionData;
-import com.lipalater.loan.dto.loan.product.enums.ChargeTimeType;
 import com.lipalater.loan.dto.organization.currency.data.CurrencyData;
+import com.lipalater.loan.dto.product.loan.enums.ChargeTimeType;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;

@@ -23,7 +23,7 @@ import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
-import com.lipalater.loan.dto.loan.product.enums.RecalculationFrequencyType;
+import com.lipalater.loan.dto.product.loan.enums.RecalculationFrequencyType;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import java.math.BigDecimal;
 import java.time.LocalDate;

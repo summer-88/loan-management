@@ -8,7 +8,7 @@ import com.lipalater.loan.domain.loan.account.model.transactionprocessor.impl.He
 import com.lipalater.loan.domain.loan.account.model.transactionprocessor.impl.InterestPrincipalPenaltyFeesOrderLoanRepaymentScheduleTransactionProcessor;
 import com.lipalater.loan.domain.loan.account.model.transactionprocessor.impl.PrincipalInterestPenaltyFeesOrderLoanRepaymentScheduleTransactionProcessor;
 import com.lipalater.loan.domain.loan.account.model.transactionprocessor.impl.RBILoanRepaymentScheduleTransactionProcessor;
-import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
+import com.lipalater.loan.dto.product.loan.enums.TransactionProcessingStrategy;
 import org.springframework.stereotype.Component;
 
 @Component

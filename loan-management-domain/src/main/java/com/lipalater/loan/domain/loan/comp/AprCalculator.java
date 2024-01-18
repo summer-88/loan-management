@@ -1,6 +1,6 @@
 package com.lipalater.loan.domain.loan.comp;
 
-import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
+import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import org.springframework.stereotype.Component;

@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.loan.product.enums;
+package com.lipalater.loan.dto.product.loan.enums;
 
 public enum TransactionProcessingStrategy {
   PENALTIES_FEES_INTEREST_PRINCIPAL,

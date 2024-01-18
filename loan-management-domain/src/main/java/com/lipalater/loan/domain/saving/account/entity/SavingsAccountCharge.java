@@ -6,8 +6,8 @@ import com.lipalater.loan.domain.loan.exception.SavingsAccountChargeWithoutManda
 import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
 import com.lipalater.loan.domain.loan.model.Money;
 import com.lipalater.loan.domain.loan.product.model.ChargeProduct;
-import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
-import com.lipalater.loan.dto.loan.product.enums.ChargeTimeType;
+import com.lipalater.loan.dto.product.loan.enums.ChargeCalculationType;
+import com.lipalater.loan.dto.product.loan.enums.ChargeTimeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

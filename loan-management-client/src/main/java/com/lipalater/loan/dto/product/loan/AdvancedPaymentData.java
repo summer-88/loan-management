@@ -1,8 +1,9 @@
 package com.lipalater.loan.dto.product.loan;
 
-import com.lipalater.loan.dto.loan.product.enums.FutureInstallmentAllocationRule;
-import com.lipalater.loan.dto.loan.product.enums.PaymentAllocationTransactionType;
-import com.lipalater.loan.dto.loan.product.enums.PaymentAllocationType;
+
+import com.lipalater.loan.dto.product.loan.enums.FutureInstallmentAllocationRule;
+import com.lipalater.loan.dto.product.loan.enums.PaymentAllocationTransactionType;
+import com.lipalater.loan.dto.product.loan.enums.PaymentAllocationType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;

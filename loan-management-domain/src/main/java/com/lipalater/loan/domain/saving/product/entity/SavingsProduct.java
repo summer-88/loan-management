@@ -9,7 +9,7 @@ import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
 import com.lipalater.loan.domain.loan.model.Money;
 import com.lipalater.loan.domain.loan.product.model.ChargeProduct;
 import com.lipalater.loan.domain.tax.entity.TaxGroup;
-import com.lipalater.loan.dto.loan.product.enums.AccountingRuleType;
+import com.lipalater.loan.dto.product.loan.enums.AccountingRuleType;
 import com.lipalater.loan.dto.saving.enums.SavingsCompoundingInterestPeriodType;
 import com.lipalater.loan.dto.saving.enums.SavingsInterestCalculationDaysInYearType;
 import com.lipalater.loan.dto.saving.enums.SavingsInterestCalculationType;

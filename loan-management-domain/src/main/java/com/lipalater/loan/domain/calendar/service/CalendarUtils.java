@@ -8,7 +8,7 @@ import com.lipalater.loan.domain.organisation.workingdays.domain.WorkingDays;
 import com.lipalater.loan.domain.organisation.workingdays.service.WorkingDaysUtil;
 import com.lipalater.loan.domain.util.DateUtils;
 import com.lipalater.loan.dto.loan.enums.NthDayType;
-import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
+import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
 import jakarta.validation.ValidationException;
 import java.text.ParseException;
 import java.time.LocalDate;

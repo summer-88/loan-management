@@ -1,11 +1,11 @@
 package com.lipalater.loan.domain.loan.product.model;
 
 import com.lipalater.loan.domain.common.model.BaseEntity;
-import com.lipalater.loan.dto.loan.product.enums.InterestRecalculationCompoundingMethod;
-import com.lipalater.loan.dto.loan.product.enums.LoanPreClosureInterestCalculationStrategy;
-import com.lipalater.loan.dto.loan.product.enums.LoanRescheduleStrategyMethod;
-import com.lipalater.loan.dto.loan.product.enums.RecalculationFrequencyType;
 import com.lipalater.loan.dto.product.loan.PostLoanProductsRequest;
+import com.lipalater.loan.dto.product.loan.enums.InterestRecalculationCompoundingMethod;
+import com.lipalater.loan.dto.product.loan.enums.LoanPreClosureInterestCalculationStrategy;
+import com.lipalater.loan.dto.product.loan.enums.LoanRescheduleStrategyMethod;
+import com.lipalater.loan.dto.product.loan.enums.RecalculationFrequencyType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

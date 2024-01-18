@@ -2,11 +2,11 @@ package com.lipalater.loan.dto.loan.account;
 
 import com.lipalater.loan.dto.accounting.enums.AccountType;
 import com.lipalater.loan.dto.loan.enums.LoanStatus;
-import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
-import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
-import com.lipalater.loan.dto.loan.product.enums.InterestType;
-import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
+import com.lipalater.loan.dto.product.loan.enums.AmortizationType;
+import com.lipalater.loan.dto.product.loan.enums.InterestCalculationPeriodType;
+import com.lipalater.loan.dto.product.loan.enums.InterestType;
+import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;

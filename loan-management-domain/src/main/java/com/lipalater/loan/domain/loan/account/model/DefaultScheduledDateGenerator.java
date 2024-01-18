@@ -9,7 +9,7 @@ import com.lipalater.loan.domain.organisation.holiday.domain.Holiday;
 import com.lipalater.loan.domain.organisation.holiday.service.HolidayUtil;
 import com.lipalater.loan.domain.organisation.workingdays.data.AdjustedDateDetailsDTO;
 import com.lipalater.loan.domain.organisation.workingdays.service.WorkingDaysUtil;
-import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
+import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import org.slf4j.Logger;

@@ -1,8 +1,8 @@
 package com.lipalater.loan.domain.loan.product.model;
 
 import com.lipalater.loan.domain.common.model.BaseEntity;
-import com.lipalater.loan.dto.loan.product.enums.LoanProductParamType;
-import com.lipalater.loan.dto.loan.product.enums.LoanProductValueConditionType;
+import com.lipalater.loan.dto.product.loan.enums.LoanProductParamType;
+import com.lipalater.loan.dto.product.loan.enums.LoanProductValueConditionType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

@@ -1,7 +1,7 @@
 package com.lipalater.loan.domain.loan.account.data;
 
-import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
+import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Map;

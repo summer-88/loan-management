@@ -1,9 +1,10 @@
 package com.lipalater.loan.dto.product.charge;
 
-import com.lipalater.loan.dto.loan.product.enums.ChargeAppliesTo;
-import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
-import com.lipalater.loan.dto.loan.product.enums.ChargePaymentMode;
-import com.lipalater.loan.dto.loan.product.enums.ChargeTimeType;
+
+import com.lipalater.loan.dto.product.loan.enums.ChargeAppliesTo;
+import com.lipalater.loan.dto.product.loan.enums.ChargeCalculationType;
+import com.lipalater.loan.dto.product.loan.enums.ChargePaymentMode;
+import com.lipalater.loan.dto.product.loan.enums.ChargeTimeType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;

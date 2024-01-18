@@ -11,16 +11,17 @@ import com.lipalater.loan.dto.loan.enums.DayOfWeekType;
 import com.lipalater.loan.dto.loan.enums.LoanStatus;
 import com.lipalater.loan.dto.loan.enums.LoanTermVariationType;
 import com.lipalater.loan.dto.loan.enums.NthDayType;
-import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
-import com.lipalater.loan.dto.loan.product.enums.InterestRecalculationCompoundingMethod;
-import com.lipalater.loan.dto.loan.product.enums.InterestType;
-import com.lipalater.loan.dto.loan.product.enums.LoanPreClosureInterestCalculationStrategy;
-import com.lipalater.loan.dto.loan.product.enums.LoanProductParamType;
-import com.lipalater.loan.dto.loan.product.enums.LoanProductValueConditionType;
-import com.lipalater.loan.dto.loan.product.enums.LoanRescheduleStrategyMethod;
-import com.lipalater.loan.dto.loan.product.enums.LoanTransactionType;
-import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
-import com.lipalater.loan.dto.loan.product.enums.RecalculationFrequencyType;
+import com.lipalater.loan.dto.product.loan.enums.InterestCalculationPeriodType;
+import com.lipalater.loan.dto.product.loan.enums.InterestRecalculationCompoundingMethod;
+import com.lipalater.loan.dto.product.loan.enums.InterestType;
+import com.lipalater.loan.dto.product.loan.enums.LoanPreClosureInterestCalculationStrategy;
+import com.lipalater.loan.dto.product.loan.enums.LoanProductParamType;
+import com.lipalater.loan.dto.product.loan.enums.LoanProductValueConditionType;
+import com.lipalater.loan.dto.product.loan.enums.LoanRescheduleStrategyMethod;
+import com.lipalater.loan.dto.product.loan.enums.LoanTransactionType;
+import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
+import com.lipalater.loan.dto.product.loan.enums.RecalculationFrequencyType;
+
 
 public final class LoanEnumerations {
 

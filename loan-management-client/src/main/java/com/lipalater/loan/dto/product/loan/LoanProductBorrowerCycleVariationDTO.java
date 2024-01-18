@@ -1,7 +1,8 @@
 package com.lipalater.loan.dto.product.loan;
 
-import com.lipalater.loan.dto.loan.product.enums.LoanProductParamType;
-import com.lipalater.loan.dto.loan.product.enums.LoanProductValueConditionType;
+
+import com.lipalater.loan.dto.product.loan.enums.LoanProductParamType;
+import com.lipalater.loan.dto.product.loan.enums.LoanProductValueConditionType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;

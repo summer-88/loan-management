@@ -5,7 +5,7 @@ import com.lipalater.loan.dto.accounting.enums.GLAccountType;
 import com.lipalater.loan.dto.accounting.enums.GLAccountUsage;
 import com.lipalater.loan.dto.accounting.enums.JournalEntryType;
 import com.lipalater.loan.dto.accounting.enums.PortfolioProductType;
-import com.lipalater.loan.dto.loan.product.enums.AccountingRuleType;
+import com.lipalater.loan.dto.product.loan.enums.AccountingRuleType;
 import java.util.ArrayList;
 import java.util.List;
 

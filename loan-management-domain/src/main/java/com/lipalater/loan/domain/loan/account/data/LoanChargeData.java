@@ -1,9 +1,9 @@
 package com.lipalater.loan.domain.loan.account.data;
 
 import com.lipalater.loan.domain.common.model.EnumOptionData;
-import com.lipalater.loan.dto.loan.product.enums.ChargePaymentMode;
-import com.lipalater.loan.dto.loan.product.enums.ChargeTimeType;
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
+import com.lipalater.loan.dto.product.loan.enums.ChargePaymentMode;
+import com.lipalater.loan.dto.product.loan.enums.ChargeTimeType;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Collection;

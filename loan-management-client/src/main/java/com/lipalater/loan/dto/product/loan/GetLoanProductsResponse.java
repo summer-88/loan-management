@@ -1,17 +1,18 @@
 package com.lipalater.loan.dto.product.loan;
 
-import com.lipalater.loan.dto.loan.product.enums.AccountingRuleType;
-import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
-import com.lipalater.loan.dto.loan.product.enums.DaysInMonthType;
-import com.lipalater.loan.dto.loan.product.enums.DaysInYearType;
-import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
-import com.lipalater.loan.dto.loan.product.enums.InterestType;
-import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
-import com.lipalater.loan.dto.loan.product.enums.RepaymentStartDateType;
-import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
+
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
 import com.lipalater.loan.dto.product.charge.ChargeProductDto;
 import com.lipalater.loan.dto.product.group.data.ProductGroupData;
+import com.lipalater.loan.dto.product.loan.enums.AccountingRuleType;
+import com.lipalater.loan.dto.product.loan.enums.AmortizationType;
+import com.lipalater.loan.dto.product.loan.enums.DaysInMonthType;
+import com.lipalater.loan.dto.product.loan.enums.DaysInYearType;
+import com.lipalater.loan.dto.product.loan.enums.InterestCalculationPeriodType;
+import com.lipalater.loan.dto.product.loan.enums.InterestType;
+import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
+import com.lipalater.loan.dto.product.loan.enums.RepaymentStartDateType;
+import com.lipalater.loan.dto.product.loan.enums.TransactionProcessingStrategy;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;
