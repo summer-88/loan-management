@@ -20,9 +20,9 @@ public class LoanInfoDto implements Serializable {
 
   private String name;
 
-  private LoanStatus status;
+  private LoanStatus loanStatus;
 
-  private LoanSubStatus subStatus;
+  private LoanSubStatus loanSubStatus;
 
   private String customerName;
 
