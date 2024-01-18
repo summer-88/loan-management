@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.loan.group;
+package com.lipalater.loan.dto.product.group;
 
 import lombok.Getter;
 import lombok.Setter;

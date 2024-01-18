@@ -1,7 +1,7 @@
 package com.lipalater.loan.domain.loan.service;
 
 import com.lipalater.loan.domain.loan.model.ProductGroup;
-import com.lipalater.loan.dto.loan.group.ProductGroupListQry;
+import com.lipalater.loan.dto.product.group.ProductGroupListQry;
 import java.util.List;
 
 public interface ProductGroupQueryHandler {

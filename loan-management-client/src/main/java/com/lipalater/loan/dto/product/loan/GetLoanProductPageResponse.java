@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.loan.product;
+package com.lipalater.loan.dto.product.loan;
 
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
 import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;

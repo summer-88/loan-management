@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.loan.product;
+package com.lipalater.loan.dto.product.loan;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;

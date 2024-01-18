@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.loan.product;
+package com.lipalater.loan.dto.product.loan;
 
 import com.lipalater.loan.dto.data.AllowAttributeOverrides;
 import com.lipalater.loan.dto.loan.product.enums.AccountingRuleType;

@@ -1,12 +1,18 @@
 package com.lipalater.loan.dto.organization.currency.data;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
+import lombok.Getter;
 
 /**
  * Immutable data object representing currency.
  */
+@Getter
 public class CurrencyData implements Serializable {
+
+    @Serial
+    private static final long serialVersionUID = -7615886129725227001L;
 
     private final String code;
     private final String name;
@@ -53,18 +59,6 @@ public class CurrencyData implements Serializable {
         this.displayLabel = null;
     }
 
-    public String code() {
-        return this.code;
-    }
-
-    public int decimalPlaces() {
-        return this.decimalPlaces;
-    }
-
-    public Integer currencyInMultiplesOf() {
-        return this.inMultiplesOf;
-    }
-
     private String generateDisplayLabel() {
 
         final StringBuilder builder = new StringBuilder(this.name).append(' ');
@@ -76,10 +70,6 @@ public class CurrencyData implements Serializable {
         }
 
         return builder.toString();
-    }
-
-    public String getName() {
-        return name;
     }
 
     @Override
@@ -99,17 +89,5 @@ public class CurrencyData implements Serializable {
     @Override
     public int hashCode() {
         return Objects.hash(code, name, decimalPlaces, inMultiplesOf, displaySymbol, nameCode, displayLabel);
-    }
-
-    public String getCode() {
-        return this.code;
-    }
-
-    public int getDecimalPlaces() {
-        return this.decimalPlaces;
-    }
-
-    public Integer getInMultiplesOf() {
-        return this.inMultiplesOf;
     }
 }

@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.loan.product;
+package com.lipalater.loan.dto.product.loan;
 
 import com.lipalater.loan.dto.loan.product.enums.AccountingRuleType;
 import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
@@ -10,6 +10,8 @@ import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
 import com.lipalater.loan.dto.loan.product.enums.RepaymentStartDateType;
 import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
+import com.lipalater.loan.dto.product.charge.ChargeProductDto;
+import com.lipalater.loan.dto.product.group.data.ProductGroupData;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;
@@ -35,6 +37,21 @@ public class GetLoanProductsResponse implements Serializable {
   private String name;
   @Schema(example = "pe1")
   private String shortName;
+  @Schema(example = "personal loan product description")
+  private String description;
+  @Schema(example = """
+      {
+      "id": 359,
+      "name": "Individual Loan",
+      "hierarchy": "359",
+      "type": "LOAN"
+      }
+      """)
+  private ProductGroupData productGroup;
+  @Schema(example = "1")
+  private Long fundId;
+  @Schema(example = "fund1")
+  private String fundName;
   @Schema(example = "false")
   private Boolean includeInBorrowerCycle;
   @Schema(example = "false")
@@ -63,28 +80,44 @@ public class GetLoanProductsResponse implements Serializable {
   private PeriodFrequencyType repaymentFrequencyType;
   @Schema(example = "15.000000")
   private BigDecimal interestRatePerPeriod;
+  private BigDecimal minInterestRatePerPeriod;
+  private BigDecimal maxInterestRatePerPeriod;
   private PeriodFrequencyType interestRateFrequencyType;
   @Schema(example = "15.000000")
   private BigDecimal annualInterestRate;
+  private Boolean isLinkedToFloatingInterestRates;
+  private Boolean isFloatingInterestRateCalculationAllowed;
+  private Boolean allowVariableInstallments;
+  private Integer minimumGap;
+  private Integer maximumGap;
   private AmortizationType amortizationType;
-  @Schema(example = "5.5")
-  private BigDecimal fixedPrincipalPercentagePerInstallment;
   private InterestType interestType;
   private InterestCalculationPeriodType interestCalculationPeriodType;
+  private Boolean allowPartialPeriodInterestCalculation;
+  private Integer inArrearsTolerance;
   @Schema(example = "PENALTIES_FEES_INTEREST_PRINCIPAL")
   private TransactionProcessingStrategy transactionProcessingStrategy;
-  @Schema(example = "[]")
-  private List<Integer> principalVariationsForBorrowerCycle;
-  @Schema(example = "[]")
-  private List<Integer> interestRateVariationsForBorrowerCycle;
-  @Schema(example = "[]")
-  private List<Integer> numberOfRepaymentVariationsForBorrowerCycle;
+  private Integer overdueDaysForNPA;
   private DaysInMonthType daysInMonthType;
   private DaysInYearType daysInYearType;
   @Schema(example = "true")
   private Boolean isInterestRecalculationEnabled;
-  private GetLoanProductsInterestRecalculationData interestRecalculationData;
+  private Integer minimumDaysBetweenDisbursalAndFirstRepayment;
+  private Boolean canDefineInstallmentAmount;
+  private Integer installmentAmountInMultiplesOf;
+  private Boolean reverseOverdueDaysNPAInterest;
+  private Boolean canAutoAllocateOverpayments;
+  private Boolean inDuplum;
+  private Boolean autoDisburse;
+  private List<ChargeProductDto> charges;
   private AccountingRuleType accountingRule;
+  private Boolean canUseForTopUp;
+
+
+  @Schema(example = "5.5")
+  private BigDecimal fixedPrincipalPercentagePerInstallment;
+  private GetLoanProductsInterestRecalculationData interestRecalculationData;
+
   @Schema(example = "0")
   private Integer principalThresholdForLastInstalment;
   private RepaymentStartDateType repaymentStartDateType;

@@ -12,7 +12,7 @@ import com.lipalater.loan.domain.tax.entity.TaxGroup;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.loan.charge.PostChargeProductRequest;
+import com.lipalater.loan.dto.product.charge.PostChargeProductRequest;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;

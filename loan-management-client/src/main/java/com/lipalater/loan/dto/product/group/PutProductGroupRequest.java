@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.loan.group;
+package com.lipalater.loan.dto.product.group;
 
 import com.lipalater.loan.dto.loan.enums.GroupType;
 import io.swagger.v3.oas.annotations.media.Schema;

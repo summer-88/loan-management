@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.loan.charge;
+package com.lipalater.loan.dto.product.charge;
 
 import com.lipalater.loan.dto.loan.product.enums.ChargeAppliesTo;
 import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;

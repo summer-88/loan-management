@@ -6,7 +6,7 @@ import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.loan.repository.ProductGroupRepository;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.loan.enums.GroupType;
-import com.lipalater.loan.dto.loan.group.ProductGroupListQry;
+import com.lipalater.loan.dto.product.group.ProductGroupListQry;
 import com.lipalater.loan.infrastructure.loan.repository.ProductGroupJpaRepository;
 import jakarta.transaction.Transactional;
 import java.util.Comparator;

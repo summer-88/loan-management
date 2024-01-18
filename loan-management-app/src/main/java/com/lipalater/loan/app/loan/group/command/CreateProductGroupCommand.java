@@ -2,7 +2,7 @@ package com.lipalater.loan.app.loan.group.command;
 
 import com.lipalater.loan.app.command.shared.CreateCommand;
 import com.lipalater.loan.dto.data.EntityName;
-import com.lipalater.loan.dto.loan.group.PostProductGroupRequest;
+import com.lipalater.loan.dto.product.group.PostProductGroupRequest;
 import java.io.Serial;
 import lombok.Getter;
 import lombok.Setter;

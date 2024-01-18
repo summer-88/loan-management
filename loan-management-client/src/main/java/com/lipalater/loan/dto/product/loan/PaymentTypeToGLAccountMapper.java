@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.loan.product;
+package com.lipalater.loan.dto.product.loan;
 
 import java.io.Serial;
 import java.io.Serializable;

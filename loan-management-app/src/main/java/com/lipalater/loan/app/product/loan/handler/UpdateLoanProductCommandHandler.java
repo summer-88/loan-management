@@ -9,7 +9,7 @@ import com.lipalater.loan.domain.loan.product.repository.LoanProductRepository;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.loan.product.PutLoanProductsRequest;
+import com.lipalater.loan.dto.product.loan.PutLoanProductsRequest;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
