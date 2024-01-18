@@ -23,11 +23,7 @@ public class ApproveLoanRequest implements Serializable {
   @NotNull
   private LocalDate approvedOnDate;
 
-  @DecimalMin("0")
-  private BigDecimal netDisbursalAmount;
-
   @Size(max = 255)
   private String notes;
 
-  private LocalDate expectedDisbursementDate;
 }

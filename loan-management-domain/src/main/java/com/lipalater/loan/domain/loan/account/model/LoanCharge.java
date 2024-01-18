@@ -368,11 +368,11 @@ public class LoanCharge extends AuditableEntity<LoanCharge> {
               }
             }
           } else {
-            amountPercentageAppliedTo = this.loan.getPrincpal().getAmount();
+            amountPercentageAppliedTo = this.loan.getPrincipal().getAmount();
           }
           break;
         case PERCENT_OF_AMOUNT_AND_INTEREST:
-          amountPercentageAppliedTo = this.loan.getPrincpal().getAmount()
+          amountPercentageAppliedTo = this.loan.getPrincipal().getAmount()
               .add(this.loan.getTotalInterest());
           break;
         case PERCENT_OF_INTEREST:

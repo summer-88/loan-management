@@ -5,4 +5,6 @@ import com.lipalater.loan.domain.shared.BaseRepository;
 
 public interface CalendarInstanceRepository extends BaseRepository<CalendarInstance, Long> {
 
+  CalendarInstance findByEntityIdAndEntityTypeId(Long entityId, Integer entityTypeId);
+
 }

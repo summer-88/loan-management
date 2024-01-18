@@ -1,8 +1,8 @@
 package com.lipalater.loan.domain.calendar.domain;
 
-import java.util.HashMap;
-import java.util.Map;
+import lombok.Getter;
 
+@Getter
 public enum CalendarEntityType {
 
   INVALID(0, "calendarEntityType.invalid"), //
@@ -15,34 +15,6 @@ public enum CalendarEntityType {
   LOAN_RECALCULATION_COMPOUNDING_DETAIL(7,
       "calendarEntityType.loan.recalculation.compounding.detail");
 
-  private static final Map<Integer, CalendarEntityType> intToEnumMap = new HashMap<>();
-  private static final Map<String, CalendarEntityType> entityNameToEnumMap = new HashMap<>();
-  private static int minValue;
-  private static int maxValue;
-
-  static {
-    int i = 0;
-    for (final CalendarEntityType entityType : CalendarEntityType.values()) {
-      if (i == 0) {
-        minValue = entityType.value;
-      }
-      intToEnumMap.put(entityType.value, entityType);
-      if (minValue >= entityType.value) {
-        minValue = entityType.value;
-      }
-      if (maxValue < entityType.value) {
-        maxValue = entityType.value;
-      }
-      i = i + 1;
-    }
-  }
-
-  static {
-    for (final CalendarEntityType entityType : CalendarEntityType.values()) {
-      entityNameToEnumMap.put(entityType.name().toLowerCase(), entityType);
-    }
-  }
-
   private final Integer value;
   private final String code;
 
@@ -52,73 +24,69 @@ public enum CalendarEntityType {
   }
 
   public static CalendarEntityType fromInt(final int i) {
-    final CalendarEntityType entityType = intToEnumMap.get(Integer.valueOf(i));
-    return entityType;
-  }
-
-  public static int getMinValue() {
-    return minValue;
-  }
-
-  public static int getMaxValue() {
-    return maxValue;
+    return switch (i) {
+      case 1 -> CLIENTS;
+      case 2 -> GROUPS;
+      case 3 -> LOANS;
+      case 4 -> CENTERS;
+      case 5 -> SAVINGS;
+      case 6 -> LOAN_RECALCULATION_REST_DETAIL;
+      case 7 -> LOAN_RECALCULATION_COMPOUNDING_DETAIL;
+      default -> INVALID;
+    };
   }
 
   public static boolean isGroup(final Integer value) {
-    return CalendarEntityType.GROUPS.value.equals(value) ? true : false;
+    return CalendarEntityType.GROUPS.value.equals(value);
   }
 
   public static boolean isGroup(final String name) {
-    return CalendarEntityType.GROUPS.name().equalsIgnoreCase(name) ? true : false;
+    return CalendarEntityType.GROUPS.name().equalsIgnoreCase(name);
   }
 
   public static boolean isCenter(final Integer value) {
-    return CalendarEntityType.CENTERS.value.equals(value) ? true : false;
+    return CalendarEntityType.CENTERS.value.equals(value);
   }
 
   public static boolean isCenter(final String name) {
-    return CalendarEntityType.CENTERS.name().equalsIgnoreCase(name) ? true : false;
+    return CalendarEntityType.CENTERS.name().equalsIgnoreCase(name);
   }
 
   public static boolean isLoan(final Integer value) {
-    return CalendarEntityType.LOANS.value.equals(value) ? true : false;
+    return CalendarEntityType.LOANS.value.equals(value);
   }
 
   public static boolean isLoan(final String name) {
-    return CalendarEntityType.LOANS.name().equalsIgnoreCase(name) ? true : false;
+    return CalendarEntityType.LOANS.name().equalsIgnoreCase(name);
   }
 
   public static boolean isClient(final Integer value) {
-    return CalendarEntityType.CLIENTS.value.equals(value) ? true : false;
+    return CalendarEntityType.CLIENTS.value.equals(value);
   }
 
   public static boolean isClient(final String name) {
-    return CalendarEntityType.CLIENTS.name().equalsIgnoreCase(name) ? true : false;
+    return CalendarEntityType.CLIENTS.name().equalsIgnoreCase(name);
   }
 
   public static CalendarEntityType getEntityType(String entityType) {
-    return entityNameToEnumMap.get(entityType.toLowerCase());
+    return switch (entityType.toLowerCase()) {
+      case "clients" -> CLIENTS;
+      case "groups" -> GROUPS;
+      case "loans" -> LOANS;
+      case "centers" -> CENTERS;
+      case "savings" -> SAVINGS;
+      case "loan_recalculation_rest_detail" -> LOAN_RECALCULATION_REST_DETAIL;
+      case "loan_recalculation_compounding_detail" -> LOAN_RECALCULATION_COMPOUNDING_DETAIL;
+      default -> INVALID;
+    };
   }
 
   public static boolean isSavings(final Integer value) {
-    return CalendarEntityType.SAVINGS.value.equals(value) ? true : false;
+    return CalendarEntityType.SAVINGS.value.equals(value);
   }
 
   public static boolean isSavings(final String name) {
-    return CalendarEntityType.SAVINGS.name().equalsIgnoreCase(name) ? true : false;
-  }
-
-  public Integer getValue() {
-    return this.value;
-  }
-
-  public String getCode() {
-    return this.code;
-  }
-
-  @Override
-  public String toString() {
-    return name().toString();
+    return CalendarEntityType.SAVINGS.name().equalsIgnoreCase(name);
   }
 
   public boolean isCenter() {

@@ -24,9 +24,11 @@ import com.lipalater.loan.domain.loan.repository.RateRepository;
 import com.lipalater.loan.domain.organisation.model.Currency;
 import com.lipalater.loan.domain.organisation.model.PaymentType;
 import com.lipalater.loan.domain.organisation.model.Staff;
+import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.CurrencyRepository;
 import com.lipalater.loan.domain.organisation.repository.PaymentTypeRepository;
 import com.lipalater.loan.domain.organisation.repository.StaffRepository;
+import com.lipalater.loan.domain.organisation.repository.UserRepository;
 import com.lipalater.loan.domain.organisation.workingdays.domain.WorkingDays;
 import com.lipalater.loan.domain.organisation.workingdays.repository.WorkingDaysRepository;
 import com.lipalater.loan.domain.system.model.CodeValue;
@@ -73,6 +75,17 @@ public class FindDomainService {
   private final WorkingDaysRepository workingDaysRepository;
 
   private final ProductGroupRepository productGroupRepository;
+
+  private final UserRepository userRepository;
+
+  public User findUserByIdIfProvided(final Long userId) {
+    User user = null;
+    if (userId != null) {
+      user = this.userRepository.find(userId)
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.USER, userId));
+    }
+    return user;
+  }
 
   public WorkingDays findWorkingDays() {
     return workingDaysRepository.findOne();

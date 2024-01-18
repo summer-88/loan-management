@@ -27,4 +27,9 @@ public class CalendarInstanceRepositoryImpl implements CalendarInstanceRepositor
   public Long delete(Long id) {
     return id;
   }
+
+  @Override
+  public CalendarInstance findByEntityIdAndEntityTypeId(Long entityId, Integer entityTypeId) {
+    return calendarInstanceJpaRepository.findByEntityIdAndEntityTypeId(entityId, entityTypeId);
+  }
 }
