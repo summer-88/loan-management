@@ -58,6 +58,14 @@ public class CreateLoanProductCommandHandler implements
   @Override
   public SingleResponse<Result> processCommand(CreateLoanProductCommand command) {
     PostLoanProductsRequest postLoanProductsRequest = command.getPostLoanProductsRequest();
+    loanProductRepository.findFirstByName(postLoanProductsRequest.getName())
+        .ifPresent(loanProduct -> {
+          throw ExceptionFactory.validationFailed("Loan product with name already exists");
+        });
+    loanProductRepository.findFirstByShortName(postLoanProductsRequest.getShortName())
+        .ifPresent(loanProduct -> {
+          throw ExceptionFactory.validationFailed("Loan product with short name already exists");
+        });
     String currencyCode = postLoanProductsRequest.getCurrencyCode();
     validateLoanProduct(postLoanProductsRequest);
     Fund fund = findDomainService.findFundByIdIfProvided(postLoanProductsRequest.getFundId());

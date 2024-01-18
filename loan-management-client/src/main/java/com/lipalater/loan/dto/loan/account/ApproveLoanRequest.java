@@ -24,6 +24,6 @@ public class ApproveLoanRequest implements Serializable {
   private LocalDate approvedOnDate;
 
   @Size(max = 255)
-  private String notes;
+  private String note;
 
 }

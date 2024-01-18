@@ -2,6 +2,7 @@ package com.lipalater.loan.dto.loan.account;
 
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
@@ -19,5 +20,6 @@ public class RejectLoanRequest implements Serializable {
   @Schema(example = "2024-01-01")
   private LocalDate rejectedOnDate;
 
-  private String notes;
+  @Size(max = 255)
+  private String note;
 }

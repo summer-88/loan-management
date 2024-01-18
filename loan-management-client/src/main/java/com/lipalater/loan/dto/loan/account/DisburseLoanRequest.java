@@ -1,6 +1,7 @@
 package com.lipalater.loan.dto.loan.account;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotNull;
 import java.io.Serial;
 import java.io.Serializable;
@@ -20,9 +21,16 @@ public class DisburseLoanRequest implements Serializable {
   @Schema(example = "2024-01-01")
   private LocalDate actualDisbursementDate;
 
+  private LocalDate adjustRepaymentDate;
+
+  @DecimalMin(value = "0.0", inclusive = false)
   private BigDecimal transactionAmount;
 
-  private Long paymentTypeId;
+  @DecimalMin(value = "0.0", inclusive = false)
+  private BigDecimal netDisbursalAmount;
 
-  private String notes;
+  @DecimalMin(value = "0.0", inclusive = false)
+  private BigDecimal fixedEmiAmount;
+
+  private String note;
 }

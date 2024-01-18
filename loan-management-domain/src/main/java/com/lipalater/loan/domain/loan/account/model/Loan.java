@@ -1707,6 +1707,74 @@ public class Loan extends AuditableEntity<Loan> {
 
   }
 
+  public void loanApplicationRejection(final User currentUser,final LocalDate rejectedOnDate,
+      final LoanLifecycleStateMachine loanLifecycleStateMachine) {
+
+    validateAccountStatus(LoanEvent.LOAN_REJECTED);
+
+    final LoanStatus statusEnum = loanLifecycleStateMachine.transition(LoanEvent.LOAN_REJECTED, this.loanStatus);
+    if (!statusEnum.hasStateOf(this.loanStatus)) {
+      this.loanStatus = statusEnum;
+
+      this.rejectedOnDate = rejectedOnDate;
+      this.rejectedBy = currentUser;
+      this.closedOnDate = rejectedOnDate;
+      this.closedBy = currentUser;
+
+      if (rejectedOnDate.isBefore(getSubmittedOnDate())) {
+        final String errorMessage = "The date on which a loan is rejected cannot be before its submittal date: "
+            + getSubmittedOnDate().toString();
+        throw new InvalidLoanStateTransitionException("reject", "cannot.be.before.submittal.date", errorMessage,
+            rejectedOnDate,
+            getSubmittedOnDate());
+      }
+
+      validateActivityNotBeforeClientOrGroupTransferDate(LoanEvent.LOAN_REJECTED, rejectedOnDate);
+
+      if (rejectedOnDate.isAfter(DateUtils.getBusinessLocalDate())) {
+        final String errorMessage = "The date on which a loan is rejected cannot be in the future.";
+        throw new InvalidLoanStateTransitionException("reject", "cannot.be.a.future.date", errorMessage,
+            rejectedOnDate);
+      }
+    } else {
+      final String errorMessage = "Only the loan applications with status 'Submitted and pending approval' are allowed to be rejected.";
+      throw new InvalidLoanStateTransitionException("reject", "cannot.reject", errorMessage);
+    }
+
+  }
+
+  public void loanApplicationWithdrawnByApplicant(final User currentUser, final LocalDate withdrawnOnDate,
+      final LoanLifecycleStateMachine loanLifecycleStateMachine) {
+
+    final LoanStatus statusEnum = loanLifecycleStateMachine.transition(LoanEvent.LOAN_WITHDRAWN, this.loanStatus);
+    if (!statusEnum.hasStateOf(this.loanStatus)) {
+      this.loanStatus = statusEnum;
+
+      this.withdrawnOnDate = withdrawnOnDate;
+      this.withdrawnBy = currentUser;
+      this.closedOnDate = withdrawnOnDate;
+      this.closedBy = currentUser;
+
+      if (withdrawnOnDate.isBefore(getSubmittedOnDate())) {
+        final String errorMessage = "The date on which a loan is withdrawn cannot be before its submittal date: "
+            + getSubmittedOnDate().toString();
+        throw new InvalidLoanStateTransitionException("withdraw", "cannot.be.before.submittal.date", errorMessage,
+            getSubmittedOnDate());
+      }
+
+      validateActivityNotBeforeClientOrGroupTransferDate(LoanEvent.LOAN_WITHDRAWN, withdrawnOnDate);
+
+      if (withdrawnOnDate.isAfter(DateUtils.getBusinessLocalDate())) {
+        final String errorMessage = "The date on which a loan is withdrawn cannot be in the future.";
+        throw new InvalidLoanStateTransitionException("withdraw", "cannot.be.a.future.date", errorMessage);
+      }
+    } else {
+      final String errorMessage = "Only the loan applications with status 'Submitted and pending approval' are allowed to be withdrawn by applicant.";
+      throw new InvalidLoanStateTransitionException("withdraw", "cannot.withdraw", errorMessage);
+    }
+
+  }
+
 
   private LocalDate determineExpectedMaturityDate() {
     final int numberOfInstallments = this.repaymentScheduleInstallments.size();

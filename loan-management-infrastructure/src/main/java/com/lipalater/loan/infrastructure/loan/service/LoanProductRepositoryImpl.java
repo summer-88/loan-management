@@ -43,6 +43,16 @@ public class LoanProductRepositoryImpl implements LoanProductRepository {
     return loanProductJpaRepository.findAll(pageable);
   }
 
+  @Override
+  public Optional<LoanProduct> findFirstByName(String name) {
+    return loanProductJpaRepository.findFirstByName(name);
+  }
+
+  @Override
+  public Optional<LoanProduct> findFirstByShortName(String shortName) {
+    return loanProductJpaRepository.findFirstByShortName(shortName);
+  }
+
   private Specification<LoanProduct> getConditionSpecification(
       LoanProductListQry loanProductListQry) {
     return (root, query, cb) -> {

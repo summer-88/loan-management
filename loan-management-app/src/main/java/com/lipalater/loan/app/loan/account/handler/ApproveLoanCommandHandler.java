@@ -69,7 +69,7 @@ public class ApproveLoanCommandHandler implements CommandSourceHandler<ApproveLo
       loan.regenerateRepaymentSchedule(scheduleGeneratorDTO);
     }
     this.loanRepository.save(loan);
-    final String noteText = approveLoanRequest.getNotes();
+    final String noteText = approveLoanRequest.getNote();
     if (StringUtils.isNotBlank(noteText)) {
       final Note note = Note.loanNote(loan, noteText);
       this.noteRepository.save(note);
