@@ -17,6 +17,8 @@ public class LoanDto implements Serializable {
   @Serial
   private static final long serialVersionUID = 3479100795833769573L;
 
+  private Long id;
+
   private String accountNumber;
 
   private String branchName;
