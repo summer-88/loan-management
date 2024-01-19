@@ -7,8 +7,9 @@ import com.lipalater.loan.domain.exception.BaseException;
  */
 public class GroupLevelNotFoundException extends BaseException {
 
-    public GroupLevelNotFoundException(final Long id) {
-        super("error.msg.group.level.id.invalid", "Group level with identifier " + id + " does not exist");
-    }
+  public GroupLevelNotFoundException(final Long id) {
+    super("error.msg.group.level.id.invalid",
+        "Group level with identifier " + id + " does not exist");
+  }
 
 }

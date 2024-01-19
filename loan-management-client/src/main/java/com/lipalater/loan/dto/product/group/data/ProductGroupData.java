@@ -8,7 +8,7 @@ import lombok.Setter;
 
 @Getter
 @Setter
-public class ProductGroupData implements Serializable{
+public class ProductGroupData implements Serializable {
 
   @Serial
   private static final long serialVersionUID = 3647883624203389187L;

@@ -200,7 +200,8 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
 
   public LoanProduct(final Fund fund,
       final TransactionProcessingStrategy transactionProcessingStrategy, final String name,
-      final String shortName,final ProductGroup productGroup, final String description, final MonetaryCurrency currency,
+      final String shortName, final ProductGroup productGroup, final String description,
+      final MonetaryCurrency currency,
       final BigDecimal defaultPrincipal,
       final BigDecimal defaultMinPrincipal, final BigDecimal defaultMaxPrincipal,
       final BigDecimal defaultNominalInterestRatePerPeriod,

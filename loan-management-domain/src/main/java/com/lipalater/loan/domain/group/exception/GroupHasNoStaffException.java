@@ -7,8 +7,9 @@ import com.lipalater.loan.domain.exception.BaseException;
  */
 public class GroupHasNoStaffException extends BaseException {
 
-    public GroupHasNoStaffException(final Long groupId) {
-        super("error.msg.group.has.no.staff", "Group with identifier " + groupId + " does not have staff");
-    }
+  public GroupHasNoStaffException(final Long groupId) {
+    super("error.msg.group.has.no.staff",
+        "Group with identifier " + groupId + " does not have staff");
+  }
 
 }

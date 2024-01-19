@@ -5,13 +5,15 @@ import com.lipalater.loan.dto.saving.enums.SavingsAccountTransactionType;
 
 public enum InteropTransactionRole {
 
-    PAYER, PAYEE,;
+  PAYER, PAYEE,
+  ;
 
-    public boolean isWithdraw() {
-        return this == PAYER;
-    }
+  public boolean isWithdraw() {
+    return this == PAYER;
+  }
 
-    public SavingsAccountTransactionType getTransactionType() {
-        return this == PAYER ? SavingsAccountTransactionType.WITHDRAWAL : SavingsAccountTransactionType.DEPOSIT;
-    }
+  public SavingsAccountTransactionType getTransactionType() {
+    return this == PAYER ? SavingsAccountTransactionType.WITHDRAWAL
+        : SavingsAccountTransactionType.DEPOSIT;
+  }
 }

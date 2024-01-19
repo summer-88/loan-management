@@ -8,12 +8,12 @@ import org.springframework.dao.EmptyResultDataAccessException;
  */
 public class CenterNotFoundException extends BaseException {
 
-    public CenterNotFoundException(final Long id) {
-        super("error.msg.center.id.invalid", "Center with identifier " + id + " does not exist");
-    }
+  public CenterNotFoundException(final Long id) {
+    super("error.msg.center.id.invalid", "Center with identifier " + id + " does not exist");
+  }
 
-    public CenterNotFoundException(Long id, EmptyResultDataAccessException e) {
-        super("error.msg.center.id.invalid", "Center with identifier " + id + " does not exist", e);
-    }
+  public CenterNotFoundException(Long id, EmptyResultDataAccessException e) {
+    super("error.msg.center.id.invalid", "Center with identifier " + id + " does not exist", e);
+  }
 
 }

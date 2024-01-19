@@ -77,12 +77,13 @@ public class CreateLoanProductCommandHandler implements
             "Currency code for charge product must be the same as the loan product");
       }
     }
-    ProductGroup productGroup = findDomainService.findProductGroupByIdIfProvided(postLoanProductsRequest.getProductGroupId());
+    ProductGroup productGroup = findDomainService.findProductGroupByIdIfProvided(
+        postLoanProductsRequest.getProductGroupId());
     List<Rate> rates = findDomainService.assembleListOfProductRates(
         postLoanProductsRequest.getRates());
     FloatingRate floatingRate = findDomainService.findFloatingRateByIdIfProvided(
         postLoanProductsRequest.getFloatingRatesId());
-    LoanProduct loanProduct = LoanProduct.assembleFromJson(fund,productGroup, chargeProducts,
+    LoanProduct loanProduct = LoanProduct.assembleFromJson(fund, productGroup, chargeProducts,
         postLoanProductsRequest, aprCalculator, floatingRate, rates);
     loanProduct.updateLoanProductInRelatedClasses();
     loanProduct = loanProductRepository.save(loanProduct);

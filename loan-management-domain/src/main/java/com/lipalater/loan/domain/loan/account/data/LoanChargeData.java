@@ -1,7 +1,7 @@
 package com.lipalater.loan.domain.loan.account.data;
 
-import com.lipalater.loan.domain.common.model.EnumOptionData;
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
+import com.lipalater.loan.dto.product.loan.enums.ChargeCalculationType;
 import com.lipalater.loan.dto.product.loan.enums.ChargePaymentMode;
 import com.lipalater.loan.dto.product.loan.enums.ChargeTimeType;
 import java.math.BigDecimal;
@@ -17,11 +17,11 @@ public class LoanChargeData {
   private final Long id;
   private final Long chargeId;
   private final String name;
-  private final EnumOptionData chargeTimeType;
+  private final ChargeTimeType chargeTimeType;
 
   private final LocalDate dueDate;
 
-  private final EnumOptionData chargeCalculationType;
+  private final ChargeCalculationType chargeCalculationType;
 
   private final BigDecimal percentage;
 
@@ -40,7 +40,7 @@ public class LoanChargeData {
   private final BigDecimal amountOrPercentage;
   private final boolean penalty;
 
-  private final EnumOptionData chargePaymentMode;
+  private final ChargePaymentMode chargePaymentMode;
 
   private final boolean paid;
 
@@ -65,11 +65,11 @@ public class LoanChargeData {
   public LoanChargeData(final Long id, final Long chargeId, final String name,
       final CurrencyDto currency, final BigDecimal amount,
       final BigDecimal amountPaid, final BigDecimal amountWaived, final BigDecimal amountWrittenOff,
-      final BigDecimal amountOutstanding, final EnumOptionData chargeTimeType,
+      final BigDecimal amountOutstanding, final ChargeTimeType chargeTimeType,
       final LocalDate dueDate,
-      final EnumOptionData chargeCalculationType, final BigDecimal percentage,
+      final ChargeCalculationType chargeCalculationType, final BigDecimal percentage,
       final BigDecimal amountPercentageAppliedTo,
-      final boolean penalty, final EnumOptionData chargePaymentMode, final boolean paid,
+      final boolean penalty, final ChargePaymentMode chargePaymentMode, final boolean paid,
       final boolean waived, final Long loanId,
       final BigDecimal minCap, final BigDecimal maxCap, final BigDecimal amountOrPercentage,
       Collection<LoanInstallmentChargeData> installmentChargeData, final String externalId) {
@@ -94,7 +94,7 @@ public class LoanChargeData {
     this.minCap = minCap;
     this.maxCap = maxCap;
     if (amountOrPercentage == null) {
-      if (chargeCalculationType != null && chargeCalculationType.getId().intValue() > 1) {
+      if (chargeCalculationType != null && chargeCalculationType.getValue() > 1) {
         this.amountOrPercentage = this.percentage;
       } else {
         this.amountOrPercentage = amount;
@@ -113,9 +113,9 @@ public class LoanChargeData {
 
   private LoanChargeData(final Long id, final Long chargeId, final String name,
       final CurrencyDto currency, final BigDecimal amount,
-      final BigDecimal percentage, final EnumOptionData chargeTimeType,
-      final EnumOptionData chargeCalculationType,
-      final boolean penalty, final EnumOptionData chargePaymentMode, final boolean paid,
+      final BigDecimal percentage, final ChargeTimeType chargeTimeType,
+      final ChargeCalculationType chargeCalculationType,
+      final boolean penalty, final ChargePaymentMode chargePaymentMode, final boolean paid,
       final boolean waived, final Long loanId, final BigDecimal minCap, final BigDecimal maxCap,
       final BigDecimal amountOrPercentage,
       Collection<LoanInstallmentChargeData> installmentChargeData) {
@@ -139,7 +139,7 @@ public class LoanChargeData {
     this.waived = waived;
 
     if (amountOrPercentage == null) {
-      if (chargeCalculationType != null && chargeCalculationType.getId().intValue() > 1) {
+      if (chargeCalculationType != null && chargeCalculationType.getValue() > 1) {
         this.amountOrPercentage = this.percentage;
       } else {
         this.amountOrPercentage = amount;
@@ -158,7 +158,7 @@ public class LoanChargeData {
   }
 
   public LoanChargeData(final Long id, final LocalDate dueAsOfDate,
-      final BigDecimal amountOutstanding, EnumOptionData chargeTimeType,
+      final BigDecimal amountOutstanding, ChargeTimeType chargeTimeType,
       final Long loanId, Collection<LoanInstallmentChargeData> installmentChargeData) {
     this.id = id;
     this.chargeId = null;
@@ -189,7 +189,7 @@ public class LoanChargeData {
   }
 
   public LoanChargeData(final Long id, final Long chargeId, final LocalDate dueAsOfDate,
-      EnumOptionData chargeTimeType,
+      ChargeTimeType chargeTimeType,
       final BigDecimal amount, final BigDecimal amountAccrued, final BigDecimal amountWaived,
       final boolean penalty) {
     this.id = id;
@@ -281,8 +281,8 @@ public class LoanChargeData {
   }
 
   public LoanChargeData(final Long id, final LocalDate dueAsOfDate, final BigDecimal amount,
-      final EnumOptionData chargeCalculationType,
-      final EnumOptionData chargeTimeType) {
+      final ChargeCalculationType chargeCalculationType,
+      final ChargeTimeType chargeTimeType) {
     this.id = null;
     this.chargeId = id;
     this.name = null;
@@ -346,9 +346,9 @@ public class LoanChargeData {
    */
   public static LoanChargeData newLoanChargeDetails(final Long chargeId, final String name,
       final CurrencyDto currency,
-      final BigDecimal amount, final BigDecimal percentage, final EnumOptionData chargeTimeType,
-      final EnumOptionData chargeCalculationType, final boolean penalty,
-      final EnumOptionData chargePaymentMode,
+      final BigDecimal amount, final BigDecimal percentage, final ChargeTimeType chargeTimeType,
+      final ChargeCalculationType chargeCalculationType, final boolean penalty,
+      final ChargePaymentMode chargePaymentMode,
       final BigDecimal minCap, final BigDecimal maxCap) {
     return new LoanChargeData(null, chargeId, name, currency, amount, percentage, chargeTimeType,
         chargeCalculationType, penalty,
@@ -358,7 +358,7 @@ public class LoanChargeData {
   public boolean isChargePayable() {
     boolean isAccountTransfer = false;
     if (this.chargePaymentMode != null) {
-      isAccountTransfer = ChargePaymentMode.fromInt(this.chargePaymentMode.getId().intValue())
+      isAccountTransfer = ChargePaymentMode.fromInt(this.chargePaymentMode.getValue())
           .isPaymentModeAccountTransfer();
     }
     return isAccountTransfer && !this.paid && !this.waived;
@@ -383,13 +383,13 @@ public class LoanChargeData {
   public boolean isInstallmentFee() {
     boolean isInstalmentFee = false;
     if (this.chargeTimeType != null) {
-      isInstalmentFee = ChargeTimeType.fromInt(this.chargeTimeType.getId().intValue())
+      isInstalmentFee = ChargeTimeType.fromInt(this.chargeTimeType.getValue())
           .isInstalmentFee();
     }
     return isInstalmentFee;
   }
 
-  public EnumOptionData getChargeCalculationType() {
+  public ChargeCalculationType getChargeCalculationType() {
     return chargeCalculationType;
   }
 
@@ -432,5 +432,4 @@ public class LoanChargeData {
   public String getExternalId() {
     return externalId;
   }
-
 }

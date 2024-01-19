@@ -20,46 +20,48 @@ import org.hibernate.annotations.DynamicUpdate;
 @Table(name = "m_tax_component_history")
 public class TaxComponentHistory extends AuditableEntity<TaxComponentHistory> {
 
-    @Serial
-    private static final long serialVersionUID = -9057615179426737591L;
+  @Serial
+  private static final long serialVersionUID = -9057615179426737591L;
 
-    @Column(name = "percentage", scale = 6, precision = 19, nullable = false)
-    private BigDecimal percentage;
+  @Column(name = "percentage", scale = 6, precision = 19, nullable = false)
+  private BigDecimal percentage;
 
-    @Column(name = "start_date", nullable = false)
-    private LocalDate startDate;
+  @Column(name = "start_date", nullable = false)
+  private LocalDate startDate;
 
-    @Column(name = "end_date", nullable = false)
-    private LocalDate endDate;
+  @Column(name = "end_date", nullable = false)
+  private LocalDate endDate;
 
-    protected TaxComponentHistory() {
+  protected TaxComponentHistory() {
 
+  }
+
+  private TaxComponentHistory(final BigDecimal percentage, final LocalDate startDate,
+      final LocalDate endDate) {
+    this.percentage = percentage;
+    this.startDate = startDate;
+    this.endDate = endDate;
+  }
+
+  public static TaxComponentHistory createTaxComponentHistory(final BigDecimal percentage,
+      final LocalDate startDate,
+      final LocalDate endDate) {
+    return new TaxComponentHistory(percentage, startDate, endDate);
+  }
+
+  public LocalDate startDate() {
+    return this.startDate;
+  }
+
+  public LocalDate endDate() {
+    return this.endDate;
+  }
+
+  public boolean occursOnDayFromAndUpToAndIncluding(final LocalDate target) {
+    if (this.endDate == null) {
+      return target != null && target.isAfter(startDate());
     }
-
-    private TaxComponentHistory(final BigDecimal percentage, final LocalDate startDate, final LocalDate endDate) {
-        this.percentage = percentage;
-        this.startDate = startDate;
-        this.endDate = endDate;
-    }
-
-    public static TaxComponentHistory createTaxComponentHistory(final BigDecimal percentage, final LocalDate startDate,
-            final LocalDate endDate) {
-        return new TaxComponentHistory(percentage, startDate, endDate);
-    }
-
-    public LocalDate startDate() {
-        return this.startDate;
-    }
-
-    public LocalDate endDate() {
-        return this.endDate;
-    }
-
-    public boolean occursOnDayFromAndUpToAndIncluding(final LocalDate target) {
-        if (this.endDate == null) {
-            return target != null && target.isAfter(startDate());
-        }
-        return target != null && target.isAfter(startDate()) && !target.isAfter(endDate());
-    }
+    return target != null && target.isAfter(startDate()) && !target.isAfter(endDate());
+  }
 
 }

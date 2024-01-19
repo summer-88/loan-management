@@ -7,9 +7,10 @@ import com.lipalater.loan.domain.exception.BaseException;
  */
 public class TransactionUpdateNotAllowedException extends BaseException {
 
-    public TransactionUpdateNotAllowedException(final Long savingsId, final Long transactionId) {
-        super("error.msg.saving.account.transaction.update.notallowed",
-                "Savings Account transaction update not allowed with savings identifier " + savingsId + " and transaction identifier "
-                        + transactionId);
-    }
+  public TransactionUpdateNotAllowedException(final Long savingsId, final Long transactionId) {
+    super("error.msg.saving.account.transaction.update.notallowed",
+        "Savings Account transaction update not allowed with savings identifier " + savingsId
+            + " and transaction identifier "
+            + transactionId);
+  }
 }

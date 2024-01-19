@@ -6,11 +6,11 @@ import java.util.stream.Collectors;
 
 public class StringUtil {
 
-    public static String list2dateStr(List<Integer> date) {
-        return date.stream().map(Object::toString).collect(Collectors.joining("-"));
-    }
+  public static String list2dateStr(List<Integer> date) {
+    return date.stream().map(Object::toString).collect(Collectors.joining("-"));
+  }
 
-    public static LocalDate list2localdate(List<Integer> date) {
-        return LocalDate.of(date.get(0), date.get(1), date.get(2));
-    }
+  public static LocalDate list2localdate(List<Integer> date) {
+    return LocalDate.of(date.get(0), date.get(1), date.get(2));
+  }
 }

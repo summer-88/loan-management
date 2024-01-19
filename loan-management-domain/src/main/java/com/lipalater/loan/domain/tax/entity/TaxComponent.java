@@ -32,96 +32,101 @@ import org.hibernate.annotations.DynamicUpdate;
 @Table(name = "m_tax_component")
 public class TaxComponent extends AuditableEntity<TaxComponent> {
 
-    @Serial
-    private static final long serialVersionUID = -3723692683190998996L;
+  @Serial
+  private static final long serialVersionUID = -3723692683190998996L;
 
-    @Column(name = "name", length = 100)
-    private String name;
+  @Column(name = "name", length = 100)
+  private String name;
 
-    @Column(name = "percentage", scale = 6, precision = 19, nullable = false)
-    private BigDecimal percentage;
+  @Column(name = "percentage", scale = 6, precision = 19, nullable = false)
+  private BigDecimal percentage;
 
-    @Column(name = "debit_account_type_enum")
-    private Integer debitAccountType;
+  @Column(name = "debit_account_type_enum")
+  private Integer debitAccountType;
 
-    @ManyToOne
-    @JoinColumn(name = "debit_account_id")
-    private GLAccount debitAccount;
+  @ManyToOne
+  @JoinColumn(name = "debit_account_id")
+  private GLAccount debitAccount;
 
-    @Column(name = "credit_account_type_enum")
-    private Integer creditAccountType;
+  @Column(name = "credit_account_type_enum")
+  private Integer creditAccountType;
 
-    @ManyToOne
-    @JoinColumn(name = "credit_account_id")
-    private GLAccount creditAccount;
+  @ManyToOne
+  @JoinColumn(name = "credit_account_id")
+  private GLAccount creditAccount;
 
-    @Column(name = "start_date", nullable = false)
-    private LocalDate startDate;
+  @Column(name = "start_date", nullable = false)
+  private LocalDate startDate;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
-    @JoinColumn(name = "tax_component_id", referencedColumnName = "id", nullable = false)
-    private Set<TaxComponentHistory> taxComponentHistories = new HashSet<>();
+  @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+  @JoinColumn(name = "tax_component_id", referencedColumnName = "id", nullable = false)
+  private Set<TaxComponentHistory> taxComponentHistories = new HashSet<>();
 
-    @OneToMany(cascade = CascadeType.DETACH, mappedBy = "taxComponent", orphanRemoval = false, fetch = FetchType.EAGER)
-    private Set<TaxGroupMappings> taxGroupMappings = new HashSet<>();
+  @OneToMany(cascade = CascadeType.DETACH, mappedBy = "taxComponent", orphanRemoval = false, fetch = FetchType.EAGER)
+  private Set<TaxGroupMappings> taxGroupMappings = new HashSet<>();
 
-    protected TaxComponent() {
+  protected TaxComponent() {
 
+  }
+
+  private TaxComponent(final String name, final BigDecimal percentage,
+      final GLAccountType debitAccountType, final GLAccount debitAccount,
+      final GLAccountType creditAccountType, final GLAccount creditAccount,
+      final LocalDate startDate) {
+    this.name = name;
+    this.percentage = percentage;
+    if (debitAccountType != null) {
+      this.debitAccountType = debitAccountType.getValue();
     }
+    this.debitAccount = debitAccount;
+    if (creditAccountType != null) {
+      this.creditAccountType = creditAccountType.getValue();
+    }
+    this.creditAccount = creditAccount;
+    this.startDate = startDate;
+  }
 
-    private TaxComponent(final String name, final BigDecimal percentage, final GLAccountType debitAccountType, final GLAccount debitAccount,
-            final GLAccountType creditAccountType, final GLAccount creditAccount, final LocalDate startDate) {
-        this.name = name;
-        this.percentage = percentage;
-        if (debitAccountType != null) {
-            this.debitAccountType = debitAccountType.getValue();
+  public static TaxComponent createTaxComponent(final String name, final BigDecimal percentage,
+      final GLAccountType debitAccountType,
+      final GLAccount debitAccount, final GLAccountType creditAccountType,
+      final GLAccount creditAccount, final LocalDate startDate) {
+    return new TaxComponent(name, percentage, debitAccountType, debitAccount, creditAccountType,
+        creditAccount, startDate);
+  }
+
+
+  public LocalDate startDate() {
+    return this.startDate;
+  }
+
+  public BigDecimal getApplicablePercentage(final LocalDate date) {
+    BigDecimal percentage = null;
+    if (occursOnDayFrom(date)) {
+      percentage = getPercentage();
+    } else {
+      for (TaxComponentHistory componentHistory : taxComponentHistories) {
+        if (componentHistory.occursOnDayFromAndUpToAndIncluding(date)) {
+          percentage = componentHistory.getPercentage();
+          break;
         }
-        this.debitAccount = debitAccount;
-        if (creditAccountType != null) {
-            this.creditAccountType = creditAccountType.getValue();
-        }
-        this.creditAccount = creditAccount;
-        this.startDate = startDate;
+      }
+    }
+    return percentage;
+  }
+
+  private boolean occursOnDayFrom(final LocalDate target) {
+    return target != null && target.isAfter(startDate());
+  }
+
+
+  public Collection<LocalDate> allStartDates() {
+    List<LocalDate> dates = new ArrayList<>();
+    dates.add(startDate());
+    for (TaxComponentHistory componentHistory : taxComponentHistories) {
+      dates.add(componentHistory.startDate());
     }
 
-    public static TaxComponent createTaxComponent(final String name, final BigDecimal percentage, final GLAccountType debitAccountType,
-            final GLAccount debitAccount, final GLAccountType creditAccountType, final GLAccount creditAccount, final LocalDate startDate) {
-        return new TaxComponent(name, percentage, debitAccountType, debitAccount, creditAccountType, creditAccount, startDate);
-    }
-
-
-    public LocalDate startDate() {
-        return this.startDate;
-    }
-
-    public BigDecimal getApplicablePercentage(final LocalDate date) {
-        BigDecimal percentage = null;
-        if (occursOnDayFrom(date)) {
-            percentage = getPercentage();
-        } else {
-            for (TaxComponentHistory componentHistory : taxComponentHistories) {
-                if (componentHistory.occursOnDayFromAndUpToAndIncluding(date)) {
-                    percentage = componentHistory.getPercentage();
-                    break;
-                }
-            }
-        }
-        return percentage;
-    }
-
-    private boolean occursOnDayFrom(final LocalDate target) {
-        return target != null && target.isAfter(startDate());
-    }
-
-
-    public Collection<LocalDate> allStartDates() {
-        List<LocalDate> dates = new ArrayList<>();
-        dates.add(startDate());
-        for (TaxComponentHistory componentHistory : taxComponentHistories) {
-            dates.add(componentHistory.startDate());
-        }
-
-        return dates;
-    }
+    return dates;
+  }
 
 }

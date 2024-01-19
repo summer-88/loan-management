@@ -44,7 +44,8 @@ public class DisburseLoanCommandHandler implements
       // create artificial 'tranche/expected disbursal' as current disburse code expects it for multi-disbursal
       // products
       final LocalDate artificialExpectedDate = loan.getExpectedDisbursedOnLocalDate();
-      LoanDisbursementDetails disbursementDetail = new LoanDisbursementDetails(artificialExpectedDate, null,
+      LoanDisbursementDetails disbursementDetail = new LoanDisbursementDetails(
+          artificialExpectedDate, null,
           loan.getDisbursedAmount(), null);
       disbursementDetail.updateLoan(loan);
       loan.getDisbursementDetails().add(disbursementDetail);
@@ -65,9 +66,11 @@ public class DisburseLoanCommandHandler implements
     return SingleResponse.of(Result.builder().resourceId(loanId).build());
   }
 
-  private void syncExpectedDateWithActualDisbursementDate(final Loan loan, LocalDate actualDisbursementDate) {
+  private void syncExpectedDateWithActualDisbursementDate(final Loan loan,
+      LocalDate actualDisbursementDate) {
     if (!loan.getExpectedDisbursedOnLocalDate().equals(actualDisbursementDate)) {
-      throw new DateMismatchException(actualDisbursementDate, loan.getExpectedDisbursedOnLocalDate());
+      throw new DateMismatchException(actualDisbursementDate,
+          loan.getExpectedDisbursedOnLocalDate());
     }
   }
 

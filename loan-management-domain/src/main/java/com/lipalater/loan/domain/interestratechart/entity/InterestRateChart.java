@@ -30,90 +30,92 @@ import org.hibernate.annotations.DynamicUpdate;
 @Table(name = "m_interest_rate_chart")
 public class InterestRateChart extends BaseEntity<InterestRateChart> {
 
-    @Serial
-    private static final long serialVersionUID = 1027333646007716767L;
+  @Serial
+  private static final long serialVersionUID = 1027333646007716767L;
 
-    @Embedded
-    private InterestRateChartFields chartFields;
+  @Embedded
+  private InterestRateChartFields chartFields;
 
-    @OneToMany(mappedBy = "interestRateChart", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
-    private Set<InterestRateChartSlab> chartSlabs = new HashSet<>();
+  @OneToMany(mappedBy = "interestRateChart", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+  private Set<InterestRateChartSlab> chartSlabs = new HashSet<>();
 
-    protected InterestRateChart() {
-        //
+  protected InterestRateChart() {
+    //
+  }
+
+  public static InterestRateChart createNew(InterestRateChartFields chartFields,
+      Collection<InterestRateChartSlab> interestRateChartSlabs) {
+
+    return new InterestRateChart(chartFields, new HashSet<>(interestRateChartSlabs));
+  }
+
+  private InterestRateChart(InterestRateChartFields chartFields,
+      Set<InterestRateChartSlab> interestRateChartSlabs) {
+
+    final List<ApiParameterError> dataValidationErrors = new ArrayList<>();
+    this.chartFields = chartFields;
+    // validate before setting the other fields
+    this.throwExceptionIfValidationWarningsExist(dataValidationErrors);
+    this.addChartSlabs(interestRateChartSlabs);
+  }
+
+  public void addChartSlabs(Collection<InterestRateChartSlab> interestRateChartSlabsSet) {
+    Set<InterestRateChartSlab> existingChartSlabs = setOfChartSlabs();
+    for (InterestRateChartSlab newChartSlabs : interestRateChartSlabsSet) {
+      newChartSlabs.setInterestRateChart(this);
+      existingChartSlabs.add(newChartSlabs);
     }
+  }
 
-    public static InterestRateChart createNew(InterestRateChartFields chartFields,
-            Collection<InterestRateChartSlab> interestRateChartSlabs) {
+  public void addChartSlab(InterestRateChartSlab newChartSlab) {
+    newChartSlab.setInterestRateChart(this);
+    setOfChartSlabs().add(newChartSlab);
+  }
 
-        return new InterestRateChart(chartFields, new HashSet<>(interestRateChartSlabs));
+  public Set<InterestRateChartSlab> setOfChartSlabs() {
+    if (this.chartSlabs == null) {
+      this.chartSlabs = new HashSet<>();
     }
+    return this.chartSlabs;
+  }
 
-    private InterestRateChart(InterestRateChartFields chartFields, Set<InterestRateChartSlab> interestRateChartSlabs) {
 
-        final List<ApiParameterError> dataValidationErrors = new ArrayList<>();
-        this.chartFields = chartFields;
-        // validate before setting the other fields
-        this.throwExceptionIfValidationWarningsExist(dataValidationErrors);
-        this.addChartSlabs(interestRateChartSlabs);
+  public InterestRateChartSlab findChartSlab(Long chartSlabId) {
+    final Set<InterestRateChartSlab> chartSlabs = setOfChartSlabs();
+
+    for (InterestRateChartSlab interestRateChartSlab : chartSlabs) {
+      if (interestRateChartSlab.getId().equals(chartSlabId)) {
+        return interestRateChartSlab;
+      }
     }
+    return null;
+  }
 
-    public void addChartSlabs(Collection<InterestRateChartSlab> interestRateChartSlabsSet) {
-        Set<InterestRateChartSlab> existingChartSlabs = setOfChartSlabs();
-        for (InterestRateChartSlab newChartSlabs : interestRateChartSlabsSet) {
-            newChartSlabs.setInterestRateChart(this);
-            existingChartSlabs.add(newChartSlabs);
-        }
+  private boolean removeChartSlab(InterestRateChartSlab chartSlab) {
+    final Set<InterestRateChartSlab> chartSlabs = setOfChartSlabs();
+    return chartSlabs.remove(chartSlab);
+  }
+
+  public LocalDate getFromDateAsLocalDate() {
+    return this.chartFields.getFromDateAsLocalDate();
+  }
+
+  public LocalDate getEndDateAsLocalDate() {
+    return this.chartFields.getEndDateAsLocalDate();
+  }
+
+  private void throwExceptionIfValidationWarningsExist(
+      final List<ApiParameterError> dataValidationErrors) {
+    if (!dataValidationErrors.isEmpty()) {
+      throw new PlatformApiDataValidationException(dataValidationErrors);
     }
+  }
 
-    public void addChartSlab(InterestRateChartSlab newChartSlab) {
-        newChartSlab.setInterestRateChart(this);
-        setOfChartSlabs().add(newChartSlab);
-    }
+  public InterestRateChartFields chartFields() {
+    return this.chartFields;
+  }
 
-    public Set<InterestRateChartSlab> setOfChartSlabs() {
-        if (this.chartSlabs == null) {
-            this.chartSlabs = new HashSet<>();
-        }
-        return this.chartSlabs;
-    }
-
-
-    public InterestRateChartSlab findChartSlab(Long chartSlabId) {
-        final Set<InterestRateChartSlab> chartSlabs = setOfChartSlabs();
-
-        for (InterestRateChartSlab interestRateChartSlab : chartSlabs) {
-            if (interestRateChartSlab.getId().equals(chartSlabId)) {
-                return interestRateChartSlab;
-            }
-        }
-        return null;
-    }
-
-    private boolean removeChartSlab(InterestRateChartSlab chartSlab) {
-        final Set<InterestRateChartSlab> chartSlabs = setOfChartSlabs();
-        return chartSlabs.remove(chartSlab);
-    }
-
-    public LocalDate getFromDateAsLocalDate() {
-        return this.chartFields.getFromDateAsLocalDate();
-    }
-
-    public LocalDate getEndDateAsLocalDate() {
-        return this.chartFields.getEndDateAsLocalDate();
-    }
-
-    private void throwExceptionIfValidationWarningsExist(final List<ApiParameterError> dataValidationErrors) {
-        if (!dataValidationErrors.isEmpty()) {
-            throw new PlatformApiDataValidationException(dataValidationErrors);
-        }
-    }
-
-    public InterestRateChartFields chartFields() {
-        return this.chartFields;
-    }
-
-    public boolean isApplicableChartFor(final LocalDate target) {
-        return this.chartFields.isApplicableChartFor(target);
-    }
+  public boolean isApplicableChartFor(final LocalDate target) {
+    return this.chartFields.isApplicableChartFor(target);
+  }
 }

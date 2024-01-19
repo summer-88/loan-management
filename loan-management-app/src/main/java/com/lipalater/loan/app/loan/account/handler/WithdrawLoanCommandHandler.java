@@ -47,7 +47,9 @@ public class WithdrawLoanCommandHandler implements
     Loan loan = loanRepository.find(loanId)
         .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN, loanId));
     WithdrawnByApplicantLoanRequest withdrawnByApplicantLoanRequest = command.getWithdrawnByApplicantLoanRequest();
-    loan.loanApplicationWithdrawnByApplicant(currentUser,withdrawnByApplicantLoanRequest.getWithdrawnOnDate(),new DefaultLoanLifecycleStateMachine());
+    loan.loanApplicationWithdrawnByApplicant(currentUser,
+        withdrawnByApplicantLoanRequest.getWithdrawnOnDate(),
+        new DefaultLoanLifecycleStateMachine());
     this.loanRepository.save(loan);
     final String noteText = withdrawnByApplicantLoanRequest.getNote();
     if (StringUtils.isNotBlank(noteText)) {

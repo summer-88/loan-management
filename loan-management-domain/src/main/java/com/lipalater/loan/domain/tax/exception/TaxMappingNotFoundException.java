@@ -7,8 +7,9 @@ import com.lipalater.loan.domain.exception.BaseException;
  */
 public class TaxMappingNotFoundException extends BaseException {
 
-    public TaxMappingNotFoundException(final Long id) {
-        super("error.msg.tax.group.id.invalid", "Tax group mapping with identifier " + id + " does not exist");
-    }
+  public TaxMappingNotFoundException(final Long id) {
+    super("error.msg.tax.group.id.invalid",
+        "Tax group mapping with identifier " + id + " does not exist");
+  }
 
 }

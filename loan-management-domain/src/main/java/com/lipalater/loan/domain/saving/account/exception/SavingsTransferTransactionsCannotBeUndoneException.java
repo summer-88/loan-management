@@ -8,9 +8,9 @@ import com.lipalater.loan.domain.exception.BaseException;
  */
 public class SavingsTransferTransactionsCannotBeUndoneException extends BaseException {
 
-    public SavingsTransferTransactionsCannotBeUndoneException(final Long transactionId) {
-        super("error.msg.savings.transfer.transactions.cannot.be.undone",
-                "Transactions related to savings account transfers cannot be undone");
-    }
+  public SavingsTransferTransactionsCannotBeUndoneException(final Long transactionId) {
+    super("error.msg.savings.transfer.transactions.cannot.be.undone",
+        "Transactions related to savings account transfers cannot be undone");
+  }
 
 }

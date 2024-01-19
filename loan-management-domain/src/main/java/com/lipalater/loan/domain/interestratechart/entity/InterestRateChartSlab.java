@@ -29,72 +29,75 @@ import org.hibernate.annotations.DynamicUpdate;
 @Table(name = "m_interest_rate_slab")
 public class InterestRateChartSlab extends BaseEntity<InterestRateChartSlab> {
 
-    @Serial
-    private static final long serialVersionUID = 6889350964764511297L;
+  @Serial
+  private static final long serialVersionUID = 6889350964764511297L;
 
-    @Embedded
-    private InterestRateChartSlabFields slabFields;
+  @Embedded
+  private InterestRateChartSlabFields slabFields;
 
-    @ManyToOne(optional = false)
-    @JoinColumn(name = "interest_rate_chart_id", referencedColumnName = "id", nullable = false)
-    private InterestRateChart interestRateChart;
+  @ManyToOne(optional = false)
+  @JoinColumn(name = "interest_rate_chart_id", referencedColumnName = "id", nullable = false)
+  private InterestRateChart interestRateChart;
 
-    @OneToMany(mappedBy = "interestRateChartSlab", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
-    private Set<InterestIncentives> interestIncentives = new HashSet<>();
+  @OneToMany(mappedBy = "interestRateChartSlab", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+  private Set<InterestIncentives> interestIncentives = new HashSet<>();
 
-    protected InterestRateChartSlab() {
-        //
+  protected InterestRateChartSlab() {
+    //
+  }
+
+  public static InterestRateChartSlab createNew(InterestRateChartSlabFields slabFields,
+      InterestRateChart interestRateChart) {
+    return new InterestRateChartSlab(slabFields, interestRateChart);
+  }
+
+  private InterestRateChartSlab(InterestRateChartSlabFields slabFields,
+      InterestRateChart interestRateChart) {
+
+    this.slabFields = slabFields;
+    this.interestRateChart = interestRateChart;
+    if (this.interestRateChart != null) {
+      interestRateChart.addChartSlab(this);
     }
+  }
 
-    public static InterestRateChartSlab createNew(InterestRateChartSlabFields slabFields, InterestRateChart interestRateChart) {
-        return new InterestRateChartSlab(slabFields, interestRateChart);
+  private void throwExceptionIfValidationWarningsExist(
+      final List<ApiParameterError> dataValidationErrors) {
+    if (!dataValidationErrors.isEmpty()) {
+      throw new PlatformApiDataValidationException(dataValidationErrors);
     }
+  }
 
-    private InterestRateChartSlab(InterestRateChartSlabFields slabFields, InterestRateChart interestRateChart) {
+  public InterestRateChartSlabFields slabFields() {
+    return this.slabFields;
+  }
 
-        this.slabFields = slabFields;
-        this.interestRateChart = interestRateChart;
-        if (this.interestRateChart != null) {
-            interestRateChart.addChartSlab(this);
-        }
+  public Set<InterestIncentives> setOfInterestIncentives() {
+    if (this.interestIncentives == null) {
+      this.interestIncentives = new HashSet<>();
     }
+    return this.interestIncentives;
+  }
 
-    private void throwExceptionIfValidationWarningsExist(final List<ApiParameterError> dataValidationErrors) {
-        if (!dataValidationErrors.isEmpty()) {
-            throw new PlatformApiDataValidationException(dataValidationErrors);
-        }
+  public void addInterestIncentive(InterestIncentives interestIncentives) {
+    interestIncentives.updateInterestRateChartSlab(this);
+    setOfInterestIncentives().add(interestIncentives);
+  }
+
+  public InterestIncentives findInterestIncentive(Long interestIncentiveId) {
+    final Set<InterestIncentives> interestIncentives = setOfInterestIncentives();
+
+    for (InterestIncentives interestIncentive : interestIncentives) {
+      if (interestIncentive.getId().equals(interestIncentiveId)) {
+        return interestIncentive;
+      }
     }
+    return null;
+  }
 
-    public InterestRateChartSlabFields slabFields() {
-        return this.slabFields;
-    }
-
-    public Set<InterestIncentives> setOfInterestIncentives() {
-        if (this.interestIncentives == null) {
-            this.interestIncentives = new HashSet<>();
-        }
-        return this.interestIncentives;
-    }
-
-    public void addInterestIncentive(InterestIncentives interestIncentives) {
-        interestIncentives.updateInterestRateChartSlab(this);
-        setOfInterestIncentives().add(interestIncentives);
-    }
-
-    public InterestIncentives findInterestIncentive(Long interestIncentiveId) {
-        final Set<InterestIncentives> interestIncentives = setOfInterestIncentives();
-
-        for (InterestIncentives interestIncentive : interestIncentives) {
-            if (interestIncentive.getId().equals(interestIncentiveId)) {
-                return interestIncentive;
-            }
-        }
-        return null;
-    }
-
-    public boolean removeInterestIncentive(InterestIncentives incentive) {
-        final Set<InterestIncentives> incentives = setOfInterestIncentives();
-        return incentives.remove(incentive);
-    }
+  public boolean removeInterestIncentive(InterestIncentives incentive) {
+    final Set<InterestIncentives> incentives = setOfInterestIncentives();
+    return incentives.remove(incentive);
+  }
 
 }

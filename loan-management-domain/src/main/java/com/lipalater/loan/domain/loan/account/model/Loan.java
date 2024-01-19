@@ -1627,8 +1627,9 @@ public class Loan extends AuditableEntity<Loan> {
 
   }
 
-  public void loanApplicationApproval(final User currentUser,final LocalDate approvedOnDate,
-      final BigDecimal approvedLoanAmount, final LoanLifecycleStateMachine loanLifecycleStateMachine) {
+  public void loanApplicationApproval(final User currentUser, final LocalDate approvedOnDate,
+      final BigDecimal approvedLoanAmount,
+      final LoanLifecycleStateMachine loanLifecycleStateMachine) {
 
     validateAccountStatus(LoanEvent.LOAN_APPROVED);
 
@@ -1636,7 +1637,8 @@ public class Loan extends AuditableEntity<Loan> {
      * statusEnum is holding the possible new status derived from loanLifecycleStateMachine.transition.
      */
 
-    final LoanStatus newStatusEnum = loanLifecycleStateMachine.transition(LoanEvent.LOAN_APPROVED, this.loanStatus);
+    final LoanStatus newStatusEnum = loanLifecycleStateMachine.transition(LoanEvent.LOAN_APPROVED,
+        this.loanStatus);
 
     /*
      * FIXME: There is no need to check below condition, if loanLifecycleStateMachine.transition is doing it's
@@ -1675,7 +1677,8 @@ public class Loan extends AuditableEntity<Loan> {
         }
 
         if (this.disbursementDetails.size() > loanProduct.maxTrancheCount()) {
-          final String errorMessage = "Number of tranche shouldn't be greter than " + loanProduct.maxTrancheCount();
+          final String errorMessage =
+              "Number of tranche shouldn't be greter than " + loanProduct.maxTrancheCount();
           throw new ExceedingTrancheCountException("disbursementData", errorMessage,
               loanProduct.maxTrancheCount(), disbursementDetails.size());
         }
@@ -1684,9 +1687,11 @@ public class Loan extends AuditableEntity<Loan> {
       this.approvedBy = currentUser;
       final LocalDate submittalDate = this.submittedOnDate;
       if (approvedOnDate.isBefore(submittalDate)) {
-        final String errorMessage = "The date on which a loan is approved cannot be before its submittal date: "
-            + submittalDate.toString();
-        throw new InvalidLoanStateTransitionException("approval", "cannot.be.before.submittal.date", errorMessage,
+        final String errorMessage =
+            "The date on which a loan is approved cannot be before its submittal date: "
+                + submittalDate.toString();
+        throw new InvalidLoanStateTransitionException("approval", "cannot.be.before.submittal.date",
+            errorMessage,
             getApprovedOnDate(), submittalDate);
       }
 
@@ -1694,11 +1699,13 @@ public class Loan extends AuditableEntity<Loan> {
 
       if (approvedOnDate.isAfter(DateUtils.getBusinessLocalDate())) {
         final String errorMessage = "The date on which a loan is approved cannot be in the future.";
-        throw new InvalidLoanStateTransitionException("approval", "cannot.be.a.future.date", errorMessage, getApprovedOnDate());
+        throw new InvalidLoanStateTransitionException("approval", "cannot.be.a.future.date",
+            errorMessage, getApprovedOnDate());
       }
 
       if (this.loanOfficer != null) {
-        final LoanOfficerAssignmentHistory loanOfficerAssignmentHistory = LoanOfficerAssignmentHistory.createNew(this,
+        final LoanOfficerAssignmentHistory loanOfficerAssignmentHistory = LoanOfficerAssignmentHistory.createNew(
+            this,
             this.loanOfficer, approvedOnDate);
         this.loanOfficerHistory.add(loanOfficerAssignmentHistory);
       }
@@ -1707,12 +1714,13 @@ public class Loan extends AuditableEntity<Loan> {
 
   }
 
-  public void loanApplicationRejection(final User currentUser,final LocalDate rejectedOnDate,
+  public void loanApplicationRejection(final User currentUser, final LocalDate rejectedOnDate,
       final LoanLifecycleStateMachine loanLifecycleStateMachine) {
 
     validateAccountStatus(LoanEvent.LOAN_REJECTED);
 
-    final LoanStatus statusEnum = loanLifecycleStateMachine.transition(LoanEvent.LOAN_REJECTED, this.loanStatus);
+    final LoanStatus statusEnum = loanLifecycleStateMachine.transition(LoanEvent.LOAN_REJECTED,
+        this.loanStatus);
     if (!statusEnum.hasStateOf(this.loanStatus)) {
       this.loanStatus = statusEnum;
 
@@ -1722,9 +1730,11 @@ public class Loan extends AuditableEntity<Loan> {
       this.closedBy = currentUser;
 
       if (rejectedOnDate.isBefore(getSubmittedOnDate())) {
-        final String errorMessage = "The date on which a loan is rejected cannot be before its submittal date: "
-            + getSubmittedOnDate().toString();
-        throw new InvalidLoanStateTransitionException("reject", "cannot.be.before.submittal.date", errorMessage,
+        final String errorMessage =
+            "The date on which a loan is rejected cannot be before its submittal date: "
+                + getSubmittedOnDate().toString();
+        throw new InvalidLoanStateTransitionException("reject", "cannot.be.before.submittal.date",
+            errorMessage,
             rejectedOnDate,
             getSubmittedOnDate());
       }
@@ -1733,7 +1743,8 @@ public class Loan extends AuditableEntity<Loan> {
 
       if (rejectedOnDate.isAfter(DateUtils.getBusinessLocalDate())) {
         final String errorMessage = "The date on which a loan is rejected cannot be in the future.";
-        throw new InvalidLoanStateTransitionException("reject", "cannot.be.a.future.date", errorMessage,
+        throw new InvalidLoanStateTransitionException("reject", "cannot.be.a.future.date",
+            errorMessage,
             rejectedOnDate);
       }
     } else {
@@ -1743,10 +1754,12 @@ public class Loan extends AuditableEntity<Loan> {
 
   }
 
-  public void loanApplicationWithdrawnByApplicant(final User currentUser, final LocalDate withdrawnOnDate,
+  public void loanApplicationWithdrawnByApplicant(final User currentUser,
+      final LocalDate withdrawnOnDate,
       final LoanLifecycleStateMachine loanLifecycleStateMachine) {
 
-    final LoanStatus statusEnum = loanLifecycleStateMachine.transition(LoanEvent.LOAN_WITHDRAWN, this.loanStatus);
+    final LoanStatus statusEnum = loanLifecycleStateMachine.transition(LoanEvent.LOAN_WITHDRAWN,
+        this.loanStatus);
     if (!statusEnum.hasStateOf(this.loanStatus)) {
       this.loanStatus = statusEnum;
 
@@ -1756,9 +1769,11 @@ public class Loan extends AuditableEntity<Loan> {
       this.closedBy = currentUser;
 
       if (withdrawnOnDate.isBefore(getSubmittedOnDate())) {
-        final String errorMessage = "The date on which a loan is withdrawn cannot be before its submittal date: "
-            + getSubmittedOnDate().toString();
-        throw new InvalidLoanStateTransitionException("withdraw", "cannot.be.before.submittal.date", errorMessage,
+        final String errorMessage =
+            "The date on which a loan is withdrawn cannot be before its submittal date: "
+                + getSubmittedOnDate().toString();
+        throw new InvalidLoanStateTransitionException("withdraw", "cannot.be.before.submittal.date",
+            errorMessage,
             getSubmittedOnDate());
       }
 
@@ -1766,7 +1781,8 @@ public class Loan extends AuditableEntity<Loan> {
 
       if (withdrawnOnDate.isAfter(DateUtils.getBusinessLocalDate())) {
         final String errorMessage = "The date on which a loan is withdrawn cannot be in the future.";
-        throw new InvalidLoanStateTransitionException("withdraw", "cannot.be.a.future.date", errorMessage);
+        throw new InvalidLoanStateTransitionException("withdraw", "cannot.be.a.future.date",
+            errorMessage);
       }
     } else {
       final String errorMessage = "Only the loan applications with status 'Submitted and pending approval' are allowed to be withdrawn by applicant.";

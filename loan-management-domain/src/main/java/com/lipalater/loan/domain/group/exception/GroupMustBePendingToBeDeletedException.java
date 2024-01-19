@@ -7,7 +7,8 @@ import com.lipalater.loan.domain.exception.BaseException;
  */
 public class GroupMustBePendingToBeDeletedException extends BaseException {
 
-    public GroupMustBePendingToBeDeletedException(final Long id) {
-        super("error.msg.group.cannot.be.deleted", "Group with identifier " + id + " cannot be deleted as it is not in `Pending` state.");
-    }
+  public GroupMustBePendingToBeDeletedException(final Long id) {
+    super("error.msg.group.cannot.be.deleted",
+        "Group with identifier " + id + " cannot be deleted as it is not in `Pending` state.");
+  }
 }

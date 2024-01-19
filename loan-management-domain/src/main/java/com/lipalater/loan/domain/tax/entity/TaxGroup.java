@@ -25,39 +25,40 @@ import org.hibernate.annotations.DynamicUpdate;
 @Table(name = "m_tax_group")
 public class TaxGroup extends BaseEntity<TaxGroup> {
 
-    @Serial
-    private static final long serialVersionUID = 8390174847622605228L;
+  @Serial
+  private static final long serialVersionUID = 8390174847622605228L;
 
-    @Column(name = "name", length = 100)
-    private String name;
+  @Column(name = "name", length = 100)
+  private String name;
 
-    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER, mappedBy = "taxGroup")
-    private Set<TaxGroupMappings> taxGroupMappings = new HashSet<>();
+  @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER, mappedBy = "taxGroup")
+  private Set<TaxGroupMappings> taxGroupMappings = new HashSet<>();
 
-    protected TaxGroup() {
+  protected TaxGroup() {
 
-    }
+  }
 
-    private TaxGroup(final String name, final Set<TaxGroupMappings> taxGroupMappings) {
-        this.name = name;
-        this.taxGroupMappings = taxGroupMappings;
-        taxGroupMappings.forEach(m -> m.setTaxGroup(this));
-    }
+  private TaxGroup(final String name, final Set<TaxGroupMappings> taxGroupMappings) {
+    this.name = name;
+    this.taxGroupMappings = taxGroupMappings;
+    taxGroupMappings.forEach(m -> m.setTaxGroup(this));
+  }
 
-    public static TaxGroup createTaxGroup(final String name, final Set<TaxGroupMappings> taxGroupMappings) {
-        return new TaxGroup(name, taxGroupMappings);
-    }
+  public static TaxGroup createTaxGroup(final String name,
+      final Set<TaxGroupMappings> taxGroupMappings) {
+    return new TaxGroup(name, taxGroupMappings);
+  }
 
-    public TaxGroupMappings findOneBy(final TaxGroupMappings groupMapping) {
-        if (groupMapping.getId() != null) {
-            for (TaxGroupMappings groupMappings : this.taxGroupMappings) {
-                if (groupMappings.getId().equals(groupMapping.getId())) {
-                    return groupMappings;
-                }
-            }
-            throw new TaxMappingNotFoundException(groupMapping.getId());
+  public TaxGroupMappings findOneBy(final TaxGroupMappings groupMapping) {
+    if (groupMapping.getId() != null) {
+      for (TaxGroupMappings groupMappings : this.taxGroupMappings) {
+        if (groupMappings.getId().equals(groupMapping.getId())) {
+          return groupMappings;
         }
-        return null;
+      }
+      throw new TaxMappingNotFoundException(groupMapping.getId());
     }
+    return null;
+  }
 
 }

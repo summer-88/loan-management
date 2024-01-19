@@ -8,10 +8,12 @@ import java.math.BigDecimal;
 
 public interface CompoundingPeriod {
 
-    BigDecimal calculateInterest(SavingsCompoundingInterestPeriodType compoundingInterestPeriodType,
-            SavingsInterestCalculationType interestCalculationType, BigDecimal interestFromPreviousPostingPeriod,
-            BigDecimal interestRateAsFraction, long daysInYear, BigDecimal minBalanceForInterestCalculation,
-            BigDecimal overdraftInterestRateAsFraction, BigDecimal minOverdraftForInterestCalculation);
+  BigDecimal calculateInterest(SavingsCompoundingInterestPeriodType compoundingInterestPeriodType,
+      SavingsInterestCalculationType interestCalculationType,
+      BigDecimal interestFromPreviousPostingPeriod,
+      BigDecimal interestRateAsFraction, long daysInYear,
+      BigDecimal minBalanceForInterestCalculation,
+      BigDecimal overdraftInterestRateAsFraction, BigDecimal minOverdraftForInterestCalculation);
 
-    LocalDateInterval getPeriodInterval();
+  LocalDateInterval getPeriodInterval();
 }

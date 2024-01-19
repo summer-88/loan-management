@@ -103,7 +103,8 @@ public class LoanServiceImpl implements LoanService {
         disbursementDetails);
     HolidayDetailDTO holidayDetailDTO = loanAssembler.fetchHolidayDetailDTO(
         customer.getOffice().getId(), postLoansRequest.getExpectedDisbursementDate());
-    LoanScheduleModel loanScheduleModel = loanAssembler.assembleLoanScheduleFrom(loanApplicationTerms,
+    LoanScheduleModel loanScheduleModel = loanAssembler.assembleLoanScheduleFrom(
+        loanApplicationTerms,
         holidayDetailDTO, loanCharges);
     return SingleResponse.of(loanScheduleModel.toData());
   }

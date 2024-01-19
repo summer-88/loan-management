@@ -1,7 +1,7 @@
 package com.lipalater.loan.domain.loan.account.model;
 
-import com.lipalater.loan.dto.loan.account.data.LoanSchedulePeriodData;
 import com.lipalater.loan.domain.loan.model.Money;
+import com.lipalater.loan.dto.loan.account.data.LoanSchedulePeriodData;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.HashSet;

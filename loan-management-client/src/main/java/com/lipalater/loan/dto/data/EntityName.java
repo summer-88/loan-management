@@ -21,6 +21,7 @@ public enum EntityName {
   GL_CLOSURE("GL Closure"),
   ACCOUNTING_RULE("Accounting Rule"),
   JOURNAL_ENTRY("Journal Entry"),
+  ACCRUAL("Accrual"),
   PAYMENT_TYPE("Payment Type"),
   FLOATING_RATE("Floating Rate"),
   RATE("Rate"),

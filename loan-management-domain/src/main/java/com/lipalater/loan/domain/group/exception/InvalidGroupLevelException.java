@@ -8,9 +8,10 @@ import com.lipalater.loan.domain.exception.BaseException;
  */
 public class InvalidGroupLevelException extends BaseException {
 
-    public InvalidGroupLevelException(final String action, final String postFix, final String defaultUserMessage,
-            final Object... defaultUserMessageArgs) {
-        super("error.msg.group." + action + "." + postFix, defaultUserMessage);
-    }
+  public InvalidGroupLevelException(final String action, final String postFix,
+      final String defaultUserMessage,
+      final Object... defaultUserMessageArgs) {
+    super("error.msg.group." + action + "." + postFix, defaultUserMessage);
+  }
 
 }

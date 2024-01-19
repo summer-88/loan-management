@@ -8,12 +8,12 @@ import org.springframework.dao.EmptyResultDataAccessException;
  */
 public class GroupNotFoundException extends BaseException {
 
-    public GroupNotFoundException(final Long id) {
-        super("error.msg.group.id.invalid", "Group with identifier " + id + " does not exist");
-    }
+  public GroupNotFoundException(final Long id) {
+    super("error.msg.group.id.invalid", "Group with identifier " + id + " does not exist");
+  }
 
-    public GroupNotFoundException(Long id, EmptyResultDataAccessException e) {
-        super("error.msg.group.id.invalid", "Group with identifier " + id + " does not exist", e);
-    }
+  public GroupNotFoundException(Long id, EmptyResultDataAccessException e) {
+    super("error.msg.group.id.invalid", "Group with identifier " + id + " does not exist", e);
+  }
 
 }

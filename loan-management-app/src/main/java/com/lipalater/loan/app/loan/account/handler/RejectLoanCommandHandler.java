@@ -46,7 +46,8 @@ public class RejectLoanCommandHandler implements CommandSourceHandler<RejectLoan
     Loan loan = loanRepository.find(loanId)
         .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN, loanId));
     RejectLoanRequest rejectLoanRequest = command.getRejectLoanRequest();
-    loan.loanApplicationRejection(currentUser,rejectLoanRequest.getRejectedOnDate(),new DefaultLoanLifecycleStateMachine());
+    loan.loanApplicationRejection(currentUser, rejectLoanRequest.getRejectedOnDate(),
+        new DefaultLoanLifecycleStateMachine());
     this.loanRepository.save(loan);
     final String noteText = rejectLoanRequest.getNote();
     if (StringUtils.isNotBlank(noteText)) {

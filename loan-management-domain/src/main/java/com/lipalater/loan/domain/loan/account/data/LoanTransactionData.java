@@ -367,6 +367,10 @@ public class LoanTransactionData {
     return this.date;
   }
 
+  public Long idOf() {
+    return this.id;
+  }
+
   public boolean isNotDisbursement() {
     return type.id() == 1;
   }
