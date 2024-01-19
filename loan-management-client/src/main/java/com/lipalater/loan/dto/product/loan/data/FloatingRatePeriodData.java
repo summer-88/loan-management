@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.product.loan;
+package com.lipalater.loan.dto.product.loan.data;
 
 import cn.hutool.core.builder.CompareToBuilder;
 import cn.hutool.core.builder.EqualsBuilder;
@@ -8,13 +8,15 @@ import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.time.LocalDate;
+import lombok.AllArgsConstructor;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
-import lombok.ToString;
 
 @Getter
 @Setter
-@ToString
+@NoArgsConstructor
+@AllArgsConstructor
 public class FloatingRatePeriodData implements Comparable<FloatingRatePeriodData>, Serializable {
 
   @Serial
@@ -29,20 +31,6 @@ public class FloatingRatePeriodData implements Comparable<FloatingRatePeriodData
   private Instant createdAt;
   private String updateBy;
   private Instant updateAt;
-
-  public FloatingRatePeriodData(Long id, LocalDate fromDate, BigDecimal interestRate,
-      boolean isDifferentialToBaseLendingRate,
-      boolean isActive, String createdBy, Instant createdAt, String updateBy, Instant updateAt) {
-    this.id = id;
-    this.fromDate = fromDate;
-    this.interestRate = interestRate;
-    this.isDifferentialToBaseLendingRate = isDifferentialToBaseLendingRate;
-    this.isActive = isActive;
-    this.createdBy = createdBy;
-    this.createdAt = createdAt;
-    this.updateBy = updateBy;
-    this.updateAt = updateAt;
-  }
 
   @Override
   public int compareTo(final FloatingRatePeriodData obj) {

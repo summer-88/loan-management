@@ -1,4 +1,4 @@
-package com.lipalater.loan.app.product.loan.service;
+package com.lipalater.loan.app.product.loan;
 
 import com.lipalater.loan.api.loan.LoanProductService;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;

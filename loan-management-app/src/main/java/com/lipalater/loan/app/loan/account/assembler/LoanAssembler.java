@@ -60,7 +60,7 @@ import com.lipalater.loan.dto.loan.enums.LoanStatus;
 import com.lipalater.loan.dto.loan.enums.LoanTermVariationType;
 import com.lipalater.loan.dto.loan.enums.NthDayType;
 import com.lipalater.loan.dto.product.loan.FloatingRateDTO;
-import com.lipalater.loan.dto.product.loan.FloatingRatePeriodData;
+import com.lipalater.loan.dto.product.loan.data.FloatingRatePeriodData;
 import com.lipalater.loan.dto.product.loan.enums.AmortizationType;
 import com.lipalater.loan.dto.product.loan.enums.ChargeCalculationType;
 import com.lipalater.loan.dto.product.loan.enums.ChargePaymentMode;

@@ -3,7 +3,7 @@ package com.lipalater.loan.domain.loan.product.model;
 import com.lipalater.loan.domain.common.model.BaseEntity;
 import com.lipalater.loan.domain.loan.model.FloatingRate;
 import com.lipalater.loan.dto.product.loan.FloatingRateDTO;
-import com.lipalater.loan.dto.product.loan.FloatingRatePeriodData;
+import com.lipalater.loan.dto.product.loan.data.FloatingRatePeriodData;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;

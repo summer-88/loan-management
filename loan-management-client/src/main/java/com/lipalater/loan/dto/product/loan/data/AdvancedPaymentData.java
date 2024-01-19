@@ -1,4 +1,4 @@
-package com.lipalater.loan.dto.product.loan;
+package com.lipalater.loan.dto.product.loan.data;
 
 
 import com.lipalater.loan.dto.product.loan.enums.FutureInstallmentAllocationRule;

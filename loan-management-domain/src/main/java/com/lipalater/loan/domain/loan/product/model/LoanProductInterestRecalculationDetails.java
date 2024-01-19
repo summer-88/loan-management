@@ -159,12 +159,10 @@ public class LoanProductInterestRecalculationDetails extends
     final boolean isCompoundingToBePostedAsTransaction = postLoanProductsRequest.getIsCompoundingToBePostedAsTransaction();
 
     return new LoanProductInterestRecalculationDetails(interestRecalculationCompoundingMethod,
-        loanRescheduleStrategyMethod,
-        frequencyType, recurrenceInterval, recurrenceOnNthDay, recurrenceOnDay, recurrenceOnWeekday,
-        compoundingFrequencyType, compoundingInterval, compoundingRecurrenceOnNthDay,
-        compoundingRecurrenceOnDay,
-        compoundingRecurrenceOnWeekday, isArrearsBasedOnOriginalSchedule,
-        preCloseInterestCalculationStrategy,
+        loanRescheduleStrategyMethod, frequencyType, recurrenceInterval, recurrenceOnNthDay,
+        recurrenceOnDay, recurrenceOnWeekday, compoundingFrequencyType, compoundingInterval,
+        compoundingRecurrenceOnNthDay, compoundingRecurrenceOnDay, compoundingRecurrenceOnWeekday,
+        isArrearsBasedOnOriginalSchedule, preCloseInterestCalculationStrategy,
         isCompoundingToBePostedAsTransaction, allowCompoundingOnEod);
   }
 

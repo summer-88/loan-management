@@ -2,7 +2,7 @@ package com.lipalater.loan.domain.loan.account.model;
 
 import com.lipalater.loan.domain.loan.account.data.LoanTermVariationsData;
 import com.lipalater.loan.domain.loan.model.Money;
-import com.lipalater.loan.dto.loan.enums.AmortizationMethod;
+import com.lipalater.loan.dto.product.loan.enums.AmortizationType;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.time.LocalDate;
@@ -15,7 +15,7 @@ import java.util.TreeMap;
 
 /**
  * <p>
- * Declining balance can be amortized (see {@link AmortizationMethod}) in two ways at present:
+ * Declining balance can be amortized (see {@link AmortizationType}) in two ways at present:
  * <ol>
  * <li>Equal principal payments</li>
  * <li>Equal installment payments</li>

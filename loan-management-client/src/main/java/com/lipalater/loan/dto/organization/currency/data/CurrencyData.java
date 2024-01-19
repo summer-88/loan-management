@@ -78,10 +78,9 @@ public class CurrencyData implements Serializable {
     if (this == o) {
       return true;
     }
-    if (!(o instanceof CurrencyData)) {
+    if (!(o instanceof CurrencyData that)) {
       return false;
     }
-    CurrencyData that = (CurrencyData) o;
     return (decimalPlaces == that.decimalPlaces) && Objects.equals(code, that.code)
         && Objects.equals(name, that.name)
         && Objects.equals(inMultiplesOf, that.inMultiplesOf) && Objects.equals(displaySymbol,

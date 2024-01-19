@@ -1,5 +1,6 @@
 package com.lipalater.loan.dto.product.loan;
 
+import com.lipalater.loan.dto.product.loan.data.FloatingRatePeriodData;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Collection;

@@ -16,12 +16,6 @@ import lombok.ToString;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
 
-
-/**
- * Entity for capturing interest recalculation settings
- *
- * @author conflux
- */
 @Getter
 @Setter
 @NoArgsConstructor

@@ -1,49 +1,37 @@
-package com.lipalater.loan.dto.loan.paymenttype;
+package com.lipalater.loan.dto.loan.paymenttype.data;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
 
+@Getter
+@Setter
+@AllArgsConstructor
 public class PaymentTypeData implements Serializable {
 
-  @SuppressWarnings("unused")
+  @Serial
+  private static final long serialVersionUID = -512472480117077137L;
+
   private Long id;
-  @SuppressWarnings("unused")
+
   private String name;
-  @SuppressWarnings("unused")
+
   private String description;
-  @SuppressWarnings("unused")
+
   private Boolean isCashPayment;
-  @SuppressWarnings("unused")
+
   private Integer position;
 
-  public PaymentTypeData(final Long id, final String name, final String description,
-      final Boolean isCashPayment, final Integer position) {
-    this.id = id;
-    this.name = name;
-    this.description = description;
-    this.isCashPayment = isCashPayment;
-    this.position = position;
-  }
-
   public static PaymentTypeData instance(final Long id, final String name, final String description,
-      final Boolean isCashPayment,
-      final Integer position) {
+      final Boolean isCashPayment, final Integer position) {
     return new PaymentTypeData(id, name, description, isCashPayment, position);
   }
 
   public static PaymentTypeData instance(final Long id, final String name) {
-    String description = null;
-    Boolean isCashPayment = null;
-    Integer position = null;
-    return new PaymentTypeData(id, name, description, isCashPayment, position);
-  }
-
-  public Long getId() {
-    return id;
-  }
-
-  public String getName() {
-    return name;
+    return new PaymentTypeData(id, name, null, null, null);
   }
 
   @Override
@@ -52,11 +40,9 @@ public class PaymentTypeData implements Serializable {
       return true;
     }
 
-    if (!(o instanceof PaymentTypeData)) {
+    if (!(o instanceof PaymentTypeData that)) {
       return false;
     }
-
-    PaymentTypeData that = (PaymentTypeData) o;
 
     return Objects.equals(id, that.id) && Objects.equals(name, that.name) && Objects.equals(
         description, that.description)

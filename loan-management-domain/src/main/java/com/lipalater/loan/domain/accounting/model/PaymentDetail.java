@@ -3,7 +3,7 @@ package com.lipalater.loan.domain.accounting.model;
 import com.lipalater.loan.domain.common.model.BaseEntity;
 import com.lipalater.loan.domain.loan.paymentdetail.data.PaymentDetailData;
 import com.lipalater.loan.domain.organisation.model.PaymentType;
-import com.lipalater.loan.dto.loan.paymenttype.PaymentTypeData;
+import com.lipalater.loan.dto.loan.paymenttype.data.PaymentTypeData;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;

@@ -13,9 +13,9 @@ import com.lipalater.loan.domain.loan.model.Money;
 import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.loan.model.Rate;
 import com.lipalater.loan.dto.product.loan.FloatingRateDTO;
-import com.lipalater.loan.dto.product.loan.FloatingRatePeriodData;
 import com.lipalater.loan.dto.product.loan.PostLoanProductsRequest;
 import com.lipalater.loan.dto.product.loan.PutLoanProductsRequest;
+import com.lipalater.loan.dto.product.loan.data.FloatingRatePeriodData;
 import com.lipalater.loan.dto.product.loan.enums.AccountingRuleType;
 import com.lipalater.loan.dto.product.loan.enums.AmortizationType;
 import com.lipalater.loan.dto.product.loan.enums.DaysInMonthType;
@@ -67,6 +67,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @Entity
 @Table(name = "m_product_loan", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"name"}, name = "unq_name"),
+    @UniqueConstraint(columnNames = { "external_id" }, name = "external_id_UNIQUE"),
     @UniqueConstraint(columnNames = {"short_name"}, name = "unq_short_name")})
 public class LoanProduct extends AuditableEntity<LoanProduct> {
 
@@ -1013,6 +1014,16 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
     return preCloseInterestCalculationStrategy;
   }
 
+  public String fetchStatus(){
+    String status;
+    if (closeDate != null && closeDate.isBefore(LocalDate.now())) {
+      status = "loanProduct.inActive";
+    } else {
+      status = "loanProduct.active";
+    }
+    return status;
+  }
+
 
   public Collection<FloatingRatePeriodData> fetchInterestRates(
       final FloatingRateDTO floatingRateDTO) {
@@ -1021,14 +1032,6 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
       applicableRates = getFloatingRates().fetchInterestRates(floatingRateDTO);
     }
     return applicableRates;
-  }
-
-  public boolean allowVariableInstallments() {
-    return this.allowVariableInstallments;
-  }
-
-  public boolean canUseForTopUp() {
-    return this.canUseForTopUp;
   }
 
   public boolean isEqualAmortization() {

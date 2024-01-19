@@ -42,7 +42,7 @@ public class GuarantorFundingDetails extends BaseEntity<GuarantorFundingDetails>
   private AccountAssociations accountAssociations;
 
   @Column(name = "status_enum", nullable = false)
-  private Integer status;
+  private GuarantorFundStatusType status;
 
   @Column(name = "amount", scale = 6, precision = 19, nullable = false)
   private BigDecimal amount;
@@ -63,7 +63,7 @@ public class GuarantorFundingDetails extends BaseEntity<GuarantorFundingDetails>
   }
 
   public GuarantorFundingDetails(final AccountAssociations accountAssociations,
-      final Integer status, final BigDecimal amount) {
+      final GuarantorFundStatusType status, final BigDecimal amount) {
     this.accountAssociations = accountAssociations;
     this.status = status;
     this.amount = amount;
@@ -75,12 +75,9 @@ public class GuarantorFundingDetails extends BaseEntity<GuarantorFundingDetails>
   }
 
   public void updateStatus(final GuarantorFundStatusType guarantorFundStatusType) {
-    this.status = guarantorFundStatusType.getValue();
+    this.status = guarantorFundStatusType;
   }
 
-  public GuarantorFundStatusType getStatus() {
-    return GuarantorFundStatusType.fromInt(this.status);
-  }
 
   public SavingsAccount getLinkedSavingsAccount() {
     return accountAssociations.linkedSavingsAccount();
@@ -88,10 +85,6 @@ public class GuarantorFundingDetails extends BaseEntity<GuarantorFundingDetails>
 
   public Loan getLoanAccount() {
     return this.guarantor.getLoan();
-  }
-
-  public BigDecimal getAmount() {
-    return this.amount;
   }
 
   public BigDecimal getAmountReleased() {

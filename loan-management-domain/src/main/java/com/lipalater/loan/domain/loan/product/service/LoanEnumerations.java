@@ -6,11 +6,11 @@ import com.lipalater.loan.domain.accounting.model.AccountingEnumerations;
 import com.lipalater.loan.domain.common.model.EnumOptionData;
 import com.lipalater.loan.domain.loan.account.data.LoanStatusEnumData;
 import com.lipalater.loan.domain.loan.account.data.LoanTransactionEnumData;
-import com.lipalater.loan.dto.loan.enums.AmortizationMethod;
 import com.lipalater.loan.dto.loan.enums.DayOfWeekType;
 import com.lipalater.loan.dto.loan.enums.LoanStatus;
 import com.lipalater.loan.dto.loan.enums.LoanTermVariationType;
 import com.lipalater.loan.dto.loan.enums.NthDayType;
+import com.lipalater.loan.dto.product.loan.enums.AmortizationType;
 import com.lipalater.loan.dto.product.loan.enums.InterestCalculationPeriodType;
 import com.lipalater.loan.dto.product.loan.enums.InterestRecalculationCompoundingMethod;
 import com.lipalater.loan.dto.product.loan.enums.InterestType;
@@ -252,24 +252,24 @@ public final class LoanEnumerations {
   }
 
   public static EnumOptionData amortizationType(final Integer id) {
-    return amortizationType(AmortizationMethod.fromInt(id));
+    return amortizationType(AmortizationType.fromInt(id));
   }
 
-  public static EnumOptionData amortizationType(final AmortizationMethod amortizationMethod) {
+  public static EnumOptionData amortizationType(final AmortizationType amortizationType) {
     EnumOptionData optionData = null;
-    switch (amortizationMethod) {
+    switch (amortizationType) {
       case EQUAL_INSTALLMENTS:
         optionData = new EnumOptionData(
-            AmortizationMethod.EQUAL_INSTALLMENTS.getValue().longValue(),
-            AmortizationMethod.EQUAL_INSTALLMENTS.getCode(), "Equal installments");
+            AmortizationType.EQUAL_INSTALLMENTS.getValue().longValue(),
+            AmortizationType.EQUAL_INSTALLMENTS.getCode(), "Equal installments");
         break;
       case EQUAL_PRINCIPAL:
-        optionData = new EnumOptionData(AmortizationMethod.EQUAL_PRINCIPAL.getValue().longValue(),
-            AmortizationMethod.EQUAL_PRINCIPAL.getCode(), "Equal principal payments");
+        optionData = new EnumOptionData(AmortizationType.EQUAL_PRINCIPAL.getValue().longValue(),
+            AmortizationType.EQUAL_PRINCIPAL.getCode(), "Equal principal payments");
         break;
       default:
-        optionData = new EnumOptionData(AmortizationMethod.INVALID.getValue().longValue(),
-            AmortizationMethod.INVALID.getCode(),
+        optionData = new EnumOptionData(AmortizationType.INVALID.getValue().longValue(),
+            AmortizationType.INVALID.getCode(),
             "Invalid");
         break;
     }

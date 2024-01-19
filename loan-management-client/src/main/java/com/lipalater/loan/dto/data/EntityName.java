@@ -32,7 +32,9 @@ public enum EntityName {
   CODE("Code"),
   CODE_VALUE("Code Value"),
   CONFIGURATION("Configuration"),
-  CALENDAR("Calendar");
+  CALENDAR("Calendar"),
+  GUARANTOR("Guarantor"),
+  ;
 
   private final String name;
 

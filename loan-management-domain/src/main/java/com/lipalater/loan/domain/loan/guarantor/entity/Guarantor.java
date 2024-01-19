@@ -8,6 +8,8 @@ import com.lipalater.loan.dto.loan.guarantor.enums.GuarantorType;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
@@ -42,8 +44,9 @@ public class Guarantor extends BaseEntity<Guarantor> {
   @JoinColumn(name = "client_reln_cv_id", nullable = false)
   private CodeValue clientRelationshipType;
 
-  @Column(name = "type_enum", nullable = false)
-  private Integer guarantorType;
+  @Enumerated(EnumType.STRING)
+  @Column(name = "guarantor_type", nullable = false)
+  private GuarantorType guarantorType;
 
   @Column(name = "entity_id")
   private Long entityId;
@@ -95,7 +98,7 @@ public class Guarantor extends BaseEntity<Guarantor> {
   }
 
   private Guarantor(final Loan loan, final CodeValue clientRelationshipType,
-      final Integer guarantorType, final Long entityId,
+      final GuarantorType guarantorType, final Long entityId,
       final String firstname, final String lastname, final LocalDate dateOfBirth,
       final String addressLine1,
       final String addressLine2, final String city, final String state, final String country,
@@ -125,20 +128,15 @@ public class Guarantor extends BaseEntity<Guarantor> {
 
 
   public boolean isExistingCustomer() {
-    return GuarantorType.CUSTOMER.getValue().equals(this.guarantorType);
+    return GuarantorType.CUSTOMER.equals(this.guarantorType);
   }
 
   public boolean isExistingEmployee() {
-    return GuarantorType.STAFF.getValue().equals(this.guarantorType);
+    return GuarantorType.STAFF.equals(this.guarantorType);
   }
 
   public boolean isExternalGuarantor() {
-    return GuarantorType.EXTERNAL.getValue().equals(this.guarantorType);
-  }
-
-
-  public Long getEntityId() {
-    return this.entityId;
+    return GuarantorType.EXTERNAL.equals(this.guarantorType);
   }
 
   public Long getLoanId() {
@@ -153,9 +151,6 @@ public class Guarantor extends BaseEntity<Guarantor> {
     return this.loan.getOfficeId();
   }
 
-  public CodeValue getClientRelationshipType() {
-    return this.clientRelationshipType;
-  }
 
   public void updateClientRelationshipType(final CodeValue clientRelationshipType) {
     this.clientRelationshipType = clientRelationshipType;
@@ -163,14 +158,6 @@ public class Guarantor extends BaseEntity<Guarantor> {
 
   private void updateExistingEntityToNull() {
     this.entityId = null;
-  }
-
-  public Integer getGuarantorType() {
-    return this.guarantorType;
-  }
-
-  public boolean isActive() {
-    return this.active;
   }
 
   public void updateStatus(final boolean status) {
@@ -207,14 +194,6 @@ public class Guarantor extends BaseEntity<Guarantor> {
       }
     }
     this.active = isActive;
-  }
-
-  public Loan getLoan() {
-    return this.loan;
-  }
-
-  public List<GuarantorFundingDetails> getGuarantorFundDetails() {
-    return this.guarantorFundDetails;
   }
 
   public boolean hasGuarantor(Long savingsId) {
