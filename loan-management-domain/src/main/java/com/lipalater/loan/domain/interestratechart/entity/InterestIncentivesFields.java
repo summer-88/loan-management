@@ -22,54 +22,54 @@ import org.hibernate.annotations.DynamicUpdate;
 @Embeddable
 public class InterestIncentivesFields implements Serializable {
 
-    @Serial
-    private static final long serialVersionUID = 1788145112660556967L;
+  @Serial
+  private static final long serialVersionUID = 1788145112660556967L;
 
-    @Column(name = "entiry_type", nullable = false)
-    private Integer entityType;
+  @Column(name = "entiry_type", nullable = false)
+  private Integer entityType;
 
-    @Column(name = "attribute_name", nullable = false)
-    private Integer attributeName;
+  @Column(name = "attribute_name", nullable = false)
+  private Integer attributeName;
 
-    @Column(name = "condition_type", nullable = false)
-    private Integer conditionType;
+  @Column(name = "condition_type", nullable = false)
+  private Integer conditionType;
 
-    @Column(name = "attribute_value", nullable = false)
-    private String attributeValue;
+  @Column(name = "attribute_value", nullable = false)
+  private String attributeValue;
 
-    @Column(name = "incentive_type", nullable = false)
-    private Integer incentiveType;
+  @Column(name = "incentive_type", nullable = false)
+  private Integer incentiveType;
 
-    @Column(name = "amount", scale = 6, precision = 19, nullable = false)
-    private BigDecimal amount;
+  @Column(name = "amount", scale = 6, precision = 19, nullable = false)
+  private BigDecimal amount;
 
-    protected InterestIncentivesFields() {
+  protected InterestIncentivesFields() {
 
-    }
+  }
 
 
-    public InterestIncentiveAttributeName attributeName() {
-        return InterestIncentiveAttributeName.fromInt(this.attributeName);
-    }
+  public InterestIncentiveAttributeName attributeName() {
+    return InterestIncentiveAttributeName.fromInt(this.attributeName);
+  }
 
-    public ConditionType conditionType() {
-        return ConditionType.fromInt(this.conditionType);
-    }
+  public ConditionType conditionType() {
+    return ConditionType.fromInt(this.conditionType);
+  }
 
-    public String attributeValue() {
-        return this.attributeValue;
-    }
+  public String attributeValue() {
+    return this.attributeValue;
+  }
 
-    public InterestIncentiveType incentiveType() {
-        return InterestIncentiveType.fromInt(this.incentiveType);
-    }
+  public InterestIncentiveType incentiveType() {
+    return InterestIncentiveType.fromInt(this.incentiveType);
+  }
 
-    public BigDecimal amount() {
-        return this.amount;
-    }
+  public BigDecimal amount() {
+    return this.amount;
+  }
 
-    public InterestIncentiveEntityType entiryType() {
-        return InterestIncentiveEntityType.fromInt(this.entityType);
-    }
+  public InterestIncentiveEntityType entiryType() {
+    return InterestIncentiveEntityType.fromInt(this.entityType);
+  }
 
 }

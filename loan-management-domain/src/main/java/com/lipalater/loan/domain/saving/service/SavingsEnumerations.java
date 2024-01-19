@@ -37,6 +37,7 @@ public final class SavingsEnumerations {
   public static final String PRE_CLOSURE_PENAL_INTEREST_TYPE = "preClosurePenalInterestOnTypeId";
   public static final String INTEREST_CALCULATION_DAYS_IN_YEAR = "interestCalculationDaysInYearType";
   public static final String RECURRING_FREQUENCY_TYPE = "recurringFrequencyType";
+
   private SavingsEnumerations() {
 
   }

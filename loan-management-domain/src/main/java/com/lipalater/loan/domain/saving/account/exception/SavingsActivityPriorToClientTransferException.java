@@ -8,9 +8,10 @@ import com.lipalater.loan.domain.exception.BaseException;
  */
 public class SavingsActivityPriorToClientTransferException extends BaseException {
 
-    public SavingsActivityPriorToClientTransferException(final String action, final Object... defaultUserMessageArgs) {
-        super("error.msg.savings." + action + "." + "not.permitted.before.client.transfer.date",
-                "Transactions on savings account prior to the customer joining date are not permitted");
-    }
+  public SavingsActivityPriorToClientTransferException(final String action,
+      final Object... defaultUserMessageArgs) {
+    super("error.msg.savings." + action + "." + "not.permitted.before.client.transfer.date",
+        "Transactions on savings account prior to the customer joining date are not permitted");
+  }
 
 }

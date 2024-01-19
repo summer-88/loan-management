@@ -46,387 +46,427 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Entity
-@Table(name = "m_savings_product", uniqueConstraints = { @UniqueConstraint(columnNames = { "name" }, name = "sp_unq_name"),
-        @UniqueConstraint(columnNames = { "short_name" }, name = "sp_unq_short_name") })
+@Table(name = "m_savings_product", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"name"}, name = "sp_unq_name"),
+    @UniqueConstraint(columnNames = {"short_name"}, name = "sp_unq_short_name")})
 @Inheritance
 @DiscriminatorColumn(name = "deposit_type_enum", discriminatorType = DiscriminatorType.INTEGER)
 @DiscriminatorValue("100")
 public class SavingsProduct extends BaseEntity<SavingsProduct> {
 
-    @Serial
-    private static final long serialVersionUID = 6660285310126868266L;
+  @Serial
+  private static final long serialVersionUID = 6660285310126868266L;
 
-    @Column(name = "name", nullable = false, unique = true)
-    protected String name;
+  @Column(name = "name", nullable = false, unique = true)
+  protected String name;
 
-    @Column(name = "short_name", nullable = false, unique = true)
-    protected String shortName;
+  @Column(name = "short_name", nullable = false, unique = true)
+  protected String shortName;
 
-    @Column(name = "description", length = 500, nullable = false)
-    protected String description;
+  @Column(name = "description", length = 500, nullable = false)
+  protected String description;
 
-    @Embedded
-    protected MonetaryCurrency currency;
+  @Embedded
+  protected MonetaryCurrency currency;
 
-    @Column(name = "nominal_annual_interest_rate", scale = 6, precision = 19, nullable = false)
-    protected BigDecimal nominalAnnualInterestRate;
+  @Column(name = "nominal_annual_interest_rate", scale = 6, precision = 19, nullable = false)
+  protected BigDecimal nominalAnnualInterestRate;
 
-    /**
-     * The interest period is the span of time at the end of which savings in a client's account earn interest.
-     *
-     * A value from the {@link SavingsCompoundingInterestPeriodType} enumeration.
-     */
-    @Column(name = "interest_compounding_period_enum", nullable = false)
-    protected Integer interestCompoundingPeriodType;
+  /**
+   * The interest period is the span of time at the end of which savings in a client's account earn
+   * interest.
+   * <p>
+   * A value from the {@link SavingsCompoundingInterestPeriodType} enumeration.
+   */
+  @Column(name = "interest_compounding_period_enum", nullable = false)
+  protected Integer interestCompoundingPeriodType;
 
-    /**
-     * A value from the {@link SavingsPostingInterestPeriodType} enumeration.
-     */
-    @Column(name = "interest_posting_period_enum", nullable = false)
-    protected Integer interestPostingPeriodType;
+  /**
+   * A value from the {@link SavingsPostingInterestPeriodType} enumeration.
+   */
+  @Column(name = "interest_posting_period_enum", nullable = false)
+  protected Integer interestPostingPeriodType;
 
-    /**
-     * A value from the {@link SavingsInterestCalculationType} enumeration.
-     */
-    @Column(name = "interest_calculation_type_enum", nullable = false)
-    protected Integer interestCalculationType;
+  /**
+   * A value from the {@link SavingsInterestCalculationType} enumeration.
+   */
+  @Column(name = "interest_calculation_type_enum", nullable = false)
+  protected Integer interestCalculationType;
 
-    /**
-     * A value from the {@link SavingsInterestCalculationDaysInYearType} enumeration.
-     */
-    @Column(name = "interest_calculation_days_in_year_type_enum", nullable = false)
-    protected Integer interestCalculationDaysInYearType;
+  /**
+   * A value from the {@link SavingsInterestCalculationDaysInYearType} enumeration.
+   */
+  @Column(name = "interest_calculation_days_in_year_type_enum", nullable = false)
+  protected Integer interestCalculationDaysInYearType;
 
-    @Column(name = "min_required_opening_balance", scale = 6, precision = 19, nullable = true)
-    protected BigDecimal minRequiredOpeningBalance;
+  @Column(name = "min_required_opening_balance", scale = 6, precision = 19, nullable = true)
+  protected BigDecimal minRequiredOpeningBalance;
 
-    @Column(name = "lockin_period_frequency", nullable = true)
-    protected Integer lockinPeriodFrequency;
+  @Column(name = "lockin_period_frequency", nullable = true)
+  protected Integer lockinPeriodFrequency;
 
-    @Column(name = "lockin_period_frequency_enum", nullable = true)
-    protected Integer lockinPeriodFrequencyType;
+  @Column(name = "lockin_period_frequency_enum", nullable = true)
+  protected Integer lockinPeriodFrequencyType;
 
-    /**
-     * A value from the {@link AccountingRuleType} enumeration.
-     */
-    @Column(name = "accounting_type", nullable = false)
-    protected Integer accountingRule;
+  /**
+   * A value from the {@link AccountingRuleType} enumeration.
+   */
+  @Column(name = "accounting_type", nullable = false)
+  protected Integer accountingRule;
 
-    @Column(name = "withdrawal_fee_for_transfer")
-    protected boolean withdrawalFeeApplicableForTransfer;
+  @Column(name = "withdrawal_fee_for_transfer")
+  protected boolean withdrawalFeeApplicableForTransfer;
 
-    @ManyToMany
-    @JoinTable(name = "m_savings_product_charge", joinColumns = @JoinColumn(name = "savings_product_id"), inverseJoinColumns = @JoinColumn(name = "charge_id"))
-    protected Set<ChargeProduct> charges;
+  @ManyToMany
+  @JoinTable(name = "m_savings_product_charge", joinColumns = @JoinColumn(name = "savings_product_id"), inverseJoinColumns = @JoinColumn(name = "charge_id"))
+  protected Set<ChargeProduct> charges;
 
-    @Column(name = "allow_overdraft")
-    private boolean allowOverdraft;
+  @Column(name = "allow_overdraft")
+  private boolean allowOverdraft;
 
-    @Column(name = "overdraft_limit", scale = 6, precision = 19, nullable = true)
-    private BigDecimal overdraftLimit;
+  @Column(name = "overdraft_limit", scale = 6, precision = 19, nullable = true)
+  private BigDecimal overdraftLimit;
 
-    @Column(name = "nominal_annual_interest_rate_overdraft", scale = 6, precision = 19, nullable = true)
-    private BigDecimal nominalAnnualInterestRateOverdraft;
+  @Column(name = "nominal_annual_interest_rate_overdraft", scale = 6, precision = 19, nullable = true)
+  private BigDecimal nominalAnnualInterestRateOverdraft;
 
-    @Column(name = "min_overdraft_for_interest_calculation", scale = 6, precision = 19, nullable = true)
-    private BigDecimal minOverdraftForInterestCalculation;
+  @Column(name = "min_overdraft_for_interest_calculation", scale = 6, precision = 19, nullable = true)
+  private BigDecimal minOverdraftForInterestCalculation;
 
-    @Column(name = "enforce_min_required_balance")
-    private boolean enforceMinRequiredBalance;
+  @Column(name = "enforce_min_required_balance")
+  private boolean enforceMinRequiredBalance;
 
-    @Column(name = "min_required_balance", scale = 6, precision = 19, nullable = true)
-    private BigDecimal minRequiredBalance;
+  @Column(name = "min_required_balance", scale = 6, precision = 19, nullable = true)
+  private BigDecimal minRequiredBalance;
 
-    @Column(name = "is_lien_allowed", nullable = false)
-    private boolean lienAllowed;
+  @Column(name = "is_lien_allowed", nullable = false)
+  private boolean lienAllowed;
 
-    @Column(name = "max_allowed_lien_limit", scale = 6, precision = 19, nullable = true)
-    private BigDecimal maxAllowedLienLimit;
+  @Column(name = "max_allowed_lien_limit", scale = 6, precision = 19, nullable = true)
+  private BigDecimal maxAllowedLienLimit;
 
-    @Column(name = "min_balance_for_interest_calculation", scale = 6, precision = 19, nullable = true)
-    private BigDecimal minBalanceForInterestCalculation;
+  @Column(name = "min_balance_for_interest_calculation", scale = 6, precision = 19, nullable = true)
+  private BigDecimal minBalanceForInterestCalculation;
 
-    @Column(name = "withhold_tax", nullable = false)
-    private boolean withHoldTax;
+  @Column(name = "withhold_tax", nullable = false)
+  private boolean withHoldTax;
 
-    @ManyToOne
-    @JoinColumn(name = "tax_group_id")
-    private TaxGroup taxGroup;
+  @ManyToOne
+  @JoinColumn(name = "tax_group_id")
+  private TaxGroup taxGroup;
 
-    @Column(name = "is_dormancy_tracking_active")
-    private Boolean isDormancyTrackingActive;
+  @Column(name = "is_dormancy_tracking_active")
+  private Boolean isDormancyTrackingActive;
 
-    @Column(name = "days_to_inactive")
-    private Long daysToInactive;
+  @Column(name = "days_to_inactive")
+  private Long daysToInactive;
 
-    @Column(name = "days_to_dormancy")
-    private Long daysToDormancy;
+  @Column(name = "days_to_dormancy")
+  private Long daysToDormancy;
 
-    @Column(name = "days_to_escheat")
-    private Long daysToEscheat;
+  @Column(name = "days_to_escheat")
+  private Long daysToEscheat;
 
-    public static SavingsProduct createNew(final String name, final String shortName, final String description,
-            final MonetaryCurrency currency, final BigDecimal interestRate,
-            final SavingsCompoundingInterestPeriodType interestCompoundingPeriodType,
-            final SavingsPostingInterestPeriodType interestPostingPeriodType, final SavingsInterestCalculationType interestCalculationType,
-            final SavingsInterestCalculationDaysInYearType interestCalculationDaysInYearType, final BigDecimal minRequiredOpeningBalance,
-            final Integer lockinPeriodFrequency, final SavingsPeriodFrequencyType lockinPeriodFrequencyType,
-            final boolean withdrawalFeeApplicableForTransfer, final AccountingRuleType accountingRuleType, final Set<ChargeProduct> charges,
-            final boolean allowOverdraft, final BigDecimal overdraftLimit, final boolean enforceMinRequiredBalance,
-            final BigDecimal minRequiredBalance, final boolean lienAllowed, final BigDecimal maxAllowedLienLimit,
-            final BigDecimal minBalanceForInterestCalculation, final BigDecimal nominalAnnualInterestRateOverdraft,
-            final BigDecimal minOverdraftForInterestCalculation, boolean withHoldTax, TaxGroup taxGroup,
-            final Boolean isDormancyTrackingActive, final Long daysToInactive, final Long daysToDormancy, final Long daysToEscheat) {
+  public static SavingsProduct createNew(final String name, final String shortName,
+      final String description,
+      final MonetaryCurrency currency, final BigDecimal interestRate,
+      final SavingsCompoundingInterestPeriodType interestCompoundingPeriodType,
+      final SavingsPostingInterestPeriodType interestPostingPeriodType,
+      final SavingsInterestCalculationType interestCalculationType,
+      final SavingsInterestCalculationDaysInYearType interestCalculationDaysInYearType,
+      final BigDecimal minRequiredOpeningBalance,
+      final Integer lockinPeriodFrequency,
+      final SavingsPeriodFrequencyType lockinPeriodFrequencyType,
+      final boolean withdrawalFeeApplicableForTransfer, final AccountingRuleType accountingRuleType,
+      final Set<ChargeProduct> charges,
+      final boolean allowOverdraft, final BigDecimal overdraftLimit,
+      final boolean enforceMinRequiredBalance,
+      final BigDecimal minRequiredBalance, final boolean lienAllowed,
+      final BigDecimal maxAllowedLienLimit,
+      final BigDecimal minBalanceForInterestCalculation,
+      final BigDecimal nominalAnnualInterestRateOverdraft,
+      final BigDecimal minOverdraftForInterestCalculation, boolean withHoldTax, TaxGroup taxGroup,
+      final Boolean isDormancyTrackingActive, final Long daysToInactive, final Long daysToDormancy,
+      final Long daysToEscheat) {
 
-        return new SavingsProduct(name, shortName, description, currency, interestRate, interestCompoundingPeriodType,
-                interestPostingPeriodType, interestCalculationType, interestCalculationDaysInYearType, minRequiredOpeningBalance,
-                lockinPeriodFrequency, lockinPeriodFrequencyType, withdrawalFeeApplicableForTransfer, accountingRuleType, charges,
-                allowOverdraft, overdraftLimit, enforceMinRequiredBalance, minRequiredBalance, lienAllowed, maxAllowedLienLimit,
-                minBalanceForInterestCalculation, nominalAnnualInterestRateOverdraft, minOverdraftForInterestCalculation, withHoldTax,
-                taxGroup, isDormancyTrackingActive, daysToInactive, daysToDormancy, daysToEscheat);
+    return new SavingsProduct(name, shortName, description, currency, interestRate,
+        interestCompoundingPeriodType,
+        interestPostingPeriodType, interestCalculationType, interestCalculationDaysInYearType,
+        minRequiredOpeningBalance,
+        lockinPeriodFrequency, lockinPeriodFrequencyType, withdrawalFeeApplicableForTransfer,
+        accountingRuleType, charges,
+        allowOverdraft, overdraftLimit, enforceMinRequiredBalance, minRequiredBalance, lienAllowed,
+        maxAllowedLienLimit,
+        minBalanceForInterestCalculation, nominalAnnualInterestRateOverdraft,
+        minOverdraftForInterestCalculation, withHoldTax,
+        taxGroup, isDormancyTrackingActive, daysToInactive, daysToDormancy, daysToEscheat);
+  }
+
+  protected SavingsProduct() {
+    this.name = null;
+    this.description = null;
+  }
+
+  protected SavingsProduct(final String name, final String shortName, final String description,
+      final MonetaryCurrency currency,
+      final BigDecimal interestRate,
+      final SavingsCompoundingInterestPeriodType interestCompoundingPeriodType,
+      final SavingsPostingInterestPeriodType interestPostingPeriodType,
+      final SavingsInterestCalculationType interestCalculationType,
+      final SavingsInterestCalculationDaysInYearType interestCalculationDaysInYearType,
+      final BigDecimal minRequiredOpeningBalance,
+      final Integer lockinPeriodFrequency,
+      final SavingsPeriodFrequencyType lockinPeriodFrequencyType,
+      final boolean withdrawalFeeApplicableForTransfer, final AccountingRuleType accountingRuleType,
+      final Set<ChargeProduct> charges,
+      final boolean allowOverdraft, final BigDecimal overdraftLimit,
+      BigDecimal minBalanceForInterestCalculation, boolean withHoldTax,
+      TaxGroup taxGroup) {
+    this(name, shortName, description, currency, interestRate, interestCompoundingPeriodType,
+        interestPostingPeriodType,
+        interestCalculationType, interestCalculationDaysInYearType, minRequiredOpeningBalance,
+        lockinPeriodFrequency,
+        lockinPeriodFrequencyType, withdrawalFeeApplicableForTransfer, accountingRuleType, charges,
+        allowOverdraft, overdraftLimit,
+        false, null, false, null, minBalanceForInterestCalculation, null, null, withHoldTax,
+        taxGroup, null, null, null, null);
+  }
+
+  protected SavingsProduct(final String name, final String shortName, final String description,
+      final MonetaryCurrency currency,
+      final BigDecimal interestRate,
+      final SavingsCompoundingInterestPeriodType interestCompoundingPeriodType,
+      final SavingsPostingInterestPeriodType interestPostingPeriodType,
+      final SavingsInterestCalculationType interestCalculationType,
+      final SavingsInterestCalculationDaysInYearType interestCalculationDaysInYearType,
+      final BigDecimal minRequiredOpeningBalance,
+      final Integer lockinPeriodFrequency,
+      final SavingsPeriodFrequencyType lockinPeriodFrequencyType,
+      final boolean withdrawalFeeApplicableForTransfer, final AccountingRuleType accountingRuleType,
+      final Set<ChargeProduct> charges,
+      final boolean allowOverdraft, final BigDecimal overdraftLimit,
+      final boolean enforceMinRequiredBalance,
+      final BigDecimal minRequiredBalance, final boolean lienAllowed,
+      final BigDecimal maxAllowedLienLimit,
+      BigDecimal minBalanceForInterestCalculation,
+      final BigDecimal nominalAnnualInterestRateOverdraft,
+      final BigDecimal minOverdraftForInterestCalculation, final boolean withHoldTax,
+      final TaxGroup taxGroup,
+      final Boolean isDormancyTrackingActive, final Long daysToInactive, final Long daysToDormancy,
+      final Long daysToEscheat) {
+
+    this.name = name;
+    this.shortName = shortName;
+    this.description = description;
+
+    this.currency = currency;
+    this.nominalAnnualInterestRate = interestRate;
+    this.interestCompoundingPeriodType = interestCompoundingPeriodType.getValue();
+    this.interestPostingPeriodType = interestPostingPeriodType.getValue();
+    this.interestCalculationType = interestCalculationType.getValue();
+    this.interestCalculationDaysInYearType = interestCalculationDaysInYearType.getValue();
+
+    if (minRequiredOpeningBalance != null) {
+      this.minRequiredOpeningBalance = Money.of(currency, minRequiredOpeningBalance).getAmount();
     }
 
-    protected SavingsProduct() {
-        this.name = null;
-        this.description = null;
+    this.lockinPeriodFrequency = lockinPeriodFrequency;
+    if (lockinPeriodFrequency != null && lockinPeriodFrequencyType != null) {
+      this.lockinPeriodFrequencyType = lockinPeriodFrequencyType.getValue();
     }
 
-    protected SavingsProduct(final String name, final String shortName, final String description, final MonetaryCurrency currency,
-            final BigDecimal interestRate, final SavingsCompoundingInterestPeriodType interestCompoundingPeriodType,
-            final SavingsPostingInterestPeriodType interestPostingPeriodType, final SavingsInterestCalculationType interestCalculationType,
-            final SavingsInterestCalculationDaysInYearType interestCalculationDaysInYearType, final BigDecimal minRequiredOpeningBalance,
-            final Integer lockinPeriodFrequency, final SavingsPeriodFrequencyType lockinPeriodFrequencyType,
-            final boolean withdrawalFeeApplicableForTransfer, final AccountingRuleType accountingRuleType, final Set<ChargeProduct> charges,
-            final boolean allowOverdraft, final BigDecimal overdraftLimit, BigDecimal minBalanceForInterestCalculation, boolean withHoldTax,
-            TaxGroup taxGroup) {
-        this(name, shortName, description, currency, interestRate, interestCompoundingPeriodType, interestPostingPeriodType,
-                interestCalculationType, interestCalculationDaysInYearType, minRequiredOpeningBalance, lockinPeriodFrequency,
-                lockinPeriodFrequencyType, withdrawalFeeApplicableForTransfer, accountingRuleType, charges, allowOverdraft, overdraftLimit,
-                false, null, false, null, minBalanceForInterestCalculation, null, null, withHoldTax, taxGroup, null, null, null, null);
+    this.withdrawalFeeApplicableForTransfer = withdrawalFeeApplicableForTransfer;
+
+    if (accountingRuleType != null) {
+      this.accountingRule = accountingRuleType.getValue();
     }
 
-    protected SavingsProduct(final String name, final String shortName, final String description, final MonetaryCurrency currency,
-            final BigDecimal interestRate, final SavingsCompoundingInterestPeriodType interestCompoundingPeriodType,
-            final SavingsPostingInterestPeriodType interestPostingPeriodType, final SavingsInterestCalculationType interestCalculationType,
-            final SavingsInterestCalculationDaysInYearType interestCalculationDaysInYearType, final BigDecimal minRequiredOpeningBalance,
-            final Integer lockinPeriodFrequency, final SavingsPeriodFrequencyType lockinPeriodFrequencyType,
-            final boolean withdrawalFeeApplicableForTransfer, final AccountingRuleType accountingRuleType, final Set<ChargeProduct> charges,
-            final boolean allowOverdraft, final BigDecimal overdraftLimit, final boolean enforceMinRequiredBalance,
-            final BigDecimal minRequiredBalance, final boolean lienAllowed, final BigDecimal maxAllowedLienLimit,
-            BigDecimal minBalanceForInterestCalculation, final BigDecimal nominalAnnualInterestRateOverdraft,
-            final BigDecimal minOverdraftForInterestCalculation, final boolean withHoldTax, final TaxGroup taxGroup,
-            final Boolean isDormancyTrackingActive, final Long daysToInactive, final Long daysToDormancy, final Long daysToEscheat) {
-
-        this.name = name;
-        this.shortName = shortName;
-        this.description = description;
-
-        this.currency = currency;
-        this.nominalAnnualInterestRate = interestRate;
-        this.interestCompoundingPeriodType = interestCompoundingPeriodType.getValue();
-        this.interestPostingPeriodType = interestPostingPeriodType.getValue();
-        this.interestCalculationType = interestCalculationType.getValue();
-        this.interestCalculationDaysInYearType = interestCalculationDaysInYearType.getValue();
-
-        if (minRequiredOpeningBalance != null) {
-            this.minRequiredOpeningBalance = Money.of(currency, minRequiredOpeningBalance).getAmount();
-        }
-
-        this.lockinPeriodFrequency = lockinPeriodFrequency;
-        if (lockinPeriodFrequency != null && lockinPeriodFrequencyType != null) {
-            this.lockinPeriodFrequencyType = lockinPeriodFrequencyType.getValue();
-        }
-
-        this.withdrawalFeeApplicableForTransfer = withdrawalFeeApplicableForTransfer;
-
-        if (accountingRuleType != null) {
-            this.accountingRule = accountingRuleType.getValue();
-        }
-
-        if (charges != null) {
-            this.charges = charges;
-        }
-
-        validateLockinDetails();
-        this.allowOverdraft = allowOverdraft;
-        this.overdraftLimit = overdraftLimit;
-        this.nominalAnnualInterestRateOverdraft = nominalAnnualInterestRateOverdraft;
-        this.minOverdraftForInterestCalculation = minOverdraftForInterestCalculation;
-
-        ensureOverdraftLimitsSetForOverdraftAccounts();
-
-        this.enforceMinRequiredBalance = enforceMinRequiredBalance;
-        this.minRequiredBalance = minRequiredBalance;
-        this.lienAllowed = lienAllowed;
-        this.maxAllowedLienLimit = maxAllowedLienLimit;
-        this.minBalanceForInterestCalculation = minBalanceForInterestCalculation;
-        this.withHoldTax = withHoldTax;
-        this.taxGroup = taxGroup;
-
-        if (isDormancyTrackingActive == null) {
-            this.isDormancyTrackingActive = Boolean.FALSE;
-        } else {
-            this.isDormancyTrackingActive = isDormancyTrackingActive;
-        }
-
-        this.daysToInactive = daysToInactive;
-        this.daysToDormancy = daysToDormancy;
-        this.daysToEscheat = daysToEscheat;
+    if (charges != null) {
+      this.charges = charges;
     }
 
-    /**
-     * If overdrafts are allowed and the overdraft limit is not set, set the same to Zero
-     **/
-    private void ensureOverdraftLimitsSetForOverdraftAccounts() {
+    validateLockinDetails();
+    this.allowOverdraft = allowOverdraft;
+    this.overdraftLimit = overdraftLimit;
+    this.nominalAnnualInterestRateOverdraft = nominalAnnualInterestRateOverdraft;
+    this.minOverdraftForInterestCalculation = minOverdraftForInterestCalculation;
 
-        if (this.allowOverdraft) {
-            this.overdraftLimit = this.overdraftLimit == null ? BigDecimal.ZERO : this.overdraftLimit;
-            this.nominalAnnualInterestRateOverdraft = this.nominalAnnualInterestRateOverdraft == null ? BigDecimal.ZERO
-                    : this.nominalAnnualInterestRateOverdraft;
-            this.minOverdraftForInterestCalculation = this.minOverdraftForInterestCalculation == null ? BigDecimal.ZERO
-                    : this.minOverdraftForInterestCalculation;
-        }
+    ensureOverdraftLimitsSetForOverdraftAccounts();
+
+    this.enforceMinRequiredBalance = enforceMinRequiredBalance;
+    this.minRequiredBalance = minRequiredBalance;
+    this.lienAllowed = lienAllowed;
+    this.maxAllowedLienLimit = maxAllowedLienLimit;
+    this.minBalanceForInterestCalculation = minBalanceForInterestCalculation;
+    this.withHoldTax = withHoldTax;
+    this.taxGroup = taxGroup;
+
+    if (isDormancyTrackingActive == null) {
+      this.isDormancyTrackingActive = Boolean.FALSE;
+    } else {
+      this.isDormancyTrackingActive = isDormancyTrackingActive;
     }
 
-    public MonetaryCurrency currency() {
-        return this.currency.copy();
+    this.daysToInactive = daysToInactive;
+    this.daysToDormancy = daysToDormancy;
+    this.daysToEscheat = daysToEscheat;
+  }
+
+  /**
+   * If overdrafts are allowed and the overdraft limit is not set, set the same to Zero
+   **/
+  private void ensureOverdraftLimitsSetForOverdraftAccounts() {
+
+    if (this.allowOverdraft) {
+      this.overdraftLimit = this.overdraftLimit == null ? BigDecimal.ZERO : this.overdraftLimit;
+      this.nominalAnnualInterestRateOverdraft =
+          this.nominalAnnualInterestRateOverdraft == null ? BigDecimal.ZERO
+              : this.nominalAnnualInterestRateOverdraft;
+      this.minOverdraftForInterestCalculation =
+          this.minOverdraftForInterestCalculation == null ? BigDecimal.ZERO
+              : this.minOverdraftForInterestCalculation;
+    }
+  }
+
+  public MonetaryCurrency currency() {
+    return this.currency.copy();
+  }
+
+  public BigDecimal nominalAnnualInterestRate() {
+    return this.nominalAnnualInterestRate;
+  }
+
+  public SavingsCompoundingInterestPeriodType interestCompoundingPeriodType() {
+    return SavingsCompoundingInterestPeriodType.fromInt(this.interestCompoundingPeriodType);
+  }
+
+  public SavingsPostingInterestPeriodType interestPostingPeriodType() {
+    return SavingsPostingInterestPeriodType.fromInt(this.interestPostingPeriodType);
+  }
+
+  public SavingsInterestCalculationType interestCalculationType() {
+    return SavingsInterestCalculationType.fromInt(this.interestCalculationType);
+  }
+
+  public SavingsInterestCalculationDaysInYearType interestCalculationDaysInYearType() {
+    return SavingsInterestCalculationDaysInYearType.fromInt(this.interestCalculationDaysInYearType);
+  }
+
+  public BigDecimal minRequiredOpeningBalance() {
+    return this.minRequiredOpeningBalance;
+  }
+
+  public Integer lockinPeriodFrequency() {
+    return this.lockinPeriodFrequency;
+  }
+
+  public SavingsPeriodFrequencyType lockinPeriodFrequencyType() {
+    SavingsPeriodFrequencyType type = null;
+    if (this.lockinPeriodFrequencyType != null) {
+      type = SavingsPeriodFrequencyType.fromInt(this.lockinPeriodFrequencyType);
+    }
+    return type;
+  }
+
+  private void validateLockinDetails() {
+
+    final List<ApiParameterError> dataValidationErrors = new ArrayList<>();
+
+    if (!dataValidationErrors.isEmpty()) {
+      throw new PlatformApiDataValidationException(dataValidationErrors);
+    }
+  }
+
+  public boolean isCashBasedAccountingEnabled() {
+    return AccountingRuleType.CASH_BASED.getValue().equals(this.accountingRule);
+  }
+
+  // TODO this entire block is currently unnecessary as Savings does not have
+  // accrual accounting
+  public boolean isAccrualBasedAccountingEnabled() {
+    return isUpfrontAccrualAccounting() || isPeriodicAccrualAccounting();
+  }
+
+  public boolean isPeriodicAccrualAccounting() {
+    return AccountingRuleType.ACCRUAL_PERIODIC.getValue().equals(this.accountingRule);
+  }
+
+  public boolean isUpfrontAccrualAccounting() {
+    return AccountingRuleType.ACCRUAL_UPFRONT.getValue().equals(this.accountingRule);
+  }
+
+  public Integer getAccountingType() {
+    return this.accountingRule;
+  }
+
+  public boolean update(final Set<ChargeProduct> newSavingsProductCharges) {
+    if (newSavingsProductCharges == null) {
+      return false;
     }
 
-    public BigDecimal nominalAnnualInterestRate() {
-        return this.nominalAnnualInterestRate;
+    boolean updated = false;
+    if (this.charges != null) {
+      final Set<ChargeProduct> currentSetOfCharges = new HashSet<>(this.charges);
+      final Set<ChargeProduct> newSetOfCharges = new HashSet<>(newSavingsProductCharges);
+
+      if (!currentSetOfCharges.equals(newSetOfCharges)) {
+        updated = true;
+        this.charges = newSavingsProductCharges;
+      }
+    } else {
+      updated = true;
+      this.charges = newSavingsProductCharges;
     }
+    return updated;
+  }
 
-    public SavingsCompoundingInterestPeriodType interestCompoundingPeriodType() {
-        return SavingsCompoundingInterestPeriodType.fromInt(this.interestCompoundingPeriodType);
-    }
+  public BigDecimal overdraftLimit() {
+    return this.overdraftLimit;
+  }
 
-    public SavingsPostingInterestPeriodType interestPostingPeriodType() {
-        return SavingsPostingInterestPeriodType.fromInt(this.interestPostingPeriodType);
-    }
+  public BigDecimal minRequiredBalance() {
+    return this.minRequiredBalance;
+  }
 
-    public SavingsInterestCalculationType interestCalculationType() {
-        return SavingsInterestCalculationType.fromInt(this.interestCalculationType);
-    }
+  public boolean isMinRequiredBalanceEnforced() {
+    return this.enforceMinRequiredBalance;
+  }
 
-    public SavingsInterestCalculationDaysInYearType interestCalculationDaysInYearType() {
-        return SavingsInterestCalculationDaysInYearType.fromInt(this.interestCalculationDaysInYearType);
-    }
-
-    public BigDecimal minRequiredOpeningBalance() {
-        return this.minRequiredOpeningBalance;
-    }
-
-    public Integer lockinPeriodFrequency() {
-        return this.lockinPeriodFrequency;
-    }
-
-    public SavingsPeriodFrequencyType lockinPeriodFrequencyType() {
-        SavingsPeriodFrequencyType type = null;
-        if (this.lockinPeriodFrequencyType != null) {
-            type = SavingsPeriodFrequencyType.fromInt(this.lockinPeriodFrequencyType);
-        }
-        return type;
-    }
-
-    private void validateLockinDetails() {
-
-        final List<ApiParameterError> dataValidationErrors = new ArrayList<>();
-
-        if (!dataValidationErrors.isEmpty()) {
-            throw new PlatformApiDataValidationException(dataValidationErrors);
-        }
-    }
-
-    public boolean isCashBasedAccountingEnabled() {
-        return AccountingRuleType.CASH_BASED.getValue().equals(this.accountingRule);
-    }
-
-    // TODO this entire block is currently unnecessary as Savings does not have
-    // accrual accounting
-    public boolean isAccrualBasedAccountingEnabled() {
-        return isUpfrontAccrualAccounting() || isPeriodicAccrualAccounting();
-    }
-
-    public boolean isPeriodicAccrualAccounting() {
-        return AccountingRuleType.ACCRUAL_PERIODIC.getValue().equals(this.accountingRule);
-    }
-
-    public boolean isUpfrontAccrualAccounting() {
-        return AccountingRuleType.ACCRUAL_UPFRONT.getValue().equals(this.accountingRule);
-    }
-
-    public Integer getAccountingType() {
-        return this.accountingRule;
-    }
-
-    public boolean update(final Set<ChargeProduct> newSavingsProductCharges) {
-        if (newSavingsProductCharges == null) {
-            return false;
-        }
-
-        boolean updated = false;
-        if (this.charges != null) {
-            final Set<ChargeProduct> currentSetOfCharges = new HashSet<>(this.charges);
-            final Set<ChargeProduct> newSetOfCharges = new HashSet<>(newSavingsProductCharges);
-
-            if (!currentSetOfCharges.equals(newSetOfCharges)) {
-                updated = true;
-                this.charges = newSavingsProductCharges;
-            }
-        } else {
-            updated = true;
-            this.charges = newSavingsProductCharges;
-        }
-        return updated;
-    }
-
-    public BigDecimal overdraftLimit() {
-        return this.overdraftLimit;
-    }
-
-    public BigDecimal minRequiredBalance() {
-        return this.minRequiredBalance;
-    }
-
-    public boolean isMinRequiredBalanceEnforced() {
-        return this.enforceMinRequiredBalance;
-    }
-
-    public BigDecimal maxAllowedLienLimit() {
-        return this.maxAllowedLienLimit;
-    }
+  public BigDecimal maxAllowedLienLimit() {
+    return this.maxAllowedLienLimit;
+  }
 
 
-    public Set<ChargeProduct> charges() {
-        return this.charges;
-    }
+  public Set<ChargeProduct> charges() {
+    return this.charges;
+  }
 
-    public InterestRateChart applicableChart(@SuppressWarnings("unused") final LocalDate target) {
-        return null;
-    }
+  public InterestRateChart applicableChart(@SuppressWarnings("unused") final LocalDate target) {
+    return null;
+  }
 
-    public InterestRateChart findChart(@SuppressWarnings("unused") Long chartId) {
-        return null;
-    }
+  public InterestRateChart findChart(@SuppressWarnings("unused") Long chartId) {
+    return null;
+  }
 
-    public BigDecimal minBalanceForInterestCalculation() {
-        return this.minBalanceForInterestCalculation;
-    }
+  public BigDecimal minBalanceForInterestCalculation() {
+    return this.minBalanceForInterestCalculation;
+  }
 
-    public BigDecimal nominalAnnualInterestRateOverdraft() {
-        return this.nominalAnnualInterestRateOverdraft;
-    }
+  public BigDecimal nominalAnnualInterestRateOverdraft() {
+    return this.nominalAnnualInterestRateOverdraft;
+  }
 
-    public BigDecimal minOverdraftForInterestCalculation() {
-        return this.minOverdraftForInterestCalculation;
-    }
+  public BigDecimal minOverdraftForInterestCalculation() {
+    return this.minOverdraftForInterestCalculation;
+  }
 
-    public boolean withHoldTax() {
-        return this.withHoldTax;
-    }
+  public boolean withHoldTax() {
+    return this.withHoldTax;
+  }
 
-    public boolean isDormancyTrackingActive() {
-        return null != this.isDormancyTrackingActive && this.isDormancyTrackingActive;
-    }
+  public boolean isDormancyTrackingActive() {
+    return null != this.isDormancyTrackingActive && this.isDormancyTrackingActive;
+  }
 
 }

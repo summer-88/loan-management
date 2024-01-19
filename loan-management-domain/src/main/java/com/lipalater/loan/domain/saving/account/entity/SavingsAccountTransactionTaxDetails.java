@@ -21,33 +21,36 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicUpdate
 @Entity
 @Table(name = "m_savings_account_transaction_tax_details")
-public class SavingsAccountTransactionTaxDetails extends BaseEntity<SavingsAccountTransactionTaxDetails> {
+public class SavingsAccountTransactionTaxDetails extends
+    BaseEntity<SavingsAccountTransactionTaxDetails> {
 
-    @Serial
-    private static final long serialVersionUID = -1291368095076985799L;
+  @Serial
+  private static final long serialVersionUID = -1291368095076985799L;
 
-    @ManyToOne
-    @JoinColumn(name = "savings_transaction_id", nullable = false)
-    private SavingsAccountTransaction savingsAccountTransaction;
+  @ManyToOne
+  @JoinColumn(name = "savings_transaction_id", nullable = false)
+  private SavingsAccountTransaction savingsAccountTransaction;
 
-    @ManyToOne
-    @JoinColumn(name = "tax_component_id", nullable = false)
-    private TaxComponent taxComponent;
+  @ManyToOne
+  @JoinColumn(name = "tax_component_id", nullable = false)
+  private TaxComponent taxComponent;
 
-    @Column(name = "amount", scale = 6, precision = 19, nullable = false)
-    private BigDecimal amount;
+  @Column(name = "amount", scale = 6, precision = 19, nullable = false)
+  private BigDecimal amount;
 
-    protected SavingsAccountTransactionTaxDetails() {}
+  protected SavingsAccountTransactionTaxDetails() {
+  }
 
-    public SavingsAccountTransactionTaxDetails(final SavingsAccountTransaction savingsAccountTransaction, final TaxComponent taxComponent,
-            final BigDecimal amount) {
-        this.savingsAccountTransaction = savingsAccountTransaction;
-        this.taxComponent = taxComponent;
-        this.amount = amount;
-    }
+  public SavingsAccountTransactionTaxDetails(
+      final SavingsAccountTransaction savingsAccountTransaction, final TaxComponent taxComponent,
+      final BigDecimal amount) {
+    this.savingsAccountTransaction = savingsAccountTransaction;
+    this.taxComponent = taxComponent;
+    this.amount = amount;
+  }
 
-    public void updateAmount(Money amount) {
-        this.amount = amount.getAmount();
-    }
+  public void updateAmount(Money amount) {
+    this.amount = amount.getAmount();
+  }
 
 }

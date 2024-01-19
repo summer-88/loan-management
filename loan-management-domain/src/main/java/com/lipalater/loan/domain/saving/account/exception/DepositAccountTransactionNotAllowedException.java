@@ -10,9 +10,11 @@ import com.lipalater.loan.dto.saving.enums.DepositAccountType;
  */
 public class DepositAccountTransactionNotAllowedException extends BaseException {
 
-    public DepositAccountTransactionNotAllowedException(final Long accountId, final String action, final DepositAccountType type) {
-        super("error.msg." + type.resourceName() + ".account.transaction." + action + ".notallowed",
-                SavingsEnumerations.depositType(type).getValue() + "account " + action + " transaction not allowed with account identifier "
-                        + accountId);
-    }
+  public DepositAccountTransactionNotAllowedException(final Long accountId, final String action,
+      final DepositAccountType type) {
+    super("error.msg." + type.resourceName() + ".account.transaction." + action + ".notallowed",
+        SavingsEnumerations.depositType(type).getValue() + "account " + action
+            + " transaction not allowed with account identifier "
+            + accountId);
+  }
 }

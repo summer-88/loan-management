@@ -7,13 +7,16 @@ import org.springframework.dao.EmptyResultDataAccessException;
 
 public class DepositAccountNotFoundException extends BaseException {
 
-    public DepositAccountNotFoundException(final DepositAccountType accountType, final Long id) {
-        super("error.msg." + accountType.getCode().toLowerCase() + ".id.invalid",
-                StringUtils.capitalize(accountType.toString().toLowerCase()) + " account with identifier " + id + " does not exist");
-    }
+  public DepositAccountNotFoundException(final DepositAccountType accountType, final Long id) {
+    super("error.msg." + accountType.getCode().toLowerCase() + ".id.invalid",
+        StringUtils.capitalize(accountType.toString().toLowerCase()) + " account with identifier "
+            + id + " does not exist");
+  }
 
-    public DepositAccountNotFoundException(DepositAccountType accountType, Long id, EmptyResultDataAccessException e) {
-        super("error.msg." + accountType.getCode().toLowerCase() + ".id.invalid",
-                StringUtils.capitalize(accountType.toString().toLowerCase()) + " account with identifier " + id + " does not exist", e);
-    }
+  public DepositAccountNotFoundException(DepositAccountType accountType, Long id,
+      EmptyResultDataAccessException e) {
+    super("error.msg." + accountType.getCode().toLowerCase() + ".id.invalid",
+        StringUtils.capitalize(accountType.toString().toLowerCase()) + " account with identifier "
+            + id + " does not exist", e);
+  }
 }

@@ -103,6 +103,7 @@ public class LoanProductsController {
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(value = "", produces = APPLICATION_JSON_VALUE)
   public PageResponse<GetLoanProductPageResponse> getProductPage(PageQuery pageQuery) {
-    return loanProductService.retrieveAllLoanProducts(pageQuery.getPageSize(), pageQuery.getPageIndex());
+    return loanProductService.retrieveAllLoanProducts(pageQuery.getPageSize(),
+        pageQuery.getPageIndex());
   }
 }

@@ -5,41 +5,44 @@ import java.math.BigDecimal;
 
 public class SavingsAccountChargesPaidByData implements Serializable {
 
-    private final Long chargeId;
-    private final BigDecimal amount;
-    private SavingsAccountChargeData savingsAccountChargeData;
+  private final Long chargeId;
+  private final BigDecimal amount;
+  private SavingsAccountChargeData savingsAccountChargeData;
 
-    public SavingsAccountChargesPaidByData(final Long chargeId, final BigDecimal amount) {
-        this.chargeId = chargeId;
-        this.amount = amount;
-    }
+  public SavingsAccountChargesPaidByData(final Long chargeId, final BigDecimal amount) {
+    this.chargeId = chargeId;
+    this.amount = amount;
+  }
 
-    public BigDecimal getAmount() {
-        return this.amount;
-    }
+  public BigDecimal getAmount() {
+    return this.amount;
+  }
 
-    public Long getChargeId() {
-        return this.chargeId;
-    }
+  public Long getChargeId() {
+    return this.chargeId;
+  }
 
-    public void setSavingsAccountChargeData(final SavingsAccountChargeData savingsAccountChargeData) {
-        this.savingsAccountChargeData = savingsAccountChargeData;
-    }
+  public void setSavingsAccountChargeData(final SavingsAccountChargeData savingsAccountChargeData) {
+    this.savingsAccountChargeData = savingsAccountChargeData;
+  }
 
-    public static SavingsAccountChargesPaidByData instance(final Long savingsAccountChargeId, final BigDecimal amount) {
-        return new SavingsAccountChargesPaidByData(savingsAccountChargeId, amount);
-    }
+  public static SavingsAccountChargesPaidByData instance(final Long savingsAccountChargeId,
+      final BigDecimal amount) {
+    return new SavingsAccountChargesPaidByData(savingsAccountChargeId, amount);
+  }
 
-    public boolean isFeeCharge() {
-        return (this.savingsAccountChargeData == null) ? false : this.savingsAccountChargeData.isFeeCharge();
-    }
+  public boolean isFeeCharge() {
+    return (this.savingsAccountChargeData == null) ? false
+        : this.savingsAccountChargeData.isFeeCharge();
+  }
 
-    public boolean isPenaltyCharge() {
-        return (this.savingsAccountChargeData == null) ? false : this.savingsAccountChargeData.isPenaltyCharge();
-    }
+  public boolean isPenaltyCharge() {
+    return (this.savingsAccountChargeData == null) ? false
+        : this.savingsAccountChargeData.isPenaltyCharge();
+  }
 
-    public SavingsAccountChargeData getSavingsAccountCharge() {
-        return this.savingsAccountChargeData;
-    }
+  public SavingsAccountChargeData getSavingsAccountCharge() {
+    return this.savingsAccountChargeData;
+  }
 
 }

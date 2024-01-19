@@ -12,6 +12,7 @@ import org.springframework.stereotype.Repository;
 public class NoteRepositoryImpl implements NoteRepository {
 
   private final NoteJpaRepository noteJpaRepository;
+
   @Override
   public Note save(Note note) {
     return noteJpaRepository.saveAndFlush(note);

@@ -20,37 +20,39 @@ import org.hibernate.annotations.DynamicUpdate;
 @Table(name = "m_interest_incentives")
 public class InterestIncentives extends BaseEntity<InterestIncentives> {
 
-    @Serial
-    private static final long serialVersionUID = 123869582362769577L;
+  @Serial
+  private static final long serialVersionUID = 123869582362769577L;
 
-    @ManyToOne
-    @JoinColumn(name = "interest_rate_slab_id", nullable = false)
-    private InterestRateChartSlab interestRateChartSlab;
+  @ManyToOne
+  @JoinColumn(name = "interest_rate_slab_id", nullable = false)
+  private InterestRateChartSlab interestRateChartSlab;
 
-    @Embedded
-    private InterestIncentivesFields interestIncentivesFields;
+  @Embedded
+  private InterestIncentivesFields interestIncentivesFields;
 
-    protected InterestIncentives() {
+  protected InterestIncentives() {
 
+  }
+
+  public InterestRateChartSlab interestRateChartSlab() {
+    return this.interestRateChartSlab;
+  }
+
+  public void updateInterestRateChartSlab(InterestRateChartSlab interestRateChartSlab) {
+    this.interestRateChartSlab = interestRateChartSlab;
+  }
+
+  public InterestIncentives(final InterestRateChartSlab interestRateChartSlab,
+      final InterestIncentivesFields interestIncentivesFields) {
+    this.interestRateChartSlab = interestRateChartSlab;
+    this.interestIncentivesFields = interestIncentivesFields;
+    if (this.interestRateChartSlab != null) {
+      interestRateChartSlab.addInterestIncentive(this);
     }
-    public InterestRateChartSlab interestRateChartSlab() {
-        return this.interestRateChartSlab;
-    }
+  }
 
-    public void updateInterestRateChartSlab(InterestRateChartSlab interestRateChartSlab) {
-        this.interestRateChartSlab = interestRateChartSlab;
-    }
-
-    public InterestIncentives(final InterestRateChartSlab interestRateChartSlab, final InterestIncentivesFields interestIncentivesFields) {
-        this.interestRateChartSlab = interestRateChartSlab;
-        this.interestIncentivesFields = interestIncentivesFields;
-        if (this.interestRateChartSlab != null) {
-            interestRateChartSlab.addInterestIncentive(this);
-        }
-    }
-
-    public InterestIncentivesFields interestIncentivesFields() {
-        return this.interestIncentivesFields;
-    }
+  public InterestIncentivesFields interestIncentivesFields() {
+    return this.interestIncentivesFields;
+  }
 
 }
