@@ -2231,12 +2231,11 @@ public class Loan extends AuditableEntity<Loan> {
     final Integer installmentNumber = null;
     for (final LoanCharge charge : charges()) {
       LocalDate actualDisbursementDate = getActualDisbursementDate(charge);
-      if ((charge.getCharge().getChargeTimeType().equals(ChargeTimeType.DISBURSEMENT.getValue())
+      if ((charge.getCharge().getChargeTimeType().equals(ChargeTimeType.DISBURSEMENT)
           && disbursedOn.equals(actualDisbursementDate) && (actualDisbursementDate != null)
-          && !charge.isWaived()
-          && !charge.isFullyPaid())
+          && !charge.isWaived() && !charge.isFullyPaid())
           || (charge.getCharge().getChargeTimeType()
-          .equals(ChargeTimeType.TRANCHE_DISBURSEMENT.getValue())
+          .equals(ChargeTimeType.TRANCHE_DISBURSEMENT)
           && disbursedOn.equals(actualDisbursementDate) && (actualDisbursementDate != null)
           && !charge.isWaived()
           && !charge.isFullyPaid())) {
@@ -5894,8 +5893,8 @@ public class Loan extends AuditableEntity<Loan> {
 
     LocalDate installmentStartDate = getDisbursementDate();
 
-    if (newInstallments.size() > 0) {
-      installmentStartDate = newInstallments.get(newInstallments.size() - 1).getDueDate();
+    if (!newInstallments.isEmpty()) {
+      installmentStartDate = newInstallments.getLast().getDueDate();
     }
 
     int installmentNumber = newInstallments.size();
@@ -5960,14 +5959,14 @@ public class Loan extends AuditableEntity<Loan> {
 
   public Set<LoanTermVariations> getActiveLoanTermVariations() {
     Set<LoanTermVariations> retData = new HashSet<>();
-    if (this.loanTermVariations != null && this.loanTermVariations.size() > 0) {
+    if (this.loanTermVariations != null && !this.loanTermVariations.isEmpty()) {
       for (LoanTermVariations loanTermVariations : this.loanTermVariations) {
-        if (loanTermVariations.isActive()) {
+        if (Boolean.TRUE.equals(loanTermVariations.isActive())) {
           retData.add(loanTermVariations);
         }
       }
     }
-    return retData.size() > 0 ? retData : null;
+    return !retData.isEmpty() ? retData : null;
   }
 
   public boolean isTopup() {
@@ -5980,7 +5979,7 @@ public class Loan extends AuditableEntity<Loan> {
     if (this.isMultiDisburmentLoan()) {
       List<DisbursementData> disbursementData = getDisbursmentData();
       Collections.sort(disbursementData);
-      firstDisbursalAmount = disbursementData.get(disbursementData.size() - 1).amount();
+      firstDisbursalAmount = disbursementData.getLast().amount();
     } else {
       firstDisbursalAmount = this.getLoanRepaymentScheduleDetail().getPrincipal();
     }
@@ -6002,7 +6001,7 @@ public class Loan extends AuditableEntity<Loan> {
     checkAndFetchLazyCollection(this.loanOfficerHistory);
   }
 
-  private void checkAndFetchLazyCollection(Collection lazyCollection) {
+  private void checkAndFetchLazyCollection(Collection<?> lazyCollection) {
     if (lazyCollection != null) {
       lazyCollection.size();
     }
