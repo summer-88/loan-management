@@ -23,7 +23,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Entity
-@Table(name = "acc_payment_detail")
+@Table(name = "m_payment_detail")
 public class PaymentDetail extends BaseEntity<PaymentDetail> {
 
   @Serial

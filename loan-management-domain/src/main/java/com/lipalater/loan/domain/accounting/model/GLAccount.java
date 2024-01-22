@@ -27,7 +27,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Entity
-@Table(name = "acc_general_ledger_account")
+@Table(name = "acc_gl_account")
 public class GLAccount extends AuditableEntity<GLAccount> {
 
   @Serial

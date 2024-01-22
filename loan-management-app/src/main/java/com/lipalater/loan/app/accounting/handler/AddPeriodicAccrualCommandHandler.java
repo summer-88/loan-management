@@ -529,6 +529,7 @@ public class AddPeriodicAccrualCommandHandler { // 非普通的Command，为了�
     return accountingBridgeData;
   }
 
+  @Transactional
   public void createJournalEntriesForLoan(Map<String, Object> accountingBridgeData) {
 
   }
