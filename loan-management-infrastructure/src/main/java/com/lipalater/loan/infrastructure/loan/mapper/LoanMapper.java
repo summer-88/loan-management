@@ -333,5 +333,4 @@ public interface LoanMapper {
 
     return transactions;
   }
-
 }

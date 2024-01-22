@@ -185,19 +185,7 @@ public class LoanServiceImpl implements LoanService {
   @Transactional
   @Override
   public SingleResponse<LoanDetailDto> retrieveLoan(Long id) {
-    LoanDetailDto detailDto = loanMapper.getLoanDetail(loanQueryExecutor.find(id));
-
-    detailDto.setAudits(
-        auditQueryExecutor.findByLoanIdAndEntityName(id, EntityName.LOAN).stream().map(a -> {
-          AuditDto auditDto = new AuditDto();
-          auditDto.setLoanId(id);
-          auditDto.setEntityName(EntityName.LOAN);
-          auditDto.setActionName(a.getActionName());
-          auditDto.setDate(LocalDate.ofInstant(a.getMadeOn(), ZoneId.systemDefault()));
-          return auditDto;
-        }).toList());
-
-    return SingleResponse.of(detailDto);
+    return SingleResponse.of(loanMapper.getLoanDetail(loanQueryExecutor.find(id)));
   }
 
   @Transactional
@@ -228,5 +216,18 @@ public class LoanServiceImpl implements LoanService {
   @Transactional
   public MultiResponse<LoanTransactionDto> retrieveLoanTransaction(Long id) {
     return MultiResponse.of(loanMapper.getTransactions(loanQueryExecutor.find(id)));
+  }
+
+  @Override
+  @Transactional
+  public MultiResponse<AuditDto> retrieveLoanAudit(Long id) {
+    return MultiResponse.of(auditQueryExecutor.findByLoanIdAndEntityName(id, EntityName.LOAN).stream().map(a -> {
+      AuditDto auditDto = new AuditDto();
+      auditDto.setLoanId(id);
+      auditDto.setEntityName(EntityName.LOAN);
+      auditDto.setActionName(a.getActionName());
+      auditDto.setDate(LocalDate.ofInstant(a.getMadeOn(), ZoneId.systemDefault()));
+      return auditDto;
+    }).toList());
   }
 }

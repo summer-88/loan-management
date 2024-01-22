@@ -23,6 +23,7 @@ import com.lipalater.loan.dto.product.loan.LoanListByStatusQry;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.dto.system.audit.AuditDto;
 
 public interface LoanService {
 
@@ -66,4 +67,6 @@ public interface LoanService {
   SingleResponse<LoanRepaymentScheduleDto> retrieveLoanReschedulePayment(Long id);
 
   MultiResponse<LoanTransactionDto> retrieveLoanTransaction(Long id);
+
+  MultiResponse<AuditDto> retrieveLoanAudit(Long id);
 }
