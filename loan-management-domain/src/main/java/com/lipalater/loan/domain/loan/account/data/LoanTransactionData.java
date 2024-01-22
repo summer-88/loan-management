@@ -1,9 +1,9 @@
 package com.lipalater.loan.domain.loan.account.data;
 
 import com.lipalater.loan.domain.loan.paymentdetail.data.PaymentDetailData;
-import com.lipalater.loan.dto.system.codevalue.data.CodeValueData;
 import com.lipalater.loan.dto.loan.paymenttype.data.PaymentTypeData;
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
+import com.lipalater.loan.dto.system.codevalue.data.CodeValueData;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Collection;

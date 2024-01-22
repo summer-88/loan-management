@@ -14,6 +14,7 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 public class LoanProductInterestRecalculationDetailsData {
+
   private final Long id;
   private final Long productId;
   private final InterestRecalculationCompoundingMethod interestRecalculationCompoundingType;

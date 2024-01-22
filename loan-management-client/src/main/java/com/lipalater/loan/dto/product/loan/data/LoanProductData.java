@@ -22,6 +22,7 @@ import lombok.Getter;
 @Getter
 @AllArgsConstructor
 public class LoanProductData {
+
   private final Long id;
   private final String name;
   private final String shortName;

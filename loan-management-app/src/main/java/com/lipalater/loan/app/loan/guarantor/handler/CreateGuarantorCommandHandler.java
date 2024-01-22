@@ -25,6 +25,7 @@ import org.springframework.stereotype.Service;
 @CommandType(entity = EntityName.GUARANTOR, action = ActionName.CREATE)
 public class CreateGuarantorCommandHandler implements
     CommandSourceHandler<CreateGuarantorCommand, Result> {
+
   private final LoanRepository loanRepository;
   private final CodeValueRepository codeValueRepository;
   private final GuarantorRepository guarantorRepository;
@@ -36,7 +37,8 @@ public class CreateGuarantorCommandHandler implements
         .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN, loanId));
     if (!loan.status().isActiveOrAwaitingApprovalOrDisbursal()) {
       throw ExceptionFactory
-          .bizException("Loan with id"+loanId+" is not active or awaiting approval or disbursal");
+          .bizException(
+              "Loan with id" + loanId + " is not active or awaiting approval or disbursal");
     }
     PostGuarantorRequest postGuarantorRequest = command.getPostGuarantorRequest();
     Long clientRelationshipTypeId = postGuarantorRequest.getClientRelationshipTypeId();
@@ -45,8 +47,10 @@ public class CreateGuarantorCommandHandler implements
     GuarantorType guarantorType = postGuarantorRequest.getGuarantorType();
     List<Guarantor> existGuarantorList = guarantorRepository.findByLoan(loan);
     for (final Guarantor availableGuarantor : existGuarantorList) {
-      if (availableGuarantor.getEntityId() != null && availableGuarantor.getEntityId().equals(entityId)
-          && availableGuarantor.getGuarantorType().equals(guarantorType) && availableGuarantor.isActive()){
+      if (availableGuarantor.getEntityId() != null && availableGuarantor.getEntityId()
+          .equals(entityId)
+          && availableGuarantor.getGuarantorType().equals(guarantorType)
+          && availableGuarantor.isActive()) {
 
       }
     }

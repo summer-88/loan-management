@@ -8,6 +8,7 @@ import lombok.Getter;
 @Getter
 @AllArgsConstructor
 public class LoanProductConfigurableAttributesData implements Serializable {
+
   @Serial
   private static final long serialVersionUID = 5808232167092848476L;
   private final Long id;

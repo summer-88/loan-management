@@ -67,7 +67,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @Entity
 @Table(name = "m_product_loan", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"name"}, name = "unq_name"),
-    @UniqueConstraint(columnNames = { "external_id" }, name = "external_id_UNIQUE"),
+    @UniqueConstraint(columnNames = {"external_id"}, name = "external_id_UNIQUE"),
     @UniqueConstraint(columnNames = {"short_name"}, name = "unq_short_name")})
 public class LoanProduct extends AuditableEntity<LoanProduct> {
 
@@ -1014,7 +1014,7 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
     return preCloseInterestCalculationStrategy;
   }
 
-  public String fetchStatus(){
+  public String fetchStatus() {
     String status;
     if (closeDate != null && closeDate.isBefore(LocalDate.now())) {
       status = "loanProduct.inActive";
