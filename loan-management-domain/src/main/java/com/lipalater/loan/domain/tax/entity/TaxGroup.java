@@ -2,6 +2,7 @@ package com.lipalater.loan.domain.tax.entity;
 
 import com.lipalater.loan.domain.common.model.BaseEntity;
 import com.lipalater.loan.domain.tax.exception.TaxMappingNotFoundException;
+import com.lipalater.loan.dto.tax.data.TaxGroupData;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -59,6 +60,10 @@ public class TaxGroup extends BaseEntity<TaxGroup> {
       throw new TaxMappingNotFoundException(groupMapping.getId());
     }
     return null;
+  }
+
+  public TaxGroupData toData() {
+    return new TaxGroupData(getId(), this.name,null,null);
   }
 
 }

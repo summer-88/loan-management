@@ -3,6 +3,7 @@ package com.lipalater.loan.domain.tax.entity;
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.common.model.AuditableEntity;
 import com.lipalater.loan.dto.accounting.enums.GLAccountType;
+import com.lipalater.loan.dto.tax.data.TaxComponentData;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -42,14 +43,14 @@ public class TaxComponent extends AuditableEntity<TaxComponent> {
   private BigDecimal percentage;
 
   @Column(name = "debit_account_type_enum")
-  private Integer debitAccountType;
+  private GLAccountType debitAccountType;
 
   @ManyToOne
   @JoinColumn(name = "debit_account_id")
   private GLAccount debitAccount;
 
   @Column(name = "credit_account_type_enum")
-  private Integer creditAccountType;
+  private GLAccountType creditAccountType;
 
   @ManyToOne
   @JoinColumn(name = "credit_account_id")
@@ -76,11 +77,11 @@ public class TaxComponent extends AuditableEntity<TaxComponent> {
     this.name = name;
     this.percentage = percentage;
     if (debitAccountType != null) {
-      this.debitAccountType = debitAccountType.getValue();
+      this.debitAccountType = debitAccountType;
     }
     this.debitAccount = debitAccount;
     if (creditAccountType != null) {
-      this.creditAccountType = creditAccountType.getValue();
+      this.creditAccountType = creditAccountType;
     }
     this.creditAccount = creditAccount;
     this.startDate = startDate;
@@ -127,6 +128,20 @@ public class TaxComponent extends AuditableEntity<TaxComponent> {
     }
 
     return dates;
+  }
+
+  public TaxComponentData toData() {
+    return new TaxComponentData(
+        getId(),
+        getName(),
+        getPercentage(),
+        getDebitAccountType(),
+        getDebitAccount() != null ? getDebitAccount().toData() : null,
+        getCreditAccountType(),
+        getCreditAccount() != null ? getCreditAccount().toData() : null,
+        getStartDate(),
+        getTaxComponentHistories().stream().map(TaxComponentHistory::toData).toList()
+    );
   }
 
 }

@@ -1,6 +1,7 @@
 package com.lipalater.loan.domain.tax.entity;
 
 import com.lipalater.loan.domain.common.model.AuditableEntity;
+import com.lipalater.loan.dto.tax.data.TaxComponentHistoryData;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
@@ -62,6 +63,10 @@ public class TaxComponentHistory extends AuditableEntity<TaxComponentHistory> {
       return target != null && target.isAfter(startDate());
     }
     return target != null && target.isAfter(startDate()) && !target.isAfter(endDate());
+  }
+
+  public TaxComponentHistoryData toData() {
+    return new TaxComponentHistoryData(this.percentage, this.startDate, this.endDate);
   }
 
 }

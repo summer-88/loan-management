@@ -26,5 +26,4 @@ public class GLAccountData implements Serializable {
   private final String description;
   private final String nameDecorated;
   private final CodeValueData tagId;
-  private final Long organizationRunningBalance;
 }

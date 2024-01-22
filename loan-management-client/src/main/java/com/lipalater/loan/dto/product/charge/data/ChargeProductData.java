@@ -2,7 +2,7 @@ package com.lipalater.loan.dto.product.charge.data;
 
 import com.lipalater.loan.dto.accounting.glaccount.data.GLAccountData;
 import com.lipalater.loan.dto.loan.paymenttype.data.PaymentTypeData;
-import com.lipalater.loan.dto.organization.currency.data.CurrencyData;
+import com.lipalater.loan.dto.organization.currency.CurrencyDto;
 import com.lipalater.loan.dto.product.loan.enums.ChargeAppliesTo;
 import com.lipalater.loan.dto.product.loan.enums.ChargeCalculationType;
 import com.lipalater.loan.dto.product.loan.enums.ChargePaymentMode;
@@ -13,9 +13,6 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.MonthDay;
-import java.util.Collection;
-import java.util.List;
-import java.util.Map;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -36,7 +33,7 @@ public class ChargeProductData implements Serializable {
   private final PeriodFrequencyType restartFrequencyEnum;
   private final boolean enablePaymentType;
   private final PaymentTypeData paymentTypeOptions;
-  private final CurrencyData currency;
+  private final CurrencyDto currency;
   private final BigDecimal amount;
   private final ChargeTimeType chargeTimeType;
   private final ChargeAppliesTo chargeAppliesTo;
@@ -49,15 +46,4 @@ public class ChargeProductData implements Serializable {
   private final PeriodFrequencyType feeFrequency;
   private final GLAccountData incomeOrLiabilityAccount;
   private final TaxGroupData taxGroup;
-
-  private final Collection<CurrencyData> currencyOptions;
-
-  private final Map<String, List<GLAccountData>> incomeOrLiabilityAccountOptions;
-  private final Collection<TaxGroupData> taxGroupOptions;
-
-  private final String accountMappingForChargeConfig;
-  private final List<GLAccountData> expenseAccountOptions;
-  private final List<GLAccountData> assetAccountOptions;
-
-
 }

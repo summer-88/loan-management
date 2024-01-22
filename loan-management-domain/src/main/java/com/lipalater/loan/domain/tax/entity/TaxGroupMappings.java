@@ -1,6 +1,7 @@
 package com.lipalater.loan.domain.tax.entity;
 
 import com.lipalater.loan.domain.common.model.BaseEntity;
+import com.lipalater.loan.dto.tax.data.TaxGroupMappingsData;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
@@ -91,6 +92,15 @@ public class TaxGroupMappings extends BaseEntity<TaxGroupMappings> {
 
   public LocalDate endDate() {
     return this.endDate;
+  }
+
+  public TaxGroupMappingsData toData() {
+    return new TaxGroupMappingsData(
+        getId(),
+        getTaxComponent().toData(),
+        getStartDate(),
+        getEndDate()
+    );
   }
 
 }

@@ -1,7 +1,7 @@
 package com.lipalater.loan.dto.product.loan.data;
 
 import com.lipalater.loan.dto.loan.rate.data.RateData;
-import com.lipalater.loan.dto.organization.currency.data.CurrencyData;
+import com.lipalater.loan.dto.organization.currency.CurrencyDto;
 import com.lipalater.loan.dto.product.charge.data.ChargeProductData;
 import com.lipalater.loan.dto.product.loan.ChargeToGLAccountMapper;
 import com.lipalater.loan.dto.product.loan.PaymentTypeToGLAccountMapper;
@@ -12,6 +12,7 @@ import com.lipalater.loan.dto.product.loan.enums.DaysInYearType;
 import com.lipalater.loan.dto.product.loan.enums.InterestCalculationPeriodType;
 import com.lipalater.loan.dto.product.loan.enums.InterestType;
 import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
+import com.lipalater.loan.dto.product.loan.enums.TransactionProcessingStrategy;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Collection;
@@ -36,7 +37,7 @@ public class LoanProductData {
   private final String status;
   private final String externalId;
   // terms
-  private final CurrencyData currency;
+  private final CurrencyDto currency;
   private final BigDecimal principal;
   private final BigDecimal minPrincipal;
   private final BigDecimal maxPrincipal;
@@ -52,7 +53,7 @@ public class LoanProductData {
   private final BigDecimal annualInterestRate;
 
   private final boolean isLinkedToFloatingInterestRates;
-  private final Integer floatingRateId;
+  private final Long floatingRateId;
   private final String floatingRateName;
   private final BigDecimal interestRateDifferential;
   private final BigDecimal minDifferentialLendingRate;
@@ -71,8 +72,7 @@ public class LoanProductData {
   private final InterestCalculationPeriodType interestCalculationPeriodType;
   private final Boolean allowPartialPeriodInterestCalculation;
   private final BigDecimal inArrearsTolerance;
-  private final Long transactionProcessingStrategyId;
-  private final String transactionProcessingStrategyName;
+  private final TransactionProcessingStrategy transactionProcessingStrategy;
   private final Integer graceOnPrincipalPayment;
   private final Integer recurringMoratoriumOnPrincipalPeriods;
   private final Integer graceOnInterestPayment;

@@ -32,7 +32,7 @@ public enum LoanProductParamType {
     return LoanProductParamType.PRINCIPAL.getValue().equals(this.value);
   }
 
-  public boolean isParamTypeInterestTate() {
+  public boolean isParamTypeInterestRate() {
     return LoanProductParamType.INTEREST_RATE.getValue().equals(this.value);
   }
 

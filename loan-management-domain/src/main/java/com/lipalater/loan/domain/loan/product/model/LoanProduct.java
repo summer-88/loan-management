@@ -758,6 +758,10 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
     return AccountingRuleType.ACCRUAL_PERIODIC.equals(this.accountingRule);
   }
 
+  public BigDecimal getPrincipal() {
+    return this.loanProductRelatedDetail.getPrincipal();
+  }
+
   public Money getPrincipalAmount() {
     return this.loanProductRelatedDetail.getPrincipalMoney();
   }

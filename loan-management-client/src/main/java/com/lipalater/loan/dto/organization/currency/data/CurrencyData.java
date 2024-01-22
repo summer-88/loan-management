@@ -19,9 +19,7 @@ public class CurrencyData implements Serializable {
   private final int decimalPlaces;
   private final Integer inMultiplesOf;
   private final String displaySymbol;
-  @SuppressWarnings("unused")
   private final String nameCode;
-  @SuppressWarnings("unused")
   private final String displayLabel;
 
   public static CurrencyData blank() {
