@@ -37,4 +37,6 @@ public class LoanChargeDto implements Serializable {
   private Boolean paid;
 
   private Boolean waived;
+
+  private Boolean isPenalty;
 }

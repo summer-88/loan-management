@@ -200,6 +200,7 @@ public interface LoanMapper {
           loanChargeDto.setChargeType(c.getChargePaymentMode());
           loanChargeDto.setPaid(c.isPaid());
           loanChargeDto.setWaived(c.isWaived());
+          loanChargeDto.setIsPenalty(c.isPenaltyCharge());
           loanDetailInfoDto.getChargeList().add(loanChargeDto);
         }
       });
