@@ -6,13 +6,21 @@ import com.lipalater.loan.domain.loan.account.data.LoanChargeData;
 import com.lipalater.loan.domain.loan.account.data.LoanInstallmentChargeData;
 import com.lipalater.loan.domain.loan.account.data.LoanScheduleAccrualData;
 import com.lipalater.loan.domain.loan.account.data.LoanTransactionData;
+import com.lipalater.loan.domain.loan.account.data.LoanTransactionEnumData;
 import com.lipalater.loan.domain.loan.account.model.Loan;
+import com.lipalater.loan.domain.loan.account.model.LoanCharge;
+import com.lipalater.loan.domain.loan.account.model.LoanChargePaidBy;
+import com.lipalater.loan.domain.loan.account.model.LoanRepaymentScheduleInstallment;
 import com.lipalater.loan.domain.loan.account.model.LoanTransaction;
 import com.lipalater.loan.domain.loan.account.repository.LoanRepository;
 import com.lipalater.loan.domain.loan.comp.MoneyHelper;
 import com.lipalater.loan.domain.loan.product.service.LoanEnumerations;
+import com.lipalater.loan.domain.loan.repository.RepaymentScheduleRepository;
+import com.lipalater.loan.domain.loan.repository.TransactionRepository;
+import com.lipalater.loan.domain.util.DateUtils;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.loan.account.data.LoanSchedulePeriodData;
+import com.lipalater.loan.dto.product.loan.enums.LoanTransactionType;
 import com.lipalater.loan.infrastructure.util.JdbcSupport;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -21,9 +29,12 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -35,6 +46,10 @@ public class AddPeriodicAccrualCommandHandler { // 非普通的Command，为了�
   private final AccrualRepository accrualRepository;
 
   private final LoanRepository loanRepository;
+
+  private final TransactionRepository transactionRepository;
+
+  private final RepaymentScheduleRepository repaymentScheduleRepository;
 
   @Transactional
   public void addPeriodicAccruals(
@@ -95,14 +110,14 @@ public class AddPeriodicAccrualCommandHandler { // 非普通的Command，为了�
           updateCharges(chargeData, accrualData, accrualData.getFromDateAsLocaldate(), tillDate);
           updateInterestIncome(accrualData, loanWaiverTansactionData, loanWaiverScheduleData,
               tillDate);
-          addAccrualTillSpecificDate(tillDate, accrualData);
+          addAccrualTillSpecificDate(tillDate, accrualData, loan);
         }
       } else {
         updateCharges(chargeData, accrualData, accrualData.getFromDateAsLocaldate(),
             accrualData.getDueDateAsLocaldate());
         updateInterestIncome(accrualData, loanWaiverTansactionData, loanWaiverScheduleData,
             tillDate);
-        addAccrualAccounting(accrualData);
+        addAccrualAccounting(accrualData, loan);
         accruredTill = accrualData.getDueDateAsLocaldate();
       }
     }
@@ -261,7 +276,8 @@ public class AddPeriodicAccrualCommandHandler { // 非普通的Command，为了�
     accrualData.updateAccruableIncome(interestIncome);
   }
 
-  private void addAccrualTillSpecificDate(LocalDate tillDate, LoanScheduleAccrualData accrualData) {
+  private void addAccrualTillSpecificDate(LocalDate tillDate, LoanScheduleAccrualData accrualData,
+      Loan loan) {
     LocalDate interestStartDate = accrualData.getFromDateAsLocaldate();
     if (accrualData.getInterestCalculatedFrom() != null
         && accrualData.getFromDateAsLocaldate().isBefore(accrualData.getInterestCalculatedFrom())) {
@@ -339,11 +355,11 @@ public class AddPeriodicAccrualCommandHandler { // 非普通的Command，为了�
     if (amount.compareTo(BigDecimal.ZERO) > 0) {
       addAccrualAccounting(accrualData, amount, interestportion, totalAccInterest, feeportion,
           totalAccFee, penaltyportion,
-          totalAccPenalty, tillDate);
+          totalAccPenalty, tillDate, loan);
     }
   }
 
-  public void addAccrualAccounting(LoanScheduleAccrualData scheduleAccrualData) {
+  public void addAccrualAccounting(LoanScheduleAccrualData scheduleAccrualData, Loan loan) {
     BigDecimal amount = BigDecimal.ZERO;
     BigDecimal interestportion = null;
     BigDecimal totalAccInterest = null;
@@ -389,15 +405,131 @@ public class AddPeriodicAccrualCommandHandler { // 非普通的Command，为了�
     if (amount.compareTo(BigDecimal.ZERO) > 0) {
       addAccrualAccounting(scheduleAccrualData, amount, interestportion, totalAccInterest,
           feeportion, totalAccFee, penaltyportion,
-          totalAccPenalty, scheduleAccrualData.getDueDateAsLocaldate());
+          totalAccPenalty, scheduleAccrualData.getDueDateAsLocaldate(), loan);
     }
   }
 
   private void addAccrualAccounting(LoanScheduleAccrualData scheduleAccrualData, BigDecimal amount,
-      BigDecimal interestportion,
-      BigDecimal totalAccInterest, BigDecimal feeportion, BigDecimal totalAccFee,
-      BigDecimal penaltyportion,
-      BigDecimal totalAccPenalty, LocalDate accruedTill) {
+      BigDecimal interestPortion,
+      BigDecimal totalAccInterest, BigDecimal feePortion, BigDecimal totalAccFee,
+      BigDecimal penaltyPortion,
+      BigDecimal totalAccPenalty, LocalDate accruedTill, Loan loan) {
+
+    LoanTransaction loanTransaction = new LoanTransaction();
+    loanTransaction.setLoan(loan);
+    loanTransaction.setOffice(loan.getOffice());
+    loanTransaction.setReversed(false);
+    loanTransaction.setTypeOf(LoanTransactionType.ACCRUAL);
+    loanTransaction.setDateOf(accruedTill);
+    loanTransaction.setAmount(amount);
+    loanTransaction.setInterestPortion(interestPortion);
+    loanTransaction.setFeeChargesPortion(feePortion);
+    loanTransaction.setPenaltyChargesPortion(penaltyPortion);
+    loanTransaction.setSubmittedOnDate(DateUtils.getBusinessLocalDate());
+    loanTransaction.setManuallyAdjustedOrReversed(false);
+
+    Set<LoanChargePaidBy> loanChargesPaid = new HashSet<>();
+    Map<LoanChargeData, BigDecimal> applicableCharges = scheduleAccrualData.getApplicableCharges();
+    for (Map.Entry<LoanChargeData, BigDecimal> entry : applicableCharges.entrySet()) {
+      LoanChargeData chargeData = entry.getKey();
+      LoanCharge loanCharge = loan.getCharges().stream().filter(
+              c -> c.getId().equals(chargeData.getId())).findFirst()
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN_CHARGE, chargeData.getId()));
+
+      LoanChargePaidBy loanChargePaidBy = new LoanChargePaidBy(loanTransaction, loanCharge,
+          entry.getValue(),
+          scheduleAccrualData.getInstallmentNumber());
+      loanChargesPaid.add(loanChargePaidBy);
+    }
+
+    loanTransaction.setLoanChargesPaid(loanChargesPaid);
+    LoanTransaction transaction = transactionRepository.save(loanTransaction);
+
+    Map<String, Object> transactionMap = toMapData(transaction.getId(), amount, interestPortion,
+        feePortion, penaltyPortion,
+        scheduleAccrualData, accruedTill);
+
+    LoanRepaymentScheduleInstallment loanRepaymentScheduleInstallment = repaymentScheduleRepository.find(
+        scheduleAccrualData.getRepaymentScheduleId()).orElseThrow(
+        () -> ExceptionFactory.notFound(EntityName.LOAN_REPAYMENT,
+            scheduleAccrualData.getRepaymentScheduleId()));
+    loanRepaymentScheduleInstallment.setInterestAccrued(totalAccInterest);
+    loanRepaymentScheduleInstallment.setFeeAccrued(totalAccFee);
+    loanRepaymentScheduleInstallment.setPenaltyAccrued(totalAccPenalty);
+    repaymentScheduleRepository.save(loanRepaymentScheduleInstallment);
+
+    loan.setAccruedTill(accruedTill);
+    loanRepository.save(loan);
+
+    Map<String, Object> accountingBridgeData = deriveAccountingBridgeData(scheduleAccrualData,
+        transactionMap);
+    createJournalEntriesForLoan(accountingBridgeData);
+  }
+
+  public Map<String, Object> toMapData(final Long id, final BigDecimal amount,
+      final BigDecimal interestPortion,
+      final BigDecimal feePortion, final BigDecimal penaltyPortion,
+      final LoanScheduleAccrualData loanScheduleAccrualData,
+      final LocalDate accruredTill) {
+    final Map<String, Object> thisTransactionData = new LinkedHashMap<>();
+
+    final LoanTransactionEnumData transactionType = LoanEnumerations.transactionType(
+        LoanTransactionType.ACCRUAL);
+
+    thisTransactionData.put("id", id);
+    thisTransactionData.put("officeId", loanScheduleAccrualData.getOfficeId());
+    thisTransactionData.put("type", transactionType);
+    thisTransactionData.put("reversed", false);
+    thisTransactionData.put("date", accruredTill);
+    thisTransactionData.put("currency", loanScheduleAccrualData.getCurrencyData());
+    thisTransactionData.put("amount", amount);
+    thisTransactionData.put("principalPortion", null);
+    thisTransactionData.put("interestPortion", interestPortion);
+    thisTransactionData.put("feeChargesPortion", feePortion);
+    thisTransactionData.put("penaltyChargesPortion", penaltyPortion);
+    thisTransactionData.put("overPaymentPortion", null);
+
+    Map<LoanChargeData, BigDecimal> applicableCharges = loanScheduleAccrualData.getApplicableCharges();
+    if (applicableCharges != null && !applicableCharges.isEmpty()) {
+      List<Map<String, Object>> loanChargesPaidData = new ArrayList<>();
+      for (Map.Entry<LoanChargeData, BigDecimal> entry : applicableCharges.entrySet()) {
+        LoanChargeData chargeData = entry.getKey();
+        final Map<String, Object> loanChargePaidData = new LinkedHashMap<>();
+        loanChargePaidData.put("chargeId", chargeData.getChargeId());
+        loanChargePaidData.put("isPenalty", chargeData.isPenalty());
+        loanChargePaidData.put("loanChargeId", chargeData.getId());
+        loanChargePaidData.put("amount", entry.getValue());
+
+        loanChargesPaidData.add(loanChargePaidData);
+      }
+      thisTransactionData.put("loanChargesPaid", loanChargesPaidData);
+    }
+
+    return thisTransactionData;
+  }
+
+  public Map<String, Object> deriveAccountingBridgeData(
+      final LoanScheduleAccrualData loanScheduleAccrualData,
+      final Map<String, Object> transactionMap) {
+
+    final Map<String, Object> accountingBridgeData = new LinkedHashMap<>();
+    accountingBridgeData.put("loanId", loanScheduleAccrualData.getLoanId());
+    accountingBridgeData.put("loanProductId", loanScheduleAccrualData.getLoanProductId());
+    accountingBridgeData.put("officeId", loanScheduleAccrualData.getOfficeId());
+    accountingBridgeData.put("currency", loanScheduleAccrualData.getCurrencyData());
+    accountingBridgeData.put("cashBasedAccountingEnabled", false);
+    accountingBridgeData.put("upfrontAccrualBasedAccountingEnabled", false);
+    accountingBridgeData.put("periodicAccrualBasedAccountingEnabled", true);
+    accountingBridgeData.put("isAccountTransfer", false);
+
+    final List<Map<String, Object>> newLoanTransactions = new ArrayList<>();
+    newLoanTransactions.add(transactionMap);
+
+    accountingBridgeData.put("newLoanTransactions", newLoanTransactions);
+    return accountingBridgeData;
+  }
+
+  public void createJournalEntriesForLoan(Map<String, Object> accountingBridgeData) {
 
   }
 }
