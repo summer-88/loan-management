@@ -12,6 +12,7 @@ import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
 import java.io.Serial;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 import org.hibernate.annotations.DynamicInsert;
@@ -19,6 +20,7 @@ import org.hibernate.annotations.DynamicUpdate;
 
 @Getter
 @Setter
+@NoArgsConstructor
 @ToString
 @DynamicInsert
 @DynamicUpdate
@@ -42,6 +44,24 @@ public class PaymentDetail extends BaseEntity<PaymentDetail> {
   private String receiptNumber;
   @Column(name = "bank_number", length = 64)
   private String bankNumber;
+
+  private PaymentDetail(final PaymentType paymentType, final String accountNumber,
+      final String checkNumber, final String routingCode, final String receiptNumber,
+      final String bankNumber) {
+    this.paymentType = paymentType;
+    this.accountNumber = accountNumber;
+    this.checkNumber = checkNumber;
+    this.routingCode = routingCode;
+    this.receiptNumber = receiptNumber;
+    this.bankNumber = bankNumber;
+  }
+
+  public static PaymentDetail generatePaymentDetail(final PaymentType paymentType,
+      String accountNumber, String checkNumber, String routingCode, String receiptNumber,
+      String bankNumber) {
+    return new PaymentDetail(paymentType, accountNumber, checkNumber,
+        routingCode, receiptNumber, bankNumber);
+  }
 
   public PaymentDetailData toData() {
     final PaymentTypeData paymentTypeData = this.paymentType.toData();

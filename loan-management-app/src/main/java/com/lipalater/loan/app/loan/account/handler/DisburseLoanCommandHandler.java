@@ -1,17 +1,26 @@
 package com.lipalater.loan.app.loan.account.handler;
 
+import com.lipalater.loan.api.system.ConfigurationDomainService;
 import com.lipalater.loan.app.command.annotation.CommandType;
 import com.lipalater.loan.app.command.handler.CommandSourceHandler;
 import com.lipalater.loan.app.loan.account.command.DisburseLoanCommand;
+import com.lipalater.loan.domain.accounting.model.PaymentDetail;
+import com.lipalater.loan.domain.accounting.repository.PaymentDetailRepository;
+import com.lipalater.loan.domain.calendar.domain.CalendarEntityType;
+import com.lipalater.loan.domain.calendar.domain.CalendarInstance;
+import com.lipalater.loan.domain.calendar.repository.CalendarInstanceRepository;
 import com.lipalater.loan.domain.customer.model.Customer;
 import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
+import com.lipalater.loan.domain.loan.account.data.ScheduleGeneratorDTO;
 import com.lipalater.loan.domain.loan.account.exception.DateMismatchException;
 import com.lipalater.loan.domain.loan.account.model.Loan;
 import com.lipalater.loan.domain.loan.account.model.LoanDisbursementDetails;
 import com.lipalater.loan.domain.loan.account.repository.LoanRepository;
-import com.lipalater.loan.domain.loan.comp.LoanSummaryWrapper;
+import com.lipalater.loan.domain.loan.account.service.LoanUtilService;
 import com.lipalater.loan.domain.loan.product.model.LoanProduct;
+import com.lipalater.loan.domain.loan.service.FindDomainService;
+import com.lipalater.loan.domain.organisation.model.PaymentType;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
@@ -19,6 +28,8 @@ import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -31,7 +42,16 @@ public class DisburseLoanCommandHandler implements
 
   private final LoanRepository loanRepository;
 
-  private final LoanSummaryWrapper loanSummaryWrapper;
+  private final LoanUtilService loanUtilService;
+
+  private final CalendarInstanceRepository calendarInstanceRepository;
+
+  private final ConfigurationDomainService configurationDomainService;
+
+  private final FindDomainService findDomainService;
+
+  private final PaymentDetailRepository paymentDetailRepository;
+
 
   @Transactional
   @Override
@@ -62,6 +82,30 @@ public class DisburseLoanCommandHandler implements
     this.checkClientOrGroupActive(loan);
     final LocalDate nextPossibleRepaymentDate = loan.getNextPossibleRepaymentDateForRescheduling();
     final LocalDate rescheduledRepaymentDate = disburseLoanRequest.getAdjustRepaymentDate();
+    LocalDate recalculateFrom = null;
+    if (!loan.isMultiDisburmentLoan()) {
+      loan.setActualDisbursementDate(actualDisbursementDate);
+    }
+    ScheduleGeneratorDTO scheduleGeneratorDTO = loanUtilService.buildScheduleGeneratorDTO(loan,
+        recalculateFrom);
+    final CalendarInstance calendarInstance = this.calendarInstanceRepository.findByEntityIdAndEntityTypeId(
+        loan.getId(), CalendarEntityType.LOANS.getValue());
+    final List<Long> existingTransactionIds = new ArrayList<>();
+    final List<Long> existingReversedTransactionIds = new ArrayList<>();
+    PaymentType paymentType = findDomainService.findPaymentTypeByIdIfProvided(
+        disburseLoanRequest.getPaymentTypeId());
+    PaymentDetail paymentDetail = PaymentDetail.generatePaymentDetail(paymentType,
+        disburseLoanRequest.getAccountNumber(), disburseLoanRequest.getCheckNumber(),
+        disburseLoanRequest.getRoutingCode(), disburseLoanRequest.getReceiptNumber(),
+        disburseLoanRequest.getBankNumber());
+    paymentDetail = paymentDetailRepository.save(paymentDetail);
+
+
+
+    final Boolean isPaymnetypeApplicableforDisbursementCharge = configurationDomainService
+        .isPaymnetypeApplicableforDisbursementCharge();
+
+
 
     return SingleResponse.of(Result.builder().resourceId(loanId).build());
   }
