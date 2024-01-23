@@ -1,8 +1,8 @@
 package com.lipalater.loan.domain.loan.account.command;
 
 import com.lipalater.loan.domain.loan.account.model.LoanCharge;
-import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
-import com.lipalater.loan.dto.loan.product.enums.ChargeTimeType;
+import com.lipalater.loan.dto.product.loan.enums.ChargeCalculationType;
+import com.lipalater.loan.dto.product.loan.enums.ChargeTimeType;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 

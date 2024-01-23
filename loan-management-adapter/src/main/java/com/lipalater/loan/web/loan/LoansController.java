@@ -22,9 +22,11 @@ import com.lipalater.loan.dto.loan.account.UndoDisbursalLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoRejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoWithdrawnByApplicantLoanRequest;
 import com.lipalater.loan.dto.loan.account.WithdrawnByApplicantLoanRequest;
+import com.lipalater.loan.dto.loan.account.data.LoanScheduleData;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.dto.system.audit.AuditDto;
 import io.swagger.v3.oas.annotations.Hidden;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -142,7 +144,7 @@ public class LoansController {
 
   @Operation(summary = "Calculate loan repayment schedule", description = "Returns the loan schedule for a given loan application.")
   @PostMapping(value = "/calculateLoanSchedule")
-  public SingleResponse<LoanDto> calculateLoanSchedule(
+  public SingleResponse<LoanScheduleData> calculateLoanSchedule(
       @RequestBody @Valid PostLoansRequest postLoansRequest) {
     return loanService.calculateLoanSchedule(postLoansRequest);
   }
@@ -259,5 +261,12 @@ public class LoansController {
   @GetMapping(value = "/transaction/{id}", produces = APPLICATION_JSON_VALUE)
   public MultiResponse<LoanTransactionDto> retrieveLoanTransaction(@PathVariable("id") Long id) {
     return loanService.retrieveLoanTransaction(id);
+  }
+
+  @Operation(summary = "Retrieve a Loan Audit")
+  @ApiResponse(responseCode = "200", description = "OK")
+  @GetMapping(value = "/audit/{id}", produces = APPLICATION_JSON_VALUE)
+  public MultiResponse<AuditDto> retrieveLoanAudit(@PathVariable("id") Long id) {
+    return loanService.retrieveLoanAudit(id);
   }
 }

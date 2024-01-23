@@ -1,9 +1,9 @@
 package com.lipalater.loan.infrastructure.loan.mapper;
 
 import com.lipalater.loan.domain.loan.model.ProductGroup;
-import com.lipalater.loan.dto.loan.group.PostProductGroupRequest;
-import com.lipalater.loan.dto.loan.group.ProductGroupDTO;
-import com.lipalater.loan.dto.loan.group.PutProductGroupRequest;
+import com.lipalater.loan.dto.product.group.PostProductGroupRequest;
+import com.lipalater.loan.dto.product.group.ProductGroupDTO;
+import com.lipalater.loan.dto.product.group.PutProductGroupRequest;
 import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
 import java.util.List;
 import org.mapstruct.Mapper;

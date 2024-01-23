@@ -5,7 +5,7 @@ import com.lipalater.loan.domain.calendar.domain.Calendar;
 import com.lipalater.loan.domain.calendar.domain.CalendarInstance;
 import com.lipalater.loan.domain.loan.account.model.LoanScheduleGeneratorFactory;
 import com.lipalater.loan.domain.organisation.model.Currency;
-import com.lipalater.loan.dto.loan.product.FloatingRateDTO;
+import com.lipalater.loan.dto.product.loan.FloatingRateDTO;
 import java.time.LocalDate;
 
 

@@ -1,7 +1,7 @@
 package com.lipalater.loan.domain.loan.product.model;
 
 import com.lipalater.loan.domain.common.model.BaseEntity;
-import com.lipalater.loan.dto.loan.product.PostLoanProductsRequest;
+import com.lipalater.loan.dto.product.loan.PostLoanProductsRequest;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
@@ -16,12 +16,6 @@ import lombok.ToString;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
 
-
-/**
- * Entity for capturing interest recalculation settings
- *
- * @author conflux
- */
 @Getter
 @Setter
 @NoArgsConstructor

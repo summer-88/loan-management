@@ -1,8 +1,9 @@
 package com.lipalater.loan.domain.loan.product.model;
 
 import com.lipalater.loan.domain.common.model.BaseEntity;
-import com.lipalater.loan.dto.loan.product.enums.LoanProductParamType;
-import com.lipalater.loan.dto.loan.product.enums.LoanProductValueConditionType;
+import com.lipalater.loan.dto.product.loan.data.LoanProductBorrowerCycleVariationData;
+import com.lipalater.loan.dto.product.loan.enums.LoanProductParamType;
+import com.lipalater.loan.dto.product.loan.enums.LoanProductValueConditionType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -71,6 +72,11 @@ public class LoanProductBorrowerCycleVariations extends
     this.maxValue = borrowerCycleVariations.maxValue;
     this.valueConditionType = borrowerCycleVariations.valueConditionType;
     this.borrowerCycleNumber = borrowerCycleVariations.borrowerCycleNumber;
+  }
+
+  public LoanProductBorrowerCycleVariationData toData() {
+    return new LoanProductBorrowerCycleVariationData(getId(),this.borrowerCycleNumber, this.paramType,
+        this.valueConditionType, this.minValue, this.maxValue, this.defaultValue);
   }
 
 }

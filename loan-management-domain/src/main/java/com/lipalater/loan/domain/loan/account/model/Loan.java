@@ -17,6 +17,7 @@ import com.lipalater.loan.domain.loan.account.data.HolidayDetailDTO;
 import com.lipalater.loan.domain.loan.account.data.LoanScheduleDTO;
 import com.lipalater.loan.domain.loan.account.data.LoanTermVariationsData;
 import com.lipalater.loan.domain.loan.account.data.ScheduleGeneratorDTO;
+import com.lipalater.loan.domain.loan.account.exception.ExceedingTrancheCountException;
 import com.lipalater.loan.domain.loan.account.exception.InvalidLoanStateTransitionException;
 import com.lipalater.loan.domain.loan.account.exception.InvalidLoanTransactionTypeException;
 import com.lipalater.loan.domain.loan.account.exception.InvalidRefundDateException;
@@ -26,6 +27,8 @@ import com.lipalater.loan.domain.loan.account.exception.LoanForeclosureException
 import com.lipalater.loan.domain.loan.account.exception.LoanOfficerAssignmentDateException;
 import com.lipalater.loan.domain.loan.account.exception.LoanOfficerAssignmentException;
 import com.lipalater.loan.domain.loan.account.exception.LoanOfficerUnassignmentDateException;
+import com.lipalater.loan.domain.loan.account.exception.MultiDisbursementDataNotAllowedException;
+import com.lipalater.loan.domain.loan.account.exception.MultiDisbursementDataRequiredException;
 import com.lipalater.loan.domain.loan.account.exception.UndoLastTrancheDisbursementException;
 import com.lipalater.loan.domain.loan.account.model.transactionprocessor.LoanRepaymentScheduleTransactionProcessor;
 import com.lipalater.loan.domain.loan.comp.LoanRepaymentScheduleProcessingWrapper;
@@ -59,19 +62,19 @@ import com.lipalater.loan.dto.loan.enums.LoanStatus;
 import com.lipalater.loan.dto.loan.enums.LoanSubStatus;
 import com.lipalater.loan.dto.loan.enums.LoanTermVariationType;
 import com.lipalater.loan.dto.loan.enums.NthDayType;
-import com.lipalater.loan.dto.loan.product.FloatingRateDTO;
-import com.lipalater.loan.dto.loan.product.FloatingRatePeriodData;
-import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
-import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
-import com.lipalater.loan.dto.loan.product.enums.ChargeTimeType;
-import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
-import com.lipalater.loan.dto.loan.product.enums.InterestRecalculationCompoundingMethod;
-import com.lipalater.loan.dto.loan.product.enums.InterestType;
-import com.lipalater.loan.dto.loan.product.enums.LoanRescheduleStrategyMethod;
-import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
-import com.lipalater.loan.dto.loan.product.enums.RecalculationFrequencyType;
-import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
+import com.lipalater.loan.dto.product.loan.FloatingRateDTO;
+import com.lipalater.loan.dto.product.loan.data.FloatingRatePeriodData;
+import com.lipalater.loan.dto.product.loan.enums.AmortizationType;
+import com.lipalater.loan.dto.product.loan.enums.ChargeCalculationType;
+import com.lipalater.loan.dto.product.loan.enums.ChargeTimeType;
+import com.lipalater.loan.dto.product.loan.enums.InterestCalculationPeriodType;
+import com.lipalater.loan.dto.product.loan.enums.InterestRecalculationCompoundingMethod;
+import com.lipalater.loan.dto.product.loan.enums.InterestType;
+import com.lipalater.loan.dto.product.loan.enums.LoanRescheduleStrategyMethod;
+import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
+import com.lipalater.loan.dto.product.loan.enums.RecalculationFrequencyType;
+import com.lipalater.loan.dto.product.loan.enums.TransactionProcessingStrategy;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
@@ -811,7 +814,7 @@ public class Loan extends AuditableEntity<Loan> {
         if (isMultiDisburmentLoan() && loanCharge.isDisbursementCharge()) {
           amount = getTotalAllTrancheDisbursementAmount().getAmount().add(totalInterestCharged);
         } else {
-          amount = getPrincpal().getAmount().add(totalInterestCharged);
+          amount = getPrincipal().getAmount().add(totalInterestCharged);
         }
         break;
       case PERCENT_OF_INTEREST:
@@ -822,7 +825,7 @@ public class Loan extends AuditableEntity<Loan> {
           amount = loanCharge.getTrancheDisbursementCharge().getLoanDisbursementDetails()
               .principal();
         } else {
-          amount = getPrincpal().getAmount();
+          amount = getPrincipal().getAmount();
         }
         break;
       default:
@@ -1624,6 +1627,171 @@ public class Loan extends AuditableEntity<Loan> {
 
   }
 
+  public void loanApplicationApproval(final User currentUser, final LocalDate approvedOnDate,
+      final BigDecimal approvedLoanAmount,
+      final LoanLifecycleStateMachine loanLifecycleStateMachine) {
+
+    validateAccountStatus(LoanEvent.LOAN_APPROVED);
+
+    /*
+     * statusEnum is holding the possible new status derived from loanLifecycleStateMachine.transition.
+     */
+
+    final LoanStatus newStatusEnum = loanLifecycleStateMachine.transition(LoanEvent.LOAN_APPROVED,
+        this.loanStatus);
+
+    /*
+     * FIXME: There is no need to check below condition, if loanLifecycleStateMachine.transition is doing it's
+     * responsibility properly. Better implementation approach is, if code passes invalid combination of states
+     * (fromState and toState), state machine should return invalidate state and below if condition should check for
+     * not equal to invalidateState, instead of check new value is same as present value.
+     */
+
+    if (!newStatusEnum.hasStateOf(this.loanStatus)) {
+      this.loanStatus = newStatusEnum;
+      // only do below if status has changed in the 'approval' case
+      if (approvedLoanAmount != null) {
+        compareApprovedToProposedPrincipal(approvedLoanAmount);
+
+        /*
+         * All the calculations are done based on the principal amount, so it is necessary to set principal
+         * amount to approved amount
+         */
+        this.approvedPrincipal = approvedLoanAmount;
+        this.loanRepaymentScheduleDetail.setPrincipal(approvedLoanAmount);
+      }
+
+      recalculateAllCharges();
+
+      if (loanProduct.isMultiDisburseLoan()) {
+        if (loanProduct.isDisallowExpectedDisbursements()) {
+          if (!disbursementDetails.isEmpty()) {
+            final String errorMessage = "For this loan product, disbursement details are not allowed";
+            throw new MultiDisbursementDataNotAllowedException("disbursementData", errorMessage);
+          }
+        } else {
+          if (disbursementDetails.isEmpty()) {
+            final String errorMessage = "For this loan product, disbursement details must be provided";
+            throw new MultiDisbursementDataRequiredException("disbursementData", errorMessage);
+          }
+        }
+
+        if (this.disbursementDetails.size() > loanProduct.maxTrancheCount()) {
+          final String errorMessage =
+              "Number of tranche shouldn't be greter than " + loanProduct.maxTrancheCount();
+          throw new ExceedingTrancheCountException("disbursementData", errorMessage,
+              loanProduct.maxTrancheCount(), disbursementDetails.size());
+        }
+      }
+      this.approvedOnDate = approvedOnDate;
+      this.approvedBy = currentUser;
+      final LocalDate submittalDate = this.submittedOnDate;
+      if (approvedOnDate.isBefore(submittalDate)) {
+        final String errorMessage =
+            "The date on which a loan is approved cannot be before its submittal date: "
+                + submittalDate.toString();
+        throw new InvalidLoanStateTransitionException("approval", "cannot.be.before.submittal.date",
+            errorMessage,
+            getApprovedOnDate(), submittalDate);
+      }
+
+      validateActivityNotBeforeClientOrGroupTransferDate(LoanEvent.LOAN_APPROVED, approvedOnDate);
+
+      if (approvedOnDate.isAfter(DateUtils.getBusinessLocalDate())) {
+        final String errorMessage = "The date on which a loan is approved cannot be in the future.";
+        throw new InvalidLoanStateTransitionException("approval", "cannot.be.a.future.date",
+            errorMessage, getApprovedOnDate());
+      }
+
+      if (this.loanOfficer != null) {
+        final LoanOfficerAssignmentHistory loanOfficerAssignmentHistory = LoanOfficerAssignmentHistory.createNew(
+            this,
+            this.loanOfficer, approvedOnDate);
+        this.loanOfficerHistory.add(loanOfficerAssignmentHistory);
+      }
+      this.adjustNetDisbursalAmount(this.approvedPrincipal);
+    }
+
+  }
+
+  public void loanApplicationRejection(final User currentUser, final LocalDate rejectedOnDate,
+      final LoanLifecycleStateMachine loanLifecycleStateMachine) {
+
+    validateAccountStatus(LoanEvent.LOAN_REJECTED);
+
+    final LoanStatus statusEnum = loanLifecycleStateMachine.transition(LoanEvent.LOAN_REJECTED,
+        this.loanStatus);
+    if (!statusEnum.hasStateOf(this.loanStatus)) {
+      this.loanStatus = statusEnum;
+
+      this.rejectedOnDate = rejectedOnDate;
+      this.rejectedBy = currentUser;
+      this.closedOnDate = rejectedOnDate;
+      this.closedBy = currentUser;
+
+      if (rejectedOnDate.isBefore(getSubmittedOnDate())) {
+        final String errorMessage =
+            "The date on which a loan is rejected cannot be before its submittal date: "
+                + getSubmittedOnDate().toString();
+        throw new InvalidLoanStateTransitionException("reject", "cannot.be.before.submittal.date",
+            errorMessage,
+            rejectedOnDate,
+            getSubmittedOnDate());
+      }
+
+      validateActivityNotBeforeClientOrGroupTransferDate(LoanEvent.LOAN_REJECTED, rejectedOnDate);
+
+      if (rejectedOnDate.isAfter(DateUtils.getBusinessLocalDate())) {
+        final String errorMessage = "The date on which a loan is rejected cannot be in the future.";
+        throw new InvalidLoanStateTransitionException("reject", "cannot.be.a.future.date",
+            errorMessage,
+            rejectedOnDate);
+      }
+    } else {
+      final String errorMessage = "Only the loan applications with status 'Submitted and pending approval' are allowed to be rejected.";
+      throw new InvalidLoanStateTransitionException("reject", "cannot.reject", errorMessage);
+    }
+
+  }
+
+  public void loanApplicationWithdrawnByApplicant(final User currentUser,
+      final LocalDate withdrawnOnDate,
+      final LoanLifecycleStateMachine loanLifecycleStateMachine) {
+
+    final LoanStatus statusEnum = loanLifecycleStateMachine.transition(LoanEvent.LOAN_WITHDRAWN,
+        this.loanStatus);
+    if (!statusEnum.hasStateOf(this.loanStatus)) {
+      this.loanStatus = statusEnum;
+
+      this.withdrawnOnDate = withdrawnOnDate;
+      this.withdrawnBy = currentUser;
+      this.closedOnDate = withdrawnOnDate;
+      this.closedBy = currentUser;
+
+      if (withdrawnOnDate.isBefore(getSubmittedOnDate())) {
+        final String errorMessage =
+            "The date on which a loan is withdrawn cannot be before its submittal date: "
+                + getSubmittedOnDate().toString();
+        throw new InvalidLoanStateTransitionException("withdraw", "cannot.be.before.submittal.date",
+            errorMessage,
+            getSubmittedOnDate());
+      }
+
+      validateActivityNotBeforeClientOrGroupTransferDate(LoanEvent.LOAN_WITHDRAWN, withdrawnOnDate);
+
+      if (withdrawnOnDate.isAfter(DateUtils.getBusinessLocalDate())) {
+        final String errorMessage = "The date on which a loan is withdrawn cannot be in the future.";
+        throw new InvalidLoanStateTransitionException("withdraw", "cannot.be.a.future.date",
+            errorMessage);
+      }
+    } else {
+      final String errorMessage = "Only the loan applications with status 'Submitted and pending approval' are allowed to be withdrawn by applicant.";
+      throw new InvalidLoanStateTransitionException("withdraw", "cannot.withdraw", errorMessage);
+    }
+
+  }
+
+
   private LocalDate determineExpectedMaturityDate() {
     final int numberOfInstallments = this.repaymentScheduleInstallments.size();
     List<LoanRepaymentScheduleInstallment> installments = getRepaymentScheduleInstallments();
@@ -2079,12 +2247,11 @@ public class Loan extends AuditableEntity<Loan> {
     final Integer installmentNumber = null;
     for (final LoanCharge charge : charges()) {
       LocalDate actualDisbursementDate = getActualDisbursementDate(charge);
-      if ((charge.getCharge().getChargeTimeType().equals(ChargeTimeType.DISBURSEMENT.getValue())
+      if ((charge.getCharge().getChargeTimeType().equals(ChargeTimeType.DISBURSEMENT)
           && disbursedOn.equals(actualDisbursementDate) && (actualDisbursementDate != null)
-          && !charge.isWaived()
-          && !charge.isFullyPaid())
+          && !charge.isWaived() && !charge.isFullyPaid())
           || (charge.getCharge().getChargeTimeType()
-          .equals(ChargeTimeType.TRANCHE_DISBURSEMENT.getValue())
+          .equals(ChargeTimeType.TRANCHE_DISBURSEMENT)
           && disbursedOn.equals(actualDisbursementDate) && (actualDisbursementDate != null)
           && !charge.isWaived()
           && !charge.isFullyPaid())) {
@@ -3342,7 +3509,7 @@ public class Loan extends AuditableEntity<Loan> {
     return matchesCurrentLoanOfficer;
   }
 
-  public Money getPrincpal() {
+  public Money getPrincipal() {
     return this.loanRepaymentScheduleDetail.getPrincipalMoney();
   }
 
@@ -5434,7 +5601,7 @@ public class Loan extends AuditableEntity<Loan> {
           }
         }
       } else {
-        amount = getPrincpal().getAmount();
+        amount = getPrincipal().getAmount();
       }
     }
     return amount;
@@ -5742,8 +5909,8 @@ public class Loan extends AuditableEntity<Loan> {
 
     LocalDate installmentStartDate = getDisbursementDate();
 
-    if (newInstallments.size() > 0) {
-      installmentStartDate = newInstallments.get(newInstallments.size() - 1).getDueDate();
+    if (!newInstallments.isEmpty()) {
+      installmentStartDate = newInstallments.getLast().getDueDate();
     }
 
     int installmentNumber = newInstallments.size();
@@ -5808,14 +5975,14 @@ public class Loan extends AuditableEntity<Loan> {
 
   public Set<LoanTermVariations> getActiveLoanTermVariations() {
     Set<LoanTermVariations> retData = new HashSet<>();
-    if (this.loanTermVariations != null && this.loanTermVariations.size() > 0) {
+    if (this.loanTermVariations != null && !this.loanTermVariations.isEmpty()) {
       for (LoanTermVariations loanTermVariations : this.loanTermVariations) {
-        if (loanTermVariations.isActive()) {
+        if (Boolean.TRUE.equals(loanTermVariations.isActive())) {
           retData.add(loanTermVariations);
         }
       }
     }
-    return retData.size() > 0 ? retData : null;
+    return !retData.isEmpty() ? retData : null;
   }
 
   public boolean isTopup() {
@@ -5828,7 +5995,7 @@ public class Loan extends AuditableEntity<Loan> {
     if (this.isMultiDisburmentLoan()) {
       List<DisbursementData> disbursementData = getDisbursmentData();
       Collections.sort(disbursementData);
-      firstDisbursalAmount = disbursementData.get(disbursementData.size() - 1).amount();
+      firstDisbursalAmount = disbursementData.getLast().amount();
     } else {
       firstDisbursalAmount = this.getLoanRepaymentScheduleDetail().getPrincipal();
     }
@@ -5850,7 +6017,7 @@ public class Loan extends AuditableEntity<Loan> {
     checkAndFetchLazyCollection(this.loanOfficerHistory);
   }
 
-  private void checkAndFetchLazyCollection(Collection lazyCollection) {
+  private void checkAndFetchLazyCollection(Collection<?> lazyCollection) {
     if (lazyCollection != null) {
       lazyCollection.size();
     }

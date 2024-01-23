@@ -3,7 +3,7 @@ package com.lipalater.loan.domain.loan.account.model;
 import com.lipalater.loan.domain.calendar.domain.Calendar;
 import com.lipalater.loan.domain.loan.account.data.HolidayDetailDTO;
 import com.lipalater.loan.domain.organisation.workingdays.data.AdjustedDateDetailsDTO;
-import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
+import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
 import java.time.LocalDate;
 
 

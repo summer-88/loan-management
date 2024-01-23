@@ -2,10 +2,10 @@ package com.lipalater.loan.infrastructure.loan.service;
 
 import com.lipalater.loan.domain.loan.product.model.LoanProduct;
 import com.lipalater.loan.domain.loan.product.repository.LoanProductRepository;
-import com.lipalater.loan.dto.loan.product.LoanProductListQry;
-import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
-import com.lipalater.loan.dto.loan.product.enums.InterestType;
-import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
+import com.lipalater.loan.dto.product.loan.LoanProductListQry;
+import com.lipalater.loan.dto.product.loan.enums.AmortizationType;
+import com.lipalater.loan.dto.product.loan.enums.InterestType;
+import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.infrastructure.loan.repository.LoanProductJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;
@@ -41,6 +41,16 @@ public class LoanProductRepositoryImpl implements LoanProductRepository {
   @Override
   public Page<LoanProduct> findAll(Pageable pageable) {
     return loanProductJpaRepository.findAll(pageable);
+  }
+
+  @Override
+  public Optional<LoanProduct> findFirstByName(String name) {
+    return loanProductJpaRepository.findFirstByName(name);
+  }
+
+  @Override
+  public Optional<LoanProduct> findFirstByShortName(String shortName) {
+    return loanProductJpaRepository.findFirstByShortName(shortName);
   }
 
   private Specification<LoanProduct> getConditionSpecification(

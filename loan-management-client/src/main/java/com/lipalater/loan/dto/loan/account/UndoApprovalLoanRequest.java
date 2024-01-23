@@ -12,5 +12,5 @@ public class UndoApprovalLoanRequest implements Serializable {
   @Serial
   private static final long serialVersionUID = 915236121186440943L;
 
-  private String notes;
+  private String note;
 }

@@ -1,6 +1,6 @@
 package com.lipalater.loan.domain.loan.paymentdetail.data;
 
-import com.lipalater.loan.dto.loan.paymenttype.PaymentTypeData;
+import com.lipalater.loan.dto.loan.paymenttype.data.PaymentTypeData;
 import java.io.Serializable;
 import java.util.Objects;
 

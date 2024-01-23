@@ -10,22 +10,23 @@ import com.lipalater.loan.domain.loan.model.FloatingRate;
 import com.lipalater.loan.domain.loan.model.Fund;
 import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
 import com.lipalater.loan.domain.loan.model.Money;
+import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.loan.model.Rate;
-import com.lipalater.loan.dto.loan.product.FloatingRateDTO;
-import com.lipalater.loan.dto.loan.product.FloatingRatePeriodData;
-import com.lipalater.loan.dto.loan.product.PostLoanProductsRequest;
-import com.lipalater.loan.dto.loan.product.PutLoanProductsRequest;
-import com.lipalater.loan.dto.loan.product.enums.AccountingRuleType;
-import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
-import com.lipalater.loan.dto.loan.product.enums.DaysInMonthType;
-import com.lipalater.loan.dto.loan.product.enums.DaysInYearType;
-import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
-import com.lipalater.loan.dto.loan.product.enums.InterestType;
-import com.lipalater.loan.dto.loan.product.enums.LoanPreClosureInterestCalculationStrategy;
-import com.lipalater.loan.dto.loan.product.enums.LoanProductParamType;
-import com.lipalater.loan.dto.loan.product.enums.LoanProductValueConditionType;
-import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
-import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
+import com.lipalater.loan.dto.product.loan.FloatingRateDTO;
+import com.lipalater.loan.dto.product.loan.PostLoanProductsRequest;
+import com.lipalater.loan.dto.product.loan.PutLoanProductsRequest;
+import com.lipalater.loan.dto.product.loan.data.FloatingRatePeriodData;
+import com.lipalater.loan.dto.product.loan.enums.AccountingRuleType;
+import com.lipalater.loan.dto.product.loan.enums.AmortizationType;
+import com.lipalater.loan.dto.product.loan.enums.DaysInMonthType;
+import com.lipalater.loan.dto.product.loan.enums.DaysInYearType;
+import com.lipalater.loan.dto.product.loan.enums.InterestCalculationPeriodType;
+import com.lipalater.loan.dto.product.loan.enums.InterestType;
+import com.lipalater.loan.dto.product.loan.enums.LoanPreClosureInterestCalculationStrategy;
+import com.lipalater.loan.dto.product.loan.enums.LoanProductParamType;
+import com.lipalater.loan.dto.product.loan.enums.LoanProductValueConditionType;
+import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
+import com.lipalater.loan.dto.product.loan.enums.TransactionProcessingStrategy;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
@@ -66,6 +67,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @Entity
 @Table(name = "m_product_loan", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"name"}, name = "unq_name"),
+    @UniqueConstraint(columnNames = {"external_id"}, name = "external_id_UNIQUE"),
     @UniqueConstraint(columnNames = {"short_name"}, name = "unq_short_name")})
 public class LoanProduct extends AuditableEntity<LoanProduct> {
 
@@ -162,6 +164,10 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
   @JoinColumn(name = "fund_id")
   private Fund fund;
 
+  @ManyToOne
+  @JoinColumn(name = "product_group_id")
+  private ProductGroup productGroup;
+
   @OneToOne(cascade = CascadeType.ALL, mappedBy = "loanProduct", orphanRemoval = true, fetch = FetchType.EAGER)
   private LoanProductInterestRecalculationDetails loanProductInterestRecalculationDetails;
 
@@ -195,7 +201,8 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
 
   public LoanProduct(final Fund fund,
       final TransactionProcessingStrategy transactionProcessingStrategy, final String name,
-      final String shortName, final String description, final MonetaryCurrency currency,
+      final String shortName, final ProductGroup productGroup, final String description,
+      final MonetaryCurrency currency,
       final BigDecimal defaultPrincipal,
       final BigDecimal defaultMinPrincipal, final BigDecimal defaultMaxPrincipal,
       final BigDecimal defaultNominalInterestRatePerPeriod,
@@ -246,6 +253,7 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
     this.transactionProcessingStrategy = transactionProcessingStrategy;
     this.name = name.trim();
     this.shortName = shortName.trim();
+    this.productGroup = productGroup;
     if (hasText(description)) {
       this.description = description.trim();
     } else {
@@ -337,6 +345,7 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
   }
 
   public static LoanProduct assembleFromJson(final Fund fund,
+      final ProductGroup productGroup,
       final List<ChargeProduct> productCharges,
       final PostLoanProductsRequest postLoanProductsRequest,
       final AprCalculator aprCalculator, FloatingRate floatingRate,
@@ -359,7 +368,7 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
 
     final InterestType interestType = postLoanProductsRequest.getInterestType();
     final InterestCalculationPeriodType interestCalculationPeriodType = postLoanProductsRequest.getInterestCalculationPeriodType();
-    final boolean allowPartialPeriodInterestCalculation = postLoanProductsRequest.getAllowPartialPeriodInterestCalculation();
+    final boolean allowPartialPeriodInterestCalculation = postLoanProductsRequest.isAllowPartialPeriodInterestCalculation();
     final AmortizationType amortizationType = postLoanProductsRequest.getAmortizationType();
     final PeriodFrequencyType repaymentFrequencyType = postLoanProductsRequest.getRepaymentFrequencyType();
     PeriodFrequencyType interestFrequencyType = PeriodFrequencyType.INVALID;
@@ -412,13 +421,13 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
     final Integer minimumDaysBetweenDisbursalAndFirstRepayment = postLoanProductsRequest.getMinimumDaysBetweenDisbursalAndFirstRepayment();
 
     final AccountingRuleType accountingRuleType = postLoanProductsRequest.getAccountingRule();
-    final boolean includeInBorrowerCycle = postLoanProductsRequest.getIncludeInBorrowerCycle();
+    final boolean includeInBorrowerCycle = postLoanProductsRequest.isIncludeInBorrowerCycle();
 
     final LocalDate startDate = postLoanProductsRequest.getStartDate();
     final LocalDate closeDate = postLoanProductsRequest.getCloseDate();
     final String externalId = postLoanProductsRequest.getExternalId();
 
-    final boolean useBorrowerCycle = postLoanProductsRequest.getUseBorrowerCycle();
+    final boolean useBorrowerCycle = postLoanProductsRequest.isUseBorrowerCycle();
     final Set<LoanProductBorrowerCycleVariations> loanProductBorrowerCycleVariations = new HashSet<>();
 
     if (useBorrowerCycle) {
@@ -451,7 +460,7 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
                   borrowerCycleVariation.getDefaultValue())));
     }
 
-    final boolean multiDisburseLoan = postLoanProductsRequest.getMultiDisburseLoan();
+    final boolean multiDisburseLoan = postLoanProductsRequest.isMultiDisburseLoan();
     Integer maxTrancheCount = null;
     BigDecimal outstandingLoanBalance = null;
     if (multiDisburseLoan) {
@@ -476,7 +485,7 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
           postLoanProductsRequest);
     }
 
-    final boolean holdGuarantorFunds = postLoanProductsRequest.getHoldGuaranteeFunds();
+    final boolean holdGuarantorFunds = postLoanProductsRequest.isHoldGuaranteeFunds();
     LoanProductGuaranteeDetails loanProductGuaranteeDetails = null;
     if (holdGuarantorFunds) {
       loanProductGuaranteeDetails = LoanProductGuaranteeDetails.createFrom(postLoanProductsRequest);
@@ -497,11 +506,11 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
           ? LoanProductConstants.DEFAULT_PRINCIPAL_THRESHOLD_FOR_MULTI_DISBURSE_LOAN
           : LoanProductConstants.DEFAULT_PRINCIPAL_THRESHOLD_FOR_SINGLE_DISBURSE_LOAN;
     }
-    final boolean accountMovesOutOfNPAOnlyOnArrearsCompletion = postLoanProductsRequest.getAccountMovesOutOfNPAOnlyOnArrearsCompletion();
-    final boolean canDefineEmiAmount = postLoanProductsRequest.getCanDefineInstallmentAmount();
+    final boolean accountMovesOutOfNPAOnlyOnArrearsCompletion = postLoanProductsRequest.isAccountMovesOutOfNPAOnlyOnArrearsCompletion();
+    final boolean canDefineEmiAmount = postLoanProductsRequest.isCanDefineInstallmentAmount();
     final Integer installmentAmountInMultiplesOf = postLoanProductsRequest.getInstallmentAmountInMultiplesOf();
 
-    final boolean syncExpectedWithDisbursementDate = postLoanProductsRequest.getSyncExpectedWithDisbursementDate();
+    final boolean syncExpectedWithDisbursementDate = postLoanProductsRequest.isSyncExpectedWithDisbursementDate();
 
     final boolean canUseForTopUp = postLoanProductsRequest.isCanUseForTopUp();
 
@@ -517,7 +526,8 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
 
     final Integer overAppliedNumber = postLoanProductsRequest.getOverAppliedNumber();
 
-    return new LoanProduct(fund, loanTransactionProcessingStrategy, name, shortName, description,
+    return new LoanProduct(fund, loanTransactionProcessingStrategy, name, shortName,
+        productGroup, description,
         currency, principal, minPrincipal,
         maxPrincipal, interestRatePerPeriod, minInterestRatePerPeriod, maxInterestRatePerPeriod,
         interestFrequencyType,
@@ -746,6 +756,10 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
 
   public boolean isPeriodicAccrualAccountingEnabled() {
     return AccountingRuleType.ACCRUAL_PERIODIC.equals(this.accountingRule);
+  }
+
+  public BigDecimal getPrincipal() {
+    return this.loanProductRelatedDetail.getPrincipal();
   }
 
   public Money getPrincipalAmount() {
@@ -1004,6 +1018,16 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
     return preCloseInterestCalculationStrategy;
   }
 
+  public String fetchStatus() {
+    String status;
+    if (closeDate != null && closeDate.isBefore(LocalDate.now())) {
+      status = "loanProduct.inActive";
+    } else {
+      status = "loanProduct.active";
+    }
+    return status;
+  }
+
 
   public Collection<FloatingRatePeriodData> fetchInterestRates(
       final FloatingRateDTO floatingRateDTO) {
@@ -1012,14 +1036,6 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
       applicableRates = getFloatingRates().fetchInterestRates(floatingRateDTO);
     }
     return applicableRates;
-  }
-
-  public boolean allowVariableInstallments() {
-    return this.allowVariableInstallments;
-  }
-
-  public boolean canUseForTopUp() {
-    return this.canUseForTopUp;
   }
 
   public boolean isEqualAmortization() {

@@ -93,4 +93,11 @@ public class Customer extends AuditableEntity<Customer> {
     return getActivationDate().isAfter(submittedOn);
   }
 
+  public boolean isClosed() {
+    return this.status.isClosed();
+  }
+
+  public boolean isActive() {
+    return this.status.isActive();
+  }
 }

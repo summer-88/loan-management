@@ -10,7 +10,7 @@ import com.lipalater.loan.domain.loan.repository.ProductGroupRepository;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.loan.group.PutProductGroupRequest;
+import com.lipalater.loan.dto.product.group.PutProductGroupRequest;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastructure.loan.mapper.ProductGroupMapper;
 import lombok.RequiredArgsConstructor;

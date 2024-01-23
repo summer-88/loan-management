@@ -11,6 +11,7 @@ import com.lipalater.loan.domain.customer.repository.CustomerRepository;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.model.FloatingRate;
 import com.lipalater.loan.domain.loan.model.Fund;
+import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.loan.model.Rate;
 import com.lipalater.loan.domain.loan.product.model.ChargeProduct;
 import com.lipalater.loan.domain.loan.product.model.LoanProduct;
@@ -18,13 +19,16 @@ import com.lipalater.loan.domain.loan.product.repository.ChargeProductRepository
 import com.lipalater.loan.domain.loan.product.repository.LoanProductRepository;
 import com.lipalater.loan.domain.loan.repository.FloatingRateRepository;
 import com.lipalater.loan.domain.loan.repository.FundRepository;
+import com.lipalater.loan.domain.loan.repository.ProductGroupRepository;
 import com.lipalater.loan.domain.loan.repository.RateRepository;
 import com.lipalater.loan.domain.organisation.model.Currency;
 import com.lipalater.loan.domain.organisation.model.PaymentType;
 import com.lipalater.loan.domain.organisation.model.Staff;
+import com.lipalater.loan.domain.organisation.model.User;
 import com.lipalater.loan.domain.organisation.repository.CurrencyRepository;
 import com.lipalater.loan.domain.organisation.repository.PaymentTypeRepository;
 import com.lipalater.loan.domain.organisation.repository.StaffRepository;
+import com.lipalater.loan.domain.organisation.repository.UserRepository;
 import com.lipalater.loan.domain.organisation.workingdays.domain.WorkingDays;
 import com.lipalater.loan.domain.organisation.workingdays.repository.WorkingDaysRepository;
 import com.lipalater.loan.domain.system.model.CodeValue;
@@ -69,6 +73,19 @@ public class FindDomainService {
   private final CalendarRepository calendarRepository;
 
   private final WorkingDaysRepository workingDaysRepository;
+
+  private final ProductGroupRepository productGroupRepository;
+
+  private final UserRepository userRepository;
+
+  public User findUserByIdIfProvided(final Long userId) {
+    User user = null;
+    if (userId != null) {
+      user = this.userRepository.find(userId)
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.USER, userId));
+    }
+    return user;
+  }
 
   public WorkingDays findWorkingDays() {
     return workingDaysRepository.findOne();
@@ -208,4 +225,12 @@ public class FindDomainService {
     return rates;
   }
 
+  public ProductGroup findProductGroupByIdIfProvided(Long productGroupId) {
+    ProductGroup productGroup = null;
+    if (productGroupId != null) {
+      productGroup = this.productGroupRepository.find(productGroupId)
+          .orElseThrow(() -> ExceptionFactory.notFound(EntityName.PRODUCT_GROUP, productGroupId));
+    }
+    return productGroup;
+  }
 }

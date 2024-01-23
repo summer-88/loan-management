@@ -1,6 +1,6 @@
 package com.lipalater.loan.dto.loan.account;
 
-import com.lipalater.loan.dto.loan.product.enums.LoanTransactionType;
+import com.lipalater.loan.dto.product.loan.enums.LoanTransactionType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;

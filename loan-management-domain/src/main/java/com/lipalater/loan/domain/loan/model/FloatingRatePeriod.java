@@ -1,8 +1,8 @@
 package com.lipalater.loan.domain.loan.model;
 
 import com.lipalater.loan.domain.common.model.AuditableEntity;
-import com.lipalater.loan.dto.loan.product.FloatingRateDTO;
-import com.lipalater.loan.dto.loan.product.FloatingRatePeriodData;
+import com.lipalater.loan.dto.product.loan.FloatingRateDTO;
+import com.lipalater.loan.dto.product.loan.data.FloatingRatePeriodData;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;

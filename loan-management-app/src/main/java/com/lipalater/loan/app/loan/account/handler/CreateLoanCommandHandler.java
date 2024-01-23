@@ -23,13 +23,14 @@ import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
-import com.lipalater.loan.dto.loan.product.enums.RecalculationFrequencyType;
+import com.lipalater.loan.dto.product.loan.enums.RecalculationFrequencyType;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.temporal.ChronoField;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -44,6 +45,7 @@ public class CreateLoanCommandHandler implements CommandSourceHandler<CreateLoan
 
   private final CalendarInstanceRepository calendarInstanceRepository;
 
+  @Transactional
   @Override
   public SingleResponse<Result> processCommand(CreateLoanCommand command) {
     PostLoansRequest postLoansRequest = command.getPostLoansRequest();

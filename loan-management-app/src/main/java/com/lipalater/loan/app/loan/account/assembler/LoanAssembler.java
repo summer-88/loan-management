@@ -59,20 +59,20 @@ import com.lipalater.loan.dto.loan.enums.DayOfWeekType;
 import com.lipalater.loan.dto.loan.enums.LoanStatus;
 import com.lipalater.loan.dto.loan.enums.LoanTermVariationType;
 import com.lipalater.loan.dto.loan.enums.NthDayType;
-import com.lipalater.loan.dto.loan.product.FloatingRateDTO;
-import com.lipalater.loan.dto.loan.product.FloatingRatePeriodData;
-import com.lipalater.loan.dto.loan.product.enums.AmortizationType;
-import com.lipalater.loan.dto.loan.product.enums.ChargeCalculationType;
-import com.lipalater.loan.dto.loan.product.enums.ChargePaymentMode;
-import com.lipalater.loan.dto.loan.product.enums.ChargeTimeType;
-import com.lipalater.loan.dto.loan.product.enums.DaysInMonthType;
-import com.lipalater.loan.dto.loan.product.enums.DaysInYearType;
-import com.lipalater.loan.dto.loan.product.enums.InterestCalculationPeriodType;
-import com.lipalater.loan.dto.loan.product.enums.InterestRecalculationCompoundingMethod;
-import com.lipalater.loan.dto.loan.product.enums.InterestType;
-import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
-import com.lipalater.loan.dto.loan.product.enums.RecalculationFrequencyType;
-import com.lipalater.loan.dto.loan.product.enums.TransactionProcessingStrategy;
+import com.lipalater.loan.dto.product.loan.FloatingRateDTO;
+import com.lipalater.loan.dto.product.loan.data.FloatingRatePeriodData;
+import com.lipalater.loan.dto.product.loan.enums.AmortizationType;
+import com.lipalater.loan.dto.product.loan.enums.ChargeCalculationType;
+import com.lipalater.loan.dto.product.loan.enums.ChargePaymentMode;
+import com.lipalater.loan.dto.product.loan.enums.ChargeTimeType;
+import com.lipalater.loan.dto.product.loan.enums.DaysInMonthType;
+import com.lipalater.loan.dto.product.loan.enums.DaysInYearType;
+import com.lipalater.loan.dto.product.loan.enums.InterestCalculationPeriodType;
+import com.lipalater.loan.dto.product.loan.enums.InterestRecalculationCompoundingMethod;
+import com.lipalater.loan.dto.product.loan.enums.InterestType;
+import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
+import com.lipalater.loan.dto.product.loan.enums.RecalculationFrequencyType;
+import com.lipalater.loan.dto.product.loan.enums.TransactionProcessingStrategy;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.math.RoundingMode;
@@ -206,12 +206,20 @@ public class LoanAssembler {
     return loanApplication;
   }
 
+  public HolidayDetailDTO fetchHolidayDetailDTO(Long officeId, LocalDate expectedDisbursementDate) {
+    final boolean isHolidayEnabled = this.configurationDomainService.isRescheduleRepaymentsOnHolidaysEnabled();
+    final List<Holiday> holidays = this.holidayRepository.findByOfficeIdAndGreaterThanDate(
+        officeId, expectedDisbursementDate, HolidayStatusType.ACTIVE.getValue());
+    final WorkingDays workingDays = this.findDomainService.findWorkingDays();
+    return new HolidayDetailDTO(isHolidayEnabled, holidays, workingDays);
+  }
+
   private LoanLifecycleStateMachine defaultLoanLifecycleStateMachine() {
     final List<LoanStatus> allowedLoanStatuses = Arrays.asList(LoanStatus.values());
     return new DefaultLoanLifecycleStateMachine(allowedLoanStatuses);
   }
 
-  private LoanScheduleModel assembleLoanScheduleFrom(LoanApplicationTerms loanApplicationTerms,
+  public LoanScheduleModel assembleLoanScheduleFrom(LoanApplicationTerms loanApplicationTerms,
       HolidayDetailDTO detailDTO, Set<LoanCharge> loanCharges) {
     final RoundingMode roundingMode = MoneyHelper.getRoundingMode();
     final MathContext mc = new MathContext(8, roundingMode);
@@ -237,7 +245,7 @@ public class LoanAssembler {
     return loanScheduleGenerator.generate(mc, loanApplicationTerms, loanCharges, detailDTO);
   }
 
-  private LoanApplicationTerms assembleLoanApplicationTermsFrom(PostLoansRequest postLoansRequest,
+  public LoanApplicationTerms assembleLoanApplicationTermsFrom(PostLoansRequest postLoansRequest,
       LoanProduct loanProduct) {
     MonetaryCurrency monetaryCurrency = loanProduct.getCurrency();
     Currency currency = findDomainService.findCurrencyByCodeIfProvided(monetaryCurrency.getCode());
@@ -688,7 +696,7 @@ public class LoanAssembler {
     return disbursementDataList;
   }
 
-  private List<LoanDisbursementDetails> fetchDisbursementDetails(
+  public List<LoanDisbursementDetails> fetchDisbursementDetails(
       List<PostLoansDisbursementData> disbursementData) {
     List<LoanDisbursementDetails> disbursementDetailsList = new ArrayList<>();
     if (!CollectionUtils.isEmpty(disbursementData)) {

@@ -22,7 +22,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Entity
-@Table(name = "acc_general_ledger_closure", uniqueConstraints = {
+@Table(name = "acc_gl_closure", uniqueConstraints = {
     @UniqueConstraint(columnNames = {"office_id",
         "closing_date"}, name = "office_id_closing_date")})
 public class GLClosure extends AuditableEntity<GLClosure> {

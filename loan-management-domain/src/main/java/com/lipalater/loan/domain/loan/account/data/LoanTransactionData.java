@@ -1,9 +1,9 @@
 package com.lipalater.loan.domain.loan.account.data;
 
 import com.lipalater.loan.domain.loan.paymentdetail.data.PaymentDetailData;
-import com.lipalater.loan.domain.system.data.CodeValueData;
-import com.lipalater.loan.dto.loan.paymenttype.PaymentTypeData;
+import com.lipalater.loan.dto.loan.paymenttype.data.PaymentTypeData;
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
+import com.lipalater.loan.dto.system.codevalue.data.CodeValueData;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Collection;
@@ -365,6 +365,10 @@ public class LoanTransactionData {
 
   public LocalDate dateOf() {
     return this.date;
+  }
+
+  public Long idOf() {
+    return this.id;
   }
 
   public boolean isNotDisbursement() {

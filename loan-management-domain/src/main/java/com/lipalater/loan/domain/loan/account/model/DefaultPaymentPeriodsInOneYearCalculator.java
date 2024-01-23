@@ -1,7 +1,7 @@
 package com.lipalater.loan.domain.loan.account.model;
 
 import com.lipalater.loan.domain.common.model.LocalDateInterval;
-import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
+import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import org.slf4j.Logger;

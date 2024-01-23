@@ -1,7 +1,7 @@
 package com.lipalater.loan.domain.loan.model;
 
 import com.lipalater.loan.domain.common.model.AuditableEntity;
-import com.lipalater.loan.dto.loan.product.enums.RateAppliesTo;
+import com.lipalater.loan.dto.product.loan.enums.RateAppliesTo;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;

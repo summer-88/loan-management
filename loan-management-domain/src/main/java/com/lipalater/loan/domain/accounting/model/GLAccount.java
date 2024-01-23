@@ -3,6 +3,8 @@ package com.lipalater.loan.domain.accounting.model;
 import com.lipalater.loan.domain.common.model.AuditableEntity;
 import com.lipalater.loan.dto.accounting.enums.GLAccountType;
 import com.lipalater.loan.dto.accounting.enums.GLAccountUsage;
+import com.lipalater.loan.dto.accounting.glaccount.data.GLAccountData;
+import com.lipalater.loan.dto.system.codevalue.data.CodeValueData;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -27,7 +29,7 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Entity
-@Table(name = "acc_general_ledger_account")
+@Table(name = "acc_gl_account")
 public class GLAccount extends AuditableEntity<GLAccount> {
 
   @Serial
@@ -87,5 +89,20 @@ public class GLAccount extends AuditableEntity<GLAccount> {
   @OneToMany(fetch = FetchType.LAZY)
   @JoinColumn(name = "parent_id")
   private List<GLAccount> children;
+
+  public GLAccountData toData() {
+    return new GLAccountData(
+        getId(),
+        getName(),
+        getParent() != null ? getParent().getId() : null,
+        getGlCode(),
+        getDisabled(),
+        getManualEntriesAllowed(),
+        getType(),
+        getUsage(),
+        getDescription(),
+        getNameDecorated(),
+        new CodeValueData(getTagId()));
+  }
 
 }

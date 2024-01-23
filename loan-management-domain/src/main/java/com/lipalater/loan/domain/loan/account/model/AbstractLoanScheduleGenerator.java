@@ -17,7 +17,7 @@ import com.lipalater.loan.domain.organisation.model.Currency;
 import com.lipalater.loan.domain.organisation.workingdays.data.AdjustedDateDetailsDTO;
 import com.lipalater.loan.domain.organisation.workingdays.domain.RepaymentRescheduleType;
 import com.lipalater.loan.domain.util.DateUtils;
-import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
+import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
 import java.math.BigDecimal;
 import java.math.MathContext;
 import java.time.LocalDate;

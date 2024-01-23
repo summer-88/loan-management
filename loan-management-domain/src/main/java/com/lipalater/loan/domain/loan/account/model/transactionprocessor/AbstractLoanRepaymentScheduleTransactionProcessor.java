@@ -14,7 +14,7 @@ import com.lipalater.loan.domain.loan.account.model.transactionprocessor.impl.In
 import com.lipalater.loan.domain.loan.comp.LoanRepaymentScheduleProcessingWrapper;
 import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
 import com.lipalater.loan.domain.loan.model.Money;
-import com.lipalater.loan.dto.loan.product.enums.LoanTransactionType;
+import com.lipalater.loan.dto.product.loan.enums.LoanTransactionType;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;

@@ -1,6 +1,7 @@
 package com.lipalater.loan.domain.loan.account.model;
 
 import com.lipalater.loan.dto.loan.enums.LoanStatus;
+import java.util.Arrays;
 import java.util.List;
 
 public class DefaultLoanLifecycleStateMachine implements LoanLifecycleStateMachine {
@@ -9,6 +10,10 @@ public class DefaultLoanLifecycleStateMachine implements LoanLifecycleStateMachi
 
   public DefaultLoanLifecycleStateMachine(final List<LoanStatus> allowedLoanStatuses) {
     this.allowedLoanStatuses = allowedLoanStatuses;
+  }
+
+  public DefaultLoanLifecycleStateMachine() {
+    this.allowedLoanStatuses = Arrays.asList(LoanStatus.values());
   }
 
   @Override

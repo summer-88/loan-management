@@ -1,9 +1,9 @@
 package com.lipalater.loan.domain.loan.account.model;
 
-import com.lipalater.loan.domain.loan.account.data.LoanScheduleData;
-import com.lipalater.loan.domain.loan.account.data.LoanSchedulePeriodData;
 import com.lipalater.loan.domain.loan.model.Money;
 import com.lipalater.loan.domain.organisation.model.Currency;
+import com.lipalater.loan.dto.loan.account.data.LoanScheduleData;
+import com.lipalater.loan.dto.loan.account.data.LoanSchedulePeriodData;
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
 import java.math.BigDecimal;
 import java.util.ArrayList;

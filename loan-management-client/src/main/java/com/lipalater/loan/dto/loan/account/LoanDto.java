@@ -1,5 +1,6 @@
 package com.lipalater.loan.dto.loan.account;
 
+import com.lipalater.loan.dto.loan.enums.LoanStatus;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
 import java.io.Serializable;
@@ -16,6 +17,8 @@ public class LoanDto implements Serializable {
   @Serial
   private static final long serialVersionUID = 3479100795833769573L;
 
+  private Long id;
+
   private String accountNumber;
 
   private String branchName;
@@ -31,4 +34,6 @@ public class LoanDto implements Serializable {
   private BigDecimal totalPrincipalDisbursed;
 
   private BigDecimal totalOutstanding;
+
+  private LoanStatus loanStatus;
 }

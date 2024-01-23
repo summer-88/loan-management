@@ -16,11 +16,13 @@ public enum EntityName {
   CURRENCY("Currency"),
   LOAN_CHARGE("Loan Charge"),
   LOAN_PRODUCT("Loan Product"),
+  LOAN_REPAYMENT("Loan Repayment"),
   CHARGE_PRODUCT("Charge Product"),
   GL_ACCOUNT("GL Account"),
   GL_CLOSURE("GL Closure"),
   ACCOUNTING_RULE("Accounting Rule"),
   JOURNAL_ENTRY("Journal Entry"),
+  ACCRUAL("Accrual"),
   PAYMENT_TYPE("Payment Type"),
   FLOATING_RATE("Floating Rate"),
   RATE("Rate"),
@@ -31,7 +33,9 @@ public enum EntityName {
   CODE("Code"),
   CODE_VALUE("Code Value"),
   CONFIGURATION("Configuration"),
-  CALENDAR("Calendar");
+  CALENDAR("Calendar"),
+  GUARANTOR("Guarantor"),
+  ;
 
   private final String name;
 

@@ -42,7 +42,7 @@ public interface LoanMapper {
 
   @Named("toDto")
   @Mapping(target = "branchName", source = "loanOfficer.office.name")
-  @Mapping(target = "officerName", expression = "java(loan.getLoanOfficer().getFirstName() + \" \" + loan.getLoanOfficer().getLastName())")
+  @Mapping(target = "officerName", expression = "java(loan.getLoanOfficer() != null ? loan.getLoanOfficer().getFirstName() + \" \" + loan.getLoanOfficer().getLastName() : null)")
   @Mapping(target = "customerName", expression = "java(loan.getClient().getFirstName() + (loan.getClient().getMiddleName() != null && !loan.getClient().getMiddleName().equals(\"\") ? \" \" + loan.getClient().getMiddleName() : \"\") + \" \" + loan.getClient().getLastName())")
   @Mapping(target = "loanProductName", source = "loanProduct.name")
   @Mapping(target = "totalPrincipalDisbursed", source = "summary.totalPrincipalDisbursed")
@@ -200,6 +200,7 @@ public interface LoanMapper {
           loanChargeDto.setChargeType(c.getChargePaymentMode());
           loanChargeDto.setPaid(c.isPaid());
           loanChargeDto.setWaived(c.isWaived());
+          loanChargeDto.setIsPenalty(c.isPenaltyCharge());
           loanDetailInfoDto.getChargeList().add(loanChargeDto);
         }
       });
@@ -332,5 +333,4 @@ public interface LoanMapper {
 
     return transactions;
   }
-
 }

@@ -1,6 +1,6 @@
 package com.lipalater.loan.dto.loan.rate;
 
-import com.lipalater.loan.dto.loan.product.enums.RateAppliesTo;
+import com.lipalater.loan.dto.product.loan.enums.RateAppliesTo;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

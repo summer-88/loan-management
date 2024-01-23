@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastructure.loan.convert;
 
-import com.lipalater.loan.dto.loan.product.enums.PaymentAllocationType;
+import com.lipalater.loan.dto.product.loan.enums.PaymentAllocationType;
 import com.lipalater.loan.infrastructure.common.convert.GenericEnumListConverter;
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;

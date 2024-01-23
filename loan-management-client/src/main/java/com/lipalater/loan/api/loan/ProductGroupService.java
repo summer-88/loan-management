@@ -1,10 +1,10 @@
 package com.lipalater.loan.api.loan;
 
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.loan.group.PostProductGroupRequest;
-import com.lipalater.loan.dto.loan.group.ProductGroupDTO;
-import com.lipalater.loan.dto.loan.group.ProductGroupListQry;
-import com.lipalater.loan.dto.loan.group.PutProductGroupRequest;
+import com.lipalater.loan.dto.product.group.PostProductGroupRequest;
+import com.lipalater.loan.dto.product.group.ProductGroupDTO;
+import com.lipalater.loan.dto.product.group.ProductGroupListQry;
+import com.lipalater.loan.dto.product.group.PutProductGroupRequest;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 

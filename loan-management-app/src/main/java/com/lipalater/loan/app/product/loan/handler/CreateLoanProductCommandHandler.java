@@ -10,6 +10,7 @@ import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.comp.AprCalculator;
 import com.lipalater.loan.domain.loan.model.FloatingRate;
 import com.lipalater.loan.domain.loan.model.Fund;
+import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.loan.model.Rate;
 import com.lipalater.loan.domain.loan.product.model.ChargeProduct;
 import com.lipalater.loan.domain.loan.product.model.LoanProduct;
@@ -24,19 +25,20 @@ import com.lipalater.loan.dto.accounting.enums.PortfolioProductType;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
-import com.lipalater.loan.dto.loan.product.ChargeToGLAccountMapper;
-import com.lipalater.loan.dto.loan.product.PaymentTypeToGLAccountMapper;
-import com.lipalater.loan.dto.loan.product.PostLoanProductsRequest;
-import com.lipalater.loan.dto.loan.product.enums.AccountingRuleType;
-import com.lipalater.loan.dto.loan.product.enums.InterestRecalculationCompoundingMethod;
-import com.lipalater.loan.dto.loan.product.enums.PeriodFrequencyType;
-import com.lipalater.loan.dto.loan.product.enums.RecalculationFrequencyType;
+import com.lipalater.loan.dto.product.loan.ChargeToGLAccountMapper;
+import com.lipalater.loan.dto.product.loan.PaymentTypeToGLAccountMapper;
+import com.lipalater.loan.dto.product.loan.PostLoanProductsRequest;
+import com.lipalater.loan.dto.product.loan.enums.AccountingRuleType;
+import com.lipalater.loan.dto.product.loan.enums.InterestRecalculationCompoundingMethod;
+import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
+import com.lipalater.loan.dto.product.loan.enums.RecalculationFrequencyType;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
@@ -52,9 +54,18 @@ public class CreateLoanProductCommandHandler implements
 
   private final ProductToGLAccountMappingRepository productToGLAccountMappingRepository;
 
+  @Transactional
   @Override
   public SingleResponse<Result> processCommand(CreateLoanProductCommand command) {
     PostLoanProductsRequest postLoanProductsRequest = command.getPostLoanProductsRequest();
+    loanProductRepository.findFirstByName(postLoanProductsRequest.getName())
+        .ifPresent(loanProduct -> {
+          throw ExceptionFactory.validationFailed("Loan product with name already exists");
+        });
+    loanProductRepository.findFirstByShortName(postLoanProductsRequest.getShortName())
+        .ifPresent(loanProduct -> {
+          throw ExceptionFactory.validationFailed("Loan product with short name already exists");
+        });
     String currencyCode = postLoanProductsRequest.getCurrencyCode();
     validateLoanProduct(postLoanProductsRequest);
     Fund fund = findDomainService.findFundByIdIfProvided(postLoanProductsRequest.getFundId());
@@ -66,11 +77,13 @@ public class CreateLoanProductCommandHandler implements
             "Currency code for charge product must be the same as the loan product");
       }
     }
+    ProductGroup productGroup = findDomainService.findProductGroupByIdIfProvided(
+        postLoanProductsRequest.getProductGroupId());
     List<Rate> rates = findDomainService.assembleListOfProductRates(
         postLoanProductsRequest.getRates());
     FloatingRate floatingRate = findDomainService.findFloatingRateByIdIfProvided(
         postLoanProductsRequest.getFloatingRatesId());
-    LoanProduct loanProduct = LoanProduct.assembleFromJson(fund, chargeProducts,
+    LoanProduct loanProduct = LoanProduct.assembleFromJson(fund, productGroup, chargeProducts,
         postLoanProductsRequest, aprCalculator, floatingRate, rates);
     loanProduct.updateLoanProductInRelatedClasses();
     loanProduct = loanProductRepository.save(loanProduct);
@@ -274,13 +287,15 @@ public class CreateLoanProductCommandHandler implements
   private void saveProductToAccountMapping(final Long accountId, final Long productId,
       final int placeHolderTypeId, final GLAccountType expectedAccountType,
       final PortfolioProductType portfolioProductType) {
-    GLAccount glAccount = findDomainService.findGLAccountByIdIfProvided(accountId);
-    if (glAccount.getType() != expectedAccountType) {
-      throw ExceptionFactory.validationFailed("Account type must be " + expectedAccountType);
+    if (accountId != null) {
+      GLAccount glAccount = findDomainService.findGLAccountByIdIfProvided(accountId);
+      if (glAccount.getType() != expectedAccountType) {
+        throw ExceptionFactory.validationFailed("Account type must be " + expectedAccountType);
+      }
+      ProductToGLAccountMapping accountMapping = new ProductToGLAccountMapping(glAccount, productId,
+          portfolioProductType, placeHolderTypeId);
+      productToGLAccountMappingRepository.save(accountMapping);
     }
-    ProductToGLAccountMapping accountMapping = new ProductToGLAccountMapping(glAccount, productId,
-        portfolioProductType, placeHolderTypeId);
-    productToGLAccountMappingRepository.save(accountMapping);
   }
 
   private void savePaymentChannelToFundSourceMappings(final Long loanProductId,

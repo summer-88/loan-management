@@ -7,6 +7,7 @@ import com.lipalater.loan.app.command.handler.CommandSourceHandler;
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.accounting.repository.GLAccountRepository;
 import com.lipalater.loan.domain.accounting.repository.JournalEntryRepository;
+import com.lipalater.loan.domain.accounting.repository.ProductToGLAccountMappingRepository;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.dto.data.ActionName;
@@ -26,6 +27,8 @@ public class DeleteGLAccountCommandHandler implements
 
   private final JournalEntryRepository journalEntryRepository;
 
+  private final ProductToGLAccountMappingRepository productToGLAccountMappingRepository;
+
   @Override
   public SingleResponse<Result> processCommand(DeleteGLAccountCommand command) {
     GLAccount glAccount = glAccountRepository.find(command.getId())
@@ -35,6 +38,9 @@ public class DeleteGLAccountCommandHandler implements
 
     Assert.isFalse(journalEntryRepository.existsByGlAccount(glAccount),
         "This GL Account cannot be deleted as it has transactions logged against it");
+
+    Assert.isTrue(CollUtil.isEmpty(productToGLAccountMappingRepository.findByGlAccountId(
+        glAccount.getId())), "This GL Account cannot be deleted as it has been mapped to a product");
 
     return SingleResponse.of(
         Result.builder()
