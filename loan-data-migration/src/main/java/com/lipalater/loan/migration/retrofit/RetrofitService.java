@@ -38,6 +38,9 @@ public interface RetrofitService {
     @GET(APIS.BLACKLIST_API)
     String queryBlacklist(@Query("offset") int offset, @Query("limit") int limit);
 
+    @GET(APIS.BLACKLIST_DETAIL_API)
+    String queryBlacklistDetail(@Path("id") int id);
+
     @GET(APIS.LOAN_LIST_API)
     String queryLoanList(@Query("offset") int offset, @Query("limit") int limit);
 
@@ -125,4 +128,9 @@ public interface RetrofitService {
     @GET(APIS.FUNDS_LIST_API)
     String queryFundsList();
 
+    @GET(APIS.LOAN_PRODUCTS_LIST_API)
+    String queryLoanProductList();
+
+    @GET(APIS.LOAN_PRODUCTS_DETAIL_API)
+    String queryLoanProductDetail(@Path("id") int id);
 }
