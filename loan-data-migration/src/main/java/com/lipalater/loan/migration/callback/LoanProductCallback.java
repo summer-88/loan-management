@@ -1,7 +1,7 @@
 package com.lipalater.loan.migration.callback;
 
 import com.lipalater.loan.domain.loan.product.model.LoanProduct;
-import com.lipalater.loan.dto.loan.product.enums.AccountingRuleType;
+import com.lipalater.loan.dto.product.loan.enums.AccountingRuleType;
 import com.lipalater.loan.infrastructure.loan.repository.LoanProductJpaRepository;
 import com.lipalater.loan.migration.callback.core.Callback;
 import com.lipalater.loan.migration.callback.core.DtoCallback;
@@ -9,13 +9,12 @@ import com.lipalater.loan.migration.dto.LoanProductDTO;
 import com.lipalater.loan.migration.dto.LoanProductDetailDTO;
 import com.lipalater.loan.migration.retrofit.RetrofitService;
 import com.lipalater.loan.migration.util.FastjsonUtil;
+import java.time.Instant;
+import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
-
-import java.time.Instant;
-import java.util.List;
 
 @Component
 @DtoCallback(entity = "loanproduct")
