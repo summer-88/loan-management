@@ -24,7 +24,7 @@ public class LoanDetailDto implements Serializable {
 
   private LoanRepaymentScheduleDto repaymentSchedule;
 
-  private List<LoanTransactionDto> transactions;
+  private List<LoanSimpleTransactionDto> transactions;
 
   private List<AuditDto> audits;
 }

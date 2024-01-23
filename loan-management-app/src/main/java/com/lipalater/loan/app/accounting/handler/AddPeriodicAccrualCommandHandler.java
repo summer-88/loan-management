@@ -531,6 +531,16 @@ public class AddPeriodicAccrualCommandHandler { // 非普通的Command，为了�
 
   @Transactional
   public void createJournalEntriesForLoan(Map<String, Object> accountingBridgeData) {
+    final boolean cashBasedAccountingEnabled = (Boolean) accountingBridgeData.get("cashBasedAccountingEnabled");
+    final boolean upfrontAccrualBasedAccountingEnabled = (Boolean) accountingBridgeData.get("upfrontAccrualBasedAccountingEnabled");
+    final boolean periodicAccrualBasedAccountingEnabled = (Boolean) accountingBridgeData.get("periodicAccrualBasedAccountingEnabled");
 
+    if (cashBasedAccountingEnabled || upfrontAccrualBasedAccountingEnabled || periodicAccrualBasedAccountingEnabled) {
+//      final LoanDTO loanDTO = this.helper.populateLoanDtoFromMap(accountingBridgeData, cashBasedAccountingEnabled,
+//          upfrontAccrualBasedAccountingEnabled, periodicAccrualBasedAccountingEnabled);
+//      final AccountingProcessorForLoan accountingProcessorForLoan = this.accountingProcessorForLoanFactory
+//          .determineProcessor(loanDTO);
+//      accountingProcessorForLoan.createJournalEntriesForLoan(loanDTO);
+    }
   }
 }

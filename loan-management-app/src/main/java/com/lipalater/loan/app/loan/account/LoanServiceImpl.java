@@ -29,12 +29,12 @@ import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
 import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
-import com.lipalater.loan.dto.loan.account.LoanDto;
 import com.lipalater.loan.dto.loan.account.LoanInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
 import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
+import com.lipalater.loan.dto.loan.account.LoanSimpleDto;
 import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
-import com.lipalater.loan.dto.loan.account.LoanTransactionDto;
+import com.lipalater.loan.dto.loan.account.LoanSimpleTransactionDto;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
 import com.lipalater.loan.dto.loan.account.RejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoApprovalLoanRequest;
@@ -83,7 +83,7 @@ public class LoanServiceImpl implements LoanService {
 
   @Override
   @Transactional
-  public MultiResponse<LoanDto> listByStatus(LoanListByStatusQry loanListByStatusQry) {
+  public MultiResponse<LoanSimpleDto> listByStatus(LoanListByStatusQry loanListByStatusQry) {
     return null;
   }
 
@@ -176,7 +176,7 @@ public class LoanServiceImpl implements LoanService {
 
   @Override
   @Transactional
-  public PageResponse<LoanDto> retrieveLoans(LoanQry loanQry) {
+  public PageResponse<LoanSimpleDto> retrieveLoans(LoanQry loanQry) {
     PageResponse<Loan> pageResponse = loanQueryExecutor.findAll(loanQry);
     return PageResponse.of(loanMapper.toDtoList(pageResponse.getData()),
         pageResponse.getTotalCount(), pageResponse.getPageSize(), pageResponse.getPageIndex());
@@ -214,7 +214,7 @@ public class LoanServiceImpl implements LoanService {
 
   @Override
   @Transactional
-  public MultiResponse<LoanTransactionDto> retrieveLoanTransaction(Long id) {
+  public MultiResponse<LoanSimpleTransactionDto> retrieveLoanTransaction(Long id) {
     return MultiResponse.of(loanMapper.getTransactions(loanQueryExecutor.find(id)));
   }
 

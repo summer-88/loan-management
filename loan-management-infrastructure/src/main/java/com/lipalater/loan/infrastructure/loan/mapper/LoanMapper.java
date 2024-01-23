@@ -12,11 +12,11 @@ import com.lipalater.loan.domain.loan.product.model.LoanProductRelatedDetail;
 import com.lipalater.loan.dto.loan.account.LoanChargeDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
-import com.lipalater.loan.dto.loan.account.LoanDto;
 import com.lipalater.loan.dto.loan.account.LoanInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
+import com.lipalater.loan.dto.loan.account.LoanSimpleDto;
 import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
-import com.lipalater.loan.dto.loan.account.LoanTransactionDto;
+import com.lipalater.loan.dto.loan.account.LoanSimpleTransactionDto;
 import com.lipalater.loan.dto.loan.account.PeriodDto;
 import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
 import com.lipalater.loan.infrastructure.util.DateUtils;
@@ -47,10 +47,10 @@ public interface LoanMapper {
   @Mapping(target = "loanProductName", source = "loanProduct.name")
   @Mapping(target = "totalPrincipalDisbursed", source = "summary.totalPrincipalDisbursed")
   @Mapping(target = "totalOutstanding", source = "summary.totalOutstanding")
-  LoanDto toDto(Loan loan);
+  LoanSimpleDto toDto(Loan loan);
 
   @IterableMapping(qualifiedByName = "toDto")
-  List<LoanDto> toDtoList(List<Loan> domains);
+  List<LoanSimpleDto> toDtoList(List<Loan> domains);
 
   @Mapping(target = "name", source = "loanProduct.name")
   @Mapping(target = "customerId", source = "client.id")
@@ -303,12 +303,12 @@ public interface LoanMapper {
     return loanRepaymentScheduleDto;
   }
 
-  default List<LoanTransactionDto> getTransactions(Loan loan) {
-    List<LoanTransactionDto> transactions = new ArrayList<>();
+  default List<LoanSimpleTransactionDto> getTransactions(Loan loan) {
+    List<LoanSimpleTransactionDto> transactions = new ArrayList<>();
 
     if (CollUtil.isNotEmpty(loan.getLoanTransactions())) {
       loan.getLoanTransactions().forEach(t -> {
-        LoanTransactionDto loanTransactionDto = new LoanTransactionDto();
+        LoanSimpleTransactionDto loanTransactionDto = new LoanSimpleTransactionDto();
         loanTransactionDto.setId(t.getId());
         loanTransactionDto.setDate(t.getTransactionDate());
         loanTransactionDto.setSubmittedOnDate(t.getSubmittedOnDate());

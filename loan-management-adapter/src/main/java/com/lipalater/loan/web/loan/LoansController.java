@@ -9,12 +9,12 @@ import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
 import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
-import com.lipalater.loan.dto.loan.account.LoanDto;
+import com.lipalater.loan.dto.loan.account.LoanSimpleDto;
 import com.lipalater.loan.dto.loan.account.LoanInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
 import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
 import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
-import com.lipalater.loan.dto.loan.account.LoanTransactionDto;
+import com.lipalater.loan.dto.loan.account.LoanSimpleTransactionDto;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
 import com.lipalater.loan.dto.loan.account.RejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoApprovalLoanRequest;
@@ -215,7 +215,7 @@ public class LoansController {
   @Operation(summary = "Retrieve Loans", description = "Returns the list of Loans.")
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(produces = APPLICATION_JSON_VALUE)
-  public PageResponse<LoanDto> retrieveLoans(LoanQry loanQry) {
+  public PageResponse<LoanSimpleDto> retrieveLoans(LoanQry loanQry) {
     return loanService.retrieveLoans(loanQry);
   }
 
@@ -259,7 +259,7 @@ public class LoansController {
   @Operation(summary = "Retrieve a Loan Transaction")
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(value = "/transaction/{id}", produces = APPLICATION_JSON_VALUE)
-  public MultiResponse<LoanTransactionDto> retrieveLoanTransaction(@PathVariable("id") Long id) {
+  public MultiResponse<LoanSimpleTransactionDto> retrieveLoanTransaction(@PathVariable("id") Long id) {
     return loanService.retrieveLoanTransaction(id);
   }
 

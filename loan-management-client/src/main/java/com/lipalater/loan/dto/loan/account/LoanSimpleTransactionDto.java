@@ -11,8 +11,8 @@ import lombok.Setter;
 
 @Getter
 @Setter
-@Schema(description = "LoanTransactionDto")
-public class LoanTransactionDto implements Serializable {
+@Schema(description = "LoanSimpleTransactionDto")
+public class LoanSimpleTransactionDto implements Serializable {
 
   @Serial
   private static final long serialVersionUID = 3638303120806590249L;
