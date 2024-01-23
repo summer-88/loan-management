@@ -52,6 +52,7 @@ public interface LoanMapper {
   @IterableMapping(qualifiedByName = "toDto")
   List<LoanSimpleDto> toDtoList(List<Loan> domains);
 
+  @Mapping(target = "productId", source = "loanProduct.id")
   @Mapping(target = "name", source = "loanProduct.name")
   @Mapping(target = "customerId", source = "client.id")
   @Mapping(target = "customerName", expression = "java(loan.getClient().getFirstName() + (loan.getClient().getMiddleName() != null && !loan.getClient().getMiddleName().equals(\"\") ? \" \" + loan.getClient().getMiddleName() : \"\") + \" \" + loan.getClient().getLastName())")

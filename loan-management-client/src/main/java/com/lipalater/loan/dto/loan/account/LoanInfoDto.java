@@ -18,6 +18,8 @@ public class LoanInfoDto implements Serializable {
 
   private Long id;
 
+  private Long productId;
+
   private String name;
 
   private LoanStatus loanStatus;
