@@ -1,0 +1,36 @@
+package com.lipalater.loan.infrastructure.accounting.service;
+
+import com.lipalater.loan.domain.accounting.model.AccountTransferTransaction;
+import com.lipalater.loan.domain.accounting.repository.AccountTransferTransactionRepository;
+import com.lipalater.loan.infrastructure.accounting.repository.AccountTransferTransactionJpaRepository;
+import java.util.Optional;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Repository;
+
+@RequiredArgsConstructor
+@Repository
+public class AccountTransferTransactionRepositoryImpl implements
+    AccountTransferTransactionRepository {
+
+  private final AccountTransferTransactionJpaRepository accountTransferTransactionJpaRepository;
+
+  @Override
+  public boolean existsBySavingsTransactionId(Long transactionId) {
+    return accountTransferTransactionJpaRepository.existsByTransactionId(transactionId);
+  }
+
+  @Override
+  public AccountTransferTransaction save(AccountTransferTransaction accountTransferTransaction) {
+    return accountTransferTransactionJpaRepository.save(accountTransferTransaction);
+  }
+
+  @Override
+  public Optional<AccountTransferTransaction> find(Long id) {
+    return accountTransferTransactionJpaRepository.findById(id);
+  }
+
+  @Override
+  public Long delete(Long id) {
+    throw new UnsupportedOperationException();
+  }
+}

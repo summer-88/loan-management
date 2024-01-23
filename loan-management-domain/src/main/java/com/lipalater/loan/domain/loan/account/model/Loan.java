@@ -4982,7 +4982,7 @@ public class Loan extends AuditableEntity<Loan> {
     return this.transactionProcessingStrategy;
   }
 
-  public boolean isNpa() {
+  public boolean getIsNpa() {
     return this.isNpa;
   }
 

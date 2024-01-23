@@ -75,7 +75,8 @@ public class LoanProductBorrowerCycleVariations extends
   }
 
   public LoanProductBorrowerCycleVariationData toData() {
-    return new LoanProductBorrowerCycleVariationData(getId(),this.borrowerCycleNumber, this.paramType,
+    return new LoanProductBorrowerCycleVariationData(getId(), this.borrowerCycleNumber,
+        this.paramType,
         this.valueConditionType, this.minValue, this.maxValue, this.defaultValue);
   }
 

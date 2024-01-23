@@ -63,7 +63,7 @@ public class TaxGroup extends BaseEntity<TaxGroup> {
   }
 
   public TaxGroupData toData() {
-    return new TaxGroupData(getId(), this.name,null,null);
+    return new TaxGroupData(getId(), this.name, null, null);
   }
 
 }

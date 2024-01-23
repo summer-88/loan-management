@@ -21,6 +21,6 @@ public class LoanDTO {
   private boolean cashBasedAccountingEnabled;
   private final boolean upfrontAccrualBasedAccountingEnabled;
   private final boolean periodicAccrualBasedAccountingEnabled;
-   @Setter
-   private List<LoanTransactionDTO> newLoanTransactions;
+  @Setter
+  private List<LoanTransactionDTO> newLoanTransactions;
 }

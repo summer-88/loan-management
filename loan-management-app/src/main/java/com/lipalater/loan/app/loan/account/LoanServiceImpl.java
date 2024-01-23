@@ -33,8 +33,8 @@ import com.lipalater.loan.dto.loan.account.LoanInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
 import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
 import com.lipalater.loan.dto.loan.account.LoanSimpleDto;
-import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanSimpleTransactionDto;
+import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
 import com.lipalater.loan.dto.loan.account.RejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoApprovalLoanRequest;
@@ -221,13 +221,14 @@ public class LoanServiceImpl implements LoanService {
   @Override
   @Transactional
   public MultiResponse<AuditDto> retrieveLoanAudit(Long id) {
-    return MultiResponse.of(auditQueryExecutor.findByLoanIdAndEntityName(id, EntityName.LOAN).stream().map(a -> {
-      AuditDto auditDto = new AuditDto();
-      auditDto.setLoanId(id);
-      auditDto.setEntityName(EntityName.LOAN);
-      auditDto.setActionName(a.getActionName());
-      auditDto.setDate(LocalDate.ofInstant(a.getMadeOn(), ZoneId.systemDefault()));
-      return auditDto;
-    }).toList());
+    return MultiResponse.of(
+        auditQueryExecutor.findByLoanIdAndEntityName(id, EntityName.LOAN).stream().map(a -> {
+          AuditDto auditDto = new AuditDto();
+          auditDto.setLoanId(id);
+          auditDto.setEntityName(EntityName.LOAN);
+          auditDto.setActionName(a.getActionName());
+          auditDto.setDate(LocalDate.ofInstant(a.getMadeOn(), ZoneId.systemDefault()));
+          return auditDto;
+        }).toList());
   }
 }

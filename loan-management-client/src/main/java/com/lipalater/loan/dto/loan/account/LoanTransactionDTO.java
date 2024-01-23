@@ -1,5 +1,6 @@
 package com.lipalater.loan.dto.loan.account;
 
+import com.lipalater.loan.dto.loan.enums.LoanTransactionEnumData;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
@@ -15,7 +16,7 @@ public class LoanTransactionDTO {
   private final Long paymentTypeId;
   private final String transactionId;
   private final LocalDate transactionDate;
-  // private final LoanTransactionEnumData transactionType;
+  private final LoanTransactionEnumData transactionType;
 
   private final BigDecimal amount;
 
@@ -29,7 +30,9 @@ public class LoanTransactionDTO {
   /*** Boolean values determines if the transaction is reversed ***/
   private final boolean reversed;
 
-  /** Breakdowns of fees and penalties this Transaction pays **/
+  /**
+   * Breakdowns of fees and penalties this Transaction pays
+   **/
   private final List<ChargePaymentDTO> penaltyPayments;
   private final List<ChargePaymentDTO> feePayments;
 

@@ -100,12 +100,8 @@ public class DisburseLoanCommandHandler implements
         disburseLoanRequest.getBankNumber());
     paymentDetail = paymentDetailRepository.save(paymentDetail);
 
-
-
     final Boolean isPaymnetypeApplicableforDisbursementCharge = configurationDomainService
         .isPaymnetypeApplicableforDisbursementCharge();
-
-
 
     return SingleResponse.of(Result.builder().resourceId(loanId).build());
   }

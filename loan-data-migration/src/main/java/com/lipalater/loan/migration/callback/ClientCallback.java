@@ -28,9 +28,6 @@ public class ClientCallback implements Callback<ClientDTO> {
         String item = retrofitService.queryClientDetail(datum.getId());
         logger.info("===> item:{} => {}", datum.getId(), item);
 
-
-
-
         String identifiers = retrofitService.queryClientIdentifiers(datum.getId());
         logger.info("===> item:{} => {}", datum.getId(), identifiers);
 

@@ -40,7 +40,8 @@ public class DeleteGLAccountCommandHandler implements
         "This GL Account cannot be deleted as it has transactions logged against it");
 
     Assert.isTrue(CollUtil.isEmpty(productToGLAccountMappingRepository.findByGlAccountId(
-        glAccount.getId())), "This GL Account cannot be deleted as it has been mapped to a product");
+            glAccount.getId())),
+        "This GL Account cannot be deleted as it has been mapped to a product");
 
     return SingleResponse.of(
         Result.builder()

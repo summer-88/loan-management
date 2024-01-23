@@ -21,39 +21,41 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class LoanProductCallback implements Callback<LoanProductDTO> {
 
-    private final Logger logger = LoggerFactory.getLogger(LoanProductCallback.class);
+  private final Logger logger = LoggerFactory.getLogger(LoanProductCallback.class);
 
-    private final RetrofitService retrofitService;
+  private final RetrofitService retrofitService;
 
-    private final LoanProductJpaRepository loanProductJpaRepository;
+  private final LoanProductJpaRepository loanProductJpaRepository;
 
-    @Override
-    public void process(List<LoanProductDTO> data) {
-        logger.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
+  @Override
+  public void process(List<LoanProductDTO> data) {
+    logger.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
 
-        for (LoanProductDTO datum : data) {
-            String json = retrofitService.queryLoanProductDetail(datum.getId());
-            LoanProductDetailDTO dto = FastjsonUtil.json2bean(json, LoanProductDetailDTO.class);
-            LoanProduct loanProduct = new LoanProduct();
-            loanProduct.setId(( long ) dto.getId());
-            loanProduct.setName(dto.getName());
-            loanProduct.setDescription(dto.getDescription());
-            loanProduct.setShortName(dto.getShortName());
-            loanProduct.setCanUseForTopUp(dto.isCanUseForTopup());
-            loanProduct.setHoldGuaranteeFunds(dto.isHoldGuaranteeFunds());
-            loanProduct.setInstallmentAmountInMultiplesOf(dto.getInstallmentAmountInMultiplesOf());
-            loanProduct.setUseBorrowerCycle(dto.isUseBorrowerCycle());
-            loanProduct.setAccountingRule(AccountingRuleType.fromInt(dto.getAccountingRule().getId()));
-            loanProduct.setLinkedToFloatingInterestRate(dto.isIsLinkedToFloatingInterestRates());
-            loanProduct.setAccountMovesOutOfNPAOnlyOnArrearsCompletion(dto.isAccountMovesOutOfNPAOnlyOnArrearsCompletion());
-            loanProduct.setMinimumDaysBetweenDisbursalAndFirstRepayment(dto.getMinimumDaysBetweenDisbursalAndFirstRepayment());
+    for (LoanProductDTO datum : data) {
+      String json = retrofitService.queryLoanProductDetail(datum.getId());
+      LoanProductDetailDTO dto = FastjsonUtil.json2bean(json, LoanProductDetailDTO.class);
+      LoanProduct loanProduct = new LoanProduct();
+      loanProduct.setId((long) dto.getId());
+      loanProduct.setName(dto.getName());
+      loanProduct.setDescription(dto.getDescription());
+      loanProduct.setShortName(dto.getShortName());
+      loanProduct.setCanUseForTopUp(dto.isCanUseForTopup());
+      loanProduct.setHoldGuaranteeFunds(dto.isHoldGuaranteeFunds());
+      loanProduct.setInstallmentAmountInMultiplesOf(dto.getInstallmentAmountInMultiplesOf());
+      loanProduct.setUseBorrowerCycle(dto.isUseBorrowerCycle());
+      loanProduct.setAccountingRule(AccountingRuleType.fromInt(dto.getAccountingRule().getId()));
+      loanProduct.setLinkedToFloatingInterestRate(dto.isIsLinkedToFloatingInterestRates());
+      loanProduct.setAccountMovesOutOfNPAOnlyOnArrearsCompletion(
+          dto.isAccountMovesOutOfNPAOnlyOnArrearsCompletion());
+      loanProduct.setMinimumDaysBetweenDisbursalAndFirstRepayment(
+          dto.getMinimumDaysBetweenDisbursalAndFirstRepayment());
 
-            loanProduct.setUpdatedAt(Instant.now());
-            loanProduct.setCreatedAt(Instant.now());
-            loanProduct.setCreatedBy(1L);
-            loanProduct.setUpdatedBy(1L);
+      loanProduct.setUpdatedAt(Instant.now());
+      loanProduct.setCreatedAt(Instant.now());
+      loanProduct.setCreatedBy(1L);
+      loanProduct.setUpdatedBy(1L);
 
-            loanProductJpaRepository.save(loanProduct);
-        }
+      loanProductJpaRepository.save(loanProduct);
     }
+  }
 }
