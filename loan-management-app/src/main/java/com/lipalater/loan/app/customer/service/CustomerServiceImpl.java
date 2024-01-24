@@ -20,6 +20,7 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @RequiredArgsConstructor
 @Service
@@ -31,12 +32,14 @@ public class CustomerServiceImpl implements CustomerService {
   private final SynchronousCommandProcessingService<CreateCustomerCommand, Result> create;
 
   @Override
+  @Transactional
   public SingleResponse<Result> createCustomer(PostCustomerRequest postCustomerRequest) {
     return create.processAndLogCommand(
         new CreateCustomerCommand(postCustomerRequest));
   }
 
   @Override
+  @Transactional
   public SingleResponse<CustomerDetailDTO> findById(Long id) {
     CustomerDetailDTO customerDetailDTO = customerMapper.toDetail(
         customerQueryExecutor.execute(id));
@@ -50,6 +53,7 @@ public class CustomerServiceImpl implements CustomerService {
   }
 
   @Override
+  @Transactional
   public PageResponse<CustomerDTO> page(CustomerListQry customerListQry) {
     PageResponse<Customer> pageResponse = customerQueryExecutor.page(customerListQry);
 
