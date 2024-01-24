@@ -99,7 +99,8 @@ public class DisburseLoanCommandHandler implements
         disburseLoanRequest.getRoutingCode(), disburseLoanRequest.getReceiptNumber(),
         disburseLoanRequest.getBankNumber());
     paymentDetail = paymentDetailRepository.save(paymentDetail);
-    if (paymentDetail != null && paymentDetail.getPaymentType() != null && paymentDetail.getPaymentType().getIsCashPayment()) {
+    if (paymentDetail != null && paymentDetail.getPaymentType() != null
+        && paymentDetail.getPaymentType().getIsCashPayment()) {
       BigDecimal transactionAmount = disburseLoanRequest.getTransactionAmount();
     }
 

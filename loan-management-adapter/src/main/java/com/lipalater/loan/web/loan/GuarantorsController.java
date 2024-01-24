@@ -24,7 +24,8 @@ public class GuarantorsController {
 
   @Operation(summary = "Retrieve a Guarantor", description = "Returns the details of a Guarantor.")
   @GetMapping("{guarantorId}")
-  public String retrieveGuarantorDetails(@PathVariable("loanId") Long loanId, @PathVariable("guarantorId") Long guarantorId) {
+  public String retrieveGuarantorDetails(@PathVariable("loanId") Long loanId,
+      @PathVariable("guarantorId") Long guarantorId) {
     return "Guarantors";
   }
 
