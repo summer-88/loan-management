@@ -31,63 +31,72 @@ public class LoanTransactionsController {
       loans/5/transactions/3
       """)
   @GetMapping("{transactionId}")
-  public SingleResponse<LoanSimpleTransactionDto> retrieveTransaction(@PathVariable("loanId") Long loanId,
+  public SingleResponse<LoanSimpleTransactionDto> retrieveTransaction(
+      @PathVariable("loanId") Long loanId,
       @PathVariable("transactionId") Long transactionId) {
     return null;
   }
 
   @Operation(summary = "Repayment")
   @PostMapping("repayment")
-  public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanRepaymentTransaction(@PathVariable("loanId") Long loanId,
+  public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanRepaymentTransaction(
+      @PathVariable("loanId") Long loanId,
       @RequestBody @Valid PostLoansLoanIdTransactionsRequest postLoansLoanIdTransactionsRequest) {
     return null;
   }
 
   @Operation(summary = "Waive Interest")
   @PostMapping("waiveInterest")
-  public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanWaiveInterestTransaction(@PathVariable("loanId") Long loanId,
+  public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanWaiveInterestTransaction(
+      @PathVariable("loanId") Long loanId,
       @RequestBody @Valid PostLoansLoanIdTransactionsRequest postLoansLoanIdTransactionsRequest) {
     return null;
   }
 
   @Operation(summary = "Write Off")
   @PostMapping("writeOff")
-  public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanWriteOffTransaction(@PathVariable("loanId") Long loanId,
+  public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanWriteOffTransaction(
+      @PathVariable("loanId") Long loanId,
       @RequestBody @Valid PostLoansLoanIdTransactionsRequest postLoansLoanIdTransactionsRequest) {
     return null;
   }
 
   @Operation(summary = "Undo Write Off")
   @PostMapping("undoWriteOff")
-  public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanUndoWriteOffTransaction(@PathVariable("loanId") Long loanId,
+  public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanUndoWriteOffTransaction(
+      @PathVariable("loanId") Long loanId,
       @RequestBody @Valid PostLoansLoanIdTransactionsRequest postLoansLoanIdTransactionsRequest) {
     return null;
   }
 
   @Operation(summary = "Prepay Loan")
   @PostMapping("prepayLoan")
-  public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanPrepayLoanTransaction(@PathVariable("loanId") Long loanId,
+  public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanPrepayLoanTransaction(
+      @PathVariable("loanId") Long loanId,
       @RequestBody @Valid PostLoansLoanIdTransactionsRequest postLoansLoanIdTransactionsRequest) {
     return null;
   }
 
   @Operation(summary = "Recovery Payment")
   @PostMapping("recoveryPayment")
-  public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanRecoveryPaymentTransaction(@PathVariable("loanId") Long loanId,
+  public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanRecoveryPaymentTransaction(
+      @PathVariable("loanId") Long loanId,
       @RequestBody @Valid PostLoansLoanIdTransactionsRequest postLoansLoanIdTransactionsRequest) {
     return null;
   }
 
   @Operation(summary = "Refund By Cash")
   @PostMapping("refundByCash")
-  public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanRefundByCashTransaction(@PathVariable("loanId") Long loanId,
+  public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanRefundByCashTransaction(
+      @PathVariable("loanId") Long loanId,
       @RequestBody @Valid PostLoansLoanIdTransactionsRequest postLoansLoanIdTransactionsRequest) {
     return null;
   }
 
   @Operation(summary = "Refund By Transfer")
   @PostMapping("foreclosure")
-  public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanForeclosureTransaction(@PathVariable("loanId") Long loanId,
+  public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanForeclosureTransaction(
+      @PathVariable("loanId") Long loanId,
       @RequestBody @Valid PostLoansLoanIdTransactionsRequest postLoansLoanIdTransactionsRequest) {
     return null;
   }

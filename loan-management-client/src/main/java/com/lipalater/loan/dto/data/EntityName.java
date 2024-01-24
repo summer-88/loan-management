@@ -17,6 +17,7 @@ public enum EntityName {
   LOAN_CHARGE("Loan Charge"),
   LOAN_PRODUCT("Loan Product"),
   LOAN_REPAYMENT("Loan Repayment"),
+  LOAN_TRANSACTION("Loan Transaction"),
   CHARGE_PRODUCT("Charge Product"),
   GL_ACCOUNT("GL Account"),
   GL_CLOSURE("GL Closure"),

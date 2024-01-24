@@ -8,4 +8,14 @@ public interface ProductToGLAccountMappingRepository extends
     BaseRepository<ProductToGLAccountMapping, Long> {
 
   List<ProductToGLAccountMapping> findByGlAccountId(Long glAccountId);
+
+  ProductToGLAccountMapping findCoreProductToFinAccountMapping(Long productId, String productType,
+      Integer financialAccountType);
+
+  ProductToGLAccountMapping findByProductIdAndProductTypeAndFinancialAccountTypeAndPaymentType(
+      Long productId, String productType,
+      Integer financialAccountType, Long paymentType);
+
+  ProductToGLAccountMapping findProductIdAndProductTypeAndFinancialAccountTypeAndChargeId(
+      Long productId, String productType, int financialAccountType, Long chargeId);
 }

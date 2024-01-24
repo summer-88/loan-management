@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 @ApiVersion("1")
 @RequestMapping(value = "/rescheduleLoans")
 public class RescheduleLoansController {
+
   @Operation(summary = "Create a Loan Reschedule Request", description = """
       Creates a Loan Reschedule Request
       """)
