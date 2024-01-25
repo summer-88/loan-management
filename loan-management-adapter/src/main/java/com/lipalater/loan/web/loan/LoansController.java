@@ -10,6 +10,7 @@ import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanInfoDto;
+import com.lipalater.loan.dto.loan.account.LoanNoteDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
 import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
 import com.lipalater.loan.dto.loan.account.LoanSimpleDto;
@@ -269,5 +270,12 @@ public class LoansController {
   @GetMapping(value = "/audit/{id}", produces = APPLICATION_JSON_VALUE)
   public MultiResponse<AuditDto> retrieveLoanAudit(@PathVariable("id") Long id) {
     return loanService.retrieveLoanAudit(id);
+  }
+
+  @Operation(summary = "Retrieve a Loan Note")
+  @ApiResponse(responseCode = "200", description = "OK")
+  @GetMapping(value = "/note/{id}", produces = APPLICATION_JSON_VALUE)
+  public MultiResponse<LoanNoteDto> retrieveLoanNote(@PathVariable("id") Long id) {
+    return loanService.retrieveLoanNote(id);
   }
 }

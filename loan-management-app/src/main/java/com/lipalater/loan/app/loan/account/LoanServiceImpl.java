@@ -13,6 +13,7 @@ import com.lipalater.loan.app.loan.account.command.UndoRejectLoanCommand;
 import com.lipalater.loan.app.loan.account.command.UndoWithdrawLoanCommand;
 import com.lipalater.loan.app.loan.account.command.WithdrawLoanCommand;
 import com.lipalater.loan.app.loan.executor.LoanQueryExecutor;
+import com.lipalater.loan.app.loan.executor.NoteQueryExecutor;
 import com.lipalater.loan.app.system.executor.AuditQueryExecutor;
 import com.lipalater.loan.domain.customer.model.Customer;
 import com.lipalater.loan.domain.loan.account.data.HolidayDetailDTO;
@@ -30,6 +31,7 @@ import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanInfoDto;
+import com.lipalater.loan.dto.loan.account.LoanNoteDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
 import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
 import com.lipalater.loan.dto.loan.account.LoanSimpleDto;
@@ -43,6 +45,7 @@ import com.lipalater.loan.dto.loan.account.UndoRejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoWithdrawnByApplicantLoanRequest;
 import com.lipalater.loan.dto.loan.account.WithdrawnByApplicantLoanRequest;
 import com.lipalater.loan.dto.loan.account.data.LoanScheduleData;
+import com.lipalater.loan.dto.loan.enums.NoteType;
 import com.lipalater.loan.dto.product.loan.LoanListByStatusQry;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
@@ -51,6 +54,7 @@ import com.lipalater.loan.dto.system.audit.AuditDto;
 import com.lipalater.loan.infrastructure.loan.mapper.LoanMapper;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
@@ -80,6 +84,8 @@ public class LoanServiceImpl implements LoanService {
   private final LoanAssembler loanAssembler;
 
   private final FindDomainService findDomainService;
+
+  private final NoteQueryExecutor noteQueryExecutor;
 
   @Override
   @Transactional
@@ -230,5 +236,14 @@ public class LoanServiceImpl implements LoanService {
           auditDto.setDate(LocalDate.ofInstant(a.getMadeOn(), ZoneId.systemDefault()));
           return auditDto;
         }).toList());
+  }
+
+  @Override
+  public MultiResponse<LoanNoteDto> retrieveLoanNote(Long id) {
+    List<String> noteTypes = new ArrayList<>();
+    noteTypes.add(NoteType.LOAN.name());
+    noteTypes.add(NoteType.LOAN_TRANSACTION.name());
+    return MultiResponse.of(
+        noteQueryExecutor.findByLoanIdAndNoteTypeInOrderByCreatedAtDesc(id, noteTypes));
   }
 }

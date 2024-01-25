@@ -3,6 +3,7 @@ package com.lipalater.loan.infrastructure.note;
 import com.lipalater.loan.domain.note.entity.Note;
 import com.lipalater.loan.domain.note.repository.NoteRepository;
 import com.lipalater.loan.infrastructure.note.repository.NoteJpaRepository;
+import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -27,5 +28,11 @@ public class NoteRepositoryImpl implements NoteRepository {
   public Long delete(Long id) {
     noteJpaRepository.deleteById(id);
     return id;
+  }
+
+  @Override
+  public List<Note> findByLoanIdAndNoteTypeInOrderByCreatedAtDesc(Long loanId,
+      List<String> noteTypes) {
+    return noteJpaRepository.findByLoanIdAndNoteTypeInOrderByCreatedAtDesc(loanId, noteTypes);
   }
 }

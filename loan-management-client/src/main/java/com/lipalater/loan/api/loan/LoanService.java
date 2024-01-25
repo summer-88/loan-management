@@ -6,6 +6,7 @@ import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanInfoDto;
+import com.lipalater.loan.dto.loan.account.LoanNoteDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
 import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
 import com.lipalater.loan.dto.loan.account.LoanSimpleDto;
@@ -69,4 +70,6 @@ public interface LoanService {
   MultiResponse<LoanSimpleTransactionDto> retrieveLoanTransaction(Long id);
 
   MultiResponse<AuditDto> retrieveLoanAudit(Long id);
+
+  MultiResponse<LoanNoteDto> retrieveLoanNote(Long id);
 }

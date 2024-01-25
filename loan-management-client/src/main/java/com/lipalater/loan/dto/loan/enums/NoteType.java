@@ -1,4 +1,4 @@
-package com.lipalater.loan.domain.note.enums;
+package com.lipalater.loan.dto.loan.enums;
 
 import java.util.HashMap;
 import java.util.Map;

@@ -5,11 +5,13 @@ import com.lipalater.loan.domain.customer.model.Customer;
 import com.lipalater.loan.domain.group.entity.Group;
 import com.lipalater.loan.domain.loan.account.model.Loan;
 import com.lipalater.loan.domain.loan.account.model.LoanTransaction;
-import com.lipalater.loan.domain.note.enums.NoteType;
 import com.lipalater.loan.domain.saving.account.entity.SavingsAccount;
 import com.lipalater.loan.domain.saving.account.entity.SavingsAccountTransaction;
+import com.lipalater.loan.dto.loan.enums.NoteType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
@@ -50,7 +52,8 @@ public class Note extends AuditableEntity<Note> {
   private String note;
 
   @Column(name = "note_type_enum")
-  private Integer noteTypeId;
+  @Enumerated(EnumType.STRING)
+  private NoteType noteType;
 
   @ManyToOne
   @JoinColumn(name = "savings_account_id", nullable = true)
@@ -85,27 +88,27 @@ public class Note extends AuditableEntity<Note> {
     this.savingsTransaction = savingsTransaction;
     this.client = savingsAccount.getClient();
     this.note = note;
-    this.noteTypeId = NoteType.SAVINGS_TRANSACTION.getValue();
+    this.noteType = NoteType.SAVINGS_TRANSACTION;
   }
 
   public Note(final Customer client, final String note) {
     this.client = client;
     this.note = note;
-    this.noteTypeId = NoteType.CLIENT.getValue();
+    this.noteType = NoteType.CLIENT;
   }
 
   private Note(final Group group, final String note) {
     this.group = group;
     this.note = note;
     this.client = null;
-    this.noteTypeId = NoteType.GROUP.getValue();
+    this.noteType = NoteType.GROUP;
   }
 
   private Note(final Loan loan, final String note) {
     this.loan = loan;
     this.client = loan.client();
     this.note = note;
-    this.noteTypeId = NoteType.LOAN.getValue();
+    this.noteType = NoteType.LOAN;
   }
 
   private Note(final Loan loan, final LoanTransaction loanTransaction, final String note) {
@@ -113,7 +116,7 @@ public class Note extends AuditableEntity<Note> {
     this.loanTransaction = loanTransaction;
     this.client = loan.client();
     this.note = note;
-    this.noteTypeId = NoteType.LOAN_TRANSACTION.getValue();
+    this.noteType = NoteType.LOAN_TRANSACTION;
   }
 
   protected Note() {
@@ -122,15 +125,13 @@ public class Note extends AuditableEntity<Note> {
     this.loan = null;
     this.loanTransaction = null;
     this.note = null;
-    this.noteTypeId = null;
+    this.noteType = null;
   }
 
   public Note(final SavingsAccount account, final String note) {
     this.savingsAccount = account;
     this.client = account.getClient();
     this.note = note;
-    this.noteTypeId = NoteType.SAVING_ACCOUNT.getValue();
+    this.noteType = NoteType.SAVING_ACCOUNT;
   }
-
-
 }

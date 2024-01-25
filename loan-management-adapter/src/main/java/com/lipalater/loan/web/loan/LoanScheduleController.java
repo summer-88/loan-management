@@ -21,7 +21,7 @@ public class LoanScheduleController {
             
       Mandatory Fields: exceptions,locale,dateFormat""")
   @PostMapping("calculateLoanSchedule")
-  public void calculateLoanSchedule(@PathVariable("loanId") String loanId){
+  public void calculateLoanSchedule(@PathVariable("loanId") String loanId) {
 
   }
 
