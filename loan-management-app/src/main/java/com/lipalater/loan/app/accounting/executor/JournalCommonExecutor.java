@@ -70,6 +70,7 @@ public class JournalCommonExecutor {
       BeanUtil.copyProperties(j, reversal, "id");
       reversal.setTransactionId(reversalTransactionId);
       reversal.setManualEntry(true);
+      reversal.setReversed(false);
       reversal.setComments(Optional.ofNullable(comments).orElse(
           "Reversal entry for Journal Entry with Entry Id  :" + j.getId() + " and transaction Id "
               + j.getTransactionId()));
@@ -151,6 +152,8 @@ public class JournalCommonExecutor {
       journalEntry.setGlAccount(glAccount);
       journalEntry.setJournalEntryType(c.getJournalEntryType());
       journalEntry.setAmount(c.getAmount());
+      journalEntry.setManualEntry(true);
+      journalEntry.setReversed(false);
       journalEntry.setComments(
           Optional.ofNullable(c.getComments()).orElse(postJournalEntryRequest.getComments()));
       journalEntries.add(journalEntry);
