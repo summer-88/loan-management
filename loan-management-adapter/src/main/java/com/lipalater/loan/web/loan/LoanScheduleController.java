@@ -4,6 +4,7 @@ import com.lipalater.loan.api.version.ApiVersion;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -20,7 +21,7 @@ public class LoanScheduleController {
             
       Mandatory Fields: exceptions,locale,dateFormat""")
   @PostMapping("calculateLoanSchedule")
-  public void calculateLoanSchedule() {
+  public void calculateLoanSchedule(@PathVariable("loanId") String loanId){
 
   }
 
@@ -29,7 +30,7 @@ public class LoanScheduleController {
             
       Mandatory Fields: exceptions,locale,dateFormat""")
   @PostMapping("addVariations")
-  public void addVariations() {
+  public void addVariations(@PathVariable("loanId") String loanId) {
 
   }
 
@@ -40,7 +41,7 @@ public class LoanScheduleController {
             
       Showing request/response for 'Updates loan repayment schedule by removing Loan term variations'""")
   @PostMapping("deleteVariations")
-  public void deleteVariations() {
+  public void deleteVariations(@PathVariable("loanId") String loanId) {
 
   }
 
