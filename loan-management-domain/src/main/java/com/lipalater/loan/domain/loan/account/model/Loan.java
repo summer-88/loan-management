@@ -46,6 +46,7 @@ import com.lipalater.loan.domain.loan.product.model.ChargeProduct;
 import com.lipalater.loan.domain.loan.product.model.LoanProduct;
 import com.lipalater.loan.domain.loan.product.model.LoanProductRelatedDetail;
 import com.lipalater.loan.domain.loan.product.service.LoanEnumerations;
+import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import com.lipalater.loan.domain.organisation.holiday.domain.Holiday;
 import com.lipalater.loan.domain.organisation.holiday.service.HolidayUtil;
 import com.lipalater.loan.domain.organisation.model.Currency;
@@ -2047,22 +2048,21 @@ public class Loan extends AuditableEntity<Loan> {
   }
 
   private Collection<LoanDisbursementDetails> fetchUndisbursedDetail() {
-    Collection<LoanDisbursementDetails> disbursementDetails = new ArrayList<>();
+    Collection<LoanDisbursementDetails> disbursementDetailsList = new ArrayList<>();
     LocalDate date = null;
     for (LoanDisbursementDetails disbursementDetail : this.disbursementDetails) {
       if (disbursementDetail.actualDisbursementDate() == null) {
-        if (date == null || disbursementDetail.expectedDisbursementDate().compareTo(date) == 0
-            ? Boolean.TRUE : Boolean.FALSE) {
-          disbursementDetails.add(disbursementDetail);
+        if (date == null || disbursementDetail.expectedDisbursementDate().isEqual(date)) {
+          disbursementDetailsList.add(disbursementDetail);
           date = disbursementDetail.expectedDisbursementDate();
         } else if (disbursementDetail.expectedDisbursementDate().isBefore(date)) {
-          disbursementDetails.clear();
-          disbursementDetails.add(disbursementDetail);
+          disbursementDetailsList.clear();
+          disbursementDetailsList.add(disbursementDetail);
           date = disbursementDetail.expectedDisbursementDate();
         }
       }
     }
-    return disbursementDetails;
+    return disbursementDetailsList;
   }
 
   private LoanDisbursementDetails fetchLastDisburseDetail() {
@@ -2815,7 +2815,7 @@ public class Loan extends AuditableEntity<Loan> {
       }
     }
     final LoanTransactionComparator transactionComparator = new LoanTransactionComparator();
-    Collections.sort(repaymentsOrWaivers, transactionComparator);
+    repaymentsOrWaivers.sort(transactionComparator);
     return repaymentsOrWaivers;
   }
 
@@ -6058,6 +6058,99 @@ public class Loan extends AuditableEntity<Loan> {
     // In that case, fetch loan (before commit) will return null for the charges.
     // Return empty set instead of null to avoid NPE
     return Optional.ofNullable(this.charges).orElse(new HashSet<>());
+  }
+
+  public Money adjustDisburseAmount(final BigDecimal principalDisbursed, final LocalDate actualDisbursementDate) {
+    Money disburseAmount = this.loanRepaymentScheduleDetail.getPrincipalMoney().zero();
+    if (this.actualDisbursementDate == null) {
+      this.actualDisbursementDate = actualDisbursementDate;
+    }
+    BigDecimal diff = BigDecimal.ZERO;
+    Collection<LoanDisbursementDetails> details = fetchUndisbursedDetail();
+    if (principalDisbursed == null) {
+      disburseAmount = this.loanRepaymentScheduleDetail.getPrincipalMoney();
+      if (!details.isEmpty()) {
+        disburseAmount = disburseAmount.zero();
+        for (LoanDisbursementDetails loanDisbursementDetails : details) {
+          loanDisbursementDetails.updateActualDisbursementDate(actualDisbursementDate);
+          disburseAmount = disburseAmount.plus(loanDisbursementDetails.principal());
+        }
+      }
+    } else {
+      if (this.loanProduct.isMultiDisburseLoan()) {
+        disburseAmount = Money.of(getCurrency(), principalDisbursed);
+      } else {
+        disburseAmount = disburseAmount.plus(principalDisbursed);
+      }
+
+      if (details.isEmpty()) {
+        diff = this.loanRepaymentScheduleDetail.getPrincipalMoney().minus(principalDisbursed).getAmount();
+      } else {
+        for (LoanDisbursementDetails loanDisbursementDetails : details) {
+          loanDisbursementDetails.updateActualDisbursementDate(actualDisbursementDate);
+          loanDisbursementDetails.updatePrincipal(principalDisbursed);
+        }
+      }
+      if (this.loanProduct().isMultiDisburseLoan()) {
+        Collection<LoanDisbursementDetails> loanDisburseDetails = this.getDisbursementDetails();
+        BigDecimal setPrincipalAmount = BigDecimal.ZERO;
+        BigDecimal totalAmount = BigDecimal.ZERO;
+        for (LoanDisbursementDetails loanDisbursementDetails : loanDisburseDetails) {
+          if (loanDisbursementDetails.actualDisbursementDate() != null) {
+            setPrincipalAmount = setPrincipalAmount.add(loanDisbursementDetails.principal());
+          }
+          totalAmount = totalAmount.add(loanDisbursementDetails.principal());
+        }
+        this.loanRepaymentScheduleDetail.setPrincipal(setPrincipalAmount);
+        compareDisbursedToApprovedOrProposedPrincipal(disburseAmount.getAmount(), totalAmount);
+      } else {
+        this.loanRepaymentScheduleDetail.setPrincipal(this.loanRepaymentScheduleDetail.getPrincipalMoney().minus(diff).getAmount());
+      }
+      if (!this.loanProduct().isMultiDisburseLoan() && diff.compareTo(BigDecimal.ZERO) < 0) {
+        final String errorMsg = "Loan can't be disbursed,disburse amount is exceeding approved amount ";
+        throw new LoanDisbursalException(errorMsg, "disburse.amount.must.be.less.than.approved.amount", principalDisbursed,
+            this.loanRepaymentScheduleDetail.getPrincipalMoney().getAmount());
+      }
+    }
+    return disburseAmount;
+  }
+
+  public ChangedTransactionDetail disburse(final User currentUser, final LocalDate actualDisbursementDate,
+      final ScheduleGeneratorDTO scheduleGeneratorDTO, final PaymentDetail paymentDetail) {
+
+    final LoanStatus statusEnum = this.loanLifecycleStateMachine.transition(LoanEvent.LOAN_DISBURSED, this.loanStatus);
+    this.loanStatus = statusEnum;
+
+    this.disbursedBy = currentUser;
+    updateLoanScheduleDependentDerivedFields();
+
+    HolidayDetailDTO holidayDetailDTO = scheduleGeneratorDTO.getHolidayDetailDTO();
+
+    // validate if disbursement date is a holiday or a non-working day
+    validateDisbursementDateIsOnNonWorkingDay(holidayDetailDTO.getWorkingDays(), holidayDetailDTO.isAllowTransactionsOnNonWorkingDay());
+    validateDisbursementDateIsOnHoliday(holidayDetailDTO.isAllowTransactionsOnHoliday(), holidayDetailDTO.getHolidays());
+
+    regenerateRepaymentScheduleWithInterestRecalculationIfNeeded(this.repaymentScheduleDetail().isInterestRecalculationEnabled(),
+        isDisbursementMissed(), scheduleGeneratorDTO);
+
+    updateSummaryWithTotalFeeChargesDueAtDisbursement(deriveSumTotalOfChargesDueAtDisbursement());
+    updateLoanRepaymentPeriodsDerivedFields(actualDisbursementDate);
+    handleDisbursementTransaction(actualDisbursementDate, paymentDetail);
+    updateLoanSummaryDerivedFields();
+    final Money interestApplied = Money.of(getCurrency(), this.summary.getTotalInterestCharged());
+
+    /**
+     * Add an interest applied transaction of the interest is accrued upfront (Up front accrual), no accounting or
+     * cash based accounting is selected
+     **/
+
+    if (((isMultiDisburmentLoan() && getDisbursedLoanDisbursementDetails().size() == 1) || !isMultiDisburmentLoan())
+        && isNoneOrCashOrUpfrontAccrualAccountingEnabledOnLoanProduct()) {
+      final LoanTransaction interestAppliedTransaction = LoanTransaction.accrueInterest(getOffice(), this, interestApplied,
+          actualDisbursementDate);
+      addLoanTransaction(interestAppliedTransaction);
+    }
+    return reprocessTransactionForDisbursement();
   }
 
 }

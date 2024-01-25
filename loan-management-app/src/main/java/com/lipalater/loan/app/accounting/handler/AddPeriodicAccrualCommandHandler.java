@@ -13,7 +13,7 @@ import com.lipalater.loan.domain.loan.account.model.Loan;
 import com.lipalater.loan.domain.loan.account.model.LoanCharge;
 import com.lipalater.loan.domain.loan.account.model.LoanChargePaidBy;
 import com.lipalater.loan.domain.loan.account.model.LoanRepaymentScheduleInstallment;
-import com.lipalater.loan.domain.loan.account.model.LoanTransaction;
+import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import com.lipalater.loan.domain.loan.account.repository.LoanRepository;
 import com.lipalater.loan.domain.loan.comp.MoneyHelper;
 import com.lipalater.loan.domain.loan.product.service.LoanEnumerations;
@@ -65,7 +65,7 @@ public class AddPeriodicAccrualCommandHandler { // 闈炴櫘閫氱殑Command锛屼负浜嗕
 
   @Transactional
   public void addPeriodicAccruals(
-      LocalDate tillDate, Long loanId, List<LoanScheduleAccrualData> loanScheduleAccrualDatas) {
+      LocalDate tillDate, Long loanId, List<LoanScheduleAccrualData> loanScheduleAccrualData) {
     Loan loan = loanRepository.find(loanId)
         .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN, loanId));
 
@@ -82,9 +82,9 @@ public class AddPeriodicAccrualCommandHandler { // 闈炴櫘閫氱殑Command锛屼负浜嗕
     }).toList();
 
     List<LoanSchedulePeriodData> loanWaiverScheduleData = new ArrayList<>(1);
-    List<LoanTransactionData> loanWaiverTansactionData = new ArrayList<>(1);
+    List<LoanTransactionData> loanWaiverTransactionData = new ArrayList<>(1);
 
-    for (LoanScheduleAccrualData accrualData : loanScheduleAccrualDatas) {
+    for (LoanScheduleAccrualData accrualData : loanScheduleAccrualData) {
       if (accrualData.getWaivedInterestIncome() != null && loanWaiverScheduleData.isEmpty()) {
         loanWaiverScheduleData = loan.getRepaymentScheduleInstallments().stream()
             .filter(r -> r.getInterestWaived() != null).map(
@@ -98,7 +98,7 @@ public class AddPeriodicAccrualCommandHandler { // 闈炴櫘閫氱殑Command锛屼负浜嗕
                     null, null)).sorted(
                 Comparator.comparing(LoanSchedulePeriodData::getPeriod)).toList();
 
-        loanWaiverTansactionData = loan.getLoanTransactions().stream().filter(
+        loanWaiverTransactionData = loan.getLoanTransactions().stream().filter(
             LoanTransaction::isInterestWaiver).map(r ->
             new LoanTransactionData(r.getId(), LoanEnumerations.transactionType(r.getTypeOf()),
                 r.getDateOf(), r.getAmount(), null,
@@ -120,14 +120,14 @@ public class AddPeriodicAccrualCommandHandler { // 闈炴櫘閫氱殑Command锛屼负浜嗕
         }
         if (accruredTill == null || accruredTill.isBefore(tillDate)) {
           updateCharges(chargeData, accrualData, accrualData.getFromDateAsLocaldate(), tillDate);
-          updateInterestIncome(accrualData, loanWaiverTansactionData, loanWaiverScheduleData,
+          updateInterestIncome(accrualData, loanWaiverTransactionData, loanWaiverScheduleData,
               tillDate);
           addAccrualTillSpecificDate(tillDate, accrualData, loan);
         }
       } else {
         updateCharges(chargeData, accrualData, accrualData.getFromDateAsLocaldate(),
             accrualData.getDueDateAsLocaldate());
-        updateInterestIncome(accrualData, loanWaiverTansactionData, loanWaiverScheduleData,
+        updateInterestIncome(accrualData, loanWaiverTransactionData, loanWaiverScheduleData,
             tillDate);
         addAccrualAccounting(accrualData, loan);
         accruredTill = accrualData.getDueDateAsLocaldate();
@@ -137,20 +137,20 @@ public class AddPeriodicAccrualCommandHandler { // 闈炴櫘閫氱殑Command锛屼负浜嗕
 
   private Collection<LoanInstallmentChargeData> retrieveInstallmentLoanChargesForAccrual(
       Long loanChargeId) {
-    List<LoanInstallmentChargeData> chargeDatas = accrualRepository.retrieveInstallmentLoanChargesForAccrual(
+    List<LoanInstallmentChargeData> chargeData = accrualRepository.retrieveInstallmentLoanChargesForAccrual(
         loanChargeId);
-    final Map<Integer, LoanInstallmentChargeData> installmentChargeDatas = new HashMap<>();
-    for (LoanInstallmentChargeData installmentChargeData : chargeDatas) {
-      installmentChargeDatas.put(installmentChargeData.getInstallmentNumber(),
+    final Map<Integer, LoanInstallmentChargeData> installmentChargeData = new HashMap<>();
+    for (LoanInstallmentChargeData installmentChargeData : chargeData) {
+      installmentChargeData.put(installmentChargeData.getInstallmentNumber(),
           installmentChargeData);
     }
-    chargeDatas = accrualRepository.updateInstallmentLoanChargesWithUnrecognizedIncome(loanChargeId,
-        installmentChargeDatas);
-    for (LoanInstallmentChargeData installmentChargeData : chargeDatas) {
-      installmentChargeDatas.put(installmentChargeData.getInstallmentNumber(),
+    chargeData = accrualRepository.updateInstallmentLoanChargesWithUnrecognizedIncome(loanChargeId,
+        installmentChargeData);
+    for (LoanInstallmentChargeData installmentChargeData : chargeData) {
+      installmentChargeData.put(installmentChargeData.getInstallmentNumber(),
           installmentChargeData);
     }
-    return installmentChargeDatas.values();
+    return installmentChargeData.values();
   }
 
   private void updateCharges(List<LoanChargeData> chargesData, LoanScheduleAccrualData accrualData,
@@ -228,8 +228,8 @@ public class AddPeriodicAccrualCommandHandler { // 闈炴櫘閫氱殑Command锛屼负浜嗕
   }
 
   private void updateInterestIncome(final LoanScheduleAccrualData accrualData,
-      List<LoanTransactionData> loanWaiverTansactions,
-      List<LoanSchedulePeriodData> loanSchedulePeriodDatas,
+      List<LoanTransactionData> loanWaiverTransactions,
+      List<LoanSchedulePeriodData> loanSchedulePeriodData,
       final LocalDate tillDate) {
 
     BigDecimal interestIncome = BigDecimal.ZERO;
@@ -240,19 +240,19 @@ public class AddPeriodicAccrualCommandHandler { // 闈炴櫘閫氱殑Command锛屼负浜嗕
       BigDecimal recognized = BigDecimal.ZERO;
       BigDecimal unrecognized = BigDecimal.ZERO;
       BigDecimal remainingAmt = BigDecimal.ZERO;
-      Collection<LoanTransactionData> loanTransactionDatas = new ArrayList<>();
+      Collection<LoanTransactionData> loanTransactionData = new ArrayList<>();
 
-      for (LoanTransactionData loanTransactionData : loanWaiverTansactions) {
+      for (LoanTransactionData loanTransactionData : loanWaiverTransactions) {
         if (!loanTransactionData.dateOf().isAfter(accrualData.getFromDateAsLocaldate())
             || (loanTransactionData.dateOf().isAfter(accrualData.getFromDateAsLocaldate())
             && !loanTransactionData.dateOf().isAfter(accrualData.getDueDateAsLocaldate())
             && !loanTransactionData.dateOf().isAfter(tillDate))) {
-          loanTransactionDatas.add(loanTransactionData);
+          loanTransactionData.add(loanTransactionData);
         }
       }
 
-      Iterator<LoanTransactionData> iterator = loanTransactionDatas.iterator();
-      for (LoanSchedulePeriodData loanSchedulePeriodData : loanSchedulePeriodDatas) {
+      Iterator<LoanTransactionData> iterator = loanTransactionData.iterator();
+      for (LoanSchedulePeriodData loanSchedulePeriodData : loanSchedulePeriodData) {
         if (recognized.compareTo(BigDecimal.ZERO) <= 0
             && unrecognized.compareTo(BigDecimal.ZERO) <= 0 && iterator.hasNext()) {
           LoanTransactionData loanTransactionData = iterator.next();

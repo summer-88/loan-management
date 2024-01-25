@@ -3,6 +3,7 @@ package com.lipalater.loan.domain.loan.account.model;
 import com.lipalater.loan.domain.common.model.BaseEntity;
 import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
 import com.lipalater.loan.domain.loan.model.Money;
+import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

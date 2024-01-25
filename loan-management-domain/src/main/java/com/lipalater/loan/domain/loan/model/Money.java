@@ -325,20 +325,8 @@ public class Money implements Comparable<Money> {
     return isLessThan(Money.zero(getCurrency()));
   }
 
-  public String getCurrencyCode() {
-    return this.currencyCode;
-  }
-
-  public int getCurrencyDigitsAfterDecimal() {
-    return this.currencyDigitsAfterDecimal;
-  }
-
   public Integer getCurrencyInMultiplesOf() {
     return this.inMultiplesOf;
-  }
-
-  public BigDecimal getAmount() {
-    return this.amount;
   }
 
   public BigDecimal getAmountDefaultedToNullIfZero() {

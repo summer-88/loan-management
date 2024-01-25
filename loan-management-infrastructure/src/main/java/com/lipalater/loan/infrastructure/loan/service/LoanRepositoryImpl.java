@@ -12,6 +12,7 @@ import com.lipalater.loan.infrastructure.loan.repository.LoanJpaRepository;
 import com.lipalater.loan.infrastructure.util.PageUtils;
 import jakarta.persistence.criteria.Predicate;
 import java.sql.Timestamp;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -27,7 +28,6 @@ import org.springframework.util.StringUtils;
 public class LoanRepositoryImpl implements LoanRepository {
 
   private final LoanJpaRepository loanJpaRepository;
-
 
   private final PageUtils pageUtils;
 
@@ -72,6 +72,27 @@ public class LoanRepositoryImpl implements LoanRepository {
     Page<Loan> page = loanJpaRepository.findAll(getConditionSpecification(loanQry),
         pageUtils.getPageRequest(loanQry));
     return pageUtils.getPageResponse(page, page.getContent());
+  }
+
+  @Override
+  public List<Loan> getClientOrJLGLoansDisbursedAfter(LocalDate actualDisbursementDate,
+      Long clientId) {
+    return loanJpaRepository.getClientOrJLGLoansDisbursedAfter(actualDisbursementDate, clientId);
+  }
+
+  @Override
+  public Integer getMaxClientOrJLGLoanCounter(Long clientId) {
+    return loanJpaRepository.getMaxClientOrJLGLoanCounter(clientId);
+  }
+
+  @Override
+  public Integer getMaxClientOrJLGLoanProductCounter(Long loanProductId, Long clientId) {
+    return loanJpaRepository.getMaxClientOrJLGLoanProductCounter(loanProductId, clientId);
+  }
+
+  @Override
+  public List<Loan> saveAll(List<Loan> loans) {
+    return loanJpaRepository.saveAllAndFlush(loans);
   }
 
   private Specification<Loan> getStatusConditionSpecification(

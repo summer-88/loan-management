@@ -6,7 +6,7 @@ import com.lipalater.loan.domain.loan.account.model.LoanChargePaidBy;
 import com.lipalater.loan.domain.loan.account.model.LoanChargePaidDetail;
 import com.lipalater.loan.domain.loan.account.model.LoanInstallmentCharge;
 import com.lipalater.loan.domain.loan.account.model.LoanRepaymentScheduleInstallment;
-import com.lipalater.loan.domain.loan.account.model.LoanTransaction;
+import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import com.lipalater.loan.domain.loan.account.model.LoanTransactionToRepaymentScheduleMapping;
 import com.lipalater.loan.domain.loan.account.model.transactionprocessor.impl.CreocoreLoanRepaymentScheduleTransactionProcessor;
 import com.lipalater.loan.domain.loan.account.model.transactionprocessor.impl.HeavensFamilyLoanRepaymentScheduleTransactionProcessor;

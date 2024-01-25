@@ -1,7 +1,7 @@
 package com.lipalater.loan.domain.accounting.model;
 
 import com.lipalater.loan.domain.common.model.AuditableEntity;
-import com.lipalater.loan.domain.loan.account.model.LoanTransaction;
+import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.domain.saving.account.entity.SavingsAccountTransaction;
 import com.lipalater.loan.dto.accounting.enums.JournalEntryType;

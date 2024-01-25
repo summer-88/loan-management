@@ -11,7 +11,7 @@ import com.lipalater.loan.domain.accounting.repository.JournalEntryRepository;
 import com.lipalater.loan.domain.accounting.repository.ProductToGLAccountMappingRepository;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
-import com.lipalater.loan.domain.loan.account.model.LoanTransaction;
+import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import com.lipalater.loan.domain.loan.repository.TransactionRepository;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.domain.organisation.repository.OfficeRepository;

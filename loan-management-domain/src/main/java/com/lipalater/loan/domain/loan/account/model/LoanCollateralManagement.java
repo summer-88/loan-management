@@ -3,6 +3,7 @@ package com.lipalater.loan.domain.loan.account.model;
 import com.lipalater.loan.domain.collateral.model.ClientCollateralManagement;
 import com.lipalater.loan.domain.common.model.BaseEntity;
 import com.lipalater.loan.domain.loan.account.data.LoanCollateralManagementData;
+import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;

@@ -1,5 +1,6 @@
 package com.lipalater.loan.domain.loan.account.model;
 
+import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import java.time.LocalDate;
 
 public class RecalculationDetail {

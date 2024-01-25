@@ -1,9 +1,13 @@
-package com.lipalater.loan.domain.loan.account.model;
+package com.lipalater.loan.domain.loan.transaction.entity;
 
 import com.lipalater.loan.domain.accounting.model.PaymentDetail;
 import com.lipalater.loan.domain.common.model.AuditableEntity;
 import com.lipalater.loan.domain.loan.account.data.LoanTransactionData;
 import com.lipalater.loan.domain.loan.account.data.LoanTransactionEnumData;
+import com.lipalater.loan.domain.loan.account.model.Loan;
+import com.lipalater.loan.domain.loan.account.model.LoanChargePaidBy;
+import com.lipalater.loan.domain.loan.account.model.LoanRepaymentScheduleInstallment;
+import com.lipalater.loan.domain.loan.account.model.LoanTransactionToRepaymentScheduleMapping;
 import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
 import com.lipalater.loan.domain.loan.model.Money;
 import com.lipalater.loan.domain.loan.paymentdetail.data.PaymentDetailData;

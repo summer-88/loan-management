@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastructure.loan.repository;
 
-import com.lipalater.loan.domain.loan.account.model.LoanTransaction;
+import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 

@@ -20,6 +20,11 @@ public class AccountTransferTransactionRepositoryImpl implements
   }
 
   @Override
+  public AccountTransferTransaction findByToLoanTransactionId(Long loanTransactionId) {
+    return accountTransferTransactionJpaRepository.findByToLoanTransactionId(loanTransactionId);
+  }
+
+  @Override
   public AccountTransferTransaction save(AccountTransferTransaction accountTransferTransaction) {
     return accountTransferTransactionJpaRepository.save(accountTransferTransaction);
   }

@@ -1,7 +1,7 @@
 package com.lipalater.loan.domain.loan.guarantor.entity;
 
 import com.lipalater.loan.domain.common.model.BaseEntity;
-import com.lipalater.loan.domain.loan.account.model.LoanTransaction;
+import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import com.lipalater.loan.domain.saving.account.entity.DepositAccountOnHoldTransaction;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

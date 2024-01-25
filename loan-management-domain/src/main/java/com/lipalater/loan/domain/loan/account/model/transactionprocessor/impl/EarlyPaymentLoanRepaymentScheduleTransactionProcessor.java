@@ -1,7 +1,7 @@
 package com.lipalater.loan.domain.loan.account.model.transactionprocessor.impl;
 
 import com.lipalater.loan.domain.loan.account.model.LoanRepaymentScheduleInstallment;
-import com.lipalater.loan.domain.loan.account.model.LoanTransaction;
+import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import com.lipalater.loan.domain.loan.account.model.LoanTransactionToRepaymentScheduleMapping;
 import com.lipalater.loan.domain.loan.account.model.transactionprocessor.AbstractLoanRepaymentScheduleTransactionProcessor;
 import com.lipalater.loan.domain.loan.account.model.transactionprocessor.LoanRepaymentScheduleTransactionProcessor;

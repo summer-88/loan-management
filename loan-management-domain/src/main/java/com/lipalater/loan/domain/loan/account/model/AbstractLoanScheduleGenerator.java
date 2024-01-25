@@ -13,6 +13,7 @@ import com.lipalater.loan.domain.loan.exception.MultiDisbursementOutstandingAmou
 import com.lipalater.loan.domain.loan.exception.ScheduleDateException;
 import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
 import com.lipalater.loan.domain.loan.model.Money;
+import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import com.lipalater.loan.domain.organisation.model.Currency;
 import com.lipalater.loan.domain.organisation.workingdays.data.AdjustedDateDetailsDTO;
 import com.lipalater.loan.domain.organisation.workingdays.domain.RepaymentRescheduleType;

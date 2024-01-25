@@ -4,7 +4,7 @@ import com.lipalater.loan.domain.common.model.AuditableEntity;
 import com.lipalater.loan.domain.customer.model.Customer;
 import com.lipalater.loan.domain.group.entity.Group;
 import com.lipalater.loan.domain.loan.account.model.Loan;
-import com.lipalater.loan.domain.loan.account.model.LoanTransaction;
+import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import com.lipalater.loan.domain.saving.account.entity.SavingsAccount;
 import com.lipalater.loan.domain.saving.account.entity.SavingsAccountTransaction;
 import com.lipalater.loan.dto.loan.enums.NoteType;

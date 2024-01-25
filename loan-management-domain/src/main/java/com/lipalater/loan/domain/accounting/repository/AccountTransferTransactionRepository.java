@@ -7,4 +7,6 @@ public interface AccountTransferTransactionRepository extends
     BaseRepository<AccountTransferTransaction, Long> {
 
   boolean existsBySavingsTransactionId(Long transactionId);
+
+  AccountTransferTransaction findByToLoanTransactionId(Long loanTransactionId);
 }

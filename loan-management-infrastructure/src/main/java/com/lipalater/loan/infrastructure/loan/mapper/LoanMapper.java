@@ -6,7 +6,7 @@ import com.lipalater.loan.domain.loan.account.model.Loan;
 import com.lipalater.loan.domain.loan.account.model.LoanCharge;
 import com.lipalater.loan.domain.loan.account.model.LoanRepaymentScheduleInstallment;
 import com.lipalater.loan.domain.loan.account.model.LoanSummary;
-import com.lipalater.loan.domain.loan.account.model.LoanTransaction;
+import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import com.lipalater.loan.domain.loan.model.LoanArrearsAging;
 import com.lipalater.loan.domain.loan.product.model.LoanProductRelatedDetail;
 import com.lipalater.loan.dto.loan.account.LoanChargeDto;
