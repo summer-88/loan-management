@@ -1,6 +1,6 @@
 package com.lipalater.loan.infrastructure.loan.service;
 
-import com.lipalater.loan.domain.loan.repository.TransactionRepository;
+import com.lipalater.loan.domain.loan.transaction.repository.LoanTransactionRepository;
 import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import com.lipalater.loan.infrastructure.loan.repository.LoanTransactionJpaRepository;
 import java.util.Optional;
@@ -9,7 +9,7 @@ import org.springframework.stereotype.Repository;
 
 @RequiredArgsConstructor
 @Repository
-public class LoanTransactionRepositoryImpl implements TransactionRepository {
+public class LoanTransactionRepositoryImpl implements LoanTransactionRepository {
 
   private final LoanTransactionJpaRepository loanTransactionJpaRepository;
 

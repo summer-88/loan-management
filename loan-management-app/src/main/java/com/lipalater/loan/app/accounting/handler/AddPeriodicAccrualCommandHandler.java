@@ -17,7 +17,7 @@ import com.lipalater.loan.domain.loan.account.repository.LoanRepository;
 import com.lipalater.loan.domain.loan.comp.MoneyHelper;
 import com.lipalater.loan.domain.loan.product.service.LoanEnumerations;
 import com.lipalater.loan.domain.loan.repository.RepaymentScheduleRepository;
-import com.lipalater.loan.domain.loan.repository.TransactionRepository;
+import com.lipalater.loan.domain.loan.transaction.repository.LoanTransactionRepository;
 import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import com.lipalater.loan.domain.util.DateUtils;
 import com.lipalater.loan.dto.data.EntityName;
@@ -54,7 +54,7 @@ public class AddPeriodicAccrualCommandHandler { // 非普通的Command，为了�
 
   private final LoanRepository loanRepository;
 
-  private final TransactionRepository transactionRepository;
+  private final LoanTransactionRepository transactionRepository;
 
   private final RepaymentScheduleRepository repaymentScheduleRepository;
 
