@@ -25,7 +25,7 @@ public class CheckEmailOTPCommand extends Command {
 
   @Override
   public EntityName getEntityName() {
-    return EntityName.OFFICE;
+    return EntityName.USER;
   }
 
   @Override

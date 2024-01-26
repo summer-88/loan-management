@@ -27,7 +27,7 @@ public interface UserService {
 
   SingleResponse<String> sendEmailOTP(PostSendOTPRequest postSendOTPRequest);
 
-  void checkEmailOTP(PostCheckEmailOTPRequest postCheckEmailOTPRequest);
+  SingleResponse<String> checkEmailOTP(PostCheckEmailOTPRequest postCheckEmailOTPRequest);
 
   SingleResponse<Result> changePassword(PutUserChangePasswordRequest putUserChangePasswordRequest);
 }

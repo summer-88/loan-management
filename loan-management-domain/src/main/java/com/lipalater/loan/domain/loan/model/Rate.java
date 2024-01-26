@@ -30,7 +30,7 @@ public class Rate extends AuditableEntity<Rate> {
   private static final long serialVersionUID = -8257338397489500665L;
   @Column(name = "name", length = 250, unique = true)
   private String name;
-  @Column(name = "percentage", scale = 10, precision = 2, nullable = false)
+  @Column(name = "percentage", scale = 2, precision = 10, nullable = false)
   private BigDecimal percentage;
   @Enumerated(EnumType.STRING)
   @Column(name = "product_apply", length = 16)

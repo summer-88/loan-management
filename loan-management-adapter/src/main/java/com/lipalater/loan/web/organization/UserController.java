@@ -103,8 +103,7 @@ public class UserController {
   @Operation(summary = "checkEmailOTP")
   public SingleResponse<String> checkEmailOTP(
       @RequestBody @Validated PostCheckEmailOTPRequest postCheckEmailOTPRequest) {
-    userService.checkEmailOTP(postCheckEmailOTPRequest);
-    return SingleResponse.of("Check successfully");
+    return userService.checkEmailOTP(postCheckEmailOTPRequest);
   }
 
   @PutMapping(value = "/changePassword")
