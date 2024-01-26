@@ -15,6 +15,14 @@ public enum NoteType {
   SHARE_ACCOUNT(700, "noteType.shares", "accounts/share"), //
   SAVINGS_TRANSACTION(800, "noteType.savings.transaction", "savingsTransactions");
 
+  private static final Map<String, NoteType> apiUrlToEnumMap = new HashMap<>();
+
+  static {
+    for (final NoteType type : NoteType.values()) {
+      apiUrlToEnumMap.put(type.apiUrl, type);
+    }
+  }
+
   private final Integer value;
   private final String code;
   private final String apiUrl;
@@ -38,22 +46,14 @@ public enum NoteType {
     };
   }
 
-  @Override
-  public String toString() {
-    return name().toString();
-  }
-
-  private static final Map<String, NoteType> apiUrlToEnumMap = new HashMap<>();
-
-  static {
-    for (final NoteType type : NoteType.values()) {
-      apiUrlToEnumMap.put(type.apiUrl, type);
-    }
-  }
-
   public static NoteType fromApiUrl(final String url) {
     final NoteType type = apiUrlToEnumMap.get(url);
     return type;
+  }
+
+  @Override
+  public String toString() {
+    return name().toString();
   }
 
 }

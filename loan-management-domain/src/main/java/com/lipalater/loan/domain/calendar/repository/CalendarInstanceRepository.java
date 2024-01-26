@@ -7,4 +7,6 @@ public interface CalendarInstanceRepository extends BaseRepository<CalendarInsta
 
   CalendarInstance findByEntityIdAndEntityTypeId(Long entityId, Integer entityTypeId);
 
+  CalendarInstance findByEntityIdAndEntityTypeIdAndCalendarTypeId(Long entityId,
+      Integer entityTypeId, Integer calendarTypeId);
 }

@@ -4,6 +4,6 @@ import java.util.Map;
 
 public interface JournalEntryWritePlatformService {
 
-    void createJournalEntriesForLoan(Map<String, Object> accountingBridgeData);
+  void createJournalEntriesForLoan(Map<String, Object> accountingBridgeData);
 
 }

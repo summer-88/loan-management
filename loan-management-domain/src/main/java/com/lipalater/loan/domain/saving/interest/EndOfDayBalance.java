@@ -14,18 +14,18 @@ public class EndOfDayBalance {
   private final Money endOfDayBalance;
   private final int numberOfDays;
 
-  public static EndOfDayBalance from(final LocalDate date, final Money openingBalance,
-      final Money endOfDayBalance,
-      final int numberOfDays) {
-    return new EndOfDayBalance(date, openingBalance, endOfDayBalance, numberOfDays);
-  }
-
   public EndOfDayBalance(final LocalDate date, final Money openingBalance,
       final Money endOfDayBalance, final int numberOfDays) {
     this.date = date;
     this.openingBalance = openingBalance;
     this.endOfDayBalance = endOfDayBalance;
     this.numberOfDays = numberOfDays;
+  }
+
+  public static EndOfDayBalance from(final LocalDate date, final Money openingBalance,
+      final Money endOfDayBalance,
+      final int numberOfDays) {
+    return new EndOfDayBalance(date, openingBalance, endOfDayBalance, numberOfDays);
   }
 
   public LocalDate date() {

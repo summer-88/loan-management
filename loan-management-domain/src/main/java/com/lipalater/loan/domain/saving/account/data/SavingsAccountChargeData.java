@@ -124,34 +124,6 @@ public class SavingsAccountChargeData implements Serializable {
   }
 
 
-  public static SavingsAccountChargeData instance(final Long id, final Long chargeId,
-      final Long accountId, final String name,
-      final CurrencyData currency, final BigDecimal amount, final BigDecimal amountPaid,
-      final BigDecimal amountWaived,
-      final BigDecimal amountWrittenOff, final BigDecimal amountOutstanding,
-      final EnumOptionData chargeTimeType,
-      final LocalDate dueAsOfDate, final EnumOptionData chargeCalculationType,
-      final BigDecimal percentage,
-      final BigDecimal amountPercentageAppliedTo, final boolean penalty,
-      final MonthDay feeOnMonthDay, final Integer feeInterval, final Boolean isActive,
-      final Boolean isFreeWithdrawal,
-      final Integer freeWithdrawalChargeFrequency, final Integer restartFrequency,
-      final Integer restartFrequencyEnum,
-      final LocalDate inactivationDate) {
-
-    return new SavingsAccountChargeData(id, chargeId, accountId, name, chargeTimeType, dueAsOfDate,
-        chargeCalculationType, percentage,
-        amountPercentageAppliedTo, currency, amount, amountPaid, amountWaived, amountWrittenOff,
-        amountOutstanding,
-        penalty, feeOnMonthDay, feeInterval, isActive, isFreeWithdrawal,
-        freeWithdrawalChargeFrequency, restartFrequency,
-        restartFrequencyEnum, inactivationDate);
-  }
-
-  public boolean isFeeCharge() {
-    return !this.penalty;
-  }
-
   private SavingsAccountChargeData(final Long id, final Long chargeId, final Long accountId,
       final String name,
       final EnumOptionData chargeTimeType, final LocalDate dueAsOfDate,
@@ -190,6 +162,34 @@ public class SavingsAccountChargeData implements Serializable {
     this.freeWithdrawalChargeFrequency = freeWithdrawalChargeFrequency;
     this.restartFrequency = restartFrequency;
     this.restartFrequencyEnum = restartFrequencyEnum;
+  }
+
+  public static SavingsAccountChargeData instance(final Long id, final Long chargeId,
+      final Long accountId, final String name,
+      final CurrencyData currency, final BigDecimal amount, final BigDecimal amountPaid,
+      final BigDecimal amountWaived,
+      final BigDecimal amountWrittenOff, final BigDecimal amountOutstanding,
+      final EnumOptionData chargeTimeType,
+      final LocalDate dueAsOfDate, final EnumOptionData chargeCalculationType,
+      final BigDecimal percentage,
+      final BigDecimal amountPercentageAppliedTo, final boolean penalty,
+      final MonthDay feeOnMonthDay, final Integer feeInterval, final Boolean isActive,
+      final Boolean isFreeWithdrawal,
+      final Integer freeWithdrawalChargeFrequency, final Integer restartFrequency,
+      final Integer restartFrequencyEnum,
+      final LocalDate inactivationDate) {
+
+    return new SavingsAccountChargeData(id, chargeId, accountId, name, chargeTimeType, dueAsOfDate,
+        chargeCalculationType, percentage,
+        amountPercentageAppliedTo, currency, amount, amountPaid, amountWaived, amountWrittenOff,
+        amountOutstanding,
+        penalty, feeOnMonthDay, feeInterval, isActive, isFreeWithdrawal,
+        freeWithdrawalChargeFrequency, restartFrequency,
+        restartFrequencyEnum, inactivationDate);
+  }
+
+  public boolean isFeeCharge() {
+    return !this.penalty;
   }
 
   private BigDecimal getAmountOrPercentage() {

@@ -15,6 +15,12 @@ public final class DailyCompoundingPeriod implements CompoundingPeriod {
   private final LocalDateInterval periodInterval;
   private final List<EndOfDayBalance> endOfDayBalances;
 
+  private DailyCompoundingPeriod(final LocalDateInterval periodInterval,
+      final List<EndOfDayBalance> endOfDayBalances) {
+    this.periodInterval = periodInterval;
+    this.endOfDayBalances = endOfDayBalances;
+  }
+
   public static DailyCompoundingPeriod create(final LocalDateInterval periodInterval,
       final List<EndOfDayBalance> allEndOfDayBalances,
       final LocalDate upToInterestCalculationDate) {
@@ -56,12 +62,6 @@ public final class DailyCompoundingPeriod implements CompoundingPeriod {
     }
 
     return endOfDayBalancesForPeriodInterval;
-  }
-
-  private DailyCompoundingPeriod(final LocalDateInterval periodInterval,
-      final List<EndOfDayBalance> endOfDayBalances) {
-    this.periodInterval = periodInterval;
-    this.endOfDayBalances = endOfDayBalances;
   }
 
   @Override

@@ -16,6 +16,11 @@ public enum SavingsAccountSubStatusEnum {
   private final Integer value;
   private final String code;
 
+  SavingsAccountSubStatusEnum(final Integer value, final String code) {
+    this.value = value;
+    this.code = code;
+  }
+
   public static SavingsAccountSubStatusEnum fromInt(final Integer type) {
 
     SavingsAccountSubStatusEnum enumeration = SavingsAccountSubStatusEnum.NONE;
@@ -31,11 +36,6 @@ public enum SavingsAccountSubStatusEnum {
       };
     }
     return enumeration;
-  }
-
-  SavingsAccountSubStatusEnum(final Integer value, final String code) {
-    this.value = value;
-    this.code = code;
   }
 
   public boolean hasStateOf(final SavingsAccountSubStatusEnum state) {

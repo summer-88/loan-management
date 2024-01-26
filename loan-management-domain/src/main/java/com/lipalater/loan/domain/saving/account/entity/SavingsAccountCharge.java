@@ -113,16 +113,6 @@ public class SavingsAccountCharge extends BaseEntity<SavingsAccountCharge> {
   @Column(name = "inactivated_on_date")
   private LocalDate inactivationDate;
 
-  public static SavingsAccountCharge createNewWithoutSavingsAccount(
-      final ChargeProduct chargeDefinition, final BigDecimal amountPayable,
-      final ChargeTimeType chargeTime, final ChargeCalculationType chargeCalculation,
-      final LocalDate dueDate, final boolean status,
-      final MonthDay feeOnMonthDay, final Integer feeInterval) {
-    return new SavingsAccountCharge(null, chargeDefinition, amountPayable, chargeTime,
-        chargeCalculation, dueDate, status,
-        feeOnMonthDay, feeInterval);
-  }
-
   protected SavingsAccountCharge() {
     //
   }
@@ -203,6 +193,16 @@ public class SavingsAccountCharge extends BaseEntity<SavingsAccountCharge> {
 
     this.paid = determineIfFullyPaid();
     this.status = status;
+  }
+
+  public static SavingsAccountCharge createNewWithoutSavingsAccount(
+      final ChargeProduct chargeDefinition, final BigDecimal amountPayable,
+      final ChargeTimeType chargeTime, final ChargeCalculationType chargeCalculation,
+      final LocalDate dueDate, final boolean status,
+      final MonthDay feeOnMonthDay, final Integer feeInterval) {
+    return new SavingsAccountCharge(null, chargeDefinition, amountPayable, chargeTime,
+        chargeCalculation, dueDate, status,
+        feeOnMonthDay, feeInterval);
   }
 
   public void resetPropertiesForRecurringFees() {

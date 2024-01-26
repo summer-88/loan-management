@@ -1,21 +1,8 @@
-/**
- * Licensed to the Apache Software Foundation (ASF) under one or more contributor license
- * agreements. See the NOTICE file distributed with this work for additional information regarding
- * copyright ownership. The ASF licenses this file to you under the Apache License, Version 2.0 (the
- * "License"); you may not use this file except in compliance with the License. You may obtain a
- * copy of the License at
- * <p>
- * http://www.apache.org/licenses/LICENSE-2.0
- * <p>
- * Unless required by applicable law or agreed to in writing, software distributed under the License
- * is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
- * or implied. See the License for the specific language governing permissions and limitations under
- * the License.
- */
 package com.lipalater.loan.dto.saving.enums;
 
 import java.util.ArrayList;
 import java.util.List;
+import lombok.Getter;
 
 /**
  * <p>
@@ -23,6 +10,7 @@ import java.util.List;
  * account earn interest.
  * </p>
  */
+@Getter
 public enum SavingsCompoundingInterestPeriodType {
 
   INVALID(0, "savingsCompoundingInterestPeriodType.invalid"), //
@@ -46,14 +34,6 @@ public enum SavingsCompoundingInterestPeriodType {
     this.code = code;
   }
 
-  public Integer getValue() {
-    return this.value;
-  }
-
-  public String getCode() {
-    return this.code;
-  }
-
   public static Object[] integerValues() {
     final List<Integer> values = new ArrayList<>();
     for (final SavingsCompoundingInterestPeriodType enumType : values()) {
@@ -66,38 +46,17 @@ public enum SavingsCompoundingInterestPeriodType {
   }
 
   public static SavingsCompoundingInterestPeriodType fromInt(final Integer type) {
-    SavingsCompoundingInterestPeriodType repaymentFrequencyType = SavingsCompoundingInterestPeriodType.INVALID;
-    if (type != null) {
-      switch (type) {
-        case 1:
-          repaymentFrequencyType = SavingsCompoundingInterestPeriodType.DAILY;
-          break;
-        case 2:
-          // repaymentFrequencyType =
-          // SavingsCompoundingInterestPeriodType.WEEKLY;
-          break;
-        case 3:
-          // repaymentFrequencyType =
-          // SavingsCompoundingInterestPeriodType.BIWEEKLY;
-          break;
-        case 4:
-          repaymentFrequencyType = SavingsCompoundingInterestPeriodType.MONTHLY;
-          break;
-        case 5:
-          repaymentFrequencyType = SavingsCompoundingInterestPeriodType.QUATERLY;
-          break;
-        case 6:
-          repaymentFrequencyType = SavingsCompoundingInterestPeriodType.BI_ANNUAL;
-          break;
-        case 7:
-          repaymentFrequencyType = SavingsCompoundingInterestPeriodType.ANNUAL;
-          break;
-        case 8:
-          // repaymentFrequencyType =
-          // SavingsCompoundingInterestPeriodType.NO_COMPOUNDING_SIMPLE_INTEREST;
-          break;
-      }
-    }
-    return repaymentFrequencyType;
+    return switch (type) {
+      case 1 -> SavingsCompoundingInterestPeriodType.DAILY;
+      // case 2 -> SavingsCompoundingInterestPeriodType.WEEKLY;
+      // case 3 -> SavingsCompoundingInterestPeriodType.BIWEEKLY;
+      case 4 -> SavingsCompoundingInterestPeriodType.MONTHLY;
+      case 5 -> SavingsCompoundingInterestPeriodType.QUATERLY;
+      case 6 -> SavingsCompoundingInterestPeriodType.BI_ANNUAL;
+      case 7 -> SavingsCompoundingInterestPeriodType.ANNUAL;
+      // case 8 -> SavingsCompoundingInterestPeriodType.NO_COMPOUNDING_SIMPLE_INTEREST;
+      default -> SavingsCompoundingInterestPeriodType.INVALID;
+    };
   }
+
 }

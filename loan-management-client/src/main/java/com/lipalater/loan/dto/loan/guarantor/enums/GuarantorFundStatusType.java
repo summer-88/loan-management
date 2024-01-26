@@ -14,6 +14,11 @@ public enum GuarantorFundStatusType {
   private final Integer value;
   private final String code;
 
+  GuarantorFundStatusType(final Integer value, final String code) {
+    this.value = value;
+    this.code = code;
+  }
+
   public static GuarantorFundStatusType fromInt(final Integer type) {
     return switch (type) {
       case 100 -> ACTIVE;
@@ -22,11 +27,6 @@ public enum GuarantorFundStatusType {
       case 400 -> DELETED;
       default -> INVALID;
     };
-  }
-
-  GuarantorFundStatusType(final Integer value, final String code) {
-    this.value = value;
-    this.code = code;
   }
 
   public boolean hasStateOf(final GuarantorFundStatusType state) {

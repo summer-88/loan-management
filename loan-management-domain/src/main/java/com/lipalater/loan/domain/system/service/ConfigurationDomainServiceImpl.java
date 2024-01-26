@@ -1,6 +1,5 @@
-package com.lipalater.loan.app.system.service;
+package com.lipalater.loan.domain.system.service;
 
-import com.lipalater.loan.api.system.ConfigurationDomainService;
 import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.domain.system.model.Configuration;
 import com.lipalater.loan.domain.system.repository.ConfigurationRepository;

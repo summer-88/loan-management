@@ -49,16 +49,6 @@ public class InterestRateChartSlabFields {
     //
   }
 
-  public static InterestRateChartSlabFields createNew(final String description,
-      final SavingsPeriodFrequencyType periodFrequencyType,
-      final Integer fromPeriod, final Integer toPeriod, final BigDecimal amountRangeFrom,
-      final BigDecimal amountRangeTo,
-      final BigDecimal annualInterestRate, final String currencyCode) {
-    return new InterestRateChartSlabFields(description, periodFrequencyType, fromPeriod, toPeriod,
-        amountRangeFrom, amountRangeTo,
-        annualInterestRate, currencyCode);
-  }
-
   private InterestRateChartSlabFields(final String description,
       final SavingsPeriodFrequencyType periodFrequencyType,
       final Integer fromPeriod, final Integer toPeriod, final BigDecimal amountRangeFrom,
@@ -75,6 +65,29 @@ public class InterestRateChartSlabFields {
     this.currencyCode = currencyCode;
   }
 
+  public static InterestRateChartSlabFields createNew(final String description,
+      final SavingsPeriodFrequencyType periodFrequencyType,
+      final Integer fromPeriod, final Integer toPeriod, final BigDecimal amountRangeFrom,
+      final BigDecimal amountRangeTo,
+      final BigDecimal annualInterestRate, final String currencyCode) {
+    return new InterestRateChartSlabFields(description, periodFrequencyType, fromPeriod, toPeriod,
+        amountRangeFrom, amountRangeTo,
+        annualInterestRate, currencyCode);
+  }
+
+  public static boolean isNotProperAmountStart(
+      final InterestRateChartSlabFields interestRateChartSlabFields) {
+    return interestRateChartSlabFields.amountRangeFrom != null
+        && (interestRateChartSlabFields.amountRangeFrom.compareTo(BigDecimal.ONE) != 0
+        && interestRateChartSlabFields.amountRangeFrom.compareTo(BigDecimal.ZERO) != 0);
+  }
+
+  public static boolean isNotProperPeriodStart(
+      InterestRateChartSlabFields interestRateChartSlabFields) {
+    return interestRateChartSlabFields.fromPeriod != null
+        && !(interestRateChartSlabFields.fromPeriod.equals(1)
+        || interestRateChartSlabFields.fromPeriod.equals(0));
+  }
 
   public boolean isFromPeriodGreaterThanToPeriod() {
     boolean isGreater = false;
@@ -146,13 +159,6 @@ public class InterestRateChartSlabFields {
     return isNotProperPeriodStart(this) || isNotProperAmountStart(this);
   }
 
-  public static boolean isNotProperAmountStart(
-      final InterestRateChartSlabFields interestRateChartSlabFields) {
-    return interestRateChartSlabFields.amountRangeFrom != null
-        && (interestRateChartSlabFields.amountRangeFrom.compareTo(BigDecimal.ONE) != 0
-        && interestRateChartSlabFields.amountRangeFrom.compareTo(BigDecimal.ZERO) != 0);
-  }
-
   private boolean isNotProperAmountStart(final BigDecimal amount) {
     return this.amountRangeTo == null || (amount != null
         && amount.compareTo(this.amountRangeTo.add(BigDecimal.ONE)) != 0);
@@ -160,13 +166,6 @@ public class InterestRateChartSlabFields {
 
   private boolean isNotProperPeriodStart(final Integer period) {
     return this.toPeriod == null || (period != null && period.compareTo(this.toPeriod + 1) != 0);
-  }
-
-  public static boolean isNotProperPeriodStart(
-      InterestRateChartSlabFields interestRateChartSlabFields) {
-    return interestRateChartSlabFields.fromPeriod != null
-        && !(interestRateChartSlabFields.fromPeriod.equals(1)
-        || interestRateChartSlabFields.fromPeriod.equals(0));
   }
 
   public boolean isNotProperPriodEnd() {

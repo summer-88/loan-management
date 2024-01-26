@@ -18,6 +18,11 @@ public enum GroupingTypeStatus {
   private final Integer value;
   private final String code;
 
+  GroupingTypeStatus(final Integer value, final String code) {
+    this.value = value;
+    this.code = code;
+  }
+
   public static GroupingTypeStatus fromInt(final Integer statusValue) {
     return switch (statusValue) {
       case 100 -> GroupingTypeStatus.PENDING;
@@ -27,11 +32,6 @@ public enum GroupingTypeStatus {
       case 600 -> GroupingTypeStatus.CLOSED;
       default -> GroupingTypeStatus.INVALID;
     };
-  }
-
-  GroupingTypeStatus(final Integer value, final String code) {
-    this.value = value;
-    this.code = code;
   }
 
   public boolean hasStateOf(final GroupingTypeStatus state) {

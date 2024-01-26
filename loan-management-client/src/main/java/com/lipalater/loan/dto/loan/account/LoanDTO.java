@@ -9,6 +9,8 @@ import lombok.Setter;
 @Getter
 public class LoanDTO {
 
+  private final boolean upfrontAccrualBasedAccountingEnabled;
+  private final boolean periodicAccrualBasedAccountingEnabled;
   @Setter
   private Long loanId;
   @Setter
@@ -19,8 +21,6 @@ public class LoanDTO {
   private String currencyCode;
   @Setter
   private boolean cashBasedAccountingEnabled;
-  private final boolean upfrontAccrualBasedAccountingEnabled;
-  private final boolean periodicAccrualBasedAccountingEnabled;
   @Setter
   private List<LoanTransactionDTO> newLoanTransactions;
 }

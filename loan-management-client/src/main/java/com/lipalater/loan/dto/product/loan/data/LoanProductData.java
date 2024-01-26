@@ -96,15 +96,9 @@ public class LoanProductData {
   // accounting
   private final AccountingRuleType accountingRule;
   private final boolean canUseForTopUp;
-  private Map<String, Object> accountingMappings;
-  private Collection<PaymentTypeToGLAccountMapper> paymentChannelToFundSourceMappings;
-  private Collection<ChargeToGLAccountMapper> feeToIncomeAccountMappings;
-  private Collection<ChargeToGLAccountMapper> penaltyToIncomeAccountMappings;
-
   // rates
   private final boolean isRatesEnabled;
   private final Collection<RateData> rates;
-
   private final Boolean multiDisburseLoan;
   private final Integer maxTrancheCount;
   private final BigDecimal outstandingLoanBalance;
@@ -112,14 +106,16 @@ public class LoanProductData {
   private final Boolean allowApprovedDisbursedAmountsOverApplied;
   private final String overAppliedCalculationType;
   private final Integer overAppliedNumber;
-
   private final BigDecimal principalThresholdForLastInstallment;
-
   private final Boolean holdGuaranteeFunds;
   private final LoanProductGuaranteeData productGuaranteeData;
   private final Boolean accountMovesOutOfNPAOnlyOnArrearsCompletion;
-  private LoanProductConfigurableAttributesData allowAttributeOverrides;
   private final boolean syncExpectedWithDisbursementDate;
   private final boolean isEqualAmortization;
   private final BigDecimal fixedPrincipalPercentagePerInstallment;
+  private Map<String, Object> accountingMappings;
+  private Collection<PaymentTypeToGLAccountMapper> paymentChannelToFundSourceMappings;
+  private Collection<ChargeToGLAccountMapper> feeToIncomeAccountMappings;
+  private Collection<ChargeToGLAccountMapper> penaltyToIncomeAccountMappings;
+  private LoanProductConfigurableAttributesData allowAttributeOverrides;
 }

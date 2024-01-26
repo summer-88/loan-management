@@ -11,9 +11,6 @@ public enum InterestIncentiveType {
   FIXED(2, "InterestIncentiveType.fixed"), //
   INCENTIVE(3, "InterestIncentiveType.incentive"); //
 
-  private final Integer value;
-  private final String code;
-
   private static final Map<Integer, InterestIncentiveType> intToEnumMap = new HashMap<>();
 
   static {
@@ -22,14 +19,28 @@ public enum InterestIncentiveType {
     }
   }
 
+  private final Integer value;
+  private final String code;
+
+  InterestIncentiveType(final Integer value, final String code) {
+    this.value = value;
+    this.code = code;
+  }
+
   public static InterestIncentiveType fromInt(final Integer ruleTypeValue) {
     final InterestIncentiveType type = intToEnumMap.get(ruleTypeValue);
     return type;
   }
 
-  InterestIncentiveType(final Integer value, final String code) {
-    this.value = value;
-    this.code = code;
+  public static Object[] integerValues() {
+    final List<Integer> values = new ArrayList<>();
+    for (final InterestIncentiveType enumType : values()) {
+      if (!enumType.isInvalid()) {
+        values.add(enumType.getValue());
+      }
+    }
+
+    return values.toArray();
   }
 
   @Override
@@ -55,17 +66,6 @@ public enum InterestIncentiveType {
 
   public boolean isInvalid() {
     return InterestIncentiveType.INVALID.getValue().equals(this.value);
-  }
-
-  public static Object[] integerValues() {
-    final List<Integer> values = new ArrayList<>();
-    for (final InterestIncentiveType enumType : values()) {
-      if (!enumType.isInvalid()) {
-        values.add(enumType.getValue());
-      }
-    }
-
-    return values.toArray();
   }
 
 }

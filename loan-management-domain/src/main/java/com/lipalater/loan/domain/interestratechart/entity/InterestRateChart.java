@@ -43,12 +43,6 @@ public class InterestRateChart extends BaseEntity<InterestRateChart> {
     //
   }
 
-  public static InterestRateChart createNew(InterestRateChartFields chartFields,
-      Collection<InterestRateChartSlab> interestRateChartSlabs) {
-
-    return new InterestRateChart(chartFields, new HashSet<>(interestRateChartSlabs));
-  }
-
   private InterestRateChart(InterestRateChartFields chartFields,
       Set<InterestRateChartSlab> interestRateChartSlabs) {
 
@@ -57,6 +51,12 @@ public class InterestRateChart extends BaseEntity<InterestRateChart> {
     // validate before setting the other fields
     this.throwExceptionIfValidationWarningsExist(dataValidationErrors);
     this.addChartSlabs(interestRateChartSlabs);
+  }
+
+  public static InterestRateChart createNew(InterestRateChartFields chartFields,
+      Collection<InterestRateChartSlab> interestRateChartSlabs) {
+
+    return new InterestRateChart(chartFields, new HashSet<>(interestRateChartSlabs));
   }
 
   public void addChartSlabs(Collection<InterestRateChartSlab> interestRateChartSlabsSet) {

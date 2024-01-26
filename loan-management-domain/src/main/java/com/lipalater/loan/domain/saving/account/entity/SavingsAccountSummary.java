@@ -319,20 +319,20 @@ public final class SavingsAccountSummary {
     return this.lastInterestCalculationDate;
   }
 
-  public void setInterestPostedTillDate(final LocalDate date) {
-    this.interestPostedTillDate = date;
-  }
-
   public LocalDate getInterestPostedTillDate() {
     return this.interestPostedTillDate;
   }
 
-  public void setRunningBalanceOnPivotDate(final BigDecimal runningBalanceOnPivotDate) {
-    this.runningBalanceOnInterestPostingTillDate = runningBalanceOnPivotDate;
+  public void setInterestPostedTillDate(final LocalDate date) {
+    this.interestPostedTillDate = date;
   }
 
   public BigDecimal getRunningBalanceOnPivotDate() {
     return this.runningBalanceOnInterestPostingTillDate;
+  }
+
+  public void setRunningBalanceOnPivotDate(final BigDecimal runningBalanceOnPivotDate) {
+    this.runningBalanceOnInterestPostingTillDate = runningBalanceOnPivotDate;
   }
 
   public BigDecimal getTotalWithdrawals() {

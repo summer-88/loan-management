@@ -167,41 +167,6 @@ public class SavingsProduct extends BaseEntity<SavingsProduct> {
   @Column(name = "days_to_escheat")
   private Long daysToEscheat;
 
-  public static SavingsProduct createNew(final String name, final String shortName,
-      final String description,
-      final MonetaryCurrency currency, final BigDecimal interestRate,
-      final SavingsCompoundingInterestPeriodType interestCompoundingPeriodType,
-      final SavingsPostingInterestPeriodType interestPostingPeriodType,
-      final SavingsInterestCalculationType interestCalculationType,
-      final SavingsInterestCalculationDaysInYearType interestCalculationDaysInYearType,
-      final BigDecimal minRequiredOpeningBalance,
-      final Integer lockinPeriodFrequency,
-      final SavingsPeriodFrequencyType lockinPeriodFrequencyType,
-      final boolean withdrawalFeeApplicableForTransfer, final AccountingRuleType accountingRuleType,
-      final Set<ChargeProduct> charges,
-      final boolean allowOverdraft, final BigDecimal overdraftLimit,
-      final boolean enforceMinRequiredBalance,
-      final BigDecimal minRequiredBalance, final boolean lienAllowed,
-      final BigDecimal maxAllowedLienLimit,
-      final BigDecimal minBalanceForInterestCalculation,
-      final BigDecimal nominalAnnualInterestRateOverdraft,
-      final BigDecimal minOverdraftForInterestCalculation, boolean withHoldTax, TaxGroup taxGroup,
-      final Boolean isDormancyTrackingActive, final Long daysToInactive, final Long daysToDormancy,
-      final Long daysToEscheat) {
-
-    return new SavingsProduct(name, shortName, description, currency, interestRate,
-        interestCompoundingPeriodType,
-        interestPostingPeriodType, interestCalculationType, interestCalculationDaysInYearType,
-        minRequiredOpeningBalance,
-        lockinPeriodFrequency, lockinPeriodFrequencyType, withdrawalFeeApplicableForTransfer,
-        accountingRuleType, charges,
-        allowOverdraft, overdraftLimit, enforceMinRequiredBalance, minRequiredBalance, lienAllowed,
-        maxAllowedLienLimit,
-        minBalanceForInterestCalculation, nominalAnnualInterestRateOverdraft,
-        minOverdraftForInterestCalculation, withHoldTax,
-        taxGroup, isDormancyTrackingActive, daysToInactive, daysToDormancy, daysToEscheat);
-  }
-
   protected SavingsProduct() {
     this.name = null;
     this.description = null;
@@ -310,6 +275,41 @@ public class SavingsProduct extends BaseEntity<SavingsProduct> {
     this.daysToInactive = daysToInactive;
     this.daysToDormancy = daysToDormancy;
     this.daysToEscheat = daysToEscheat;
+  }
+
+  public static SavingsProduct createNew(final String name, final String shortName,
+      final String description,
+      final MonetaryCurrency currency, final BigDecimal interestRate,
+      final SavingsCompoundingInterestPeriodType interestCompoundingPeriodType,
+      final SavingsPostingInterestPeriodType interestPostingPeriodType,
+      final SavingsInterestCalculationType interestCalculationType,
+      final SavingsInterestCalculationDaysInYearType interestCalculationDaysInYearType,
+      final BigDecimal minRequiredOpeningBalance,
+      final Integer lockinPeriodFrequency,
+      final SavingsPeriodFrequencyType lockinPeriodFrequencyType,
+      final boolean withdrawalFeeApplicableForTransfer, final AccountingRuleType accountingRuleType,
+      final Set<ChargeProduct> charges,
+      final boolean allowOverdraft, final BigDecimal overdraftLimit,
+      final boolean enforceMinRequiredBalance,
+      final BigDecimal minRequiredBalance, final boolean lienAllowed,
+      final BigDecimal maxAllowedLienLimit,
+      final BigDecimal minBalanceForInterestCalculation,
+      final BigDecimal nominalAnnualInterestRateOverdraft,
+      final BigDecimal minOverdraftForInterestCalculation, boolean withHoldTax, TaxGroup taxGroup,
+      final Boolean isDormancyTrackingActive, final Long daysToInactive, final Long daysToDormancy,
+      final Long daysToEscheat) {
+
+    return new SavingsProduct(name, shortName, description, currency, interestRate,
+        interestCompoundingPeriodType,
+        interestPostingPeriodType, interestCalculationType, interestCalculationDaysInYearType,
+        minRequiredOpeningBalance,
+        lockinPeriodFrequency, lockinPeriodFrequencyType, withdrawalFeeApplicableForTransfer,
+        accountingRuleType, charges,
+        allowOverdraft, overdraftLimit, enforceMinRequiredBalance, minRequiredBalance, lienAllowed,
+        maxAllowedLienLimit,
+        minBalanceForInterestCalculation, nominalAnnualInterestRateOverdraft,
+        minOverdraftForInterestCalculation, withHoldTax,
+        taxGroup, isDormancyTrackingActive, daysToInactive, daysToDormancy, daysToEscheat);
   }
 
   /**

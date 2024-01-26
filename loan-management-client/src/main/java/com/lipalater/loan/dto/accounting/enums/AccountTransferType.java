@@ -11,6 +11,11 @@ public enum AccountTransferType {
   private final Integer value;
   private final String code;
 
+  AccountTransferType(final Integer value, final String code) {
+    this.value = value;
+    this.code = code;
+  }
+
   public static AccountTransferType fromInt(final Integer statusValue) {
 
     AccountTransferType enumeration = AccountTransferType.INVALID;
@@ -29,11 +34,6 @@ public enum AccountTransferType {
         break;
     }
     return enumeration;
-  }
-
-  AccountTransferType(final Integer value, final String code) {
-    this.value = value;
-    this.code = code;
   }
 
   public boolean hasStateOf(final AccountTransferType state) {

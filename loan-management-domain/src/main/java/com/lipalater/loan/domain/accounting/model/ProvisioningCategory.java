@@ -20,34 +20,35 @@ import org.hibernate.annotations.DynamicUpdate;
 @AllArgsConstructor
 @NoArgsConstructor
 @Entity
-@Table(name = "m_provision_category", uniqueConstraints = { @UniqueConstraint(columnNames = { "category_name" }, name = "category_name") })
+@Table(name = "m_provision_category", uniqueConstraints = {
+    @UniqueConstraint(columnNames = {"category_name"}, name = "category_name")})
 public class ProvisioningCategory extends BaseEntity<ProvisioningCategory> {
 
-    @Serial
-    private static final long serialVersionUID = 4078088736614554087L;
+  @Serial
+  private static final long serialVersionUID = 4078088736614554087L;
 
-    @Column(name = "category_name", nullable = false, unique = true)
-    private String categoryName;
+  @Column(name = "category_name", nullable = false, unique = true)
+  private String categoryName;
 
-    @Column(name = "description", nullable = true)
-    private String categoryDescription;
+  @Column(name = "description", nullable = true)
+  private String categoryDescription;
 
-    @Override
-    public boolean equals(Object obj) {
-        if (obj == null) {
-            return false;
-        }
-        if (obj == this) {
-            return true;
-        }
-        if (!(obj instanceof ProvisioningCategory pc)) {
-            return false;
-        }
-      return pc.getCategoryName().equals(this.categoryName);
+  @Override
+  public boolean equals(Object obj) {
+    if (obj == null) {
+      return false;
     }
-
-    @Override
-    public int hashCode() {
-        return categoryName.hashCode() ^ getId().hashCode();
+    if (obj == this) {
+      return true;
     }
+    if (!(obj instanceof ProvisioningCategory pc)) {
+      return false;
+    }
+    return pc.getCategoryName().equals(this.categoryName);
+  }
+
+  @Override
+  public int hashCode() {
+    return categoryName.hashCode() ^ getId().hashCode();
+  }
 }

@@ -11,8 +11,8 @@ import com.lipalater.loan.domain.accounting.repository.JournalEntryRepository;
 import com.lipalater.loan.domain.accounting.repository.ProductToGLAccountMappingRepository;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
-import com.lipalater.loan.domain.loan.transaction.repository.LoanTransactionRepository;
 import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
+import com.lipalater.loan.domain.loan.transaction.repository.LoanTransactionRepository;
 import com.lipalater.loan.domain.organisation.model.Office;
 import com.lipalater.loan.domain.organisation.repository.OfficeRepository;
 import com.lipalater.loan.dto.accounting.enums.AccrualAccountsForLoan;
@@ -39,19 +39,13 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class AccrualBasedAccountingProcessorForLoan implements AccountingProcessorForLoan {
 
-  private final GLClosureRepository glClosureRepository;
-
-  private final OfficeRepository officeRepository;
-
-  private final FinancialActivityAccountRepository financialActivityAccountRepository;
-
-  private final ProductToGLAccountMappingRepository productToGLAccountMappingRepository;
-
-  private final LoanTransactionRepository transactionRepository;
-
-  private final JournalEntryRepository journalEntryRepository;
-
   public static final String LOAN_TRANSACTION_IDENTIFIER = "L";
+  private final GLClosureRepository glClosureRepository;
+  private final OfficeRepository officeRepository;
+  private final FinancialActivityAccountRepository financialActivityAccountRepository;
+  private final ProductToGLAccountMappingRepository productToGLAccountMappingRepository;
+  private final LoanTransactionRepository transactionRepository;
+  private final JournalEntryRepository journalEntryRepository;
 
   @Override
   public void createJournalEntriesForLoan(LoanDTO loanDTO) {

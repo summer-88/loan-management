@@ -137,27 +137,6 @@ public class Group extends BaseEntity<Group> {
     this.clientMembers = new HashSet<>();
   }
 
-  public static Group newGroup(final Office office, final Staff staff, final Group parent,
-      final GroupLevel groupLevel, final String name,
-      final String externalId, final boolean active, final LocalDate activationDate,
-      final Set<Customer> clientMembers,
-      final Set<Group> groupMembers, final LocalDate submittedOnDate, final User currentUser,
-      final String accountNo) {
-
-    // By default new group is created in PENDING status, unless explicitly
-    // status is set to active
-    GroupingTypeStatus status = GroupingTypeStatus.PENDING;
-    LocalDate groupActivationDate = null;
-    if (active) {
-      status = GroupingTypeStatus.ACTIVE;
-      groupActivationDate = activationDate;
-    }
-
-    return new Group(office, staff, parent, groupLevel, name, externalId, status,
-        groupActivationDate, clientMembers, groupMembers,
-        submittedOnDate, currentUser, accountNo);
-  }
-
   private Group(final Office office, final Staff staff, final Group parent,
       final GroupLevel groupLevel, final String name,
       final String externalId, final GroupingTypeStatus status, final LocalDate activationDate,
@@ -211,6 +190,27 @@ public class Group extends BaseEntity<Group> {
     setStatus(activationDate, currentUser, status, dataValidationErrors);
 
     throwExceptionIfErrors(dataValidationErrors);
+  }
+
+  public static Group newGroup(final Office office, final Staff staff, final Group parent,
+      final GroupLevel groupLevel, final String name,
+      final String externalId, final boolean active, final LocalDate activationDate,
+      final Set<Customer> clientMembers,
+      final Set<Group> groupMembers, final LocalDate submittedOnDate, final User currentUser,
+      final String accountNo) {
+
+    // By default new group is created in PENDING status, unless explicitly
+    // status is set to active
+    GroupingTypeStatus status = GroupingTypeStatus.PENDING;
+    LocalDate groupActivationDate = null;
+    if (active) {
+      status = GroupingTypeStatus.ACTIVE;
+      groupActivationDate = activationDate;
+    }
+
+    return new Group(office, staff, parent, groupLevel, name, externalId, status,
+        groupActivationDate, clientMembers, groupMembers,
+        submittedOnDate, currentUser, accountNo);
   }
 
   private void setStatus(final LocalDate activationDate, final User loginUser,

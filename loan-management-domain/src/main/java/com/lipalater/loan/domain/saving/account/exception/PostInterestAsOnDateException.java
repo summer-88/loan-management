@@ -4,6 +4,10 @@ import com.lipalater.loan.domain.exception.BaseException;
 
 public class PostInterestAsOnDateException extends BaseException {
 
+  public PostInterestAsOnDateException(final PostInterestAsOnExceptionType reason) {
+    super(reason.errorCode(), reason.errorMessage());
+  }
+
   public enum PostInterestAsOnExceptionType {
 
     FUTURE_DATE, VALID_DATE, ACTIVATION_DATE, LAST_TRANSACTION_DATE;
@@ -33,10 +37,6 @@ public class PostInterestAsOnDateException extends BaseException {
       }
       return name().toString();
     }
-  }
-
-  public PostInterestAsOnDateException(final PostInterestAsOnExceptionType reason) {
-    super(reason.errorCode(), reason.errorMessage());
   }
 
 }

@@ -30,7 +30,8 @@ public class LoanScheduleController {
             
       Mandatory Fields: exceptions,locale,dateFormat""")
   @PostMapping("calculateLoanSchedule")
-  public String calculateLoanScheduleBaseOnLoanTermVariations(@PathVariable("loanId") Long loanId) {
+  public String calculateLoanScheduleBaseOnLoanTermVariations(
+      @PathVariable("loanId") String loanId) {
     return "Loan Schedule";
   }
 

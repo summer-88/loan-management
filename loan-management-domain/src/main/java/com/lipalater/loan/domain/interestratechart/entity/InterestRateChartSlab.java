@@ -46,11 +46,6 @@ public class InterestRateChartSlab extends BaseEntity<InterestRateChartSlab> {
     //
   }
 
-  public static InterestRateChartSlab createNew(InterestRateChartSlabFields slabFields,
-      InterestRateChart interestRateChart) {
-    return new InterestRateChartSlab(slabFields, interestRateChart);
-  }
-
   private InterestRateChartSlab(InterestRateChartSlabFields slabFields,
       InterestRateChart interestRateChart) {
 
@@ -59,6 +54,11 @@ public class InterestRateChartSlab extends BaseEntity<InterestRateChartSlab> {
     if (this.interestRateChart != null) {
       interestRateChart.addChartSlab(this);
     }
+  }
+
+  public static InterestRateChartSlab createNew(InterestRateChartSlabFields slabFields,
+      InterestRateChart interestRateChart) {
+    return new InterestRateChartSlab(slabFields, interestRateChart);
   }
 
   private void throwExceptionIfValidationWarningsExist(

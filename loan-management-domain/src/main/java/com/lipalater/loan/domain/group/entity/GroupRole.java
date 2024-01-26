@@ -41,17 +41,16 @@ public class GroupRole extends BaseEntity<GroupRole> {
     // TODO Auto-generated constructor stub
   }
 
-  public static GroupRole createGroupRole(final Group group, final Customer client,
-      final CodeValue role) {
-    return new GroupRole(group, client, role);
-  }
-
   public GroupRole(final Group group, final Customer client, final CodeValue role) {
     this.group = group;
     this.client = client;
     this.role = role;
   }
 
+  public static GroupRole createGroupRole(final Group group, final Customer client,
+      final CodeValue role) {
+    return new GroupRole(group, client, role);
+  }
 
   public void updateRole(final CodeValue role) {
     this.role = role;

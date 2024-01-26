@@ -111,22 +111,6 @@ public class JournalEntry extends AuditableEntity<JournalEntry> {
     //
   }
 
-  public static JournalEntry createNew(final Office office, final PaymentDetail paymentDetail,
-      final GLAccount glAccount,
-      final String currencyCode, final String transactionId, final boolean manualEntry,
-      final LocalDate transactionDate,
-      final JournalEntryType journalEntryType, final BigDecimal amount, final String description,
-      final PortfolioProductType entityType,
-      final Long entityId, final String referenceNumber, final LoanTransaction loanTransaction,
-      final SavingsAccountTransaction savingsTransaction, final Long clientTransaction,
-      Long shareTransactionId) {
-    return new JournalEntry(office, paymentDetail, glAccount, currencyCode, transactionId,
-        manualEntry, transactionDate,
-        journalEntryType, amount, description, entityType, entityId, referenceNumber,
-        loanTransaction,
-        savingsTransaction, clientTransaction, shareTransactionId);
-  }
-
   public JournalEntry(final Office office, final PaymentDetail paymentDetail,
       final GLAccount glAccount, final String currencyCode,
       final String transactionId, final boolean manualEntry, final LocalDate transactionDate,
@@ -156,6 +140,21 @@ public class JournalEntry extends AuditableEntity<JournalEntry> {
     this.shareTransactionId = shareTransactionId;
   }
 
+  public static JournalEntry createNew(final Office office, final PaymentDetail paymentDetail,
+      final GLAccount glAccount,
+      final String currencyCode, final String transactionId, final boolean manualEntry,
+      final LocalDate transactionDate,
+      final JournalEntryType journalEntryType, final BigDecimal amount, final String description,
+      final PortfolioProductType entityType,
+      final Long entityId, final String referenceNumber, final LoanTransaction loanTransaction,
+      final SavingsAccountTransaction savingsTransaction, final Long clientTransaction,
+      Long shareTransactionId) {
+    return new JournalEntry(office, paymentDetail, glAccount, currencyCode, transactionId,
+        manualEntry, transactionDate,
+        journalEntryType, amount, description, entityType, entityId, referenceNumber,
+        loanTransaction,
+        savingsTransaction, clientTransaction, shareTransactionId);
+  }
 
   public boolean isDebitEntry() {
     return JournalEntryType.DEBIT.equals(this.journalEntryType);

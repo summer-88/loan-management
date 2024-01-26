@@ -39,11 +39,6 @@ public class StaffAssignmentHistory extends BaseEntity<StaffAssignmentHistory> {
   @Column(name = "end_date")
   private LocalDate endDate;
 
-  public static StaffAssignmentHistory createNew(final Group center, final Staff staff,
-      final LocalDate startDate) {
-    return new StaffAssignmentHistory(center, staff, startDate, null);
-  }
-
   protected StaffAssignmentHistory() {
     //
   }
@@ -54,6 +49,11 @@ public class StaffAssignmentHistory extends BaseEntity<StaffAssignmentHistory> {
     this.staff = staff;
     this.startDate = startDate;
     this.endDate = endDate;
+  }
+
+  public static StaffAssignmentHistory createNew(final Group center, final Staff staff,
+      final LocalDate startDate) {
+    return new StaffAssignmentHistory(center, staff, startDate, null);
   }
 
   public void updateStaff(final Staff staff) {

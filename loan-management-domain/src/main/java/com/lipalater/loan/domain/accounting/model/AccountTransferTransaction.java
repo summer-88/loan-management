@@ -65,6 +65,27 @@ public class AccountTransferTransaction extends AuditableEntity<AccountTransferT
   @Column(name = "description", length = 100)
   private String description;
 
+  protected AccountTransferTransaction() {
+    //
+  }
+
+  private AccountTransferTransaction(final AccountTransferDetails accountTransferDetails,
+      final SavingsAccountTransaction withdrawal,
+      final SavingsAccountTransaction deposit, final LoanTransaction loanRepaymentTransaction,
+      final LoanTransaction loanRefundTransaction, final LocalDate transactionDate,
+      final Money transactionAmount,
+      final String description) {
+    this.accountTransferDetails = accountTransferDetails;
+    this.fromLoanTransaction = loanRefundTransaction;
+    this.fromSavingsTransaction = withdrawal;
+    this.toSavingsTransaction = deposit;
+    this.toLoanTransaction = loanRepaymentTransaction;
+    this.date = transactionDate;
+    this.currency = transactionAmount.getCurrency();
+    this.amount = transactionAmount.getAmountDefaultedToNullIfZero();
+    this.description = description;
+  }
+
   public static AccountTransferTransaction savingsToSavingsTransfer(
       final AccountTransferDetails accountTransferDetails,
       final SavingsAccountTransaction withdrawal, final SavingsAccountTransaction deposit,
@@ -96,25 +117,14 @@ public class AccountTransferTransaction extends AuditableEntity<AccountTransferT
         transactionAmount, description);
   }
 
-  protected AccountTransferTransaction() {
-    //
-  }
-
-  private AccountTransferTransaction(final AccountTransferDetails accountTransferDetails,
-      final SavingsAccountTransaction withdrawal,
-      final SavingsAccountTransaction deposit, final LoanTransaction loanRepaymentTransaction,
-      final LoanTransaction loanRefundTransaction, final LocalDate transactionDate,
-      final Money transactionAmount,
-      final String description) {
-    this.accountTransferDetails = accountTransferDetails;
-    this.fromLoanTransaction = loanRefundTransaction;
-    this.fromSavingsTransaction = withdrawal;
-    this.toSavingsTransaction = deposit;
-    this.toLoanTransaction = loanRepaymentTransaction;
-    this.date = transactionDate;
-    this.currency = transactionAmount.getCurrency();
-    this.amount = transactionAmount.getAmountDefaultedToNullIfZero();
-    this.description = description;
+  public static AccountTransferTransaction loanToLoanTransfer(
+      AccountTransferDetails accountTransferDetails,
+      LoanTransaction disburseTransaction, LoanTransaction repaymentTransaction,
+      LocalDate transactionDate,
+      Money transactionMonetaryAmount, String description) {
+    return new AccountTransferTransaction(accountTransferDetails, null, null, repaymentTransaction,
+        disburseTransaction,
+        transactionDate, transactionMonetaryAmount, description);
   }
 
   public LoanTransaction getFromLoanTransaction() {
@@ -143,15 +153,5 @@ public class AccountTransferTransaction extends AuditableEntity<AccountTransferT
 
   public AccountTransferDetails accountTransferDetails() {
     return this.accountTransferDetails;
-  }
-
-  public static AccountTransferTransaction loanToLoanTransfer(
-      AccountTransferDetails accountTransferDetails,
-      LoanTransaction disburseTransaction, LoanTransaction repaymentTransaction,
-      LocalDate transactionDate,
-      Money transactionMonetaryAmount, String description) {
-    return new AccountTransferTransaction(accountTransferDetails, null, null, repaymentTransaction,
-        disburseTransaction,
-        transactionDate, transactionMonetaryAmount, description);
   }
 }

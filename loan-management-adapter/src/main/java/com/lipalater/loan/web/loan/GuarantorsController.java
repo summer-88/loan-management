@@ -34,7 +34,8 @@ public class GuarantorsController {
   @Operation(summary = "Retrieve Guarantors", description = "Returns the list of Guarantors.")
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(produces = APPLICATION_JSON_VALUE)
-  public MultiResponse<LoanGuarantorDto> retrieveLoanGuarantor(@PathVariable("loanId") Long loanId) {
+  public MultiResponse<LoanGuarantorDto> retrieveLoanGuarantor(
+      @PathVariable("loanId") Long loanId) {
     return guarantorService.retrieveLoanGuarantor(loanId);
   }
 }

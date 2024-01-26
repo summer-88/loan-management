@@ -140,6 +140,70 @@ public final class SavingsAccountTransaction extends BaseEntity<SavingsAccountTr
     this.createdDate = null;
   }
 
+  private SavingsAccountTransaction(final SavingsAccount savingsAccount, final Office office,
+      final Integer typeOf,
+      final LocalDate transactionLocalDate, final Money amount, final boolean isReversed,
+      final User appUser,
+      final boolean isManualTransaction, final Boolean lienTransaction, final String refNo) {
+    this(savingsAccount, office, null, typeOf, transactionLocalDate,
+        DateUtils.getLocalDateTimeOfSystem(), amount, isReversed, appUser,
+        isManualTransaction, lienTransaction, refNo);
+  }
+
+  private SavingsAccountTransaction(final SavingsAccount savingsAccount, final Office office,
+      final PaymentDetail paymentDetail,
+      final Integer typeOf, final LocalDate transactionLocalDate, final LocalDateTime createdDate,
+      final Money amount,
+      final boolean isReversed, final User appUser, final boolean isManualTransaction,
+      final Boolean lienTransaction,
+      final String refNo) {
+    this(savingsAccount, office, paymentDetail, typeOf, transactionLocalDate, createdDate,
+        amount.getAmount(), isReversed, appUser,
+        isManualTransaction, lienTransaction, refNo);
+  }
+
+  private SavingsAccountTransaction(final SavingsAccount savingsAccount, final Office office,
+      final PaymentDetail paymentDetail,
+      final Integer typeOf, final LocalDate transactionLocalDate, final LocalDateTime createdDate,
+      final BigDecimal amount,
+      final boolean isReversed, final User appUser, final boolean isManualTransaction,
+      final Boolean lienTransaction,
+      final String refNo) {
+    this.savingsAccount = savingsAccount;
+    this.office = office;
+    this.typeOf = typeOf;
+    this.dateOf = transactionLocalDate;
+    this.amount = amount;
+    this.reversed = isReversed;
+    this.paymentDetail = paymentDetail;
+    this.createdDate = createdDate;
+    this.appUser = appUser;
+    this.isManualTransaction = isManualTransaction;
+    this.lienTransaction = lienTransaction;
+    this.refNo = refNo;
+  }
+
+  private SavingsAccountTransaction(final Integer transactionTypeEnum,
+      final LocalDate transactionDate, final BigDecimal amount,
+      final boolean isReversed, final BigDecimal runningBalance, final BigDecimal cumulativeBalance,
+      final LocalDate balanceEndDate,
+      final Integer balanceNumberOfDays, final BigDecimal overdraftAmount,
+      final LocalDateTime createdDate,
+      final boolean isManualTransaction, final Long releaseIdOfHoldAmountTransaction) {
+    this.typeOf = transactionTypeEnum;
+    this.dateOf = transactionDate;
+    this.amount = amount;
+    this.reversed = isReversed;
+    this.runningBalance = runningBalance;
+    this.cumulativeBalance = cumulativeBalance;
+    this.balanceEndDate = balanceEndDate;
+    this.balanceNumberOfDays = balanceNumberOfDays;
+    this.overdraftAmount = overdraftAmount;
+    this.createdDate = createdDate;
+    this.isManualTransaction = isManualTransaction;
+    this.releaseIdOfHoldAmountTransaction = releaseIdOfHoldAmountTransaction;
+  }
+
   public static SavingsAccountTransaction deposit(final SavingsAccount savingsAccount,
       final Office office,
       final PaymentDetail paymentDetail, final LocalDate date, final Money amount,
@@ -358,70 +422,6 @@ public final class SavingsAccountTransaction extends BaseEntity<SavingsAccountTr
         accountTransaction.amount, accountTransaction.reversed, accountTransaction.appUser,
         accountTransaction.isManualTransaction,
         accountTransaction.lienTransaction, accountTransaction.refNo);
-  }
-
-  private SavingsAccountTransaction(final SavingsAccount savingsAccount, final Office office,
-      final Integer typeOf,
-      final LocalDate transactionLocalDate, final Money amount, final boolean isReversed,
-      final User appUser,
-      final boolean isManualTransaction, final Boolean lienTransaction, final String refNo) {
-    this(savingsAccount, office, null, typeOf, transactionLocalDate,
-        DateUtils.getLocalDateTimeOfSystem(), amount, isReversed, appUser,
-        isManualTransaction, lienTransaction, refNo);
-  }
-
-  private SavingsAccountTransaction(final SavingsAccount savingsAccount, final Office office,
-      final PaymentDetail paymentDetail,
-      final Integer typeOf, final LocalDate transactionLocalDate, final LocalDateTime createdDate,
-      final Money amount,
-      final boolean isReversed, final User appUser, final boolean isManualTransaction,
-      final Boolean lienTransaction,
-      final String refNo) {
-    this(savingsAccount, office, paymentDetail, typeOf, transactionLocalDate, createdDate,
-        amount.getAmount(), isReversed, appUser,
-        isManualTransaction, lienTransaction, refNo);
-  }
-
-  private SavingsAccountTransaction(final SavingsAccount savingsAccount, final Office office,
-      final PaymentDetail paymentDetail,
-      final Integer typeOf, final LocalDate transactionLocalDate, final LocalDateTime createdDate,
-      final BigDecimal amount,
-      final boolean isReversed, final User appUser, final boolean isManualTransaction,
-      final Boolean lienTransaction,
-      final String refNo) {
-    this.savingsAccount = savingsAccount;
-    this.office = office;
-    this.typeOf = typeOf;
-    this.dateOf = transactionLocalDate;
-    this.amount = amount;
-    this.reversed = isReversed;
-    this.paymentDetail = paymentDetail;
-    this.createdDate = createdDate;
-    this.appUser = appUser;
-    this.isManualTransaction = isManualTransaction;
-    this.lienTransaction = lienTransaction;
-    this.refNo = refNo;
-  }
-
-  private SavingsAccountTransaction(final Integer transactionTypeEnum,
-      final LocalDate transactionDate, final BigDecimal amount,
-      final boolean isReversed, final BigDecimal runningBalance, final BigDecimal cumulativeBalance,
-      final LocalDate balanceEndDate,
-      final Integer balanceNumberOfDays, final BigDecimal overdraftAmount,
-      final LocalDateTime createdDate,
-      final boolean isManualTransaction, final Long releaseIdOfHoldAmountTransaction) {
-    this.typeOf = transactionTypeEnum;
-    this.dateOf = transactionDate;
-    this.amount = amount;
-    this.reversed = isReversed;
-    this.runningBalance = runningBalance;
-    this.cumulativeBalance = cumulativeBalance;
-    this.balanceEndDate = balanceEndDate;
-    this.balanceNumberOfDays = balanceNumberOfDays;
-    this.overdraftAmount = overdraftAmount;
-    this.createdDate = createdDate;
-    this.isManualTransaction = isManualTransaction;
-    this.releaseIdOfHoldAmountTransaction = releaseIdOfHoldAmountTransaction;
   }
 
   public static SavingsAccountTransaction holdAmount(final SavingsAccount savingsAccount,
@@ -1010,11 +1010,11 @@ public final class SavingsAccountTransaction extends BaseEntity<SavingsAccountTr
     return this.isManualTransaction;
   }
 
-  public void setReversalTransaction(boolean reversalTransaction) {
-    this.reversalTransaction = reversalTransaction;
-  }
-
   public boolean isReversalTransaction() {
     return reversalTransaction;
+  }
+
+  public void setReversalTransaction(boolean reversalTransaction) {
+    this.reversalTransaction = reversalTransaction;
   }
 }

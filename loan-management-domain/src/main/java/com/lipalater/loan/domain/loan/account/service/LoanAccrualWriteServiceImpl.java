@@ -1,8 +1,6 @@
-package com.lipalater.loan.app.accounting.handler;
+package com.lipalater.loan.domain.loan.account.service;
 
-import com.lipalater.loan.domain.accounting.repository.AccountTransferTransactionRepository;
 import com.lipalater.loan.domain.accounting.repository.AccrualRepository;
-import com.lipalater.loan.domain.accounting.service.AccountingProcessorForLoan;
 import com.lipalater.loan.domain.accounting.service.JournalEntryWritePlatformService;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.account.data.LoanChargeData;
@@ -21,11 +19,10 @@ import com.lipalater.loan.domain.loan.repository.RepaymentScheduleRepository;
 import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import com.lipalater.loan.domain.loan.transaction.repository.LoanTransactionRepository;
 import com.lipalater.loan.domain.util.DateUtils;
+import com.lipalater.loan.domain.util.JdbcSupport;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.loan.account.data.LoanSchedulePeriodData;
 import com.lipalater.loan.dto.product.loan.enums.LoanTransactionType;
-import com.lipalater.loan.infrastructure.util.JdbcSupport;
-import jakarta.annotation.Resource;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
@@ -43,9 +40,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-@Service
 @RequiredArgsConstructor
-public class AddPeriodicAccrualCommandHandler { // 非普通的Command，为了使事务生效而增加
+@Service
+public class LoanAccrualWriteServiceImpl implements LoanAccrualWriteService {
 
   private final AccrualRepository accrualRepository;
 
@@ -58,6 +55,7 @@ public class AddPeriodicAccrualCommandHandler { // 非普通的Command，为了�
   private final JournalEntryWritePlatformService journalEntryWritePlatformService;
 
   @Transactional
+  @Override
   public void addPeriodicAccruals(
       LocalDate tillDate, Long loanId, List<LoanScheduleAccrualData> loanScheduleAccrualData) {
     Loan loan = loanRepository.find(loanId)

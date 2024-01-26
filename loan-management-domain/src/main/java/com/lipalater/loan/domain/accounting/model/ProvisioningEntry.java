@@ -27,13 +27,13 @@ import org.hibernate.annotations.DynamicUpdate;
 @Table(name = "m_provisioning_history")
 public class ProvisioningEntry extends AuditableEntity<ProvisioningEntry> {
 
-    @Serial
-    private static final long serialVersionUID = 3477008244594557853L;
+  @Serial
+  private static final long serialVersionUID = 3477008244594557853L;
 
-    @Column(name = "journal_entry_created")
-    private Boolean isJournalEntryCreated;
+  @Column(name = "journal_entry_created")
+  private Boolean isJournalEntryCreated;
 
-    @OneToMany(cascade = CascadeType.ALL, mappedBy = "provisioningEntry", orphanRemoval = true, fetch = FetchType.EAGER)
-    private Set<LoanProductProvisioningEntry> loanProductProvisioningEntries = new HashSet<>();
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "provisioningEntry", orphanRemoval = true, fetch = FetchType.EAGER)
+  private Set<LoanProductProvisioningEntry> loanProductProvisioningEntries = new HashSet<>();
 
 }

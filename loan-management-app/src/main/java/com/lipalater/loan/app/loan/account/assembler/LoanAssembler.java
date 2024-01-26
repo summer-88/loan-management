@@ -1,6 +1,5 @@
 package com.lipalater.loan.app.loan.account.assembler;
 
-import com.lipalater.loan.api.system.ConfigurationDomainService;
 import com.lipalater.loan.domain.calendar.domain.Calendar;
 import com.lipalater.loan.domain.calendar.domain.CalendarEntityType;
 import com.lipalater.loan.domain.calendar.domain.CalendarFrequencyType;
@@ -51,6 +50,7 @@ import com.lipalater.loan.domain.organisation.model.Currency;
 import com.lipalater.loan.domain.organisation.model.Staff;
 import com.lipalater.loan.domain.organisation.workingdays.domain.WorkingDays;
 import com.lipalater.loan.domain.system.model.CodeValue;
+import com.lipalater.loan.domain.system.service.ConfigurationDomainService;
 import com.lipalater.loan.domain.util.DateUtils;
 import com.lipalater.loan.dto.accounting.enums.AccountType;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;

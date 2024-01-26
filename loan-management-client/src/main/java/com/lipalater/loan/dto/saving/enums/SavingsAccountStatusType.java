@@ -20,6 +20,11 @@ public enum SavingsAccountStatusType {
   private final Integer value;
   private final String code;
 
+  SavingsAccountStatusType(final Integer value, final String code) {
+    this.value = value;
+    this.code = code;
+  }
+
   public static SavingsAccountStatusType fromInt(final Integer type) {
     return switch (type) {
       case 100 -> SavingsAccountStatusType.SUBMITTED_AND_PENDING_APPROVAL;
@@ -34,11 +39,6 @@ public enum SavingsAccountStatusType {
       case 800 -> SavingsAccountStatusType.MATURED;
       default -> SavingsAccountStatusType.INVALID;
     };
-  }
-
-  SavingsAccountStatusType(final Integer value, final String code) {
-    this.value = value;
-    this.code = code;
   }
 
   public boolean hasStateOf(final SavingsAccountStatusType state) {

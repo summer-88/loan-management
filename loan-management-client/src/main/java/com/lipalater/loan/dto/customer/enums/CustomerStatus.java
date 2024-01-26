@@ -17,6 +17,11 @@ public enum CustomerStatus {
   private final Integer value;
   private final String code;
 
+  CustomerStatus(final Integer value, final String code) {
+    this.value = value;
+    this.code = code;
+  }
+
   public static CustomerStatus fromInt(final Integer statusValue) {
     return switch (statusValue) {
       case 100 -> CustomerStatus.PENDING;
@@ -51,11 +56,6 @@ public enum CustomerStatus {
     }
 
     return clientStatus;
-  }
-
-  CustomerStatus(final Integer value, final String code) {
-    this.value = value;
-    this.code = code;
   }
 
   public boolean hasStateOf(final CustomerStatus state) {

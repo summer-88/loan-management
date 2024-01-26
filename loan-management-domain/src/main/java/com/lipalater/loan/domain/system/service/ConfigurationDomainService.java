@@ -1,4 +1,4 @@
-package com.lipalater.loan.api.system;
+package com.lipalater.loan.domain.system.service;
 
 import java.time.LocalDate;
 

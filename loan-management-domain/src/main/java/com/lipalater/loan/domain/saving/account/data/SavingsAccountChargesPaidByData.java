@@ -14,6 +14,11 @@ public class SavingsAccountChargesPaidByData implements Serializable {
     this.amount = amount;
   }
 
+  public static SavingsAccountChargesPaidByData instance(final Long savingsAccountChargeId,
+      final BigDecimal amount) {
+    return new SavingsAccountChargesPaidByData(savingsAccountChargeId, amount);
+  }
+
   public BigDecimal getAmount() {
     return this.amount;
   }
@@ -24,11 +29,6 @@ public class SavingsAccountChargesPaidByData implements Serializable {
 
   public void setSavingsAccountChargeData(final SavingsAccountChargeData savingsAccountChargeData) {
     this.savingsAccountChargeData = savingsAccountChargeData;
-  }
-
-  public static SavingsAccountChargesPaidByData instance(final Long savingsAccountChargeId,
-      final BigDecimal amount) {
-    return new SavingsAccountChargesPaidByData(savingsAccountChargeId, amount);
   }
 
   public boolean isFeeCharge() {

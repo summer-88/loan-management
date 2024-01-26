@@ -13,9 +13,6 @@ public enum InterestIncentiveAttributeName {
   CLIENT_TYPE(4, "InterestIncentiveAttributeName.clientType"), //
   CLIENT_CLASSIFICATION(5, "InterestIncentiveAttributeName.clientClassification"); //
 
-  private final Integer value;
-  private final String code;
-
   private static final Map<Integer, InterestIncentiveAttributeName> intToEnumMap = new HashMap<>();
 
   static {
@@ -24,14 +21,42 @@ public enum InterestIncentiveAttributeName {
     }
   }
 
+  private final Integer value;
+  private final String code;
+
+  InterestIncentiveAttributeName(final Integer value, final String code) {
+    this.value = value;
+    this.code = code;
+  }
+
   public static InterestIncentiveAttributeName fromInt(final Integer ruleTypeValue) {
     final InterestIncentiveAttributeName type = intToEnumMap.get(ruleTypeValue);
     return type;
   }
 
-  InterestIncentiveAttributeName(final Integer value, final String code) {
-    this.value = value;
-    this.code = code;
+  public static boolean isCodeValueAttribute(InterestIncentiveAttributeName attributeName) {
+    boolean isCodeValue = false;
+    switch (attributeName) {
+      case GENDER:
+      case CLIENT_TYPE:
+      case CLIENT_CLASSIFICATION:
+        isCodeValue = true;
+        break;
+      default:
+        break;
+    }
+    return isCodeValue;
+  }
+
+  public static Object[] integerValues() {
+    final List<Integer> values = new ArrayList<>();
+    for (final InterestIncentiveAttributeName enumType : values()) {
+      if (!enumType.isInvalid()) {
+        values.add(enumType.getValue());
+      }
+    }
+
+    return values.toArray();
   }
 
   public Integer getValue() {
@@ -60,31 +85,6 @@ public enum InterestIncentiveAttributeName {
 
   public boolean isInvalid() {
     return InterestIncentiveAttributeName.INVALID.getValue().equals(this.value);
-  }
-
-  public static boolean isCodeValueAttribute(InterestIncentiveAttributeName attributeName) {
-    boolean isCodeValue = false;
-    switch (attributeName) {
-      case GENDER:
-      case CLIENT_TYPE:
-      case CLIENT_CLASSIFICATION:
-        isCodeValue = true;
-        break;
-      default:
-        break;
-    }
-    return isCodeValue;
-  }
-
-  public static Object[] integerValues() {
-    final List<Integer> values = new ArrayList<>();
-    for (final InterestIncentiveAttributeName enumType : values()) {
-      if (!enumType.isInvalid()) {
-        values.add(enumType.getValue());
-      }
-    }
-
-    return values.toArray();
   }
 
 }

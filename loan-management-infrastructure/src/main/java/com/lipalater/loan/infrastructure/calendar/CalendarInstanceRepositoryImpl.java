@@ -32,4 +32,11 @@ public class CalendarInstanceRepositoryImpl implements CalendarInstanceRepositor
   public CalendarInstance findByEntityIdAndEntityTypeId(Long entityId, Integer entityTypeId) {
     return calendarInstanceJpaRepository.findByEntityIdAndEntityTypeId(entityId, entityTypeId);
   }
+
+  @Override
+  public CalendarInstance findByEntityIdAndEntityTypeIdAndCalendarTypeId(Long entityId,
+      Integer entityTypeId, Integer calendarTypeId) {
+    return calendarInstanceJpaRepository
+        .findByEntityIdAndEntityTypeIdAndCalendarTypeId(entityId, entityTypeId, calendarTypeId);
+  }
 }

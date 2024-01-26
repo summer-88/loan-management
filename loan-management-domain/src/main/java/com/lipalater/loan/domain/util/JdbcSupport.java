@@ -1,4 +1,4 @@
-package com.lipalater.loan.infrastructure.util;
+package com.lipalater.loan.domain.util;
 
 import java.math.BigDecimal;
 import java.sql.Date;

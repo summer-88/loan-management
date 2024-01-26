@@ -32,6 +32,17 @@ public enum DepositAccountOnClosureType {
     };
   }
 
+  public static Object[] integerValues() {
+    final List<Integer> values = new ArrayList<>();
+    for (final DepositAccountOnClosureType enumType : values()) {
+      if (!enumType.isInvalid()) {
+        values.add(enumType.getValue());
+      }
+    }
+
+    return values.toArray();
+  }
+
   public boolean isWithdarwDeposit() {
     return this.value.equals(DepositAccountOnClosureType.WITHDRAW_DEPOSIT.getValue());
   }
@@ -56,16 +67,5 @@ public enum DepositAccountOnClosureType {
 
   public boolean isInvalid() {
     return this.value.equals(DepositAccountOnClosureType.INVALID.getValue());
-  }
-
-  public static Object[] integerValues() {
-    final List<Integer> values = new ArrayList<>();
-    for (final DepositAccountOnClosureType enumType : values()) {
-      if (!enumType.isInvalid()) {
-        values.add(enumType.getValue());
-      }
-    }
-
-    return values.toArray();
   }
 }

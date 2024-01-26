@@ -34,14 +34,6 @@ public class InterestIncentives extends BaseEntity<InterestIncentives> {
 
   }
 
-  public InterestRateChartSlab interestRateChartSlab() {
-    return this.interestRateChartSlab;
-  }
-
-  public void updateInterestRateChartSlab(InterestRateChartSlab interestRateChartSlab) {
-    this.interestRateChartSlab = interestRateChartSlab;
-  }
-
   public InterestIncentives(final InterestRateChartSlab interestRateChartSlab,
       final InterestIncentivesFields interestIncentivesFields) {
     this.interestRateChartSlab = interestRateChartSlab;
@@ -49,6 +41,14 @@ public class InterestIncentives extends BaseEntity<InterestIncentives> {
     if (this.interestRateChartSlab != null) {
       interestRateChartSlab.addInterestIncentive(this);
     }
+  }
+
+  public InterestRateChartSlab interestRateChartSlab() {
+    return this.interestRateChartSlab;
+  }
+
+  public void updateInterestRateChartSlab(InterestRateChartSlab interestRateChartSlab) {
+    this.interestRateChartSlab = interestRateChartSlab;
   }
 
   public InterestIncentivesFields interestIncentivesFields() {

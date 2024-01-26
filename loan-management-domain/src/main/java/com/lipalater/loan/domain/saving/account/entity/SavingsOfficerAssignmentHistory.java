@@ -40,12 +40,6 @@ public class SavingsOfficerAssignmentHistory extends
   @Column(name = "end_date")
   private LocalDate endDate;
 
-  public static SavingsOfficerAssignmentHistory createNew(final SavingsAccount account,
-      final Staff savingsOfficer,
-      final LocalDate assignmentDate) {
-    return new SavingsOfficerAssignmentHistory(account, savingsOfficer, assignmentDate, null);
-  }
-
   protected SavingsOfficerAssignmentHistory() {
     //
   }
@@ -57,6 +51,12 @@ public class SavingsOfficerAssignmentHistory extends
     this.savingsOfficer = savingsOfficer;
     this.startDate = startDate;
     this.endDate = endDate;
+  }
+
+  public static SavingsOfficerAssignmentHistory createNew(final SavingsAccount account,
+      final Staff savingsOfficer,
+      final LocalDate assignmentDate) {
+    return new SavingsOfficerAssignmentHistory(account, savingsOfficer, assignmentDate, null);
   }
 
   public void updateSavingsOfficer(final Staff savingsOfficer) {

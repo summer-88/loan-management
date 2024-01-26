@@ -1,6 +1,5 @@
 package com.lipalater.loan.app.loan.account.handler;
 
-import com.lipalater.loan.api.system.ConfigurationDomainService;
 import com.lipalater.loan.app.authentication.CustomUser;
 import com.lipalater.loan.app.authentication.SecurityUtils;
 import com.lipalater.loan.app.command.annotation.CommandType;
@@ -10,9 +9,12 @@ import com.lipalater.loan.domain.accounting.model.PaymentDetail;
 import com.lipalater.loan.domain.accounting.repository.PaymentDetailRepository;
 import com.lipalater.loan.domain.accounting.service.AccountTransfersWritePlatformService;
 import com.lipalater.loan.domain.accounting.service.JournalEntryWritePlatformService;
+import com.lipalater.loan.domain.calendar.domain.Calendar;
 import com.lipalater.loan.domain.calendar.domain.CalendarEntityType;
 import com.lipalater.loan.domain.calendar.domain.CalendarInstance;
+import com.lipalater.loan.domain.calendar.domain.CalendarType;
 import com.lipalater.loan.domain.calendar.repository.CalendarInstanceRepository;
+import com.lipalater.loan.domain.calendar.repository.CalendarRepository;
 import com.lipalater.loan.domain.customer.model.Customer;
 import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
@@ -20,12 +22,14 @@ import com.lipalater.loan.domain.loan.account.data.ScheduleGeneratorDTO;
 import com.lipalater.loan.domain.loan.account.exception.DateMismatchException;
 import com.lipalater.loan.domain.loan.account.model.ChangedTransactionDetail;
 import com.lipalater.loan.domain.loan.account.model.Loan;
+import com.lipalater.loan.domain.loan.account.model.LoanCharge;
 import com.lipalater.loan.domain.loan.account.model.LoanDisbursementDetails;
 import com.lipalater.loan.domain.loan.account.model.LoanEvent;
 import com.lipalater.loan.domain.loan.account.model.LoanRepaymentScheduleInstallment;
 import com.lipalater.loan.domain.loan.account.model.LoanScheduleModel;
 import com.lipalater.loan.domain.loan.account.model.LoanScheduleModelPeriod;
 import com.lipalater.loan.domain.loan.account.repository.LoanRepository;
+import com.lipalater.loan.domain.loan.account.service.LoanAccountDomainService;
 import com.lipalater.loan.domain.loan.account.service.LoanUtilService;
 import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
 import com.lipalater.loan.domain.loan.model.Money;
@@ -40,6 +44,7 @@ import com.lipalater.loan.domain.note.repository.NoteRepository;
 import com.lipalater.loan.domain.organisation.model.Currency;
 import com.lipalater.loan.domain.organisation.model.PaymentType;
 import com.lipalater.loan.domain.organisation.model.User;
+import com.lipalater.loan.domain.system.service.ConfigurationDomainService;
 import com.lipalater.loan.dto.data.ActionName;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
@@ -48,8 +53,10 @@ import com.lipalater.loan.dto.shared.SingleResponse;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
@@ -62,26 +69,18 @@ public class DisburseLoanCommandHandler implements
     CommandSourceHandler<DisburseLoanCommand, Result> {
 
   private final LoanRepository loanRepository;
-
   private final LoanUtilService loanUtilService;
-
   private final CalendarInstanceRepository calendarInstanceRepository;
-
+  private final CalendarRepository calendarRepository;
   private final ConfigurationDomainService configurationDomainService;
-
   private final FindDomainService findDomainService;
-
   private final PaymentDetailRepository paymentDetailRepository;
-
   private final LoanScheduleHistoryWriteService loanScheduleHistoryWriteService;
-
   private final NoteRepository noteRepository;
-
   private final LoanTransactionRepository loanTransactionRepository;
-
   private final AccountTransfersWritePlatformService accountTransfersWritePlatformService;
-
   private final JournalEntryWritePlatformService journalEntryWritePlatformService;
+  private final LoanAccountDomainService loanAccountDomainService;
 
   @Transactional
   @Override
@@ -204,7 +203,37 @@ public class DisburseLoanCommandHandler implements
 
     postJournalEntries(loan, existingTransactionIds, existingReversedTransactionIds);
 
+    final Set<LoanCharge> loanCharges = loan.charges();
+    final Map<Long, BigDecimal> disBuLoanCharges = new HashMap<>();
+    for (final LoanCharge loanCharge : loanCharges) {
+      if (loanCharge.isDueAtDisbursement() && loanCharge.getChargePaymentMode()
+          .isPaymentModeAccountTransfer()
+          && loanCharge.isChargePending()) {
+        disBuLoanCharges.put(loanCharge.getId(), loanCharge.amountOutstanding());
+      }
+    }
+
+    updateRecurringCalendarDatesForInterestRecalculation(loan);
+    this.loanAccountDomainService.recalculateAccruals(loan);
+
     return SingleResponse.of(Result.builder().resourceId(loanId).build());
+  }
+
+  private void updateRecurringCalendarDatesForInterestRecalculation(final Loan loan) {
+
+    if (loan.repaymentScheduleDetail().isInterestRecalculationEnabled()
+        && loan.loanInterestRecalculationDetails().getRestFrequencyType().isSameAsRepayment()) {
+      final CalendarInstance calendarInstanceForInterestRecalculation = this.calendarInstanceRepository
+          .findByEntityIdAndEntityTypeIdAndCalendarTypeId(loan.loanInterestRecalculationDetailId(),
+              CalendarEntityType.LOAN_RECALCULATION_REST_DETAIL.getValue(),
+              CalendarType.COLLECTION.getValue());
+
+      Calendar calendarForInterestRecalculation = calendarInstanceForInterestRecalculation.getCalendar();
+      calendarForInterestRecalculation.updateStartAndEndDate(loan.getDisbursementDate(),
+          loan.getMaturityDate());
+      this.calendarRepository.save(calendarForInterestRecalculation);
+    }
+
   }
 
   private void postJournalEntries(final Loan loan, final List<Long> existingTransactionIds,

@@ -1,18 +1,18 @@
 package com.lipalater.loan.infrastructure.accounting.service;
 
 import cn.hutool.core.collection.CollUtil;
-import com.lipalater.loan.api.system.ConfigurationDomainService;
 import com.lipalater.loan.domain.accounting.repository.AccrualRepository;
 import com.lipalater.loan.domain.loan.account.data.LoanChargeData;
 import com.lipalater.loan.domain.loan.account.data.LoanInstallmentChargeData;
 import com.lipalater.loan.domain.loan.account.data.LoanScheduleAccrualData;
+import com.lipalater.loan.domain.system.service.ConfigurationDomainService;
+import com.lipalater.loan.domain.util.JdbcSupport;
 import com.lipalater.loan.dto.loan.enums.LoanStatus;
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
 import com.lipalater.loan.dto.product.loan.enums.AccountingRuleType;
 import com.lipalater.loan.dto.product.loan.enums.ChargeTimeType;
 import com.lipalater.loan.dto.product.loan.enums.LoanTransactionType;
 import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
-import com.lipalater.loan.infrastructure.util.JdbcSupport;
 import java.math.BigDecimal;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -147,7 +147,7 @@ public class AccrualRepositoryImpl implements AccrualRepository {
 
   @Override
   public List<LoanChargeData> updateLoanChargesWithUnrecognizedIncome(Long loanId,
-      List<LoanChargeData> loanChargeDatas) {
+      List<LoanChargeData> loanChargeData) {
     String sql = """
             SELECT 
                 lc.id AS id,
@@ -181,7 +181,7 @@ public class AccrualRepositoryImpl implements AccrualRepository {
     params.put("loanId", loanId);
 
     return jdbcClient.sql(sql).params(params)
-        .query(new LoanChargeUnRecognizedIncomeMapper(loanChargeDatas)).list();
+        .query(new LoanChargeUnRecognizedIncomeMapper(loanChargeData)).list();
   }
 
   @Override
@@ -234,7 +234,7 @@ public class AccrualRepositoryImpl implements AccrualRepository {
 
   @Override
   public List<LoanInstallmentChargeData> updateInstallmentLoanChargesWithUnrecognizedIncome(
-      Long loanChargeId, Map<Integer, LoanInstallmentChargeData> installmentChargeDatas) {
+      Long loanChargeId, Map<Integer, LoanInstallmentChargeData> installmentChargeData) {
     String sql = """
             SELECT 
                 cpb.installment_number AS installmentNumber,
@@ -255,7 +255,7 @@ public class AccrualRepositoryImpl implements AccrualRepository {
     params.put("loanChargeId", loanChargeId);
 
     return jdbcClient.sql(sql).params(params)
-        .query(new LoanInstallmentChargeUnRecognizedIncomeMapper(installmentChargeDatas)).list();
+        .query(new LoanInstallmentChargeUnRecognizedIncomeMapper(installmentChargeData)).list();
   }
 
   private static class LoanScheduleAccrualDataRowMapper implements
@@ -333,9 +333,9 @@ public class AccrualRepositoryImpl implements AccrualRepository {
 
     private final Map<Long, LoanChargeData> chargeDataMap;
 
-    LoanChargeUnRecognizedIncomeMapper(final List<LoanChargeData> datas) {
-      this.chargeDataMap = CollUtil.isEmpty(datas) ? new HashMap<>()
-          : datas.stream().collect(Collectors.toMap(LoanChargeData::getId,
+    LoanChargeUnRecognizedIncomeMapper(final List<LoanChargeData> data) {
+      this.chargeDataMap = CollUtil.isEmpty(data) ? new HashMap<>()
+          : data.stream().collect(Collectors.toMap(LoanChargeData::getId,
               Function.identity(), (k1, k2) -> k1));
     }
 
@@ -370,14 +370,14 @@ public class AccrualRepositoryImpl implements AccrualRepository {
   }
 
   private record LoanInstallmentChargeUnRecognizedIncomeMapper(
-      Map<Integer, LoanInstallmentChargeData> installmentChargeDatas) implements
+      Map<Integer, LoanInstallmentChargeData> installmentChargeData) implements
       RowMapper<LoanInstallmentChargeData> {
 
     @Override
     public LoanInstallmentChargeData mapRow(ResultSet rs, int rowNum) throws SQLException {
       final Integer installmentNumber = rs.getInt("installmentNumber");
       final BigDecimal amountUnrecognized = rs.getBigDecimal("amountUnrecognized");
-      LoanInstallmentChargeData installmentChargeData = this.installmentChargeDatas.get(
+      LoanInstallmentChargeData installmentChargeData = this.installmentChargeData.get(
           installmentNumber);
       return new LoanInstallmentChargeData(installmentChargeData, amountUnrecognized);
     }

@@ -22,10 +22,6 @@ public class CurrencyData implements Serializable {
   private final String nameCode;
   private final String displayLabel;
 
-  public static CurrencyData blank() {
-    return new CurrencyData("", "", 0, 0, "", "");
-  }
-
   public CurrencyData(String code) {
     this.code = code;
     this.name = null;
@@ -56,6 +52,10 @@ public class CurrencyData implements Serializable {
     this.displaySymbol = null;
     this.nameCode = null;
     this.displayLabel = null;
+  }
+
+  public static CurrencyData blank() {
+    return new CurrencyData("", "", 0, 0, "", "");
   }
 
   private String generateDisplayLabel() {

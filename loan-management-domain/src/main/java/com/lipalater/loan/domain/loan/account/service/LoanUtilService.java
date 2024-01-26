@@ -1,7 +1,6 @@
 package com.lipalater.loan.domain.loan.account.service;
 
 
-import com.lipalater.loan.api.system.ConfigurationDomainService;
 import com.lipalater.loan.domain.calendar.data.CalendarHistoryDataWrapper;
 import com.lipalater.loan.domain.calendar.domain.Calendar;
 import com.lipalater.loan.domain.calendar.domain.CalendarEntityType;
@@ -21,6 +20,7 @@ import com.lipalater.loan.domain.organisation.model.Currency;
 import com.lipalater.loan.domain.organisation.repository.CurrencyRepository;
 import com.lipalater.loan.domain.organisation.workingdays.domain.WorkingDays;
 import com.lipalater.loan.domain.organisation.workingdays.repository.WorkingDaysRepository;
+import com.lipalater.loan.domain.system.service.ConfigurationDomainService;
 import com.lipalater.loan.dto.product.loan.FloatingRateDTO;
 import java.time.LocalDate;
 import java.util.List;

@@ -39,17 +39,17 @@ public class SavingsAccountChargePaidBy extends BaseEntity<SavingsAccountChargeP
 
   }
 
-  public static SavingsAccountChargePaidBy instance(
-      final SavingsAccountTransaction savingsAccountTransaction,
-      final SavingsAccountCharge savingsAccountCharge, final BigDecimal amount) {
-    return new SavingsAccountChargePaidBy(savingsAccountTransaction, savingsAccountCharge, amount);
-  }
-
   private SavingsAccountChargePaidBy(final SavingsAccountTransaction savingsAccountTransaction,
       final SavingsAccountCharge savingsAccountCharge, final BigDecimal amount) {
     this.savingsAccountTransaction = savingsAccountTransaction;
     this.savingsAccountCharge = savingsAccountCharge;
     this.amount = amount;
+  }
+
+  public static SavingsAccountChargePaidBy instance(
+      final SavingsAccountTransaction savingsAccountTransaction,
+      final SavingsAccountCharge savingsAccountCharge, final BigDecimal amount) {
+    return new SavingsAccountChargePaidBy(savingsAccountTransaction, savingsAccountCharge, amount);
   }
 
   public boolean isFeeCharge() {

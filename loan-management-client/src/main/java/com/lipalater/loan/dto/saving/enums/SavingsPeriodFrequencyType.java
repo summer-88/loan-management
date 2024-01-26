@@ -1,25 +1,13 @@
-/**
- * Licensed to the Apache Software Foundation (ASF) under one or more contributor license
- * agreements. See the NOTICE file distributed with this work for additional information regarding
- * copyright ownership. The ASF licenses this file to you under the Apache License, Version 2.0 (the
- * "License"); you may not use this file except in compliance with the License. You may obtain a
- * copy of the License at
- * <p>
- * http://www.apache.org/licenses/LICENSE-2.0
- * <p>
- * Unless required by applicable law or agreed to in writing, software distributed under the License
- * is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
- * or implied. See the License for the specific language governing permissions and limitations under
- * the License.
- */
 package com.lipalater.loan.dto.saving.enums;
 
 import java.util.ArrayList;
 import java.util.List;
+import lombok.Getter;
 
 /**
  * An enumeration of supported calendar periods used in savings.
  */
+@Getter
 public enum SavingsPeriodFrequencyType {
 
   DAYS(0, "savingsPeriodFrequencyType.days"), //
@@ -36,37 +24,14 @@ public enum SavingsPeriodFrequencyType {
     this.code = code;
   }
 
-  public Integer getValue() {
-    return this.value;
-  }
-
-  public String getCode() {
-    return this.code;
-  }
-
   public static SavingsPeriodFrequencyType fromInt(final Integer type) {
-    SavingsPeriodFrequencyType repaymentFrequencyType = SavingsPeriodFrequencyType.INVALID;
-    if (type != null) {
-      switch (type) {
-        case 0:
-          repaymentFrequencyType = SavingsPeriodFrequencyType.DAYS;
-          break;
-        case 1:
-          repaymentFrequencyType = SavingsPeriodFrequencyType.WEEKS;
-          break;
-        case 2:
-          repaymentFrequencyType = SavingsPeriodFrequencyType.MONTHS;
-          break;
-        case 3:
-          repaymentFrequencyType = SavingsPeriodFrequencyType.YEARS;
-          break;
-      }
-    }
-    return repaymentFrequencyType;
-  }
-
-  public boolean isInvalid() {
-    return this.value.equals(SavingsPeriodFrequencyType.INVALID.value);
+    return switch (type) {
+      case 0 -> SavingsPeriodFrequencyType.DAYS;
+      case 1 -> SavingsPeriodFrequencyType.WEEKS;
+      case 2 -> SavingsPeriodFrequencyType.MONTHS;
+      case 3 -> SavingsPeriodFrequencyType.YEARS;
+      default -> SavingsPeriodFrequencyType.INVALID;
+    };
   }
 
   public static Object[] integerValues() {
@@ -78,5 +43,9 @@ public enum SavingsPeriodFrequencyType {
     }
 
     return values.toArray();
+  }
+
+  public boolean isInvalid() {
+    return this.value.equals(SavingsPeriodFrequencyType.INVALID.value);
   }
 }

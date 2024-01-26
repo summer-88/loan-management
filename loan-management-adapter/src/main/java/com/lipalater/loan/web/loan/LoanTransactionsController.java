@@ -111,7 +111,8 @@ public class LoanTransactionsController {
   @Operation(summary = "Retrieve Loan Transactions")
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(produces = APPLICATION_JSON_VALUE)
-  public MultiResponse<LoanSimpleTransactionDto> retrieveLoanTransaction(@PathVariable("loanId") Long loanId) {
+  public MultiResponse<LoanSimpleTransactionDto> retrieveLoanTransaction(
+      @PathVariable("loanId") Long loanId) {
     return loanTransactionsService.retrieveLoanTransaction(loanId);
   }
 }

@@ -17,6 +17,12 @@ public final class BiAnnualCompoundingPeriod implements CompoundingPeriod {
   private final LocalDateInterval periodInterval;
   private final List<EndOfDayBalance> endOfDayBalances;
 
+  private BiAnnualCompoundingPeriod(final LocalDateInterval periodInterval,
+      final List<EndOfDayBalance> endOfDayBalances) {
+    this.periodInterval = periodInterval;
+    this.endOfDayBalances = endOfDayBalances;
+  }
+
   public static BiAnnualCompoundingPeriod create(final LocalDateInterval periodInterval,
       final List<EndOfDayBalance> allEndOfDayBalances,
       final LocalDate upToInterestCalculationDate) {
@@ -26,6 +32,29 @@ public final class BiAnnualCompoundingPeriod implements CompoundingPeriod {
         upToInterestCalculationDate);
 
     return new BiAnnualCompoundingPeriod(periodInterval, endOfDayBalancesWithinPeriod);
+  }
+
+  private static List<EndOfDayBalance> endOfDayBalancesWithinPeriodInterval(
+      final LocalDateInterval compoundingPeriodInterval,
+      final List<EndOfDayBalance> allEndOfDayBalances,
+      final LocalDate upToInterestCalculationDate) {
+
+    final List<EndOfDayBalance> endOfDayBalancesForPeriodInterval = new ArrayList<>();
+
+    for (final EndOfDayBalance endOfDayBalance : allEndOfDayBalances) {
+
+      if (compoundingPeriodInterval.contains(endOfDayBalance.date())) {
+        final EndOfDayBalance cappedToPeriodEndDate = endOfDayBalance.upTo(
+            compoundingPeriodInterval, upToInterestCalculationDate);
+        endOfDayBalancesForPeriodInterval.add(cappedToPeriodEndDate);
+      } else if (endOfDayBalance.contains(compoundingPeriodInterval)) {
+        final EndOfDayBalance cappedToPeriodEndDate = endOfDayBalance.upTo(
+            compoundingPeriodInterval, upToInterestCalculationDate);
+        endOfDayBalancesForPeriodInterval.add(cappedToPeriodEndDate);
+      }
+    }
+
+    return endOfDayBalancesForPeriodInterval;
   }
 
   @Override
@@ -171,35 +200,6 @@ public final class BiAnnualCompoundingPeriod implements CompoundingPeriod {
       interestEarned = interestEarned.add(interestOnBalanceUnrounded);
     }
     return interestEarned;
-  }
-
-  private static List<EndOfDayBalance> endOfDayBalancesWithinPeriodInterval(
-      final LocalDateInterval compoundingPeriodInterval,
-      final List<EndOfDayBalance> allEndOfDayBalances,
-      final LocalDate upToInterestCalculationDate) {
-
-    final List<EndOfDayBalance> endOfDayBalancesForPeriodInterval = new ArrayList<>();
-
-    for (final EndOfDayBalance endOfDayBalance : allEndOfDayBalances) {
-
-      if (compoundingPeriodInterval.contains(endOfDayBalance.date())) {
-        final EndOfDayBalance cappedToPeriodEndDate = endOfDayBalance.upTo(
-            compoundingPeriodInterval, upToInterestCalculationDate);
-        endOfDayBalancesForPeriodInterval.add(cappedToPeriodEndDate);
-      } else if (endOfDayBalance.contains(compoundingPeriodInterval)) {
-        final EndOfDayBalance cappedToPeriodEndDate = endOfDayBalance.upTo(
-            compoundingPeriodInterval, upToInterestCalculationDate);
-        endOfDayBalancesForPeriodInterval.add(cappedToPeriodEndDate);
-      }
-    }
-
-    return endOfDayBalancesForPeriodInterval;
-  }
-
-  private BiAnnualCompoundingPeriod(final LocalDateInterval periodInterval,
-      final List<EndOfDayBalance> endOfDayBalances) {
-    this.periodInterval = periodInterval;
-    this.endOfDayBalances = endOfDayBalances;
   }
 
   @Override

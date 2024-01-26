@@ -28,24 +28,56 @@ public final class PostingPeriod {
 
   // interest posting details
   private final LocalDate dateOfPostingTransaction;
-  private BigDecimal interestEarnedUnrounded;
-  private Money interestEarnedRounded;
-
   // opening/closing details
   private final Money openingBalance;
   private final Money closingBalance;
   private final SavingsInterestCalculationType interestCalculationType;
-
+  // minimum balance for interest calculation
+  private final Money minBalanceForInterestCalculation;
+  private BigDecimal interestEarnedUnrounded;
+  private Money interestEarnedRounded;
   // include in compounding interest
   private boolean interestTransferred = false;
   private boolean isUserPosting = false;
-
-  // minimum balance for interest calculation
-  private final Money minBalanceForInterestCalculation;
   private BigDecimal overdraftInterestRateAsFraction;
   private Money minOverdraftForInterestCalculation;
 
   private Integer financialYearBeginningMonth;
+
+  private PostingPeriod(final LocalDateInterval periodInterval, final MonetaryCurrency currency,
+      final Money openingBalance,
+      final Money closingBalance,
+      final SavingsCompoundingInterestPeriodType interestCompoundingType,
+      final SavingsInterestCalculationType interestCalculationType,
+      final BigDecimal interestRateAsFraction, final long daysInYear,
+      final List<CompoundingPeriod> compoundingPeriods, boolean interestTransferred,
+      final Money minBalanceForInterestCalculation,
+      final boolean isSavingsInterestPostingAtCurrentPeriodEnd,
+      final BigDecimal overdraftInterestRateAsFraction,
+      final Money minOverdraftForInterestCalculation, boolean isUserPosting,
+      Integer financialYearBeginningMonth) {
+    this.periodInterval = periodInterval;
+    this.currency = currency;
+    this.openingBalance = openingBalance;
+    this.closingBalance = closingBalance;
+    this.interestCompoundingType = interestCompoundingType;
+    this.interestCalculationType = interestCalculationType;
+    this.interestRateAsFraction = interestRateAsFraction;
+    this.daysInYear = daysInYear;
+    this.compoundingPeriods = compoundingPeriods;
+
+    if (isSavingsInterestPostingAtCurrentPeriodEnd) {
+      this.dateOfPostingTransaction = periodInterval.endDate();
+    } else {
+      this.dateOfPostingTransaction = periodInterval.endDate().plusDays(1);
+    }
+    this.interestTransferred = interestTransferred;
+    this.minBalanceForInterestCalculation = minBalanceForInterestCalculation;
+    this.overdraftInterestRateAsFraction = overdraftInterestRateAsFraction;
+    this.minOverdraftForInterestCalculation = minOverdraftForInterestCalculation;
+    this.isUserPosting = isUserPosting;
+    this.financialYearBeginningMonth = financialYearBeginningMonth;
+  }
 
   public static PostingPeriod createFrom(final LocalDateInterval periodInterval,
       final Money periodStartingBalance,
@@ -246,101 +278,6 @@ public final class PostingPeriod {
         minBalanceForInterestCalculation, isSavingsInterestPostingAtCurrentPeriodEnd,
         overdraftInterestRateAsFraction,
         minOverdraftForInterestCalculation, isUserPosting, financialYearBeginningMonth);
-  }
-
-  private PostingPeriod(final LocalDateInterval periodInterval, final MonetaryCurrency currency,
-      final Money openingBalance,
-      final Money closingBalance,
-      final SavingsCompoundingInterestPeriodType interestCompoundingType,
-      final SavingsInterestCalculationType interestCalculationType,
-      final BigDecimal interestRateAsFraction, final long daysInYear,
-      final List<CompoundingPeriod> compoundingPeriods, boolean interestTransferred,
-      final Money minBalanceForInterestCalculation,
-      final boolean isSavingsInterestPostingAtCurrentPeriodEnd,
-      final BigDecimal overdraftInterestRateAsFraction,
-      final Money minOverdraftForInterestCalculation, boolean isUserPosting,
-      Integer financialYearBeginningMonth) {
-    this.periodInterval = periodInterval;
-    this.currency = currency;
-    this.openingBalance = openingBalance;
-    this.closingBalance = closingBalance;
-    this.interestCompoundingType = interestCompoundingType;
-    this.interestCalculationType = interestCalculationType;
-    this.interestRateAsFraction = interestRateAsFraction;
-    this.daysInYear = daysInYear;
-    this.compoundingPeriods = compoundingPeriods;
-
-    if (isSavingsInterestPostingAtCurrentPeriodEnd) {
-      this.dateOfPostingTransaction = periodInterval.endDate();
-    } else {
-      this.dateOfPostingTransaction = periodInterval.endDate().plusDays(1);
-    }
-    this.interestTransferred = interestTransferred;
-    this.minBalanceForInterestCalculation = minBalanceForInterestCalculation;
-    this.overdraftInterestRateAsFraction = overdraftInterestRateAsFraction;
-    this.minOverdraftForInterestCalculation = minOverdraftForInterestCalculation;
-    this.isUserPosting = isUserPosting;
-    this.financialYearBeginningMonth = financialYearBeginningMonth;
-  }
-
-  public Money interest() {
-    return this.interestEarnedRounded;
-  }
-
-  public LocalDate dateOfPostingTransaction() {
-    return this.dateOfPostingTransaction;
-  }
-
-  public Money closingBalance() {
-    return this.closingBalance;
-  }
-
-  public Money openingBalance() {
-    return this.openingBalance;
-  }
-
-  public BigDecimal calculateInterest(final CompoundInterestValues compoundInterestValues) {
-    BigDecimal interestEarned = BigDecimal.ZERO;
-
-    // for each compounding period accumulate the amount of interest
-    // to be applied to the balanced for interest calculation
-    for (final CompoundingPeriod compoundingPeriod : this.compoundingPeriods) {
-
-      final BigDecimal interestUnrounded = compoundingPeriod.calculateInterest(
-          this.interestCompoundingType,
-          this.interestCalculationType, compoundInterestValues.getCompoundedInterest(),
-          this.interestRateAsFraction,
-          this.daysInYear, this.minBalanceForInterestCalculation.getAmount(),
-          this.overdraftInterestRateAsFraction,
-          this.minOverdraftForInterestCalculation.getAmount());
-      BigDecimal unCompoundedInterest = compoundInterestValues.getCompoundedInterest()
-          .add(interestUnrounded);
-      compoundInterestValues.setuncompoundedInterest(unCompoundedInterest);
-      LocalDate compoundingPeriodEndDate = compoundingPeriod.getPeriodInterval().endDate();
-      if (!SavingsCompoundingInterestPeriodType.DAILY.equals(this.interestCompoundingType)) {
-        compoundingPeriodEndDate = determineInterestPeriodEndDateFrom(
-            compoundingPeriod.getPeriodInterval().startDate(),
-            this.interestCompoundingType, compoundingPeriod.getPeriodInterval().endDate(),
-            this.getFinancialYearBeginningMonth());
-      }
-
-      if (compoundingPeriodEndDate.equals(compoundingPeriod.getPeriodInterval().endDate())) {
-        BigDecimal interestCompounded = compoundInterestValues.getCompoundedInterest()
-            .add(unCompoundedInterest);
-        compoundInterestValues.setcompoundedInterest(interestCompounded);
-        compoundInterestValues.setZeroForInterestToBeUncompounded();
-      }
-      interestEarned = interestEarned.add(interestUnrounded);
-    }
-
-    this.interestEarnedUnrounded = interestEarned;
-    this.interestEarnedRounded = Money.of(this.currency, this.interestEarnedUnrounded);
-
-    return interestEarned;
-  }
-
-  public Money getInterestEarned() {
-    return this.interestEarnedRounded;
   }
 
   private static List<CompoundingPeriod> compoundingPeriodsInPostingPeriod(
@@ -583,6 +520,66 @@ public final class PostingPeriod {
           DateUtils.getBusinessLocalDate().withMonth(monthSet.first()).lengthOfMonth());
     }
     return periodEndDate;
+  }
+
+  public Money interest() {
+    return this.interestEarnedRounded;
+  }
+
+  public LocalDate dateOfPostingTransaction() {
+    return this.dateOfPostingTransaction;
+  }
+
+  public Money closingBalance() {
+    return this.closingBalance;
+  }
+
+  public Money openingBalance() {
+    return this.openingBalance;
+  }
+
+  public BigDecimal calculateInterest(final CompoundInterestValues compoundInterestValues) {
+    BigDecimal interestEarned = BigDecimal.ZERO;
+
+    // for each compounding period accumulate the amount of interest
+    // to be applied to the balanced for interest calculation
+    for (final CompoundingPeriod compoundingPeriod : this.compoundingPeriods) {
+
+      final BigDecimal interestUnrounded = compoundingPeriod.calculateInterest(
+          this.interestCompoundingType,
+          this.interestCalculationType, compoundInterestValues.getCompoundedInterest(),
+          this.interestRateAsFraction,
+          this.daysInYear, this.minBalanceForInterestCalculation.getAmount(),
+          this.overdraftInterestRateAsFraction,
+          this.minOverdraftForInterestCalculation.getAmount());
+      BigDecimal unCompoundedInterest = compoundInterestValues.getCompoundedInterest()
+          .add(interestUnrounded);
+      compoundInterestValues.setuncompoundedInterest(unCompoundedInterest);
+      LocalDate compoundingPeriodEndDate = compoundingPeriod.getPeriodInterval().endDate();
+      if (!SavingsCompoundingInterestPeriodType.DAILY.equals(this.interestCompoundingType)) {
+        compoundingPeriodEndDate = determineInterestPeriodEndDateFrom(
+            compoundingPeriod.getPeriodInterval().startDate(),
+            this.interestCompoundingType, compoundingPeriod.getPeriodInterval().endDate(),
+            this.getFinancialYearBeginningMonth());
+      }
+
+      if (compoundingPeriodEndDate.equals(compoundingPeriod.getPeriodInterval().endDate())) {
+        BigDecimal interestCompounded = compoundInterestValues.getCompoundedInterest()
+            .add(unCompoundedInterest);
+        compoundInterestValues.setcompoundedInterest(interestCompounded);
+        compoundInterestValues.setZeroForInterestToBeUncompounded();
+      }
+      interestEarned = interestEarned.add(interestUnrounded);
+    }
+
+    this.interestEarnedUnrounded = interestEarned;
+    this.interestEarnedRounded = Money.of(this.currency, this.interestEarnedUnrounded);
+
+    return interestEarned;
+  }
+
+  public Money getInterestEarned() {
+    return this.interestEarnedRounded;
   }
 
   public boolean isInterestTransferred() {

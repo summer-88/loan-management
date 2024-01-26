@@ -74,6 +74,26 @@ public class AccountTransferDetails extends AuditableEntity<AccountTransferDetai
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "accountTransferDetails", orphanRemoval = true, fetch = FetchType.EAGER)
   private List<AccountTransferTransaction> accountTransferTransactions = new ArrayList<>();
 
+  protected AccountTransferDetails() {
+    //
+  }
+
+  private AccountTransferDetails(final Office fromOffice, final Customer fromClient,
+      final SavingsAccount fromSavingsAccount,
+      final Loan fromLoanAccount, final Office toOffice, final Customer toClient,
+      final SavingsAccount toSavingsAccount,
+      final Loan toLoanAccount, final AccountTransferType transferType) {
+    this.fromOffice = fromOffice;
+    this.fromClient = fromClient;
+    this.fromSavingsAccount = fromSavingsAccount;
+    this.fromLoanAccount = fromLoanAccount;
+    this.toOffice = toOffice;
+    this.toClient = toClient;
+    this.toSavingsAccount = toSavingsAccount;
+    this.toLoanAccount = toLoanAccount;
+    this.transferType = transferType;
+  }
+
   public static AccountTransferDetails savingsToSavingsTransfer(final Office fromOffice,
       final Customer fromClient,
       final SavingsAccount fromSavingsAccount, final Office toOffice, final Customer toClient,
@@ -104,24 +124,12 @@ public class AccountTransferDetails extends AuditableEntity<AccountTransferDetai
         transferType);
   }
 
-  protected AccountTransferDetails() {
-    //
-  }
-
-  private AccountTransferDetails(final Office fromOffice, final Customer fromClient,
-      final SavingsAccount fromSavingsAccount,
-      final Loan fromLoanAccount, final Office toOffice, final Customer toClient,
-      final SavingsAccount toSavingsAccount,
-      final Loan toLoanAccount, final AccountTransferType transferType) {
-    this.fromOffice = fromOffice;
-    this.fromClient = fromClient;
-    this.fromSavingsAccount = fromSavingsAccount;
-    this.fromLoanAccount = fromLoanAccount;
-    this.toOffice = toOffice;
-    this.toClient = toClient;
-    this.toSavingsAccount = toSavingsAccount;
-    this.toLoanAccount = toLoanAccount;
-    this.transferType = transferType;
+  public static AccountTransferDetails loanToLoanTransfer(Office fromOffice, Customer fromClient,
+      Loan fromLoanAccount, Office toOffice,
+      Customer toClient, Loan toLoanAccount, AccountTransferType transferType) {
+    return new AccountTransferDetails(fromOffice, fromClient, null, fromLoanAccount, toOffice,
+        toClient, null, toLoanAccount,
+        transferType);
   }
 
   public SavingsAccount toSavingsAccount() {
@@ -146,13 +154,5 @@ public class AccountTransferDetails extends AuditableEntity<AccountTransferDetai
 
   public AccountTransferType transferType() {
     return transferType;
-  }
-
-  public static AccountTransferDetails loanToLoanTransfer(Office fromOffice, Customer fromClient,
-      Loan fromLoanAccount, Office toOffice,
-      Customer toClient, Loan toLoanAccount, AccountTransferType transferType) {
-    return new AccountTransferDetails(fromOffice, fromClient, null, fromLoanAccount, toOffice,
-        toClient, null, toLoanAccount,
-        transferType);
   }
 }

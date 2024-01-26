@@ -16,14 +16,6 @@ public enum PortfolioAccountType {
     this.code = code;
   }
 
-  public Integer getValue() {
-    return this.value;
-  }
-
-  public String getCode() {
-    return this.code;
-  }
-
   public static Object[] integerValues() {
     final List<Integer> values = new ArrayList<>();
     for (final PortfolioAccountType enumType : values()) {
@@ -49,6 +41,14 @@ public enum PortfolioAccountType {
       }
     }
     return enumType;
+  }
+
+  public Integer getValue() {
+    return this.value;
+  }
+
+  public String getCode() {
+    return this.code;
   }
 
   public boolean isSavingsAccount() {

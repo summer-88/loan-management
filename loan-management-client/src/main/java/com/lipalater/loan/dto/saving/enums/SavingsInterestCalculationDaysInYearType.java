@@ -1,21 +1,8 @@
-/**
- * Licensed to the Apache Software Foundation (ASF) under one or more contributor license
- * agreements. See the NOTICE file distributed with this work for additional information regarding
- * copyright ownership. The ASF licenses this file to you under the Apache License, Version 2.0 (the
- * "License"); you may not use this file except in compliance with the License. You may obtain a
- * copy of the License at
- * <p>
- * http://www.apache.org/licenses/LICENSE-2.0
- * <p>
- * Unless required by applicable law or agreed to in writing, software distributed under the License
- * is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express
- * or implied. See the License for the specific language governing permissions and limitations under
- * the License.
- */
 package com.lipalater.loan.dto.saving.enums;
 
 import java.util.ArrayList;
 import java.util.List;
+import lombok.Getter;
 
 /**
  * People typically use either of the following settings when calculating there interest using the
@@ -25,6 +12,7 @@ import java.util.List;
  * <li>365</li>
  * </ul>
  */
+@Getter
 public enum SavingsInterestCalculationDaysInYearType {
 
   INVALID(0, "savingsInterestCalculationDaysInYearType.invalid"), //
@@ -39,14 +27,6 @@ public enum SavingsInterestCalculationDaysInYearType {
     this.code = code;
   }
 
-  public Integer getValue() {
-    return this.value;
-  }
-
-  public String getCode() {
-    return this.code;
-  }
-
   public static Object[] integerValues() {
     final List<Integer> values = new ArrayList<>();
     for (final SavingsInterestCalculationDaysInYearType enumType : values()) {
@@ -59,17 +39,11 @@ public enum SavingsInterestCalculationDaysInYearType {
   }
 
   public static SavingsInterestCalculationDaysInYearType fromInt(final Integer type) {
-    SavingsInterestCalculationDaysInYearType repaymentFrequencyType = SavingsInterestCalculationDaysInYearType.INVALID;
-    if (type != null) {
-      switch (type) {
-        case 360:
-          repaymentFrequencyType = SavingsInterestCalculationDaysInYearType.DAYS_360;
-          break;
-        case 365:
-          repaymentFrequencyType = SavingsInterestCalculationDaysInYearType.DAYS_365;
-          break;
-      }
-    }
-    return repaymentFrequencyType;
+    return switch (type) {
+      case 360 -> DAYS_360;
+      case 365 -> DAYS_365;
+      default -> INVALID;
+    };
   }
+
 }

@@ -2,7 +2,6 @@ package com.lipalater.loan.domain.saving.account.entity;
 
 import static java.time.temporal.ChronoUnit.DAYS;
 
-import com.lipalater.loan.api.system.ConfigurationDomainService;
 import com.lipalater.loan.domain.accounting.model.PaymentDetail;
 import com.lipalater.loan.domain.common.model.ApiParameterError;
 import com.lipalater.loan.domain.common.model.BaseEntity;
@@ -32,6 +31,7 @@ import com.lipalater.loan.domain.saving.account.helper.SavingsHelper;
 import com.lipalater.loan.domain.saving.account.wrapper.SavingsAccountTransactionSummaryWrapper;
 import com.lipalater.loan.domain.saving.interest.PostingPeriod;
 import com.lipalater.loan.domain.saving.product.entity.SavingsProduct;
+import com.lipalater.loan.domain.system.service.ConfigurationDomainService;
 import com.lipalater.loan.domain.tax.entity.TaxComponent;
 import com.lipalater.loan.domain.tax.entity.TaxGroup;
 import com.lipalater.loan.domain.tax.util.TaxUtils;
@@ -106,10 +106,7 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
 
   @Serial
   private static final long serialVersionUID = 1095325694867318523L;
-
-  @Version
-  int version;
-
+  public transient ConfigurationDomainService configurationDomainService;
   @Column(name = "account_no", length = 20, unique = true, nullable = false)
   protected String accountNumber;
 
@@ -123,79 +120,54 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
   @ManyToOne(optional = true, fetch = FetchType.LAZY)
   @JoinColumn(name = "group_id", nullable = true)
   protected Group group;
-
-  @ManyToOne(fetch = FetchType.LAZY)
-  @JoinColumn(name = "gsim_id", nullable = true)
-  private GroupSavingsIndividualMonitoring gsim;
-
   @ManyToOne
   @JoinColumn(name = "product_id", nullable = false)
   protected SavingsProduct product;
-
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "field_officer_id", nullable = true)
   protected Staff savingsOfficer;
-
   @Column(name = "status_enum", nullable = false)
   protected Integer status;
-
   @Column(name = "sub_status_enum", nullable = false)
   protected Integer sub_status = 0;
-
   @Column(name = "account_type_enum", nullable = false)
   protected Integer accountType;
-
   @Column(name = "submittedon_date", nullable = true)
   protected LocalDate submittedOnDate;
-
   @ManyToOne(optional = true, fetch = FetchType.LAZY)
   @JoinColumn(name = "submittedon_userid", nullable = true)
   protected User submittedBy;
-
   @Column(name = "rejectedon_date")
   protected LocalDate rejectedOnDate;
-
   @ManyToOne(optional = true, fetch = FetchType.LAZY)
   @JoinColumn(name = "rejectedon_userid", nullable = true)
   protected User rejectedBy;
-
   @Column(name = "withdrawnon_date")
   protected LocalDate withdrawnOnDate;
-
   @ManyToOne(optional = true, fetch = FetchType.LAZY)
   @JoinColumn(name = "withdrawnon_userid", nullable = true)
   protected User withdrawnBy;
-
   @Column(name = "approvedon_date")
   protected LocalDate approvedOnDate;
-
   @ManyToOne(optional = true, fetch = FetchType.LAZY)
   @JoinColumn(name = "approvedon_userid", nullable = true)
   protected User approvedBy;
-
   @Column(name = "activatedon_date", nullable = true)
   protected LocalDate activatedOnDate;
-
   @ManyToOne(optional = true, fetch = FetchType.LAZY)
   @JoinColumn(name = "activatedon_userid", nullable = true)
   protected User activatedBy;
-
   @Column(name = "closedon_date")
   protected LocalDate closedOnDate;
-
   @ManyToOne(optional = true, fetch = FetchType.LAZY)
   @JoinColumn(name = "closedon_userid", nullable = true)
   protected User closedBy;
-
   @Column(name = "reason_for_block", nullable = true)
   protected String reasonForBlock;
-
   @Embedded
   protected MonetaryCurrency currency;
-
   @Column(name = "nominal_annual_interest_rate", scale = 6, precision = 19, nullable = false)
   protected BigDecimal nominalAnnualInterestRate;
-
   /**
    * The interest period is the span of time at the end of which savings in a client's account earn
    * interest.
@@ -204,34 +176,27 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
    */
   @Column(name = "interest_compounding_period_enum", nullable = false)
   protected Integer interestCompoundingPeriodType;
-
   /**
    * A value from the {@link SavingsPostingInterestPeriodType} enumeration.
    */
   @Column(name = "interest_posting_period_enum", nullable = false)
   protected Integer interestPostingPeriodType;
-
   /**
    * A value from the {@link SavingsInterestCalculationType} enumeration.
    */
   @Column(name = "interest_calculation_type_enum", nullable = false)
   protected Integer interestCalculationType;
-
   /**
    * A value from the {@link SavingsInterestCalculationDaysInYearType} enumeration.
    */
   @Column(name = "interest_calculation_days_in_year_type_enum", nullable = false)
   protected Integer interestCalculationDaysInYearType;
-
   @Column(name = "min_required_opening_balance", scale = 6, precision = 19, nullable = true)
   protected BigDecimal minRequiredOpeningBalance;
-
   @Column(name = "lockin_period_frequency", nullable = true)
   protected Integer lockinPeriodFrequency;
-
   @Column(name = "lockin_period_frequency_enum", nullable = true)
   protected Integer lockinPeriodFrequencyType;
-
   /**
    * When account becomes <code>active</code> this field is derived if
    * <code>lockinPeriodFrequency</code> and
@@ -239,53 +204,19 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
    */
   @Column(name = "lockedin_until_date_derived", nullable = true)
   protected LocalDate lockedInUntilDate;
-
   @Column(name = "withdrawal_fee_for_transfer", nullable = true)
   protected boolean withdrawalFeeApplicableForTransfer;
-
-  @Column(name = "allow_overdraft")
-  private boolean allowOverdraft;
-
-  @Column(name = "overdraft_limit", scale = 6, precision = 19, nullable = true)
-  private BigDecimal overdraftLimit;
-
   @Column(name = "nominal_annual_interest_rate_overdraft", scale = 6, precision = 19, nullable = true)
   protected BigDecimal nominalAnnualInterestRateOverdraft;
-
-  @Column(name = "min_overdraft_for_interest_calculation", scale = 6, precision = 19, nullable = true)
-  private BigDecimal minOverdraftForInterestCalculation;
-
-  @Column(name = "enforce_min_required_balance")
-  private boolean enforceMinRequiredBalance;
-
-  @Column(name = "min_required_balance", scale = 6, precision = 19, nullable = true)
-  private BigDecimal minRequiredBalance;
-
-  @Column(name = "is_lien_allowed", nullable = false)
-  private boolean lienAllowed;
-
-  @Column(name = "max_allowed_lien_limit", scale = 6, precision = 19, nullable = true)
-  private BigDecimal maxAllowedLienLimit;
-
-  @Column(name = "on_hold_funds_derived", scale = 6, precision = 19, nullable = true)
-  private BigDecimal onHoldFunds;
-
   @Column(name = "start_interest_calculation_date")
   protected LocalDate startInterestCalculationDate;
-
   @Embedded
   protected SavingsAccountSummary summary;
-
   @OrderBy(value = "dateOf, createdDate, id")
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "savingsAccount", orphanRemoval = true, fetch = FetchType.LAZY)
   protected List<SavingsAccountTransaction> transactions = new ArrayList<>();
-
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "savingsAccount", orphanRemoval = true, fetch = FetchType.LAZY)
   protected Set<SavingsAccountCharge> charges = new HashSet<>();
-
-  @OneToMany(cascade = CascadeType.ALL, mappedBy = "savingsAccount", orphanRemoval = true, fetch = FetchType.LAZY)
-  private Set<SavingsOfficerAssignmentHistory> savingsOfficerHistory = new HashSet<>();
-
   @Transient
   protected boolean accountNumberRequiresAutoGeneration = false;
   @Transient
@@ -294,64 +225,45 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
   protected SavingsHelper savingsHelper;
   @Transient
   protected List<SavingsAccountTransaction> savingsAccountTransactions = new ArrayList<>();
-
-  @Column(name = "deposit_type_enum", insertable = false, updatable = false)
-  private Integer depositType;
-
-  @Column(name = "min_balance_for_interest_calculation", scale = 6, precision = 19, nullable = true)
-  private BigDecimal minBalanceForInterestCalculation;
-
   @Column(name = "withhold_tax", nullable = false)
   protected boolean withHoldTax;
-
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "account", orphanRemoval = true, fetch = FetchType.LAZY)
+  protected List<InteropIdentifier> identifiers = new ArrayList<>();
+  @Version
+  int version;
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "gsim_id", nullable = true)
+  private GroupSavingsIndividualMonitoring gsim;
+  @Column(name = "allow_overdraft")
+  private boolean allowOverdraft;
+  @Column(name = "overdraft_limit", scale = 6, precision = 19, nullable = true)
+  private BigDecimal overdraftLimit;
+  @Column(name = "min_overdraft_for_interest_calculation", scale = 6, precision = 19, nullable = true)
+  private BigDecimal minOverdraftForInterestCalculation;
+  @Column(name = "enforce_min_required_balance")
+  private boolean enforceMinRequiredBalance;
+  @Column(name = "min_required_balance", scale = 6, precision = 19, nullable = true)
+  private BigDecimal minRequiredBalance;
+  @Column(name = "is_lien_allowed", nullable = false)
+  private boolean lienAllowed;
+  @Column(name = "max_allowed_lien_limit", scale = 6, precision = 19, nullable = true)
+  private BigDecimal maxAllowedLienLimit;
+  @Column(name = "on_hold_funds_derived", scale = 6, precision = 19, nullable = true)
+  private BigDecimal onHoldFunds;
+  @OneToMany(cascade = CascadeType.ALL, mappedBy = "savingsAccount", orphanRemoval = true, fetch = FetchType.LAZY)
+  private Set<SavingsOfficerAssignmentHistory> savingsOfficerHistory = new HashSet<>();
+  @Column(name = "deposit_type_enum", insertable = false, updatable = false)
+  private Integer depositType;
+  @Column(name = "min_balance_for_interest_calculation", scale = 6, precision = 19, nullable = true)
+  private BigDecimal minBalanceForInterestCalculation;
   @ManyToOne
   @JoinColumn(name = "tax_group_id")
   private TaxGroup taxGroup;
-
   @Column(name = "total_savings_amount_on_hold", scale = 6, precision = 19, nullable = true)
   private BigDecimal savingsOnHoldAmount;
-  @OneToMany(cascade = CascadeType.ALL, mappedBy = "account", orphanRemoval = true, fetch = FetchType.LAZY)
-  protected List<InteropIdentifier> identifiers = new ArrayList<>();
-
-  public transient ConfigurationDomainService configurationDomainService;
 
   protected SavingsAccount() {
     //
-  }
-
-  public static SavingsAccount createNewApplicationForSubmittal(final Customer client,
-      final Group group, final SavingsProduct product,
-      final Staff fieldOfficer, final String accountNo, final String externalId,
-      final AccountType accountType,
-      final LocalDate submittedOnDate, final User submittedBy, final BigDecimal interestRate,
-      final SavingsCompoundingInterestPeriodType interestCompoundingPeriodType,
-      final SavingsPostingInterestPeriodType interestPostingPeriodType,
-      final SavingsInterestCalculationType interestCalculationType,
-      final SavingsInterestCalculationDaysInYearType interestCalculationDaysInYearType,
-      final BigDecimal minRequiredOpeningBalance,
-      final Integer lockinPeriodFrequency,
-      final SavingsPeriodFrequencyType lockinPeriodFrequencyType,
-      final boolean withdrawalFeeApplicableForTransfer,
-      final Set<SavingsAccountCharge> savingsAccountCharges,
-      final boolean allowOverdraft, final BigDecimal overdraftLimit,
-      final boolean enforceMinRequiredBalance,
-      final BigDecimal minRequiredBalance, final BigDecimal maxAllowedLienLimit,
-      final boolean lienAllowed,
-      final BigDecimal nominalAnnualInterestRateOverdraft,
-      final BigDecimal minOverdraftForInterestCalculation,
-      final boolean withHoldTax) {
-
-    final SavingsAccountStatusType status = SavingsAccountStatusType.SUBMITTED_AND_PENDING_APPROVAL;
-    return new SavingsAccount(client, group, product, fieldOfficer, accountNo, externalId, status,
-        accountType, submittedOnDate,
-        submittedBy, interestRate, interestCompoundingPeriodType, interestPostingPeriodType,
-        interestCalculationType,
-        interestCalculationDaysInYearType, minRequiredOpeningBalance, lockinPeriodFrequency,
-        lockinPeriodFrequencyType,
-        withdrawalFeeApplicableForTransfer, savingsAccountCharges, allowOverdraft, overdraftLimit,
-        enforceMinRequiredBalance,
-        minRequiredBalance, maxAllowedLienLimit, lienAllowed, nominalAnnualInterestRateOverdraft,
-        minOverdraftForInterestCalculation, withHoldTax);
   }
 
   protected SavingsAccount(final Customer client, final Group group, final SavingsProduct product,
@@ -450,6 +362,41 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
     // this.savingsOfficerHistory = null;
     this.withHoldTax = withHoldTax;
     this.taxGroup = product.getTaxGroup();
+  }
+
+  public static SavingsAccount createNewApplicationForSubmittal(final Customer client,
+      final Group group, final SavingsProduct product,
+      final Staff fieldOfficer, final String accountNo, final String externalId,
+      final AccountType accountType,
+      final LocalDate submittedOnDate, final User submittedBy, final BigDecimal interestRate,
+      final SavingsCompoundingInterestPeriodType interestCompoundingPeriodType,
+      final SavingsPostingInterestPeriodType interestPostingPeriodType,
+      final SavingsInterestCalculationType interestCalculationType,
+      final SavingsInterestCalculationDaysInYearType interestCalculationDaysInYearType,
+      final BigDecimal minRequiredOpeningBalance,
+      final Integer lockinPeriodFrequency,
+      final SavingsPeriodFrequencyType lockinPeriodFrequencyType,
+      final boolean withdrawalFeeApplicableForTransfer,
+      final Set<SavingsAccountCharge> savingsAccountCharges,
+      final boolean allowOverdraft, final BigDecimal overdraftLimit,
+      final boolean enforceMinRequiredBalance,
+      final BigDecimal minRequiredBalance, final BigDecimal maxAllowedLienLimit,
+      final boolean lienAllowed,
+      final BigDecimal nominalAnnualInterestRateOverdraft,
+      final BigDecimal minOverdraftForInterestCalculation,
+      final boolean withHoldTax) {
+
+    final SavingsAccountStatusType status = SavingsAccountStatusType.SUBMITTED_AND_PENDING_APPROVAL;
+    return new SavingsAccount(client, group, product, fieldOfficer, accountNo, externalId, status,
+        accountType, submittedOnDate,
+        submittedBy, interestRate, interestCompoundingPeriodType, interestPostingPeriodType,
+        interestCalculationType,
+        interestCalculationDaysInYearType, minRequiredOpeningBalance, lockinPeriodFrequency,
+        lockinPeriodFrequencyType,
+        withdrawalFeeApplicableForTransfer, savingsAccountCharges, allowOverdraft, overdraftLimit,
+        enforceMinRequiredBalance,
+        minRequiredBalance, maxAllowedLienLimit, lienAllowed, nominalAnnualInterestRateOverdraft,
+        minOverdraftForInterestCalculation, withHoldTax);
   }
 
   /**
@@ -1675,12 +1622,12 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
     return gsim;
   }
 
-  public Long getSavingsProductId() {
-    return this.savingsProduct().getId();
-  }
-
   public void setGsim(GroupSavingsIndividualMonitoring gsim) {
     this.gsim = gsim;
+  }
+
+  public Long getSavingsProductId() {
+    return this.savingsProduct().getId();
   }
 
   public Long hasSavingsOfficerId() {
@@ -2152,10 +2099,6 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
     this.savingsAccountTransactions.add(transaction);
   }
 
-  public void setStatus(final Integer status) {
-    this.status = status;
-  }
-
   private Set<SavingsAccountCharge> associateChargesWithThisSavingsAccount(
       final Set<SavingsAccountCharge> savingsAccountCharges) {
     for (final SavingsAccountCharge savingsAccountCharge : savingsAccountCharges) {
@@ -2183,7 +2126,6 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
     }
     return this.currency.getCode().equalsIgnoreCase(matchingCurrencyCode);
   }
-
 
   private boolean isAnnualFeeExists() {
     for (SavingsAccountCharge charge : this.charges()) {
@@ -2414,10 +2356,6 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
     return this.withHoldTax;
   }
 
-  public void setWithHoldTax(boolean withHoldTax) {
-    this.withHoldTax = withHoldTax;
-  }
-
   protected boolean applyWithholdTaxForDepositAccounts(final LocalDate interestPostingUpToDate,
       boolean recalucateDailyBalance,
       final boolean backdatedTxnsAllowedTill) {
@@ -2503,9 +2441,12 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
     this.reasonForBlock = reasonForBlock;
   }
 
-
   public SavingsAccountStatusType getStatus() {
     return SavingsAccountStatusType.fromInt(status);
+  }
+
+  public void setStatus(final Integer status) {
+    this.status = status;
   }
 
   public Integer getSubStatus() {
@@ -2578,12 +2519,12 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
     return AccountType.fromInt(accountType);
   }
 
-  public Integer getAccountTypes() {
-    return accountType;
-  }
-
   public void setAccountType(Integer accountType) {
     this.accountType = accountType;
+  }
+
+  public Integer getAccountTypes() {
+    return accountType;
   }
 
   private boolean isOverdraft() {
@@ -2660,5 +2601,9 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
 
   public boolean isWithHoldTax() {
     return this.withHoldTax;
+  }
+
+  public void setWithHoldTax(boolean withHoldTax) {
+    this.withHoldTax = withHoldTax;
   }
 }

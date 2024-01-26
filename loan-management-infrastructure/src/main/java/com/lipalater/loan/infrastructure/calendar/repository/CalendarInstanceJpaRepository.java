@@ -6,4 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 public interface CalendarInstanceJpaRepository extends JpaRepository<CalendarInstance, Long> {
 
   CalendarInstance findByEntityIdAndEntityTypeId(Long entityId, Integer entityTypeId);
+
+  CalendarInstance findByEntityIdAndEntityTypeIdAndCalendarTypeId(Long entityId,
+      Integer entityTypeId, Integer calendarTypeId);
 }

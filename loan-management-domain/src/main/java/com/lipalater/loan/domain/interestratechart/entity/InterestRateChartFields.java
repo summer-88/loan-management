@@ -42,13 +42,6 @@ public class InterestRateChartFields implements Serializable {
     //
   }
 
-  public static InterestRateChartFields createNew(String name, String description,
-      LocalDate fromDate, LocalDate toDate,
-      boolean isPrimaryGroupingByAmount) {
-    return new InterestRateChartFields(name, description, fromDate, toDate,
-        isPrimaryGroupingByAmount);
-  }
-
   private InterestRateChartFields(String name, String description, LocalDate fromDate,
       LocalDate toDate,
       boolean isPrimaryGroupingByAmount) {
@@ -57,6 +50,13 @@ public class InterestRateChartFields implements Serializable {
     this.fromDate = fromDate;
     this.endDate = toDate;
     this.isPrimaryGroupingByAmount = isPrimaryGroupingByAmount;
+  }
+
+  public static InterestRateChartFields createNew(String name, String description,
+      LocalDate fromDate, LocalDate toDate,
+      boolean isPrimaryGroupingByAmount) {
+    return new InterestRateChartFields(name, description, fromDate, toDate,
+        isPrimaryGroupingByAmount);
   }
 
   public boolean isFromDateAfterToDate() {

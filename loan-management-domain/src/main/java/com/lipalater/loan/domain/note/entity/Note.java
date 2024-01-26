@@ -63,25 +63,6 @@ public class Note extends AuditableEntity<Note> {
   @JoinColumn(name = "savings_account_transaction_id", nullable = true)
   private SavingsAccountTransaction savingsTransaction;
 
-  public static Note loanNote(final Loan loan, final String note) {
-    return new Note(loan, note);
-  }
-
-  public static Note loanTransactionNote(final Loan loan, final LoanTransaction loanTransaction,
-      final String note) {
-    return new Note(loan, loanTransaction, note);
-  }
-
-  public static Note savingNote(final SavingsAccount account, final String note) {
-    return new Note(account, note);
-  }
-
-  public static Note savingsTransactionNote(final SavingsAccount savingsAccount,
-      final SavingsAccountTransaction savingsTransaction,
-      final String note) {
-    return new Note(savingsAccount, savingsTransaction, note);
-  }
-
   private Note(final SavingsAccount savingsAccount,
       final SavingsAccountTransaction savingsTransaction, final String note) {
     this.savingsAccount = savingsAccount;
@@ -133,5 +114,24 @@ public class Note extends AuditableEntity<Note> {
     this.client = account.getClient();
     this.note = note;
     this.noteType = NoteType.SAVING_ACCOUNT;
+  }
+
+  public static Note loanNote(final Loan loan, final String note) {
+    return new Note(loan, note);
+  }
+
+  public static Note loanTransactionNote(final Loan loan, final LoanTransaction loanTransaction,
+      final String note) {
+    return new Note(loan, loanTransaction, note);
+  }
+
+  public static Note savingNote(final SavingsAccount account, final String note) {
+    return new Note(account, note);
+  }
+
+  public static Note savingsTransactionNote(final SavingsAccount savingsAccount,
+      final SavingsAccountTransaction savingsTransaction,
+      final String note) {
+    return new Note(savingsAccount, savingsTransaction, note);
   }
 }
