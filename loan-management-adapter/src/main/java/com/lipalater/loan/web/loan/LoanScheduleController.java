@@ -1,9 +1,16 @@
 package com.lipalater.loan.web.loan;
 
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
+import com.lipalater.loan.api.loan.LoanScheduleService;
 import com.lipalater.loan.api.version.ApiVersion;
+import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
+import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -16,12 +23,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(value = "/loans/{loanId}/schedule")
 public class LoanScheduleController {
 
+  private final LoanScheduleService loanScheduleService;
+
   @Operation(summary = "Calculate loan repayment schedule based on Loan term variations", description = """
       Calculate loan repayment schedule based on Loan term variations:
             
       Mandatory Fields: exceptions,locale,dateFormat""")
   @PostMapping("calculateLoanSchedule")
-  public String calculateLoanScheduleBaseOnLoanTermVariations(@PathVariable("loanId") String loanId) {
+  public String calculateLoanScheduleBaseOnLoanTermVariations(@PathVariable("loanId") Long loanId) {
     return "Loan Schedule";
   }
 
@@ -30,7 +39,7 @@ public class LoanScheduleController {
             
       Mandatory Fields: exceptions,locale,dateFormat""")
   @PostMapping("addVariations")
-  public String addVariations(@PathVariable("loanId") String loanId) {
+  public String addVariations(@PathVariable("loanId") Long loanId) {
     return "Loan Schedule";
   }
 
@@ -41,8 +50,15 @@ public class LoanScheduleController {
             
       Showing request/response for 'Updates loan repayment schedule by removing Loan term variations'""")
   @PostMapping("deleteVariations")
-  public String deleteVariations(@PathVariable("loanId") String loanId) {
+  public String deleteVariations(@PathVariable("loanId") Long loanId) {
     return "Loan Schedule";
   }
 
+  @Operation(summary = "Retrieve Loan Reschedule Payment")
+  @ApiResponse(responseCode = "200", description = "OK")
+  @GetMapping(produces = APPLICATION_JSON_VALUE)
+  public SingleResponse<LoanRepaymentScheduleDto> retrieveLoanReschedulePayment(
+      @PathVariable("loanId") Long loanId) {
+    return loanScheduleService.retrieveLoanReschedulePayment(loanId);
+  }
 }

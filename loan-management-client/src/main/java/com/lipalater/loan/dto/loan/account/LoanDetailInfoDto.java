@@ -56,4 +56,12 @@ public class LoanDetailInfoDto implements Serializable {
   private BigDecimal effectiveInterestRate; // no value yet, EIR in page
 
   private List<LoanChargeDto> chargeList = new ArrayList<>();
+
+  private String originOfFunding;
+
+  private Integer noOfGuarantors;
+
+  private Integer collateralValue;
+
+  private String originChannel;
 }

@@ -12,7 +12,6 @@ import com.lipalater.loan.app.loan.account.command.UndoDisbursalLoanCommand;
 import com.lipalater.loan.app.loan.account.command.UndoRejectLoanCommand;
 import com.lipalater.loan.app.loan.account.command.UndoWithdrawLoanCommand;
 import com.lipalater.loan.app.loan.account.command.WithdrawLoanCommand;
-import com.lipalater.loan.app.loan.executor.GuarantorQueryExecutor;
 import com.lipalater.loan.app.loan.executor.LoanQueryExecutor;
 import com.lipalater.loan.app.loan.executor.NoteQueryExecutor;
 import com.lipalater.loan.app.system.executor.AuditQueryExecutor;
@@ -31,13 +30,10 @@ import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
 import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
-import com.lipalater.loan.dto.loan.account.LoanGuarantorDto;
 import com.lipalater.loan.dto.loan.account.LoanInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanNoteDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
-import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
 import com.lipalater.loan.dto.loan.account.LoanSimpleDto;
-import com.lipalater.loan.dto.loan.account.LoanSimpleTransactionDto;
 import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
 import com.lipalater.loan.dto.loan.account.RejectLoanRequest;
@@ -87,8 +83,6 @@ public class LoanServiceImpl implements LoanService {
   private final FindDomainService findDomainService;
 
   private final NoteQueryExecutor noteQueryExecutor;
-
-  private final GuarantorQueryExecutor guarantorQueryExecutor;
 
   @Override
   @Transactional
@@ -211,18 +205,6 @@ public class LoanServiceImpl implements LoanService {
 
   @Override
   @Transactional
-  public SingleResponse<LoanRepaymentScheduleDto> retrieveLoanReschedulePayment(Long id) {
-    return SingleResponse.of(loanMapper.getRepaymentSchedule(loanQueryExecutor.find(id)));
-  }
-
-  @Override
-  @Transactional
-  public MultiResponse<LoanSimpleTransactionDto> retrieveLoanTransaction(Long id) {
-    return MultiResponse.of(loanMapper.getTransactions(loanQueryExecutor.find(id)));
-  }
-
-  @Override
-  @Transactional
   public MultiResponse<AuditDto> retrieveLoanAudit(Long id) {
     return MultiResponse.of(
         auditQueryExecutor.findByLoanIdAndEntityName(id, EntityName.LOAN).stream().map(a -> {
@@ -242,10 +224,5 @@ public class LoanServiceImpl implements LoanService {
     noteTypes.add(NoteType.LOAN_TRANSACTION.name());
     return MultiResponse.of(
         noteQueryExecutor.findByLoanIdAndNoteTypeInOrderByCreatedAtDesc(id, noteTypes));
-  }
-
-  @Override
-  public MultiResponse<LoanGuarantorDto> retrieveLoanGuarantor(Long id) {
-    return MultiResponse.of(guarantorQueryExecutor.findByLoanId(id));
   }
 }

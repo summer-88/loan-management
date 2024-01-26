@@ -5,13 +5,10 @@ import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
 import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
-import com.lipalater.loan.dto.loan.account.LoanGuarantorDto;
 import com.lipalater.loan.dto.loan.account.LoanInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanNoteDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
-import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
 import com.lipalater.loan.dto.loan.account.LoanSimpleDto;
-import com.lipalater.loan.dto.loan.account.LoanSimpleTransactionDto;
 import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
 import com.lipalater.loan.dto.loan.account.RejectLoanRequest;
@@ -63,13 +60,7 @@ public interface LoanService {
 
   SingleResponse<LoanDetailInfoDto> retrieveLoanDetail(Long id);
 
-  SingleResponse<LoanRepaymentScheduleDto> retrieveLoanReschedulePayment(Long id);
-
-  MultiResponse<LoanSimpleTransactionDto> retrieveLoanTransaction(Long id);
-
   MultiResponse<AuditDto> retrieveLoanAudit(Long id);
 
   MultiResponse<LoanNoteDto> retrieveLoanNote(Long id);
-
-  MultiResponse<LoanGuarantorDto> retrieveLoanGuarantor(Long id);
 }

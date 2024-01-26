@@ -9,13 +9,10 @@ import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
 import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
-import com.lipalater.loan.dto.loan.account.LoanGuarantorDto;
 import com.lipalater.loan.dto.loan.account.LoanInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanNoteDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
-import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
 import com.lipalater.loan.dto.loan.account.LoanSimpleDto;
-import com.lipalater.loan.dto.loan.account.LoanSimpleTransactionDto;
 import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
 import com.lipalater.loan.dto.loan.account.PostLoansRequest;
 import com.lipalater.loan.dto.loan.account.RejectLoanRequest;
@@ -250,22 +247,6 @@ public class LoansController {
     return loanService.retrieveLoanDetail(id);
   }
 
-  @Operation(summary = "Retrieve a Loan Reschedule Payment")
-  @ApiResponse(responseCode = "200", description = "OK")
-  @GetMapping(value = "/reschedule/{id}", produces = APPLICATION_JSON_VALUE)
-  public SingleResponse<LoanRepaymentScheduleDto> retrieveLoanReschedulePayment(
-      @PathVariable("id") Long id) {
-    return loanService.retrieveLoanReschedulePayment(id);
-  }
-
-  @Operation(summary = "Retrieve a Loan Transaction")
-  @ApiResponse(responseCode = "200", description = "OK")
-  @GetMapping(value = "/transaction/{id}", produces = APPLICATION_JSON_VALUE)
-  public MultiResponse<LoanSimpleTransactionDto> retrieveLoanTransaction(
-      @PathVariable("id") Long id) {
-    return loanService.retrieveLoanTransaction(id);
-  }
-
   @Operation(summary = "Retrieve a Loan Audit")
   @ApiResponse(responseCode = "200", description = "OK")
   @GetMapping(value = "/audit/{id}", produces = APPLICATION_JSON_VALUE)
@@ -278,12 +259,5 @@ public class LoansController {
   @GetMapping(value = "/note/{id}", produces = APPLICATION_JSON_VALUE)
   public MultiResponse<LoanNoteDto> retrieveLoanNote(@PathVariable("id") Long id) {
     return loanService.retrieveLoanNote(id);
-  }
-
-  @Operation(summary = "Retrieve a Loan Guarantor")
-  @ApiResponse(responseCode = "200", description = "OK")
-  @GetMapping(value = "/guarantor/{id}", produces = APPLICATION_JSON_VALUE)
-  public MultiResponse<LoanGuarantorDto> retrieveLoanGuarantor(@PathVariable("id") Long id) {
-    return loanService.retrieveLoanGuarantor(id);
   }
 }

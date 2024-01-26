@@ -1,11 +1,16 @@
 package com.lipalater.loan.web.loan;
 
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
+import com.lipalater.loan.api.loan.LoanTransactionsService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.loan.account.LoanSimpleTransactionDto;
 import com.lipalater.loan.dto.loan.transaction.PostLoansLoanIdTransactionsRequest;
 import com.lipalater.loan.dto.loan.transaction.PostLoansLoanIdTransactionsResponse;
+import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -22,6 +27,8 @@ import org.springframework.web.bind.annotation.RestController;
 @ApiVersion("1")
 @RequestMapping(value = "/loans/{loanId}/transactions")
 public class LoanTransactionsController {
+
+  private final LoanTransactionsService loanTransactionsService;
 
   @Operation(summary = "Retrieve a Transaction Details", description = """
       Retrieves a Transaction Details
@@ -101,4 +108,10 @@ public class LoanTransactionsController {
     return null;
   }
 
+  @Operation(summary = "Retrieve Loan Transactions")
+  @ApiResponse(responseCode = "200", description = "OK")
+  @GetMapping(produces = APPLICATION_JSON_VALUE)
+  public MultiResponse<LoanSimpleTransactionDto> retrieveLoanTransaction(@PathVariable("loanId") Long loanId) {
+    return loanTransactionsService.retrieveLoanTransaction(loanId);
+  }
 }

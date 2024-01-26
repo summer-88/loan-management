@@ -1,7 +1,13 @@
 package com.lipalater.loan.web.loan;
 
+import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
+
+import com.lipalater.loan.api.loan.GuarantorService;
 import com.lipalater.loan.api.version.ApiVersion;
+import com.lipalater.loan.dto.loan.account.LoanGuarantorDto;
+import com.lipalater.loan.dto.shared.MultiResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,11 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping(value = "/loans/{loanId}/guarantors")
 public class GuarantorsController {
 
-  @Operation(summary = "Retrieve Guarantors", description = "Returns the list of Guarantors.")
-  @GetMapping
-  public String retrieveGuarantorDetails(@PathVariable("loanId") Long loanId) {
-    return "Guarantors";
-  }
+  private final GuarantorService guarantorService;
 
   @Operation(summary = "Retrieve a Guarantor", description = "Returns the details of a Guarantor.")
   @GetMapping("{guarantorId}")
@@ -29,4 +31,10 @@ public class GuarantorsController {
     return "Guarantors";
   }
 
+  @Operation(summary = "Retrieve Guarantors", description = "Returns the list of Guarantors.")
+  @ApiResponse(responseCode = "200", description = "OK")
+  @GetMapping(produces = APPLICATION_JSON_VALUE)
+  public MultiResponse<LoanGuarantorDto> retrieveLoanGuarantor(@PathVariable("loanId") Long loanId) {
+    return guarantorService.retrieveLoanGuarantor(loanId);
+  }
 }
