@@ -191,14 +191,15 @@ public class DisburseLoanCommandHandler implements
     }
 
     if (changedTransactionDetail != null) {
-      for (final Map.Entry<Long, LoanTransaction> mapEntry : changedTransactionDetail.getNewTransactionMappings().entrySet()) {
+      for (final Map.Entry<Long, LoanTransaction> mapEntry : changedTransactionDetail.getNewTransactionMappings()
+          .entrySet()) {
         this.loanTransactionRepository.save(mapEntry.getValue());
-        this.accountTransfersWritePlatformService.updateLoanTransaction(mapEntry.getKey(), mapEntry.getValue());
+        this.accountTransfersWritePlatformService.updateLoanTransaction(mapEntry.getKey(),
+            mapEntry.getValue());
       }
     }
 
     postJournalEntries(loan, existingTransactionIds, existingReversedTransactionIds);
-
 
     return SingleResponse.of(Result.builder().resourceId(loanId).build());
   }
@@ -207,9 +208,11 @@ public class DisburseLoanCommandHandler implements
       final List<Long> existingReversedTransactionIds) {
 
     final MonetaryCurrency currency = loan.getCurrency();
-    final Currency applicationCurrency = this.findDomainService.findCurrencyByCodeIfProvided(currency.getCode());
+    final Currency applicationCurrency = this.findDomainService.findCurrencyByCodeIfProvided(
+        currency.getCode());
     boolean isAccountTransfer = false;
-    final Map<String, Object> accountingBridgeData = loan.deriveAccountingBridgeData(applicationCurrency.toData(),
+    final Map<String, Object> accountingBridgeData = loan.deriveAccountingBridgeData(
+        applicationCurrency.toData(),
         existingTransactionIds, existingReversedTransactionIds, isAccountTransfer);
     //TODO
   }

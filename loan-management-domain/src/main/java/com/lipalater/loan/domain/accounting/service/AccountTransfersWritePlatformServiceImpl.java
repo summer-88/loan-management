@@ -9,17 +9,21 @@ import org.springframework.transaction.annotation.Transactional;
 
 @RequiredArgsConstructor
 @Service
-public class AccountTransfersWritePlatformServiceImpl implements AccountTransfersWritePlatformService {
-    private final AccountTransferTransactionRepository accountTransferTransactionRepository;
+public class AccountTransfersWritePlatformServiceImpl implements
+    AccountTransfersWritePlatformService {
 
-    @Override
-    @Transactional
-    public void updateLoanTransaction(final Long loanTransactionId, final LoanTransaction newLoanTransaction) {
-        final AccountTransferTransaction transferTransaction = this.accountTransferTransactionRepository.findByToLoanTransactionId(loanTransactionId);
-        if (transferTransaction != null) {
-            transferTransaction.updateToLoanTransaction(newLoanTransaction);
-            this.accountTransferTransactionRepository.save(transferTransaction);
-        }
+  private final AccountTransferTransactionRepository accountTransferTransactionRepository;
+
+  @Override
+  @Transactional
+  public void updateLoanTransaction(final Long loanTransactionId,
+      final LoanTransaction newLoanTransaction) {
+    final AccountTransferTransaction transferTransaction = this.accountTransferTransactionRepository.findByToLoanTransactionId(
+        loanTransactionId);
+    if (transferTransaction != null) {
+      transferTransaction.updateToLoanTransaction(newLoanTransaction);
+      this.accountTransferTransactionRepository.save(transferTransaction);
     }
+  }
 
 }

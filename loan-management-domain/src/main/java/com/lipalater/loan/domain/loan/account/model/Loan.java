@@ -6060,7 +6060,8 @@ public class Loan extends AuditableEntity<Loan> {
     return Optional.ofNullable(this.charges).orElse(new HashSet<>());
   }
 
-  public Money adjustDisburseAmount(final BigDecimal principalDisbursed, final LocalDate actualDisbursementDate) {
+  public Money adjustDisburseAmount(final BigDecimal principalDisbursed,
+      final LocalDate actualDisbursementDate) {
     Money disburseAmount = this.loanRepaymentScheduleDetail.getPrincipalMoney().zero();
     if (this.actualDisbursementDate == null) {
       this.actualDisbursementDate = actualDisbursementDate;
@@ -6084,7 +6085,8 @@ public class Loan extends AuditableEntity<Loan> {
       }
 
       if (details.isEmpty()) {
-        diff = this.loanRepaymentScheduleDetail.getPrincipalMoney().minus(principalDisbursed).getAmount();
+        diff = this.loanRepaymentScheduleDetail.getPrincipalMoney().minus(principalDisbursed)
+            .getAmount();
       } else {
         for (LoanDisbursementDetails loanDisbursementDetails : details) {
           loanDisbursementDetails.updateActualDisbursementDate(actualDisbursementDate);
@@ -6104,21 +6106,25 @@ public class Loan extends AuditableEntity<Loan> {
         this.loanRepaymentScheduleDetail.setPrincipal(setPrincipalAmount);
         compareDisbursedToApprovedOrProposedPrincipal(disburseAmount.getAmount(), totalAmount);
       } else {
-        this.loanRepaymentScheduleDetail.setPrincipal(this.loanRepaymentScheduleDetail.getPrincipalMoney().minus(diff).getAmount());
+        this.loanRepaymentScheduleDetail.setPrincipal(
+            this.loanRepaymentScheduleDetail.getPrincipalMoney().minus(diff).getAmount());
       }
       if (!this.loanProduct().isMultiDisburseLoan() && diff.compareTo(BigDecimal.ZERO) < 0) {
         final String errorMsg = "Loan can't be disbursed,disburse amount is exceeding approved amount ";
-        throw new LoanDisbursalException(errorMsg, "disburse.amount.must.be.less.than.approved.amount", principalDisbursed,
+        throw new LoanDisbursalException(errorMsg,
+            "disburse.amount.must.be.less.than.approved.amount", principalDisbursed,
             this.loanRepaymentScheduleDetail.getPrincipalMoney().getAmount());
       }
     }
     return disburseAmount;
   }
 
-  public ChangedTransactionDetail disburse(final User currentUser, final LocalDate actualDisbursementDate,
+  public ChangedTransactionDetail disburse(final User currentUser,
+      final LocalDate actualDisbursementDate,
       final ScheduleGeneratorDTO scheduleGeneratorDTO, final PaymentDetail paymentDetail) {
 
-    final LoanStatus statusEnum = this.loanLifecycleStateMachine.transition(LoanEvent.LOAN_DISBURSED, this.loanStatus);
+    final LoanStatus statusEnum = this.loanLifecycleStateMachine.transition(
+        LoanEvent.LOAN_DISBURSED, this.loanStatus);
     this.loanStatus = statusEnum;
 
     this.disbursedBy = currentUser;
@@ -6127,10 +6133,13 @@ public class Loan extends AuditableEntity<Loan> {
     HolidayDetailDTO holidayDetailDTO = scheduleGeneratorDTO.getHolidayDetailDTO();
 
     // validate if disbursement date is a holiday or a non-working day
-    validateDisbursementDateIsOnNonWorkingDay(holidayDetailDTO.getWorkingDays(), holidayDetailDTO.isAllowTransactionsOnNonWorkingDay());
-    validateDisbursementDateIsOnHoliday(holidayDetailDTO.isAllowTransactionsOnHoliday(), holidayDetailDTO.getHolidays());
+    validateDisbursementDateIsOnNonWorkingDay(holidayDetailDTO.getWorkingDays(),
+        holidayDetailDTO.isAllowTransactionsOnNonWorkingDay());
+    validateDisbursementDateIsOnHoliday(holidayDetailDTO.isAllowTransactionsOnHoliday(),
+        holidayDetailDTO.getHolidays());
 
-    regenerateRepaymentScheduleWithInterestRecalculationIfNeeded(this.repaymentScheduleDetail().isInterestRecalculationEnabled(),
+    regenerateRepaymentScheduleWithInterestRecalculationIfNeeded(
+        this.repaymentScheduleDetail().isInterestRecalculationEnabled(),
         isDisbursementMissed(), scheduleGeneratorDTO);
 
     updateSummaryWithTotalFeeChargesDueAtDisbursement(deriveSumTotalOfChargesDueAtDisbursement());
@@ -6144,9 +6153,11 @@ public class Loan extends AuditableEntity<Loan> {
      * cash based accounting is selected
      **/
 
-    if (((isMultiDisburmentLoan() && getDisbursedLoanDisbursementDetails().size() == 1) || !isMultiDisburmentLoan())
+    if (((isMultiDisburmentLoan() && getDisbursedLoanDisbursementDetails().size() == 1)
+        || !isMultiDisburmentLoan())
         && isNoneOrCashOrUpfrontAccrualAccountingEnabledOnLoanProduct()) {
-      final LoanTransaction interestAppliedTransaction = LoanTransaction.accrueInterest(getOffice(), this, interestApplied,
+      final LoanTransaction interestAppliedTransaction = LoanTransaction.accrueInterest(getOffice(),
+          this, interestApplied,
           actualDisbursementDate);
       addLoanTransaction(interestAppliedTransaction);
     }

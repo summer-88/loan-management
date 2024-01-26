@@ -5,6 +5,7 @@ import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
 import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
+import com.lipalater.loan.dto.loan.account.LoanGuarantorDto;
 import com.lipalater.loan.dto.loan.account.LoanInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanNoteDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
@@ -20,15 +21,12 @@ import com.lipalater.loan.dto.loan.account.UndoRejectLoanRequest;
 import com.lipalater.loan.dto.loan.account.UndoWithdrawnByApplicantLoanRequest;
 import com.lipalater.loan.dto.loan.account.WithdrawnByApplicantLoanRequest;
 import com.lipalater.loan.dto.loan.account.data.LoanScheduleData;
-import com.lipalater.loan.dto.product.loan.LoanListByStatusQry;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.dto.system.audit.AuditDto;
 
 public interface LoanService {
-
-  MultiResponse<LoanSimpleDto> listByStatus(LoanListByStatusQry loanListByStatusQry);
 
   SingleResponse<LoanScheduleData> calculateLoanSchedule(PostLoansRequest postLoansRequest);
 
@@ -72,4 +70,6 @@ public interface LoanService {
   MultiResponse<AuditDto> retrieveLoanAudit(Long id);
 
   MultiResponse<LoanNoteDto> retrieveLoanNote(Long id);
+
+  MultiResponse<LoanGuarantorDto> retrieveLoanGuarantor(Long id);
 }

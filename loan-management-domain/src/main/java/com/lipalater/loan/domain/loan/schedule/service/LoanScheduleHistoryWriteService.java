@@ -9,10 +9,12 @@ import java.util.List;
 
 public interface LoanScheduleHistoryWriteService {
 
-    List<LoanRepaymentScheduleHistory> createLoanScheduleArchive(List<LoanRepaymentScheduleInstallment> repaymentScheduleInstallments,
-            Loan loan, LoanRescheduleRequest loanRescheduleRequest);
+  List<LoanRepaymentScheduleHistory> createLoanScheduleArchive(
+      List<LoanRepaymentScheduleInstallment> repaymentScheduleInstallments,
+      Loan loan, LoanRescheduleRequest loanRescheduleRequest);
 
-    void createAndSaveLoanScheduleArchive(List<LoanRepaymentScheduleInstallment> repaymentScheduleInstallments, Loan loan,
-            LoanRescheduleRequest loanRescheduleRequest);
+  void createAndSaveLoanScheduleArchive(
+      List<LoanRepaymentScheduleInstallment> repaymentScheduleInstallments, Loan loan,
+      LoanRescheduleRequest loanRescheduleRequest);
 
 }

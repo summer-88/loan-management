@@ -1,7 +1,7 @@
 package com.lipalater.loan.infrastructure.loan.service;
 
-import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import com.lipalater.loan.domain.loan.repository.TransactionRepository;
+import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import com.lipalater.loan.infrastructure.loan.repository.LoanTransactionJpaRepository;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;

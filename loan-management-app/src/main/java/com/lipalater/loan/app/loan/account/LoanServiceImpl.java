@@ -12,6 +12,7 @@ import com.lipalater.loan.app.loan.account.command.UndoDisbursalLoanCommand;
 import com.lipalater.loan.app.loan.account.command.UndoRejectLoanCommand;
 import com.lipalater.loan.app.loan.account.command.UndoWithdrawLoanCommand;
 import com.lipalater.loan.app.loan.account.command.WithdrawLoanCommand;
+import com.lipalater.loan.app.loan.executor.GuarantorQueryExecutor;
 import com.lipalater.loan.app.loan.executor.LoanQueryExecutor;
 import com.lipalater.loan.app.loan.executor.NoteQueryExecutor;
 import com.lipalater.loan.app.system.executor.AuditQueryExecutor;
@@ -30,6 +31,7 @@ import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
 import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
+import com.lipalater.loan.dto.loan.account.LoanGuarantorDto;
 import com.lipalater.loan.dto.loan.account.LoanInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanNoteDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
@@ -46,7 +48,6 @@ import com.lipalater.loan.dto.loan.account.UndoWithdrawnByApplicantLoanRequest;
 import com.lipalater.loan.dto.loan.account.WithdrawnByApplicantLoanRequest;
 import com.lipalater.loan.dto.loan.account.data.LoanScheduleData;
 import com.lipalater.loan.dto.loan.enums.NoteType;
-import com.lipalater.loan.dto.product.loan.LoanListByStatusQry;
 import com.lipalater.loan.dto.shared.MultiResponse;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
@@ -87,11 +88,7 @@ public class LoanServiceImpl implements LoanService {
 
   private final NoteQueryExecutor noteQueryExecutor;
 
-  @Override
-  @Transactional
-  public MultiResponse<LoanSimpleDto> listByStatus(LoanListByStatusQry loanListByStatusQry) {
-    return null;
-  }
+  private final GuarantorQueryExecutor guarantorQueryExecutor;
 
   @Override
   @Transactional
@@ -245,5 +242,10 @@ public class LoanServiceImpl implements LoanService {
     noteTypes.add(NoteType.LOAN_TRANSACTION.name());
     return MultiResponse.of(
         noteQueryExecutor.findByLoanIdAndNoteTypeInOrderByCreatedAtDesc(id, noteTypes));
+  }
+
+  @Override
+  public MultiResponse<LoanGuarantorDto> retrieveLoanGuarantor(Long id) {
+    return MultiResponse.of(guarantorQueryExecutor.findByLoanId(id));
   }
 }

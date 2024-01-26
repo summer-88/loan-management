@@ -13,12 +13,12 @@ import com.lipalater.loan.domain.loan.account.model.Loan;
 import com.lipalater.loan.domain.loan.account.model.LoanCharge;
 import com.lipalater.loan.domain.loan.account.model.LoanChargePaidBy;
 import com.lipalater.loan.domain.loan.account.model.LoanRepaymentScheduleInstallment;
-import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import com.lipalater.loan.domain.loan.account.repository.LoanRepository;
 import com.lipalater.loan.domain.loan.comp.MoneyHelper;
 import com.lipalater.loan.domain.loan.product.service.LoanEnumerations;
 import com.lipalater.loan.domain.loan.repository.RepaymentScheduleRepository;
 import com.lipalater.loan.domain.loan.repository.TransactionRepository;
+import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import com.lipalater.loan.domain.util.DateUtils;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.loan.account.ChargePaymentDTO;
@@ -140,15 +140,15 @@ public class AddPeriodicAccrualCommandHandler { // 非普通的Command，为了�
     List<LoanInstallmentChargeData> chargeData = accrualRepository.retrieveInstallmentLoanChargesForAccrual(
         loanChargeId);
     final Map<Integer, LoanInstallmentChargeData> installmentChargeData = new HashMap<>();
-    for (LoanInstallmentChargeData installmentChargeData : chargeData) {
-      installmentChargeData.put(installmentChargeData.getInstallmentNumber(),
-          installmentChargeData);
+    for (LoanInstallmentChargeData data : chargeData) {
+      installmentChargeData.put(data.getInstallmentNumber(),
+          data);
     }
     chargeData = accrualRepository.updateInstallmentLoanChargesWithUnrecognizedIncome(loanChargeId,
         installmentChargeData);
-    for (LoanInstallmentChargeData installmentChargeData : chargeData) {
-      installmentChargeData.put(installmentChargeData.getInstallmentNumber(),
-          installmentChargeData);
+    for (LoanInstallmentChargeData data : chargeData) {
+      installmentChargeData.put(data.getInstallmentNumber(),
+          data);
     }
     return installmentChargeData.values();
   }
@@ -242,25 +242,25 @@ public class AddPeriodicAccrualCommandHandler { // 非普通的Command，为了�
       BigDecimal remainingAmt = BigDecimal.ZERO;
       Collection<LoanTransactionData> loanTransactionData = new ArrayList<>();
 
-      for (LoanTransactionData loanTransactionData : loanWaiverTransactions) {
-        if (!loanTransactionData.dateOf().isAfter(accrualData.getFromDateAsLocaldate())
-            || (loanTransactionData.dateOf().isAfter(accrualData.getFromDateAsLocaldate())
-            && !loanTransactionData.dateOf().isAfter(accrualData.getDueDateAsLocaldate())
-            && !loanTransactionData.dateOf().isAfter(tillDate))) {
-          loanTransactionData.add(loanTransactionData);
+      for (LoanTransactionData loanWaiveTransactionData : loanWaiverTransactions) {
+        if (!loanWaiveTransactionData.dateOf().isAfter(accrualData.getFromDateAsLocaldate())
+            || (loanWaiveTransactionData.dateOf().isAfter(accrualData.getFromDateAsLocaldate())
+            && !loanWaiveTransactionData.dateOf().isAfter(accrualData.getDueDateAsLocaldate())
+            && !loanWaiveTransactionData.dateOf().isAfter(tillDate))) {
+          loanTransactionData.add(loanWaiveTransactionData);
         }
       }
 
       Iterator<LoanTransactionData> iterator = loanTransactionData.iterator();
-      for (LoanSchedulePeriodData loanSchedulePeriodData : loanSchedulePeriodData) {
+      for (LoanSchedulePeriodData schedulePeriodData : loanSchedulePeriodData) {
         if (recognized.compareTo(BigDecimal.ZERO) <= 0
             && unrecognized.compareTo(BigDecimal.ZERO) <= 0 && iterator.hasNext()) {
-          LoanTransactionData loanTransactionData = iterator.next();
-          recognized = recognized.add(loanTransactionData.getInterestPortion());
-          unrecognized = unrecognized.add(loanTransactionData.getUnrecognizedIncomePortion());
+          LoanTransactionData data = iterator.next();
+          recognized = recognized.add(data.getInterestPortion());
+          unrecognized = unrecognized.add(data.getUnrecognizedIncomePortion());
         }
-        if (loanSchedulePeriodData.periodDueDate().isBefore(accrualData.getDueDateAsLocaldate())) {
-          remainingAmt = remainingAmt.add(loanSchedulePeriodData.interestWaived());
+        if (schedulePeriodData.periodDueDate().isBefore(accrualData.getDueDateAsLocaldate())) {
+          remainingAmt = remainingAmt.add(schedulePeriodData.interestWaived());
           if (recognized.compareTo(remainingAmt) > 0) {
             recognized = recognized.subtract(remainingAmt);
             remainingAmt = BigDecimal.ZERO;

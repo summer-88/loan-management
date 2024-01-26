@@ -14,5 +14,6 @@ public interface AccountTransferTransactionJpaRepository extends
   boolean existsByTransactionId(@Param("transactionId") Long transactionId);
 
   @Query("select att from AccountTransferTransaction att where att.toLoanTransaction.id= :loanTransactionId and att.reversed=false")
-  AccountTransferTransaction findByToLoanTransactionId(@Param("loanTransactionId") Long loanTransactionId);
+  AccountTransferTransaction findByToLoanTransactionId(
+      @Param("loanTransactionId") Long loanTransactionId);
 }
