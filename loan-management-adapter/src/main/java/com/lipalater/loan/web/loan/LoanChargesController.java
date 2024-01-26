@@ -62,7 +62,7 @@ public class LoanChargesController {
 
   @Operation(summary = "Pay Loan Charge", description = "Loan Charge will be paid if the loan is linked with a savings account")
   @PostMapping("{chargeId}")
-  public String executeLoanCharge(@PathVariable("loanId") Long loanId,
+  public String payLoanCharge(@PathVariable("loanId") Long loanId,
       @PathVariable("chargeId") Long chargeId) {
     return "Loan Charges";
   }

@@ -21,8 +21,8 @@ public class LoanScheduleController {
             
       Mandatory Fields: exceptions,locale,dateFormat""")
   @PostMapping("calculateLoanSchedule")
-  public void calculateLoanSchedule(@PathVariable("loanId") String loanId) {
-
+  public String calculateLoanScheduleBaseOnLoanTermVariations(@PathVariable("loanId") String loanId) {
+    return "Loan Schedule";
   }
 
   @Operation(summary = "Updates loan repayment schedule based on Loan term variations", description = """
@@ -30,8 +30,8 @@ public class LoanScheduleController {
             
       Mandatory Fields: exceptions,locale,dateFormat""")
   @PostMapping("addVariations")
-  public void addVariations(@PathVariable("loanId") String loanId) {
-
+  public String addVariations(@PathVariable("loanId") String loanId) {
+    return "Loan Schedule";
   }
 
   @Operation(summary = "Updates loan repayment schedule by removing Loan term variations", description = """
@@ -41,8 +41,8 @@ public class LoanScheduleController {
             
       Showing request/response for 'Updates loan repayment schedule by removing Loan term variations'""")
   @PostMapping("deleteVariations")
-  public void deleteVariations(@PathVariable("loanId") String loanId) {
-
+  public String deleteVariations(@PathVariable("loanId") String loanId) {
+    return "Loan Schedule";
   }
 
 }
