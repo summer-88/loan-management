@@ -59,7 +59,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
 
   private final SynchronousCommandProcessingService<ResetUserPasswordCommand, Result> resetUserPassword;
 
-  private final SynchronousCommandProcessingService<SendOTPCommand, Result> sendOTP;
+  private final SynchronousCommandProcessingService<SendOTPCommand, String> sendOTP;
 
   private final SynchronousCommandProcessingService<CheckEmailOTPCommand, Result> checkEmailOTP;
 
@@ -115,9 +115,9 @@ public class UserServiceImpl implements UserService, UserDetailsService {
   }
 
   @Override
-  public String sendEmailOTP(PostSendOTPRequest postSendOTPRequest) {
+  public SingleResponse<String> sendEmailOTP(PostSendOTPRequest postSendOTPRequest) {
     return sendOTP.processAndLogCommand(
-        new SendOTPCommand(postSendOTPRequest.getEmail())).getData().toString();
+        new SendOTPCommand(postSendOTPRequest.getEmail()));
   }
 
   @Override

@@ -25,7 +25,7 @@ public interface UserService {
 
   PageResponse<UserDetailDTO> page(UserListQry userListQry);
 
-  String sendEmailOTP(PostSendOTPRequest postSendOTPRequest);
+  SingleResponse<String> sendEmailOTP(PostSendOTPRequest postSendOTPRequest);
 
   void checkEmailOTP(PostCheckEmailOTPRequest postCheckEmailOTPRequest);
 

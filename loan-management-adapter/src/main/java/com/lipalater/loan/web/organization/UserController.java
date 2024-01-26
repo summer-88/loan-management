@@ -94,9 +94,9 @@ public class UserController {
   @Operation(summary = "sendEmailOTP")
   public SingleResponse<String> sendEmailOTP(
       @RequestBody @Validated PostSendOTPRequest postSendOTPRequest) {
-    String otp = userService.sendEmailOTP(postSendOTPRequest);
-    emailUtil.sendEmail(postSendOTPRequest.getEmail(), "Loans OTP", otp);
-    return SingleResponse.of("OTP sent successfully");
+    SingleResponse<String> otp = userService.sendEmailOTP(postSendOTPRequest);
+    emailUtil.sendEmail(postSendOTPRequest.getEmail(), "Loans OTP", otp.getData());
+    return otp;
   }
 
   @PostMapping(value = "/checkEmailOTP")
