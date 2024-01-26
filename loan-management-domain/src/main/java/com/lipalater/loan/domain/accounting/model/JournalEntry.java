@@ -155,4 +155,10 @@ public class JournalEntry extends AuditableEntity<JournalEntry> {
     this.paymentDetail = paymentDetail;
     this.shareTransactionId = shareTransactionId;
   }
+
+
+  public boolean isDebitEntry() {
+    return JournalEntryType.DEBIT.equals(this.journalEntryType);
+  }
+
 }

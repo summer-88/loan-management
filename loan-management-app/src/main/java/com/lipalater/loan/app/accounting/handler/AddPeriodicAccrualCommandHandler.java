@@ -1,8 +1,9 @@
 package com.lipalater.loan.app.accounting.handler;
 
-import com.lipalater.loan.app.accounting.service.AccountingProcessorForLoan;
 import com.lipalater.loan.domain.accounting.repository.AccountTransferTransactionRepository;
 import com.lipalater.loan.domain.accounting.repository.AccrualRepository;
+import com.lipalater.loan.domain.accounting.service.AccountingProcessorForLoan;
+import com.lipalater.loan.domain.accounting.service.JournalEntryWritePlatformService;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.account.data.LoanChargeData;
 import com.lipalater.loan.domain.loan.account.data.LoanInstallmentChargeData;
@@ -17,15 +18,11 @@ import com.lipalater.loan.domain.loan.account.repository.LoanRepository;
 import com.lipalater.loan.domain.loan.comp.MoneyHelper;
 import com.lipalater.loan.domain.loan.product.service.LoanEnumerations;
 import com.lipalater.loan.domain.loan.repository.RepaymentScheduleRepository;
-import com.lipalater.loan.domain.loan.transaction.repository.LoanTransactionRepository;
 import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
+import com.lipalater.loan.domain.loan.transaction.repository.LoanTransactionRepository;
 import com.lipalater.loan.domain.util.DateUtils;
 import com.lipalater.loan.dto.data.EntityName;
-import com.lipalater.loan.dto.loan.account.ChargePaymentDTO;
-import com.lipalater.loan.dto.loan.account.LoanDTO;
-import com.lipalater.loan.dto.loan.account.LoanTransactionDTO;
 import com.lipalater.loan.dto.loan.account.data.LoanSchedulePeriodData;
-import com.lipalater.loan.dto.organization.currency.CurrencyDto;
 import com.lipalater.loan.dto.product.loan.enums.LoanTransactionType;
 import com.lipalater.loan.infrastructure.util.JdbcSupport;
 import jakarta.annotation.Resource;
@@ -58,10 +55,7 @@ public class AddPeriodicAccrualCommandHandler { // 非普通的Command，为了�
 
   private final RepaymentScheduleRepository repaymentScheduleRepository;
 
-  private final AccountTransferTransactionRepository accountTransferTransactionRepository;
-
-  @Resource
-  Map<String, AccountingProcessorForLoan> accountingProcessorForLoanMap;
+  private final JournalEntryWritePlatformService journalEntryWritePlatformService;
 
   @Transactional
   public void addPeriodicAccruals(
@@ -475,7 +469,7 @@ public class AddPeriodicAccrualCommandHandler { // 非普通的Command，为了�
 
     Map<String, Object> accountingBridgeData = deriveAccountingBridgeData(scheduleAccrualData,
         transactionMap);
-    createJournalEntriesForLoan(accountingBridgeData);
+    journalEntryWritePlatformService.createJournalEntriesForLoan(accountingBridgeData);
   }
 
   public Map<String, Object> toMapData(final Long id, final BigDecimal amount,
@@ -541,100 +535,4 @@ public class AddPeriodicAccrualCommandHandler { // 非普通的Command，为了�
     return accountingBridgeData;
   }
 
-  @Transactional
-  public void createJournalEntriesForLoan(Map<String, Object> accountingBridgeData) {
-    final boolean cashBasedAccountingEnabled = (Boolean) accountingBridgeData.get(
-        "cashBasedAccountingEnabled");
-    final boolean upfrontAccrualBasedAccountingEnabled = (Boolean) accountingBridgeData.get(
-        "upfrontAccrualBasedAccountingEnabled");
-    final boolean periodicAccrualBasedAccountingEnabled = (Boolean) accountingBridgeData.get(
-        "periodicAccrualBasedAccountingEnabled");
-
-    if (cashBasedAccountingEnabled || upfrontAccrualBasedAccountingEnabled
-        || periodicAccrualBasedAccountingEnabled) {
-      final LoanDTO loanDTO = populateLoanDtoFromMap(accountingBridgeData,
-          cashBasedAccountingEnabled,
-          upfrontAccrualBasedAccountingEnabled, periodicAccrualBasedAccountingEnabled);
-
-      AccountingProcessorForLoan accountingProcessorForLoan = accountingProcessorForLoanMap.get(
-          loanDTO.isCashBasedAccountingEnabled() ? "cashBasedAccountingProcessorForLoan"
-              : "accrualBasedAccountingProcessorForLoan");
-      accountingProcessorForLoan.createJournalEntriesForLoan(loanDTO);
-    }
-  }
-
-  public LoanDTO populateLoanDtoFromMap(final Map<String, Object> accountingBridgeData,
-      final boolean cashBasedAccountingEnabled,
-      final boolean upfrontAccrualBasedAccountingEnabled,
-      final boolean periodicAccrualBasedAccountingEnabled) {
-    final Long loanId = (Long) accountingBridgeData.get("loanId");
-    final Long loanProductId = (Long) accountingBridgeData.get("loanProductId");
-    final Long officeId = (Long) accountingBridgeData.get("officeId");
-    final CurrencyDto currencyData = (CurrencyDto) accountingBridgeData.get("currency");
-    final List<LoanTransactionDTO> newLoanTransactions = new ArrayList<>();
-    boolean isAccountTransfer = (Boolean) accountingBridgeData.get("isAccountTransfer");
-
-    @SuppressWarnings("unchecked") final List<Map<String, Object>> newTransactionsMap = (List<Map<String, Object>>) accountingBridgeData.get(
-        "newLoanTransactions");
-
-    for (final Map<String, Object> map : newTransactionsMap) {
-      final Long transactionOfficeId = (Long) map.get("officeId");
-      final String transactionId = ((Long) map.get("id")).toString();
-      final LocalDate transactionDate = ((LocalDate) map.get("date"));
-      final LoanTransactionEnumData transactionType = (LoanTransactionEnumData) map.get("type");
-      final BigDecimal amount = (BigDecimal) map.get("amount");
-      final BigDecimal principal = (BigDecimal) map.get("principalPortion");
-      final BigDecimal interest = (BigDecimal) map.get("interestPortion");
-      final BigDecimal fees = (BigDecimal) map.get("feeChargesPortion");
-      final BigDecimal penalties = (BigDecimal) map.get("penaltyChargesPortion");
-      final BigDecimal overPayments = (BigDecimal) map.get("overPaymentPortion");
-      final boolean reversed = (Boolean) map.get("reversed");
-      final Long paymentTypeId = (Long) map.get("paymentTypeId");
-
-      final List<ChargePaymentDTO> feePaymentDetails = new ArrayList<>();
-      final List<ChargePaymentDTO> penaltyPaymentDetails = new ArrayList<>();
-      // extract charge payment details (if exists)
-      if (map.containsKey("loanChargesPaid")) {
-        @SuppressWarnings("unchecked") final List<Map<String, Object>> loanChargesPaidData = (List<Map<String, Object>>) map.get(
-            "loanChargesPaid");
-        for (final Map<String, Object> loanChargePaid : loanChargesPaidData) {
-          final Long chargeId = (Long) loanChargePaid.get("chargeId");
-          final Long loanChargeId = (Long) loanChargePaid.get("loanChargeId");
-          final boolean isPenalty = (Boolean) loanChargePaid.get("isPenalty");
-          final BigDecimal chargeAmountPaid = (BigDecimal) loanChargePaid.get("amount");
-          final ChargePaymentDTO chargePaymentDTO = new ChargePaymentDTO(chargeId, chargeAmountPaid,
-              loanChargeId);
-          if (isPenalty) {
-            penaltyPaymentDetails.add(chargePaymentDTO);
-          } else {
-            feePaymentDetails.add(chargePaymentDTO);
-          }
-        }
-      }
-
-      if (!isAccountTransfer) {
-        isAccountTransfer = accountTransferTransactionRepository.existsBySavingsTransactionId(
-            Long.parseLong(transactionId));
-      }
-      final LoanTransactionDTO transaction = new LoanTransactionDTO(transactionOfficeId,
-          paymentTypeId, transactionId,
-          transactionDate,
-          new com.lipalater.loan.dto.loan.enums.LoanTransactionEnumData(transactionType.id(),
-              transactionType.getCode(), transactionType.getValue()), amount, principal, interest,
-          fees, penalties, overPayments, reversed,
-          penaltyPaymentDetails, feePaymentDetails, isAccountTransfer);
-      Boolean isLoanToLoanTransfer = (Boolean) accountingBridgeData.get("isLoanToLoanTransfer");
-      if (isLoanToLoanTransfer != null && isLoanToLoanTransfer) {
-        transaction.setLoanToLoanTransfer(true);
-      } else {
-        transaction.setLoanToLoanTransfer(false);
-      }
-      newLoanTransactions.add(transaction);
-    }
-
-    return new LoanDTO(loanId, loanProductId, officeId, currencyData.getCode(),
-        cashBasedAccountingEnabled,
-        upfrontAccrualBasedAccountingEnabled, periodicAccrualBasedAccountingEnabled,
-        newLoanTransactions);
-  }
 }

@@ -1,4 +1,4 @@
-package com.lipalater.loan.app.accounting.service;
+package com.lipalater.loan.domain.accounting.service;
 
 import com.lipalater.loan.domain.accounting.model.FinancialActivityAccount;
 import com.lipalater.loan.domain.accounting.model.GLAccount;

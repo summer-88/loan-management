@@ -9,6 +9,7 @@ import com.lipalater.loan.app.loan.account.command.DisburseLoanCommand;
 import com.lipalater.loan.domain.accounting.model.PaymentDetail;
 import com.lipalater.loan.domain.accounting.repository.PaymentDetailRepository;
 import com.lipalater.loan.domain.accounting.service.AccountTransfersWritePlatformService;
+import com.lipalater.loan.domain.accounting.service.JournalEntryWritePlatformService;
 import com.lipalater.loan.domain.calendar.domain.CalendarEntityType;
 import com.lipalater.loan.domain.calendar.domain.CalendarInstance;
 import com.lipalater.loan.domain.calendar.repository.CalendarInstanceRepository;
@@ -29,11 +30,11 @@ import com.lipalater.loan.domain.loan.account.service.LoanUtilService;
 import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
 import com.lipalater.loan.domain.loan.model.Money;
 import com.lipalater.loan.domain.loan.product.model.LoanProduct;
-import com.lipalater.loan.domain.loan.transaction.repository.LoanTransactionRepository;
 import com.lipalater.loan.domain.loan.rescheduleloan.model.LoanRescheduleRequest;
 import com.lipalater.loan.domain.loan.schedule.service.LoanScheduleHistoryWriteService;
 import com.lipalater.loan.domain.loan.service.FindDomainService;
 import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
+import com.lipalater.loan.domain.loan.transaction.repository.LoanTransactionRepository;
 import com.lipalater.loan.domain.note.entity.Note;
 import com.lipalater.loan.domain.note.repository.NoteRepository;
 import com.lipalater.loan.domain.organisation.model.Currency;
@@ -79,6 +80,8 @@ public class DisburseLoanCommandHandler implements
   private final LoanTransactionRepository loanTransactionRepository;
 
   private final AccountTransfersWritePlatformService accountTransfersWritePlatformService;
+
+  private final JournalEntryWritePlatformService journalEntryWritePlatformService;
 
   @Transactional
   @Override
@@ -214,7 +217,7 @@ public class DisburseLoanCommandHandler implements
     final Map<String, Object> accountingBridgeData = loan.deriveAccountingBridgeData(
         applicationCurrency.toData(),
         existingTransactionIds, existingReversedTransactionIds, isAccountTransfer);
-    //TODO
+    this.journalEntryWritePlatformService.createJournalEntriesForLoan(accountingBridgeData);
   }
 
   private void createAndSaveLoanScheduleArchive(final Loan loan,

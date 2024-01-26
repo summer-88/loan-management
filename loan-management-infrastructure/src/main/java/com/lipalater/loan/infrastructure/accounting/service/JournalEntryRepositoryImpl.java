@@ -31,7 +31,7 @@ public class JournalEntryRepositoryImpl implements JournalEntryRepository {
   @Override
   @Transactional
   public JournalEntry save(JournalEntry journalEntry) {
-    return journalEntryJpaRepository.save(journalEntry);
+    return journalEntryJpaRepository.saveAndFlush(journalEntry);
   }
 
   @Override
