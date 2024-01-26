@@ -39,6 +39,7 @@ public class ChangeUserPasswordCommandHandler implements
     cacheUser.evictCacheByEmail(putUserChangePasswordRequest.getEmail());
     BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
     user.setPassword(encoder.encode(putUserChangePasswordRequest.getPassword()));
+    userRepository.save(user);
 
     return SingleResponse.of(
         Result.builder().resourceId(user.getId()).build());
