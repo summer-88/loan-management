@@ -21,6 +21,7 @@ import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.account.data.ScheduleGeneratorDTO;
 import com.lipalater.loan.domain.loan.account.exception.DateMismatchException;
 import com.lipalater.loan.domain.loan.account.model.ChangedTransactionDetail;
+import com.lipalater.loan.domain.loan.account.model.DefaultLoanLifecycleStateMachine;
 import com.lipalater.loan.domain.loan.account.model.Loan;
 import com.lipalater.loan.domain.loan.account.model.LoanCharge;
 import com.lipalater.loan.domain.loan.account.model.LoanDisbursementDetails;
@@ -31,6 +32,8 @@ import com.lipalater.loan.domain.loan.account.model.LoanScheduleModelPeriod;
 import com.lipalater.loan.domain.loan.account.repository.LoanRepository;
 import com.lipalater.loan.domain.loan.account.service.LoanAccountDomainService;
 import com.lipalater.loan.domain.loan.account.service.LoanUtilService;
+import com.lipalater.loan.domain.loan.comp.LoanRepaymentScheduleTransactionProcessorFactory;
+import com.lipalater.loan.domain.loan.comp.LoanSummaryWrapper;
 import com.lipalater.loan.domain.loan.model.MonetaryCurrency;
 import com.lipalater.loan.domain.loan.model.Money;
 import com.lipalater.loan.domain.loan.product.model.LoanProduct;
@@ -81,6 +84,8 @@ public class DisburseLoanCommandHandler implements
   private final AccountTransfersWritePlatformService accountTransfersWritePlatformService;
   private final JournalEntryWritePlatformService journalEntryWritePlatformService;
   private final LoanAccountDomainService loanAccountDomainService;
+  private final LoanSummaryWrapper loanSummaryWrapper;
+  private final LoanRepaymentScheduleTransactionProcessorFactory loanRepaymentScheduleTransactionProcessorFactory;
 
   @Transactional
   @Override
@@ -88,6 +93,8 @@ public class DisburseLoanCommandHandler implements
     Long loanId = command.getId();
     Loan loan = loanRepository.find(loanId)
         .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN, loanId));
+    loan.setHelpers(new DefaultLoanLifecycleStateMachine(), this.loanSummaryWrapper,
+        this.loanRepaymentScheduleTransactionProcessorFactory);
     DisburseLoanRequest disburseLoanRequest = command.getDisburseLoanRequest();
     if (loan.loanProduct().isDisallowExpectedDisbursements()) {
       // create artificial 'tranche/expected disbursal' as current disburse code expects it for multi-disbursal
