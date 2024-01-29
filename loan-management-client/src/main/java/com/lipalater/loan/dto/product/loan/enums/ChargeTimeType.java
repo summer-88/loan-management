@@ -74,35 +74,31 @@ public enum ChargeTimeType {
   }
 
   public static ChargeTimeType fromInt(final Integer chargeTime) {
-    ChargeTimeType chargeTimeType = ChargeTimeType.INVALID;
-    if (chargeTime != null) {
-      chargeTimeType = switch (chargeTime) {
-        case 1 -> DISBURSEMENT;
-        case 2 -> SPECIFIED_DUE_DATE;
-        case 3 -> SAVINGS_ACTIVATION;
-        case 4 -> SAVINGS_CLOSURE;
-        case 5 -> WITHDRAWAL_FEE;
-        case 6 -> ANNUAL_FEE;
-        case 7 -> MONTHLY_FEE;
-        case 8 -> INSTALMENT_FEE;
-        case 9 -> OVERDUE_INSTALLMENT;
-        case 10 -> OVERDRAFT_FEE;
-        case 11 -> WEEKLY_FEE;
-        case 12 -> TRANCHE_DISBURSEMENT;
-        case 13 -> SHARE_ACCOUNT_ACTIVATION;
-        case 14 -> SHARE_PURCHASE;
-        case 15 -> SHARE_REDEEM;
-        case 16 -> SAVINGS_NO_ACTIVITY_FEE;
-        case 17 -> DISBURSEMENT_PAID_WITH_REPAYMENT;
-        case 18 -> LOAN_RESCHEDULING_FEE;
-        case 19 -> OVERDUE_ON_MATURITY;
-        case 20 -> LAST_INSTALLMENT_FEE;
-        case 21 -> QUARTERLY_FEE;
-        case 22 -> DISBURSEMENT_ADDED_TO_PRINCIPAL;
-        default -> INVALID;
-      };
-    }
-    return chargeTimeType;
+    return switch (chargeTime) {
+      case 1 -> DISBURSEMENT;
+      case 2 -> SPECIFIED_DUE_DATE;
+      case 3 -> SAVINGS_ACTIVATION;
+      case 4 -> SAVINGS_CLOSURE;
+      case 5 -> WITHDRAWAL_FEE;
+      case 6 -> ANNUAL_FEE;
+      case 7 -> MONTHLY_FEE;
+      case 8 -> INSTALMENT_FEE;
+      case 9 -> OVERDUE_INSTALLMENT;
+      case 10 -> OVERDRAFT_FEE;
+      case 11 -> WEEKLY_FEE;
+      case 12 -> TRANCHE_DISBURSEMENT;
+      case 13 -> SHARE_ACCOUNT_ACTIVATION;
+      case 14 -> SHARE_PURCHASE;
+      case 15 -> SHARE_REDEEM;
+      case 16 -> SAVINGS_NO_ACTIVITY_FEE;
+      case 17 -> DISBURSEMENT_PAID_WITH_REPAYMENT;
+      case 18 -> LOAN_RESCHEDULING_FEE;
+      case 19 -> OVERDUE_ON_MATURITY;
+      case 20 -> LAST_INSTALLMENT_FEE;
+      case 21 -> QUARTERLY_FEE;
+      case 22 -> DISBURSEMENT_ADDED_TO_PRINCIPAL;
+      default -> INVALID;
+    };
   }
 
   public boolean isTimeOfDisbursement() {
@@ -207,4 +203,5 @@ public enum ChargeTimeType {
         || isWithdrawalFee() || isAnnualFee() || isMonthlyFee()
         || isWeeklyFee() || isOverdraftFee() || isSavingsNoActivityFee();
   }
+
 }
