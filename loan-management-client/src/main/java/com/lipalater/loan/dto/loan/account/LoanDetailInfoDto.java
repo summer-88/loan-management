@@ -59,9 +59,9 @@ public class LoanDetailInfoDto implements Serializable {
 
   private String originOfFunding;
 
-  private Integer noOfGuarantors;
+  private Integer noOfGuarantors = 0;
 
-  private Integer collateralValue;
+  private Integer collateralValue = 0;
 
   private String originChannel;
 }

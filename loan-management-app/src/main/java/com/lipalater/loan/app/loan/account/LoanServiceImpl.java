@@ -1,5 +1,6 @@
 package com.lipalater.loan.app.loan.account;
 
+import cn.hutool.core.collection.CollUtil;
 import com.lipalater.loan.api.loan.LoanService;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
 import com.lipalater.loan.app.loan.account.assembler.LoanAssembler;
@@ -12,6 +13,7 @@ import com.lipalater.loan.app.loan.account.command.UndoDisbursalLoanCommand;
 import com.lipalater.loan.app.loan.account.command.UndoRejectLoanCommand;
 import com.lipalater.loan.app.loan.account.command.UndoWithdrawLoanCommand;
 import com.lipalater.loan.app.loan.account.command.WithdrawLoanCommand;
+import com.lipalater.loan.app.loan.executor.GuarantorQueryExecutor;
 import com.lipalater.loan.app.loan.executor.LoanQueryExecutor;
 import com.lipalater.loan.app.loan.executor.NoteQueryExecutor;
 import com.lipalater.loan.app.system.executor.AuditQueryExecutor;
@@ -30,6 +32,7 @@ import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
 import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
+import com.lipalater.loan.dto.loan.account.LoanGuarantorDto;
 import com.lipalater.loan.dto.loan.account.LoanInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanNoteDto;
 import com.lipalater.loan.dto.loan.account.LoanQry;
@@ -83,6 +86,8 @@ public class LoanServiceImpl implements LoanService {
   private final FindDomainService findDomainService;
 
   private final NoteQueryExecutor noteQueryExecutor;
+
+  private final GuarantorQueryExecutor guarantorQueryExecutor;
 
   @Override
   @Transactional
@@ -200,7 +205,12 @@ public class LoanServiceImpl implements LoanService {
   @Override
   @Transactional
   public SingleResponse<LoanDetailInfoDto> retrieveLoanDetail(Long id) {
-    return SingleResponse.of(loanMapper.getDetail(loanQueryExecutor.find(id)));
+    LoanDetailInfoDto detailInfoDto = loanMapper.getDetail(loanQueryExecutor.find(id));
+    List<LoanGuarantorDto> guarantors = guarantorQueryExecutor.findByLoanId(id);
+    if (CollUtil.isNotEmpty(guarantors)) {
+      detailInfoDto.setNoOfGuarantors(guarantors.size());
+    }
+    return SingleResponse.of(detailInfoDto);
   }
 
   @Override

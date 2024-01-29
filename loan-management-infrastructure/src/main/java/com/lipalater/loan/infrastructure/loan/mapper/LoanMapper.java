@@ -207,6 +207,10 @@ public interface LoanMapper {
       });
     }
 
+    if (loan.getFund() != null) {
+      loanDetailInfoDto.setOriginOfFunding(loan.getFund().getName());
+    }
+
     return loanDetailInfoDto;
   }
 
