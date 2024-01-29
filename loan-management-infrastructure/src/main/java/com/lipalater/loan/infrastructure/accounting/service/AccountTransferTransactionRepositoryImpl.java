@@ -16,7 +16,7 @@ public class AccountTransferTransactionRepositoryImpl implements
 
   @Override
   public boolean existsBySavingsTransactionId(Long transactionId) {
-    return accountTransferTransactionJpaRepository.existsByTransactionId(transactionId);
+    return accountTransferTransactionJpaRepository.countByFromSavingsTransactionIdOrToSavingsTransactionId(transactionId, transactionId) > 0;
   }
 
   @Override
