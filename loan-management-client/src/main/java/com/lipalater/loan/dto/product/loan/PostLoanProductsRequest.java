@@ -195,9 +195,6 @@ public class PostLoanProductsRequest implements Serializable {
   @Schema(example = "true")
   private boolean allowPartialPeriodInterestCalculation;
   @Min(0)
-  @Schema(example = "90")
-  private Integer overdueDaysForNPA;
-  @Min(0)
   @Schema(example = "3")
   private Integer graceOnPrincipalPayment;
   @Min(0)
@@ -297,6 +294,10 @@ public class PostLoanProductsRequest implements Serializable {
   // Accounting
   @Schema(example = "ACCRUAL_PERIODIC")
   private AccountingRuleType accountingRule;
+  @Min(0)
+  @Schema(example = "90")
+  private Integer overdueDaysForNPA;
+  // Assets
   @Schema(example = "4")
   private Long fundSourceAccountId;
   @Schema(example = "8")
@@ -307,38 +308,33 @@ public class PostLoanProductsRequest implements Serializable {
   private Long receivableFeeAccountId;
   @Schema(example = "10")
   private Long receivablePenaltyAccountId;
+  // Liabilities
+  @Schema(example = "2")
+  private Long overpaymentLiabilityAccountId;
+
+  // Income
   @Schema(example = "34")
   private Long interestOnLoanAccountId;
   @Schema(example = "37")
   private Long incomeFromFeeAccountId;
   @Schema(example = "35")
   private Long incomeFromPenaltyAccountId;
-  @Schema(example = "2")
-  private Long overpaymentLiabilityAccountId;
-  @Schema(example = "41")
-  private Long writeOffAccountId;
-  @Schema(example = "5")
-  private Long transfersInSuspenseAccountId;
   @Schema(example = "15")
   private Long incomeFromRecoveryAccountId;
+
+  // Expenses
+  @Schema(example = "41")
+  private Long writeOffAccountId;
+
+  @Schema(example = "5")
+  private Long transfersInSuspenseAccountId;
   @Schema(example = "48")
   private Long goodwillCreditAccountId;
-  @Schema(example = "20")
-  private Long incomeFromChargeOffInterestAccountId;
-  @Schema(example = "11")
-  private Long incomeFromChargeOffFeesAccountId;
   @Schema(example = "12")
   private Long chargeOffExpenseAccountId;
   @Schema(example = "13")
   private Long chargeOffFraudExpenseAccountId;
-  @Schema(example = "11")
-  private Long incomeFromChargeOffPenaltyAccountId;
-  @Schema(example = "20")
-  private Long incomeFromGoodwillCreditInterestAccountId;
-  @Schema(example = "11")
-  private Long incomeFromGoodwillCreditFeesAccountId;
-  @Schema(example = "11")
-  private Long incomeFromGoodwillCreditPenaltyAccountId;
+
   private List<PaymentTypeToGLAccountMapper> paymentChannelToFundSourceMappings;
   private List<ChargeToGLAccountMapper> feeToIncomeAccountMappings;
   private List<ChargeToGLAccountMapper> penaltyToIncomeAccountMappings;

@@ -1,5 +1,6 @@
 package com.lipalater.loan.domain.loan.product.service;
 
+import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.accounting.model.ProductToGLAccountMapping;
 import com.lipalater.loan.domain.accounting.repository.ProductToGLAccountMappingRepository;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
@@ -10,8 +11,11 @@ import com.lipalater.loan.domain.loan.product.model.LoanProductInterestRecalcula
 import com.lipalater.loan.domain.loan.product.model.LoanProductRelatedDetail;
 import com.lipalater.loan.domain.loan.product.repository.LoanProductRepository;
 import com.lipalater.loan.domain.organisation.repository.CurrencyRepository;
+import com.lipalater.loan.dto.accounting.enums.AccrualAccountsForLoan;
 import com.lipalater.loan.dto.accounting.enums.CashAccountsForLoan;
+import com.lipalater.loan.dto.accounting.enums.GLAccountType;
 import com.lipalater.loan.dto.accounting.enums.PortfolioProductType;
+import com.lipalater.loan.dto.accounting.glaccount.data.GLAccountData;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.loan.enums.DayOfWeekType;
 import com.lipalater.loan.dto.loan.enums.NthDayType;
@@ -23,8 +27,10 @@ import com.lipalater.loan.dto.product.loan.data.LoanProductBorrowerCycleVariatio
 import com.lipalater.loan.dto.product.loan.data.LoanProductData;
 import com.lipalater.loan.dto.product.loan.data.LoanProductInterestRecalculationDetailsData;
 import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -118,8 +124,8 @@ public class LoanProductReaServiceImpl {
         loanProduct.getInstallmentAmountInMultiplesOf(),
         chargeProductData, principalVariationsForBorrowerCycle,
         interestRateVariationsForBorrowerCycle, numberOfRepaymentVariationsForBorrowerCycle,
-        loanProduct.getAccountingRule(), loanProduct.isUseBorrowerCycle(), null,
-        getPaymentChannelToFundSourceMappings(loanProductId),
+        loanProduct.getAccountingRule(), loanProduct.isUseBorrowerCycle(),
+        getAccountingMappings(loanProductId), getPaymentChannelToFundSourceMappings(loanProductId),
         getFeeToIncomeAccountMappings(loanProductId),
         getPenaltyToIncomeAccountMappings(loanProductId), false, null,
         loanProduct.isMultiDisburseLoan(), loanProduct.maxTrancheCount(),
@@ -134,6 +140,114 @@ public class LoanProductReaServiceImpl {
         loanProduct.getSyncExpectedWithDisbursementDate(),
         loanProduct.isEqualAmortization(), loanProduct.getFixedPrincipalPercentagePerInstallment()
     );
+  }
+
+  private Map<String, GLAccountData> getAccountingMappings(Long loanProductId) {
+    Map<String, GLAccountData> accountingMappings = new HashMap<>();
+    List<ProductToGLAccountMapping> assetProductToGLAccountMappings = productToGLAccountMappingRepository.findAllByGlAccountTypeAndProductIdAndProductType(
+        GLAccountType.ASSET, loanProductId, PortfolioProductType.LOAN);
+    if (!CollectionUtils.isEmpty(assetProductToGLAccountMappings)) {
+      assetProductToGLAccountMappings.forEach(
+          productToGLAccountMapping -> {
+            if (productToGLAccountMapping.getFinancialAccountType()
+                == AccrualAccountsForLoan.FUND_SOURCE.getValue()) {
+              accountingMappings.put("fundSourceAccount",
+                  toData(productToGLAccountMapping.getGlAccount()));
+            }
+            if (productToGLAccountMapping.getFinancialAccountType()
+                == AccrualAccountsForLoan.LOAN_PORTFOLIO.getValue()) {
+              accountingMappings.put("loanPortfolioAccount",
+                  toData(productToGLAccountMapping.getGlAccount()));
+            }
+            if (productToGLAccountMapping.getFinancialAccountType()
+                == AccrualAccountsForLoan.TRANSFERS_SUSPENSE.getValue()) {
+              accountingMappings.put("transfersInSuspenseAccount",
+                  toData(productToGLAccountMapping.getGlAccount()));
+            }
+            if (productToGLAccountMapping.getFinancialAccountType()
+                == AccrualAccountsForLoan.INTEREST_RECEIVABLE.getValue()) {
+              accountingMappings.put("interestReceivableAccount",
+                  toData(productToGLAccountMapping.getGlAccount()));
+            }
+            if (productToGLAccountMapping.getFinancialAccountType()
+                == AccrualAccountsForLoan.FEES_RECEIVABLE.getValue()) {
+              accountingMappings.put("feesReceivableAccount",
+                  toData(productToGLAccountMapping.getGlAccount()));
+            }
+            if (productToGLAccountMapping.getFinancialAccountType()
+                == AccrualAccountsForLoan.PENALTIES_RECEIVABLE.getValue()) {
+              accountingMappings.put("penaltiesReceivableAccount",
+                  toData(productToGLAccountMapping.getGlAccount()));
+            }
+          }
+      );
+    }
+    assetProductToGLAccountMappings = productToGLAccountMappingRepository.findAllByGlAccountTypeAndProductIdAndProductType(
+        GLAccountType.INCOME, loanProductId, PortfolioProductType.LOAN);
+    if (!CollectionUtils.isEmpty(assetProductToGLAccountMappings)) {
+      assetProductToGLAccountMappings.forEach(
+          productToGLAccountMapping -> {
+            if (productToGLAccountMapping.getFinancialAccountType()
+                == AccrualAccountsForLoan.INTEREST_ON_LOANS.getValue()) {
+              accountingMappings.put("interestOnLoanAccount",
+                  toData(productToGLAccountMapping.getGlAccount()));
+            }
+            if (productToGLAccountMapping.getFinancialAccountType()
+                == AccrualAccountsForLoan.INCOME_FROM_FEES.getValue()) {
+              accountingMappings.put("incomeFromFeeAccount",
+                  toData(productToGLAccountMapping.getGlAccount()));
+            }
+            if (productToGLAccountMapping.getFinancialAccountType()
+                == AccrualAccountsForLoan.INCOME_FROM_PENALTIES.getValue()) {
+              accountingMappings.put("incomeFromPenaltyAccount",
+                  toData(productToGLAccountMapping.getGlAccount()));
+            }
+            if (productToGLAccountMapping.getFinancialAccountType()
+                == AccrualAccountsForLoan.INCOME_FROM_RECOVERY.getValue()) {
+              accountingMappings.put("incomeFromRecoveryAccount",
+                  toData(productToGLAccountMapping.getGlAccount()));
+            }
+          }
+      );
+    }
+    assetProductToGLAccountMappings = productToGLAccountMappingRepository.findAllByGlAccountTypeAndProductIdAndProductType(
+        GLAccountType.EXPENSE, loanProductId, PortfolioProductType.LOAN);
+    if (!CollectionUtils.isEmpty(assetProductToGLAccountMappings)) {
+      assetProductToGLAccountMappings.forEach(
+          productToGLAccountMapping -> {
+            if (productToGLAccountMapping.getFinancialAccountType()
+                == AccrualAccountsForLoan.LOSSES_WRITTEN_OFF.getValue()) {
+              accountingMappings.put("writeOffAccount",
+                  toData(productToGLAccountMapping.getGlAccount()));
+            }
+            if (productToGLAccountMapping.getFinancialAccountType()
+                == AccrualAccountsForLoan.GOODWILL_CREDIT.getValue()) {
+              accountingMappings.put("goodwillCreditAccount",
+                  toData(productToGLAccountMapping.getGlAccount()));
+            }
+          }
+      );
+    }
+    assetProductToGLAccountMappings = productToGLAccountMappingRepository.findAllByGlAccountTypeAndProductIdAndProductType(
+        GLAccountType.LIABILITY, loanProductId, PortfolioProductType.LOAN);
+    if (!CollectionUtils.isEmpty(assetProductToGLAccountMappings)) {
+      assetProductToGLAccountMappings.forEach(
+          productToGLAccountMapping -> {
+            if (productToGLAccountMapping.getFinancialAccountType()
+                == AccrualAccountsForLoan.OVERPAYMENT.getValue()) {
+              accountingMappings.put("overpaymentLiabilityAccount",
+                  toData(productToGLAccountMapping.getGlAccount()));
+            }
+          }
+      );
+    }
+    return accountingMappings;
+  }
+
+
+  private GLAccountData toData(GLAccount glAccount) {
+    return new GLAccountData(glAccount.getId(), glAccount.getName(), null, glAccount.getGlCode()
+        , null, null, null, null, null, null, null);
   }
 
   private List<PaymentTypeToGLAccountMapper> getPaymentChannelToFundSourceMappings(

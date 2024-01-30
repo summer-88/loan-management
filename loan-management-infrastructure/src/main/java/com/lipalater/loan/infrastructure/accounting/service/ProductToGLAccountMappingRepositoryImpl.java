@@ -2,6 +2,8 @@ package com.lipalater.loan.infrastructure.accounting.service;
 
 import com.lipalater.loan.domain.accounting.model.ProductToGLAccountMapping;
 import com.lipalater.loan.domain.accounting.repository.ProductToGLAccountMappingRepository;
+import com.lipalater.loan.dto.accounting.enums.GLAccountType;
+import com.lipalater.loan.dto.accounting.enums.PortfolioProductType;
 import com.lipalater.loan.infrastructure.accounting.repository.ProductToGLAccountMappingJpaRepository;
 import java.util.List;
 import java.util.Optional;
@@ -35,6 +37,14 @@ public class ProductToGLAccountMappingRepositoryImpl implements
   public List<ProductToGLAccountMapping> findByGlAccountId(Long glAccountId) {
     return productToGLAccountMappingJpaRepository.findByGlAccountId(glAccountId);
   }
+
+  @Override
+  public List<ProductToGLAccountMapping> findAllByGlAccountTypeAndProductIdAndProductType(
+      GLAccountType glAccountType, Long productId, PortfolioProductType productType) {
+    return productToGLAccountMappingJpaRepository.findAllByGlAccount_TypeAndProductIdAndProductType(
+        glAccountType, productId, productType);
+  }
+
 
   @Override
   public List<ProductToGLAccountMapping> findByProductId(Long productId, String productType,

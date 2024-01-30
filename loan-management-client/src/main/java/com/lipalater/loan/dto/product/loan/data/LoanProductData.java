@@ -1,5 +1,6 @@
 package com.lipalater.loan.dto.product.loan.data;
 
+import com.lipalater.loan.dto.accounting.glaccount.data.GLAccountData;
 import com.lipalater.loan.dto.loan.rate.data.RateData;
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
 import com.lipalater.loan.dto.product.charge.data.ChargeProductData;
@@ -104,7 +105,7 @@ public class LoanProductData implements Serializable {
   // accounting
   private final AccountingRuleType accountingRule;
   private final boolean canUseForTopUp;
-  private Map<String, Object> accountingMappings;
+  private Map<String, GLAccountData> accountingMappings;
   private List<PaymentTypeToGLAccountMapper> paymentChannelToFundSourceMappings;
   private List<ChargeToGLAccountMapper> feeToIncomeAccountMappings;
   private List<ChargeToGLAccountMapper> penaltyToIncomeAccountMappings;
