@@ -63,7 +63,7 @@ public class LoanProductGuaranteeDetails extends BaseEntity<LoanProductGuarantee
   }
 
   public LoanProductGuaranteeData toData() {
-    return new LoanProductGuaranteeData(getId(),getLoanProduct().id(), getMandatoryGuarantee(),
+    return new LoanProductGuaranteeData(getId(), getLoanProduct().id(), getMandatoryGuarantee(),
         getMinimumGuaranteeFromOwnFunds(), getMinimumGuaranteeFromGuarantor());
   }
 

@@ -3,6 +3,7 @@ package com.lipalater.loan.infrastructure.loan.service;
 import com.lipalater.loan.domain.loan.transaction.entity.LoanTransaction;
 import com.lipalater.loan.domain.loan.transaction.repository.LoanTransactionRepository;
 import com.lipalater.loan.infrastructure.loan.repository.LoanTransactionJpaRepository;
+import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -26,5 +27,10 @@ public class LoanTransactionRepositoryImpl implements LoanTransactionRepository 
   @Override
   public Long delete(Long id) {
     throw new UnsupportedOperationException();
+  }
+
+  @Override
+  public List<LoanTransaction> findByLoanId(Long loanId) {
+    return loanTransactionJpaRepository.findByLoanId(loanId);
   }
 }

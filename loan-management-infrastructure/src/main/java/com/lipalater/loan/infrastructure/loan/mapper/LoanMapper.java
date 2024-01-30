@@ -18,6 +18,7 @@ import com.lipalater.loan.dto.loan.account.LoanSimpleDto;
 import com.lipalater.loan.dto.loan.account.LoanSimpleTransactionDto;
 import com.lipalater.loan.dto.loan.account.LoanSummaryInfoDto;
 import com.lipalater.loan.dto.loan.account.PeriodDto;
+import com.lipalater.loan.dto.loan.enums.TransactionType;
 import com.lipalater.loan.infrastructure.config.MapstructMapperConfig;
 import com.lipalater.loan.infrastructure.util.DateUtils;
 import java.math.BigDecimal;
@@ -332,10 +333,119 @@ public interface LoanMapper {
           loanTransactionDto.setReceiptNumber(t.getPaymentDetail().getReceiptNumber());
         }
 
+        loanTransactionDto.setTransactionType(getTransactionType(t));
+
         transactions.add(loanTransactionDto);
       });
+
+      for (int i = 0; i < transactions.size(); i++) {
+        LoanSimpleTransactionDto loanSimpleTransactionDto = transactions.get(i);
+        if (i == 0) {
+          if (loanSimpleTransactionDto.getTransactionType() == TransactionType.DISBURSEMENT) {
+            loanSimpleTransactionDto.setDebitAmount(loanSimpleTransactionDto.getAmount());
+            loanSimpleTransactionDto.setBalance(loanSimpleTransactionDto.getAmount());
+          }
+        } else {
+          LoanSimpleTransactionDto previousLoanSimpleTransactionDto = transactions.get(i - 1);
+          if (loanSimpleTransactionDto.getTransactionType()
+              == TransactionType.CHARGES_AT_DISBURSEMENT) { // 特殊处理，这种不改变余额
+            loanSimpleTransactionDto.setCreditAmount(previousLoanSimpleTransactionDto.getAmount());
+            loanSimpleTransactionDto.setBalance(previousLoanSimpleTransactionDto.getAmount());
+          } else {
+            if (loanSimpleTransactionDto.getTransactionType() == TransactionType.REPAYMENT) {
+              loanSimpleTransactionDto.setCreditAmount(loanSimpleTransactionDto.getAmount());
+              loanSimpleTransactionDto.setBalance(
+                  getBalance(previousLoanSimpleTransactionDto.getBalance(),
+                      loanSimpleTransactionDto.getDebitAmount(),
+                      loanSimpleTransactionDto.getCreditAmount()));
+            } else if (loanSimpleTransactionDto.getTransactionType()
+                == TransactionType.INTEREST_APPLIED) {
+              loanSimpleTransactionDto.setDebitAmount(loanSimpleTransactionDto.getAmount());
+              loanSimpleTransactionDto.setBalance(
+                  getBalance(previousLoanSimpleTransactionDto.getBalance(),
+                      loanSimpleTransactionDto.getDebitAmount(),
+                      loanSimpleTransactionDto.getCreditAmount()));
+            }
+          }
+        }
+      }
+
+      // handle reversed transaction
+      for (int i = 1; i < transactions.size(); i++) {
+        LoanSimpleTransactionDto loanSimpleTransactionDto = transactions.get(i);
+        if (loanSimpleTransactionDto.getIsReversed()) {
+          if (loanSimpleTransactionDto.getDebitAmount().compareTo(BigDecimal.ZERO) > 0) {
+            loanSimpleTransactionDto.setCreditAmount(loanSimpleTransactionDto.getDebitAmount());
+          } else if (loanSimpleTransactionDto.getCreditAmount().compareTo(BigDecimal.ZERO) > 0) {
+            loanSimpleTransactionDto.setDebitAmount(loanSimpleTransactionDto.getCreditAmount());
+          }
+
+          loanSimpleTransactionDto.setBalance(transactions.get(i - 1).getBalance());
+        }
+      }
+
+      BigDecimal totalInterestAccrual = transactions.stream()
+          .filter(t -> t.getTransactionType() == TransactionType.INTEREST_APPLIED)
+          .map(LoanSimpleTransactionDto::getInterestPortion)
+          .reduce(BigDecimal.ZERO, BigDecimal::add);
+      if (loan.getSummary().getTotalInterestCharged().compareTo(totalInterestAccrual) != 0) {
+        LoanSimpleTransactionDto loanTransactionDto = new LoanSimpleTransactionDto();
+        loanTransactionDto.setDate(LocalDate.now());
+        loanTransactionDto.setTransactionType(TransactionType.INTEREST_NOT_ACCRUED_YET);
+        loanTransactionDto.setDebitAmount(
+            loan.getSummary().getTotalInterestCharged().subtract(totalInterestAccrual));
+        LoanSimpleTransactionDto previousLoanSimpleTransactionDto = transactions.getLast();
+        loanTransactionDto.setBalance(getBalance(previousLoanSimpleTransactionDto.getBalance(),
+            loanTransactionDto.getDebitAmount(), loanTransactionDto.getCreditAmount()));
+        transactions.add(loanTransactionDto);
+      }
+
+      if (CollUtil.isNotEmpty(loan.getCharges())) {
+        BigDecimal disbursementPaidCharge = loan.getCharges().stream()
+            .filter(c -> c.isActive() && c.getChargeTime().isDisbursementPaidWithRepayment())
+            .map(LoanCharge::getAmount).reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        if (disbursementPaidCharge.compareTo(BigDecimal.ZERO) > 0) {
+          LoanSimpleTransactionDto loanTransactionDto = new LoanSimpleTransactionDto();
+          loanTransactionDto.setDate(LocalDate.now());
+          loanTransactionDto.setTransactionType(TransactionType.CHARGE_NOT_ACCRUED_YET);
+          loanTransactionDto.setDebitAmount(disbursementPaidCharge);
+          LoanSimpleTransactionDto previousLoanSimpleTransactionDto = transactions.getLast();
+          loanTransactionDto.setBalance(getBalance(previousLoanSimpleTransactionDto.getBalance(),
+              loanTransactionDto.getDebitAmount(), loanTransactionDto.getCreditAmount()));
+          transactions.add(loanTransactionDto);
+          transactions.add(loanTransactionDto);
+        }
+      }
     }
 
     return transactions;
+  }
+
+  default TransactionType getTransactionType(LoanTransaction loanTransaction) {
+    return switch (loanTransaction.getTypeOf()) {
+      case DISBURSEMENT -> TransactionType.DISBURSEMENT;
+      case REPAYMENT -> TransactionType.REPAYMENT;
+      case REPAYMENT_AT_DISBURSEMENT -> {
+        if (loanTransaction.getFeeChargesPortion() != null) {
+          yield TransactionType.CHARGES_AT_DISBURSEMENT;
+        } else {
+          yield null;
+        }
+      }
+      case ACCRUAL -> {
+        if (loanTransaction.getInterestPortion() != null) {
+          yield TransactionType.INTEREST_APPLIED;
+        } else {
+          yield null;
+        }
+      }
+      default -> null;
+    };
+  }
+
+  default BigDecimal getBalance(BigDecimal balance, BigDecimal debitAmount,
+      BigDecimal creditAmount) {
+    return balance.add(debitAmount).subtract(creditAmount);
   }
 }

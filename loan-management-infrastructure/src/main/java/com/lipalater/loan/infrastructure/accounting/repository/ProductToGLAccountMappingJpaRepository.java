@@ -13,7 +13,8 @@ public interface ProductToGLAccountMappingJpaRepository extends
 
   List<ProductToGLAccountMapping> findByGlAccountId(Long glAccountId);
 
-  List<ProductToGLAccountMapping> findByGlAccount_TypeAndProductIdAndProductType(GLAccountType glAccountType,Long productId, PortfolioProductType productType);
+  List<ProductToGLAccountMapping> findByGlAccount_TypeAndProductIdAndProductType(
+      GLAccountType glAccountType, Long productId, PortfolioProductType productType);
 
   @Query(value = "select * from acc_product_mapping where product_id =:productId and product_type =:productType and financial_account_type=:financialAccountType and payment_type=:paymentType limit 1", nativeQuery = true)
   ProductToGLAccountMapping findByProductIdAndProductTypeAndFinancialAccountTypeAndPaymentType(
@@ -22,7 +23,8 @@ public interface ProductToGLAccountMappingJpaRepository extends
       @Param("paymentType") Long paymentType);
 
   @Query(value = "select * from acc_product_mapping where product_id =:productId and product_type =:productType and financial_account_type=:financialAccountType and payment_type is NULL and charge_product_id is NULL limit 1", nativeQuery = true)
-  List<ProductToGLAccountMapping> findProductMappingByProductIdAndProductTypeAndFinancialAccountType(@Param("productId") Long productId,
+  List<ProductToGLAccountMapping> findProductMappingByProductIdAndProductTypeAndFinancialAccountType(
+      @Param("productId") Long productId,
       @Param("productType") String productType,
       @Param("financialAccountType") int financialAccountType);
 

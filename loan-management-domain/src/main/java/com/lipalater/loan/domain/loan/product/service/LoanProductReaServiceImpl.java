@@ -71,7 +71,8 @@ public class LoanProductReaServiceImpl {
     }
 
     return new LoanProductData(loanProduct.getId(), loanProduct.getName(),
-        loanProduct.getShortName(), loanProduct.getDescription(),loanProduct.getProductGroup().toData(), loanProduct.getFund().getId(),
+        loanProduct.getShortName(), loanProduct.getDescription(),
+        loanProduct.getProductGroup().toData(), loanProduct.getFund().getId(),
         loanProduct.getFund().getName(), loanProduct.isIncludeInBorrowerCycle(),
         loanProduct.isUseBorrowerCycle(), loanProduct.getStartDate(), loanProduct.getCloseDate(),
         loanProduct.fetchStatus(), loanProduct.getExternalId(), currency,
@@ -117,45 +118,61 @@ public class LoanProductReaServiceImpl {
         loanProduct.getInstallmentAmountInMultiplesOf(),
         chargeProductData, principalVariationsForBorrowerCycle,
         interestRateVariationsForBorrowerCycle, numberOfRepaymentVariationsForBorrowerCycle,
-        loanProduct.getAccountingRule(), loanProduct.isUseBorrowerCycle(), null, getPaymentChannelToFundSourceMappings(loanProductId),
-        getFeeToIncomeAccountMappings(loanProductId), getPenaltyToIncomeAccountMappings(loanProductId), false, null, loanProduct.isMultiDisburseLoan(), loanProduct.maxTrancheCount(), loanProduct.outstandingLoanBalance()
-        , loanProduct.isDisallowExpectedDisbursements(), loanProduct.isAllowApprovedDisbursedAmountsOverApplied(), loanProduct.getOverAppliedCalculationType(), loanProduct.getOverAppliedNumber(),
-        loanProduct.getPrincipalThresholdForLastInstallment(), loanProduct.getHoldGuaranteeFunds(), loanProduct.getLoanProductGuaranteeDetails().toData(),
-        loanProduct.getAccountMovesOutOfNPAOnlyOnArrearsCompletion(), loanProduct.getLoanConfigurableAttributes().toData(), loanProduct.getSyncExpectedWithDisbursementDate(),
+        loanProduct.getAccountingRule(), loanProduct.isUseBorrowerCycle(), null,
+        getPaymentChannelToFundSourceMappings(loanProductId),
+        getFeeToIncomeAccountMappings(loanProductId),
+        getPenaltyToIncomeAccountMappings(loanProductId), false, null,
+        loanProduct.isMultiDisburseLoan(), loanProduct.maxTrancheCount(),
+        loanProduct.outstandingLoanBalance()
+        , loanProduct.isDisallowExpectedDisbursements(),
+        loanProduct.isAllowApprovedDisbursedAmountsOverApplied(),
+        loanProduct.getOverAppliedCalculationType(), loanProduct.getOverAppliedNumber(),
+        loanProduct.getPrincipalThresholdForLastInstallment(), loanProduct.getHoldGuaranteeFunds(),
+        loanProduct.getLoanProductGuaranteeDetails().toData(),
+        loanProduct.getAccountMovesOutOfNPAOnlyOnArrearsCompletion(),
+        loanProduct.getLoanConfigurableAttributes().toData(),
+        loanProduct.getSyncExpectedWithDisbursementDate(),
         loanProduct.isEqualAmortization(), loanProduct.getFixedPrincipalPercentagePerInstallment()
     );
   }
 
-  private List<PaymentTypeToGLAccountMapper> getPaymentChannelToFundSourceMappings(Long loanProductId) {
+  private List<PaymentTypeToGLAccountMapper> getPaymentChannelToFundSourceMappings(
+      Long loanProductId) {
     List<ProductToGLAccountMapping> productToGLAccountMappings = productToGLAccountMappingRepository.findByProductId(
         loanProductId, PortfolioProductType.LOAN.name(),
         CashAccountsForLoan.FUND_SOURCE.getValue());
     return productToGLAccountMappings.stream().map(coreProductToFinAccountMapping -> {
       PaymentTypeToGLAccountMapper paymentTypeToGLAccountMapper = new PaymentTypeToGLAccountMapper();
-      paymentTypeToGLAccountMapper.setPaymentTypeId(coreProductToFinAccountMapping.getPaymentType().getId());
-      paymentTypeToGLAccountMapper.setFundSourceAccountId(coreProductToFinAccountMapping.getGlAccount().getId());
+      paymentTypeToGLAccountMapper.setPaymentTypeId(
+          coreProductToFinAccountMapping.getPaymentType().getId());
+      paymentTypeToGLAccountMapper.setFundSourceAccountId(
+          coreProductToFinAccountMapping.getGlAccount().getId());
       return paymentTypeToGLAccountMapper;
     }).toList();
   }
 
   private List<ChargeToGLAccountMapper> getFeeToIncomeAccountMappings(Long loanProductId) {
     List<ProductToGLAccountMapping> coreProductToFinAccountMappings = productToGLAccountMappingRepository.findByProductId(
-        loanProductId, PortfolioProductType.LOAN.name(), CashAccountsForLoan.INCOME_FROM_FEES.getValue());
+        loanProductId, PortfolioProductType.LOAN.name(),
+        CashAccountsForLoan.INCOME_FROM_FEES.getValue());
     return coreProductToFinAccountMappings.stream().map(coreProductToFinAccountMapping -> {
       ChargeToGLAccountMapper chargeToGLAccountMapper = new ChargeToGLAccountMapper();
       chargeToGLAccountMapper.setChargeId(coreProductToFinAccountMapping.getCharge().getId());
-      chargeToGLAccountMapper.setIncomeAccountId(coreProductToFinAccountMapping.getGlAccount().getId());
+      chargeToGLAccountMapper.setIncomeAccountId(
+          coreProductToFinAccountMapping.getGlAccount().getId());
       return chargeToGLAccountMapper;
     }).toList();
   }
 
   private List<ChargeToGLAccountMapper> getPenaltyToIncomeAccountMappings(Long loanProductId) {
     List<ProductToGLAccountMapping> coreProductToFinAccountMappings = productToGLAccountMappingRepository.findByProductId(
-        loanProductId, PortfolioProductType.LOAN.name(), CashAccountsForLoan.INCOME_FROM_PENALTIES.getValue());
+        loanProductId, PortfolioProductType.LOAN.name(),
+        CashAccountsForLoan.INCOME_FROM_PENALTIES.getValue());
     return coreProductToFinAccountMappings.stream().map(coreProductToFinAccountMapping -> {
       ChargeToGLAccountMapper chargeToGLAccountMapper = new ChargeToGLAccountMapper();
       chargeToGLAccountMapper.setChargeId(coreProductToFinAccountMapping.getCharge().getId());
-      chargeToGLAccountMapper.setIncomeAccountId(coreProductToFinAccountMapping.getGlAccount().getId());
+      chargeToGLAccountMapper.setIncomeAccountId(
+          coreProductToFinAccountMapping.getGlAccount().getId());
       return chargeToGLAccountMapper;
     }).toList();
   }

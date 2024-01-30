@@ -103,7 +103,8 @@ public class LoanProductConfigurableAttributes extends
   }
 
   public LoanProductConfigurableAttributesData toData() {
-    return new LoanProductConfigurableAttributesData(getId(),getLoanProduct().getId(),this.amortizationType, this.interestType,
+    return new LoanProductConfigurableAttributesData(getId(), getLoanProduct().getId(),
+        this.amortizationType, this.interestType,
         this.transactionProcessingStrategy, this.interestCalculationPeriodType,
         this.inArrearsTolerance, this.repaymentEvery, this.graceOnPrincipalAndInterestPayment,
         this.graceOnArrearsAgeing);

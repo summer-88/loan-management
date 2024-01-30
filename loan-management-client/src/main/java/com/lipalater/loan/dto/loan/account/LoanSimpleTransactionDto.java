@@ -1,5 +1,6 @@
 package com.lipalater.loan.dto.loan.account;
 
+import com.lipalater.loan.dto.loan.enums.TransactionType;
 import com.lipalater.loan.dto.product.loan.enums.LoanTransactionType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import java.io.Serial;
@@ -23,6 +24,8 @@ public class LoanSimpleTransactionDto implements Serializable {
 
   private LocalDate submittedOnDate;
 
+  private TransactionType transactionType;
+
   private LoanTransactionType type;
 
   private BigDecimal amount;
@@ -42,6 +45,12 @@ public class LoanSimpleTransactionDto implements Serializable {
   private BigDecimal unrecognizedIncomePortion;
 
   private BigDecimal outstandingLoanBalance;
+
+  private BigDecimal debitAmount = BigDecimal.ZERO;
+
+  private BigDecimal creditAmount = BigDecimal.ZERO;
+
+  private BigDecimal balance = BigDecimal.ZERO;
 
   private String receiptNumber;
 }

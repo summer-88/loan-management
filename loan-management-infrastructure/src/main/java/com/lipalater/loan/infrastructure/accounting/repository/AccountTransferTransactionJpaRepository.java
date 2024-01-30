@@ -10,7 +10,8 @@ public interface AccountTransferTransactionJpaRepository extends
     JpaRepository<AccountTransferTransaction, Long>,
     JpaSpecificationExecutor<AccountTransferTransaction> {
 
-  Long countByFromSavingsTransactionIdOrToSavingsTransactionId(Long fromSavingsTransactionId, Long toSavingsTransactionId);
+  Long countByFromSavingsTransactionIdOrToSavingsTransactionId(Long fromSavingsTransactionId,
+      Long toSavingsTransactionId);
 
   @Query("select att from AccountTransferTransaction att where att.toLoanTransaction.id= :loanTransactionId and att.reversed=false")
   AccountTransferTransaction findByToLoanTransactionId(
