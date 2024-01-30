@@ -127,4 +127,25 @@ public class LoanProductData implements Serializable {
   private final boolean syncExpectedWithDisbursementDate;
   private final boolean isEqualAmortization;
   private final BigDecimal fixedPrincipalPercentagePerInstallment;
+
+  public boolean getIsLinkedToFloatingInterestRates(){
+    return isLinkedToFloatingInterestRates;
+  }
+
+  public boolean getIsFloatingInterestRateCalculationAllowed(){
+    return isFloatingInterestRateCalculationAllowed;
+  }
+
+  public boolean getIsInterestRecalculationEnabled(){
+    return isInterestRecalculationEnabled;
+  }
+
+  public boolean getIsRatesEnabled(){
+    return isRatesEnabled;
+  }
+
+  public boolean getIsEqualAmortization(){
+    return isEqualAmortization;
+  }
+
 }
