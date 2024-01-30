@@ -6,6 +6,8 @@ import com.lipalater.loan.dto.product.loan.enums.InterestRecalculationCompoundin
 import com.lipalater.loan.dto.product.loan.enums.LoanPreClosureInterestCalculationStrategy;
 import com.lipalater.loan.dto.product.loan.enums.LoanRescheduleStrategyMethod;
 import com.lipalater.loan.dto.product.loan.enums.RecalculationFrequencyType;
+import java.io.Serial;
+import java.io.Serializable;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.Setter;
@@ -13,7 +15,10 @@ import lombok.Setter;
 @Getter
 @Setter
 @AllArgsConstructor
-public class LoanProductInterestRecalculationDetailsData {
+public class LoanProductInterestRecalculationDetailsData implements Serializable {
+
+  @Serial
+  private static final long serialVersionUID = 1976026958696179858L;
 
   private final Long id;
   private final Long productId;

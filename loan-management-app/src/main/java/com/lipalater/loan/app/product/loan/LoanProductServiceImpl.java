@@ -4,14 +4,13 @@ import com.lipalater.loan.api.loan.LoanProductService;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
 import com.lipalater.loan.app.product.loan.command.CreateLoanProductCommand;
 import com.lipalater.loan.app.product.loan.command.UpdateLoanProductCommand;
-import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.product.repository.LoanProductRepository;
-import com.lipalater.loan.dto.data.EntityName;
+import com.lipalater.loan.domain.loan.product.service.LoanProductReaServiceImpl;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.product.loan.GetLoanProductPageResponse;
-import com.lipalater.loan.dto.product.loan.GetLoanProductsResponse;
 import com.lipalater.loan.dto.product.loan.PostLoanProductsRequest;
 import com.lipalater.loan.dto.product.loan.PutLoanProductsRequest;
+import com.lipalater.loan.dto.product.loan.data.LoanProductData;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import com.lipalater.loan.infrastructure.loan.mapper.LoanProductMapper;
@@ -33,6 +32,8 @@ public class LoanProductServiceImpl implements LoanProductService {
 
   private final LoanProductMapper loanProductMapper;
 
+  private final LoanProductReaServiceImpl loanProductReaServiceImpl;
+
   @Transactional
   @Override
   public SingleResponse<Result> createLoanProduct(PostLoanProductsRequest postLoanProductsRequest) {
@@ -49,10 +50,8 @@ public class LoanProductServiceImpl implements LoanProductService {
 
   @Transactional
   @Override
-  public SingleResponse<GetLoanProductsResponse> retrieveLoanProduct(Long loanProductId) {
-    return SingleResponse.of(
-        loanProductRepository.find(loanProductId).map(loanProductMapper::toGetLoanProductsResponse)
-            .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN_PRODUCT, loanProductId)));
+  public SingleResponse<LoanProductData> retrieveLoanProduct(Long loanProductId) {
+    return SingleResponse.of(loanProductReaServiceImpl.retrieveLoanProduct(loanProductId));
   }
 
   @Transactional

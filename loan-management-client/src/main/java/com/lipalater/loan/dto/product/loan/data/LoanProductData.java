@@ -14,6 +14,8 @@ import com.lipalater.loan.dto.product.loan.enums.InterestCalculationPeriodType;
 import com.lipalater.loan.dto.product.loan.enums.InterestType;
 import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
 import com.lipalater.loan.dto.product.loan.enums.TransactionProcessingStrategy;
+import java.io.Serial;
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.List;
@@ -24,7 +26,10 @@ import lombok.Getter;
 
 @Getter
 @AllArgsConstructor
-public class LoanProductData {
+public class LoanProductData implements Serializable {
+
+  @Serial
+  private static final long serialVersionUID = -8976986229570804803L;
 
   private final Long id;
   private final String name;
