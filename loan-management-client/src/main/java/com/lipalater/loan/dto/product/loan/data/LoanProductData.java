@@ -3,6 +3,7 @@ package com.lipalater.loan.dto.product.loan.data;
 import com.lipalater.loan.dto.loan.rate.data.RateData;
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
 import com.lipalater.loan.dto.product.charge.data.ChargeProductData;
+import com.lipalater.loan.dto.product.group.data.ProductGroupData;
 import com.lipalater.loan.dto.product.loan.ChargeToGLAccountMapper;
 import com.lipalater.loan.dto.product.loan.PaymentTypeToGLAccountMapper;
 import com.lipalater.loan.dto.product.loan.enums.AccountingRuleType;
@@ -15,8 +16,9 @@ import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
 import com.lipalater.loan.dto.product.loan.enums.TransactionProcessingStrategy;
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.Collection;
+import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
@@ -28,6 +30,7 @@ public class LoanProductData {
   private final String name;
   private final String shortName;
   private final String description;
+  private final ProductGroupData productGroup;
   private final Long fundId;
   private final String fundName;
   private final boolean includeInBorrowerCycle;
@@ -88,21 +91,21 @@ public class LoanProductData {
   private final Integer installmentAmountInMultiplesOf;
 
   // charges
-  private final Collection<ChargeProductData> charges;
+  private final List<ChargeProductData> charges;
 
-  private final Collection<LoanProductBorrowerCycleVariationData> principalVariationsForBorrowerCycle;
-  private final Collection<LoanProductBorrowerCycleVariationData> interestRateVariationsForBorrowerCycle;
-  private final Collection<LoanProductBorrowerCycleVariationData> numberOfRepaymentVariationsForBorrowerCycle;
+  private final Set<LoanProductBorrowerCycleVariationData> principalVariationsForBorrowerCycle;
+  private final Set<LoanProductBorrowerCycleVariationData> interestRateVariationsForBorrowerCycle;
+  private final Set<LoanProductBorrowerCycleVariationData> numberOfRepaymentVariationsForBorrowerCycle;
   // accounting
   private final AccountingRuleType accountingRule;
   private final boolean canUseForTopUp;
   private Map<String, Object> accountingMappings;
-  private Collection<PaymentTypeToGLAccountMapper> paymentChannelToFundSourceMappings;
-  private Collection<ChargeToGLAccountMapper> feeToIncomeAccountMappings;
-  private Collection<ChargeToGLAccountMapper> penaltyToIncomeAccountMappings;
+  private List<PaymentTypeToGLAccountMapper> paymentChannelToFundSourceMappings;
+  private List<ChargeToGLAccountMapper> feeToIncomeAccountMappings;
+  private List<ChargeToGLAccountMapper> penaltyToIncomeAccountMappings;
   // rates
   private final boolean isRatesEnabled;
-  private final Collection<RateData> rates;
+  private final List<RateData> rates;
   private final Boolean multiDisburseLoan;
   private final Integer maxTrancheCount;
   private final BigDecimal outstandingLoanBalance;

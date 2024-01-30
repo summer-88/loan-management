@@ -2,6 +2,7 @@ package com.lipalater.loan.domain.loan.product.model;
 
 import com.lipalater.loan.domain.common.model.BaseEntity;
 import com.lipalater.loan.dto.product.loan.PostLoanProductsRequest;
+import com.lipalater.loan.dto.product.loan.data.LoanProductGuaranteeData;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.JoinColumn;
@@ -59,6 +60,11 @@ public class LoanProductGuaranteeDetails extends BaseEntity<LoanProductGuarantee
 
   public void updateProduct(final LoanProduct loanProduct) {
     this.loanProduct = loanProduct;
+  }
+
+  public LoanProductGuaranteeData toData() {
+    return new LoanProductGuaranteeData(getId(),getLoanProduct().id(), getMandatoryGuarantee(),
+        getMinimumGuaranteeFromOwnFunds(), getMinimumGuaranteeFromGuarantor());
   }
 
 }

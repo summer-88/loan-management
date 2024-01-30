@@ -2,6 +2,7 @@ package com.lipalater.loan.domain.loan.model;
 
 import com.lipalater.loan.domain.common.model.AuditableEntity;
 import com.lipalater.loan.dto.loan.enums.GroupType;
+import com.lipalater.loan.dto.product.group.data.ProductGroupData;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -51,5 +52,9 @@ public class ProductGroup extends AuditableEntity<ProductGroup> {
   @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.EAGER)
   @JoinColumn(name = "parent_id")
   private List<ProductGroup> children;
+
+  public ProductGroupData toData() {
+    return new ProductGroupData(getId(), getType(), getName(), getHierarchy());
+  }
 
 }

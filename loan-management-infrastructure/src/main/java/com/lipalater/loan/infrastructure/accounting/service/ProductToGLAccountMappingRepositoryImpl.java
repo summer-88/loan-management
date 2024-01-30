@@ -37,6 +37,13 @@ public class ProductToGLAccountMappingRepositoryImpl implements
   }
 
   @Override
+  public List<ProductToGLAccountMapping> findByProductId(Long productId, String productType,
+      Integer financialAccountType) {
+    return productToGLAccountMappingJpaRepository.findProductMappingByProductIdAndProductTypeAndFinancialAccountType(productId, productType,
+        financialAccountType);
+  }
+
+  @Override
   public ProductToGLAccountMapping findCoreProductToFinAccountMapping(Long productId,
       String productType, Integer financialAccountType) {
     return productToGLAccountMappingJpaRepository.findCoreProductToFinAccountMapping(productId,

@@ -1,5 +1,7 @@
 package com.lipalater.loan.domain.loan.product.service;
 
+import com.lipalater.loan.domain.accounting.model.ProductToGLAccountMapping;
+import com.lipalater.loan.domain.accounting.repository.ProductToGLAccountMappingRepository;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
 import com.lipalater.loan.domain.loan.product.model.ChargeProduct;
 import com.lipalater.loan.domain.loan.product.model.LoanProduct;
@@ -8,16 +10,19 @@ import com.lipalater.loan.domain.loan.product.model.LoanProductInterestRecalcula
 import com.lipalater.loan.domain.loan.product.model.LoanProductRelatedDetail;
 import com.lipalater.loan.domain.loan.product.repository.LoanProductRepository;
 import com.lipalater.loan.domain.organisation.repository.CurrencyRepository;
+import com.lipalater.loan.dto.accounting.enums.CashAccountsForLoan;
+import com.lipalater.loan.dto.accounting.enums.PortfolioProductType;
 import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.loan.enums.DayOfWeekType;
 import com.lipalater.loan.dto.loan.enums.NthDayType;
 import com.lipalater.loan.dto.organization.currency.CurrencyDto;
 import com.lipalater.loan.dto.product.charge.data.ChargeProductData;
+import com.lipalater.loan.dto.product.loan.ChargeToGLAccountMapper;
+import com.lipalater.loan.dto.product.loan.PaymentTypeToGLAccountMapper;
 import com.lipalater.loan.dto.product.loan.data.LoanProductBorrowerCycleVariationData;
 import com.lipalater.loan.dto.product.loan.data.LoanProductData;
 import com.lipalater.loan.dto.product.loan.data.LoanProductInterestRecalculationDetailsData;
 import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
-import java.util.Collection;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
@@ -31,6 +36,7 @@ public class LoanProductReaServiceImpl {
 
   private final LoanProductRepository loanProductRepository;
   private final CurrencyRepository currencyRepository;
+  private final ProductToGLAccountMappingRepository productToGLAccountMappingRepository;
 
 
   public LoanProductData retrieveLoanProduct(Long loanProductId) {
@@ -44,7 +50,7 @@ public class LoanProductReaServiceImpl {
     LoanProductRelatedDetail loanProductRelatedDetail = loanProduct.getLoanProductRelatedDetail();
     LoanProductInterestRecalculationDetailsData loanProductInterestRecalculationDetailsData = getLoanProductInterestRecalculationDetailsData(
         loanProduct);
-    Collection<ChargeProductData> chargeProductData = this.getChargeProductData(
+    List<ChargeProductData> chargeProductData = this.getChargeProductData(
         loanProduct.getCharges(), currency);
     Set<LoanProductBorrowerCycleVariationData> principalVariationsForBorrowerCycle = new HashSet<>();
     Set<LoanProductBorrowerCycleVariationData> interestRateVariationsForBorrowerCycle = new HashSet<>();
@@ -65,7 +71,7 @@ public class LoanProductReaServiceImpl {
     }
 
     return new LoanProductData(loanProduct.getId(), loanProduct.getName(),
-        loanProduct.getShortName(), loanProduct.getDescription(), loanProduct.getFund().getId(),
+        loanProduct.getShortName(), loanProduct.getDescription(),loanProduct.getProductGroup().toData(), loanProduct.getFund().getId(),
         loanProduct.getFund().getName(), loanProduct.isIncludeInBorrowerCycle(),
         loanProduct.isUseBorrowerCycle(), loanProduct.getStartDate(), loanProduct.getCloseDate(),
         loanProduct.fetchStatus(), loanProduct.getExternalId(), currency,
@@ -111,15 +117,51 @@ public class LoanProductReaServiceImpl {
         loanProduct.getInstallmentAmountInMultiplesOf(),
         chargeProductData, principalVariationsForBorrowerCycle,
         interestRateVariationsForBorrowerCycle, numberOfRepaymentVariationsForBorrowerCycle,
-        loanProduct.getAccountingRule(), loanProduct.isUseBorrowerCycle(), null, null,
-        null, null, false, null, null, null, null
-        , null, null, null, null, null, null, null,
-        null, null, loanProduct.getSyncExpectedWithDisbursementDate(),
-        loanProduct.isEqualAmortization(), null
+        loanProduct.getAccountingRule(), loanProduct.isUseBorrowerCycle(), null, getPaymentChannelToFundSourceMappings(loanProductId),
+        getFeeToIncomeAccountMappings(loanProductId), getPenaltyToIncomeAccountMappings(loanProductId), false, null, loanProduct.isMultiDisburseLoan(), loanProduct.maxTrancheCount(), loanProduct.outstandingLoanBalance()
+        , loanProduct.isDisallowExpectedDisbursements(), loanProduct.isAllowApprovedDisbursedAmountsOverApplied(), loanProduct.getOverAppliedCalculationType(), loanProduct.getOverAppliedNumber(),
+        loanProduct.getPrincipalThresholdForLastInstallment(), loanProduct.getHoldGuaranteeFunds(), loanProduct.getLoanProductGuaranteeDetails().toData(),
+        loanProduct.getAccountMovesOutOfNPAOnlyOnArrearsCompletion(), loanProduct.getLoanConfigurableAttributes().toData(), loanProduct.getSyncExpectedWithDisbursementDate(),
+        loanProduct.isEqualAmortization(), loanProduct.getFixedPrincipalPercentagePerInstallment()
     );
   }
 
-  private Collection<ChargeProductData> getChargeProductData(List<ChargeProduct> charges,
+  private List<PaymentTypeToGLAccountMapper> getPaymentChannelToFundSourceMappings(Long loanProductId) {
+    List<ProductToGLAccountMapping> productToGLAccountMappings = productToGLAccountMappingRepository.findByProductId(
+        loanProductId, PortfolioProductType.LOAN.name(),
+        CashAccountsForLoan.FUND_SOURCE.getValue());
+    return productToGLAccountMappings.stream().map(coreProductToFinAccountMapping -> {
+      PaymentTypeToGLAccountMapper paymentTypeToGLAccountMapper = new PaymentTypeToGLAccountMapper();
+      paymentTypeToGLAccountMapper.setPaymentTypeId(coreProductToFinAccountMapping.getPaymentType().getId());
+      paymentTypeToGLAccountMapper.setFundSourceAccountId(coreProductToFinAccountMapping.getGlAccount().getId());
+      return paymentTypeToGLAccountMapper;
+    }).toList();
+  }
+
+  private List<ChargeToGLAccountMapper> getFeeToIncomeAccountMappings(Long loanProductId) {
+    List<ProductToGLAccountMapping> coreProductToFinAccountMappings = productToGLAccountMappingRepository.findByProductId(
+        loanProductId, PortfolioProductType.LOAN.name(), CashAccountsForLoan.INCOME_FROM_FEES.getValue());
+    return coreProductToFinAccountMappings.stream().map(coreProductToFinAccountMapping -> {
+      ChargeToGLAccountMapper chargeToGLAccountMapper = new ChargeToGLAccountMapper();
+      chargeToGLAccountMapper.setChargeId(coreProductToFinAccountMapping.getCharge().getId());
+      chargeToGLAccountMapper.setIncomeAccountId(coreProductToFinAccountMapping.getGlAccount().getId());
+      return chargeToGLAccountMapper;
+    }).toList();
+  }
+
+  private List<ChargeToGLAccountMapper> getPenaltyToIncomeAccountMappings(Long loanProductId) {
+    List<ProductToGLAccountMapping> coreProductToFinAccountMappings = productToGLAccountMappingRepository.findByProductId(
+        loanProductId, PortfolioProductType.LOAN.name(), CashAccountsForLoan.INCOME_FROM_PENALTIES.getValue());
+    return coreProductToFinAccountMappings.stream().map(coreProductToFinAccountMapping -> {
+      ChargeToGLAccountMapper chargeToGLAccountMapper = new ChargeToGLAccountMapper();
+      chargeToGLAccountMapper.setChargeId(coreProductToFinAccountMapping.getCharge().getId());
+      chargeToGLAccountMapper.setIncomeAccountId(coreProductToFinAccountMapping.getGlAccount().getId());
+      return chargeToGLAccountMapper;
+    }).toList();
+  }
+
+
+  private List<ChargeProductData> getChargeProductData(List<ChargeProduct> charges,
       CurrencyDto currency) {
     return charges.stream()
         .map(chargeProduct -> new ChargeProductData(chargeProduct.getId(), chargeProduct.getName(),

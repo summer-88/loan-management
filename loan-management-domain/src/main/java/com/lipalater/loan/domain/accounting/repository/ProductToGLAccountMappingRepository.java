@@ -9,6 +9,9 @@ public interface ProductToGLAccountMappingRepository extends
 
   List<ProductToGLAccountMapping> findByGlAccountId(Long glAccountId);
 
+  List<ProductToGLAccountMapping> findByProductId(Long productId, String productType,
+      Integer financialAccountType);
+
   ProductToGLAccountMapping findCoreProductToFinAccountMapping(Long productId, String productType,
       Integer financialAccountType);
 
