@@ -192,17 +192,17 @@ public class LoanProductReaServiceImpl {
             }
             if (productToGLAccountMapping.getFinancialAccountType()
                 == AccrualAccountsForLoan.INTEREST_RECEIVABLE.getValue()) {
-              accountingMappings.put("interestReceivableAccount",
+              accountingMappings.put("receivableInterestAccount",
                   toData(productToGLAccountMapping.getGlAccount()));
             }
             if (productToGLAccountMapping.getFinancialAccountType()
                 == AccrualAccountsForLoan.FEES_RECEIVABLE.getValue()) {
-              accountingMappings.put("feesReceivableAccount",
+              accountingMappings.put("receivableFeesAccount",
                   toData(productToGLAccountMapping.getGlAccount()));
             }
             if (productToGLAccountMapping.getFinancialAccountType()
                 == AccrualAccountsForLoan.PENALTIES_RECEIVABLE.getValue()) {
-              accountingMappings.put("penaltiesReceivableAccount",
+              accountingMappings.put("receivablePenaltiesAccount",
                   toData(productToGLAccountMapping.getGlAccount()));
             }
           }

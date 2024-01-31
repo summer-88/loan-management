@@ -3,6 +3,7 @@ package com.lipalater.loan.app.product.loan.handler;
 import com.lipalater.loan.app.command.annotation.CommandType;
 import com.lipalater.loan.app.command.handler.CommandSourceHandler;
 import com.lipalater.loan.app.product.loan.command.CreateLoanProductCommand;
+import com.lipalater.loan.app.product.loan.validator.LoanProductValidator;
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.accounting.model.ProductToGLAccountMapping;
 import com.lipalater.loan.domain.accounting.repository.ProductToGLAccountMappingRepository;
@@ -17,7 +18,6 @@ import com.lipalater.loan.domain.loan.product.model.LoanProduct;
 import com.lipalater.loan.domain.loan.product.repository.LoanProductRepository;
 import com.lipalater.loan.domain.loan.service.FindDomainService;
 import com.lipalater.loan.domain.organisation.model.PaymentType;
-import com.lipalater.loan.domain.util.BigDecimalUtil;
 import com.lipalater.loan.dto.accounting.enums.AccrualAccountsForLoan;
 import com.lipalater.loan.dto.accounting.enums.CashAccountsForLoan;
 import com.lipalater.loan.dto.accounting.enums.GLAccountType;
@@ -29,12 +29,7 @@ import com.lipalater.loan.dto.product.loan.ChargeToGLAccountMapper;
 import com.lipalater.loan.dto.product.loan.PaymentTypeToGLAccountMapper;
 import com.lipalater.loan.dto.product.loan.PostLoanProductsRequest;
 import com.lipalater.loan.dto.product.loan.enums.AccountingRuleType;
-import com.lipalater.loan.dto.product.loan.enums.InterestRecalculationCompoundingMethod;
-import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
-import com.lipalater.loan.dto.product.loan.enums.RecalculationFrequencyType;
 import com.lipalater.loan.dto.shared.SingleResponse;
-import java.math.BigDecimal;
-import java.time.LocalDate;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -49,6 +44,8 @@ public class CreateLoanProductCommandHandler implements
   private final FindDomainService findDomainService;
 
   private final AprCalculator aprCalculator;
+
+  private final LoanProductValidator loanProductValidator;
 
   private final LoanProductRepository loanProductRepository;
 
@@ -67,7 +64,7 @@ public class CreateLoanProductCommandHandler implements
           throw ExceptionFactory.validationFailed("Loan product with short name already exists");
         });
     String currencyCode = postLoanProductsRequest.getCurrencyCode();
-    validateLoanProduct(postLoanProductsRequest);
+    loanProductValidator.validateLoanProduct(postLoanProductsRequest);
     Fund fund = findDomainService.findFundByIdIfProvided(postLoanProductsRequest.getFundId());
     List<ChargeProduct> chargeProducts = findDomainService.assembleListOfProductCharges(
         postLoanProductsRequest.getCharges());
@@ -89,84 +86,6 @@ public class CreateLoanProductCommandHandler implements
     loanProduct = loanProductRepository.save(loanProduct);
     this.createLoanProductToGLAccountMapping(loanProduct.getId(), postLoanProductsRequest);
     return SingleResponse.of(Result.builder().resourceId(loanProduct.getId()).build());
-  }
-
-  private void validateLoanProduct(PostLoanProductsRequest postLoanProductsRequest) {
-    final LocalDate startDate = postLoanProductsRequest.getStartDate();
-    final LocalDate closeDate = postLoanProductsRequest.getCloseDate();
-
-    if (startDate != null && closeDate != null && (closeDate.isBefore(startDate))) {
-      throw ExceptionFactory.validationFailed(
-          "Loan product close date cannot be before the start date");
-    }
-    BigDecimal principalAmount = postLoanProductsRequest.getPrincipal();
-    BigDecimal minPrincipalAmount = postLoanProductsRequest.getMinPrincipal();
-    BigDecimal maxPrincipalAmount = postLoanProductsRequest.getMaxPrincipal();
-    if (BigDecimalUtil.isLessThan(principalAmount, minPrincipalAmount)) {
-      throw ExceptionFactory.validationFailed(
-          "Principal must not be less than the minimum value " + minPrincipalAmount);
-    }
-    if (BigDecimalUtil.isGreaterThan(principalAmount, maxPrincipalAmount)) {
-      throw ExceptionFactory.validationFailed(
-          "Principal must not be more than maximum value " + maxPrincipalAmount);
-    }
-    Integer numberOfRepayments = postLoanProductsRequest.getNumberOfRepayments();
-    Integer minNumberOfRepayments = postLoanProductsRequest.getMinNumberOfRepayments();
-    Integer maxNumberOfRepayments = postLoanProductsRequest.getMaxNumberOfRepayments();
-    if (numberOfRepayments < minNumberOfRepayments) {
-      throw ExceptionFactory.validationFailed(
-          "Number of repayments must not be less than the minimum value " + minNumberOfRepayments);
-    }
-    if (numberOfRepayments > maxNumberOfRepayments) {
-      throw ExceptionFactory.validationFailed(
-          "Number of repayments must not be more than maximum value " + maxNumberOfRepayments);
-    }
-    Boolean isInterestRecalculationEnabled = postLoanProductsRequest.getIsInterestRecalculationEnabled();
-    boolean isEqualAmortization = postLoanProductsRequest.isEqualAmortization();
-    if (Boolean.TRUE.equals(isInterestRecalculationEnabled)) {
-      if (isEqualAmortization) {
-        throw ExceptionFactory.validationFailed(
-            "Equal Amortization does not support interest.recalculation");
-      }
-    }
-    InterestRecalculationCompoundingMethod compoundingMethod = postLoanProductsRequest.getInterestRecalculationCompoundingMethod();
-    RecalculationFrequencyType recalculationRestFrequencyType = postLoanProductsRequest.getRecalculationRestFrequencyType();
-    if (!recalculationRestFrequencyType.isSameAsRepayment()) {
-      Integer recurrenceInterval = postLoanProductsRequest.getRecalculationRestFrequencyInterval();
-      if (recurrenceInterval == null) {
-        throw ExceptionFactory.validationFailed("recalculationRestFrequencyInterval is required");
-      }
-    }
-    RecalculationFrequencyType compoundingFrequencyType = RecalculationFrequencyType.INVALID;
-    if (compoundingMethod.isCompoundingEnabled()) {
-      compoundingFrequencyType = postLoanProductsRequest.getRecalculationCompoundingFrequencyType();
-      if (compoundingFrequencyType == null) {
-        throw ExceptionFactory.validationFailed(
-            "recalculationCompoundingFrequencyType is required");
-      }
-      if (!compoundingFrequencyType.isSameAsRepayment()) {
-        PeriodFrequencyType repaymentFrequencyType = postLoanProductsRequest.getRepaymentFrequencyType();
-        if (!compoundingFrequencyType.isSameFrequency(repaymentFrequencyType)) {
-          throw ExceptionFactory.validationFailed(
-              "recalculationCompoundingFrequencyType must be same as repaymentFrequencyType");
-        }
-      }
-    }
-    if (!compoundingFrequencyType.isSameAsRepayment()) {
-      Integer recurrenceInterval = postLoanProductsRequest.getRecalculationCompoundingFrequencyInterval();
-      Integer repaymentEvery = postLoanProductsRequest.getRepaymentEvery();
-      if (recurrenceInterval == null) {
-        throw ExceptionFactory.validationFailed(
-            "recalculationCompoundingFrequencyInterval is required");
-      }
-      if (repaymentEvery == null) {
-        throw ExceptionFactory.validationFailed("repaymentEvery is required");
-      }
-      if (recurrenceInterval % repaymentEvery != 0) {
-        throw ExceptionFactory.validationFailed(
-            "recalculationCompoundingFrequencyInterval must be a multiple of repaymentEvery");
-      }
-    }
   }
 
 

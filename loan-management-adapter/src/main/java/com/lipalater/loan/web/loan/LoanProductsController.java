@@ -7,7 +7,6 @@ import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.product.loan.GetLoanProductPageResponse;
 import com.lipalater.loan.dto.product.loan.PostLoanProductsRequest;
-import com.lipalater.loan.dto.product.loan.PutLoanProductsRequest;
 import com.lipalater.loan.dto.product.loan.data.LoanProductData;
 import com.lipalater.loan.dto.shared.PageQuery;
 import com.lipalater.loan.dto.shared.PageResponse;
@@ -88,8 +87,8 @@ public class LoanProductsController {
   @ApiResponse(responseCode = "200", description = "OK")
   @PutMapping(value = "{loanProductId}", consumes = APPLICATION_JSON_VALUE, produces = APPLICATION_JSON_VALUE)
   public SingleResponse<Result> updateLoanProduct(@PathVariable("loanProductId") Long loanProductId,
-      @RequestBody @Validated PutLoanProductsRequest putLoanProductsRequest) {
-    return loanProductService.updateLoanProduct(loanProductId, putLoanProductsRequest);
+      @RequestBody @Validated PostLoanProductsRequest postLoanProductsRequest) {
+    return loanProductService.updateLoanProduct(loanProductId, postLoanProductsRequest);
   }
 
   @Operation(summary = "List Loan Products", description = """

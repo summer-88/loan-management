@@ -31,13 +31,11 @@ import java.math.BigDecimal;
 import java.time.MonthDay;
 import lombok.Getter;
 import lombok.Setter;
-import lombok.ToString;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
 
 @Setter
 @Getter
-@ToString(callSuper = true)
 @DynamicInsert
 @DynamicUpdate
 @Entity

@@ -14,7 +14,6 @@ import com.lipalater.loan.domain.loan.model.ProductGroup;
 import com.lipalater.loan.domain.loan.model.Rate;
 import com.lipalater.loan.dto.product.loan.FloatingRateDTO;
 import com.lipalater.loan.dto.product.loan.PostLoanProductsRequest;
-import com.lipalater.loan.dto.product.loan.PutLoanProductsRequest;
 import com.lipalater.loan.dto.product.loan.data.FloatingRatePeriodData;
 import com.lipalater.loan.dto.product.loan.enums.AccountingRuleType;
 import com.lipalater.loan.dto.product.loan.enums.AmortizationType;
@@ -561,7 +560,7 @@ public class LoanProduct extends AuditableEntity<LoanProduct> {
 
   }
 
-  public void update(PutLoanProductsRequest putLoanProductsRequest) {
+  public void update(PostLoanProductsRequest postLoanProductsRequest) {
 
   }
 

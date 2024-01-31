@@ -9,7 +9,6 @@ import com.lipalater.loan.domain.loan.product.service.LoanProductReaServiceImpl;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.product.loan.GetLoanProductPageResponse;
 import com.lipalater.loan.dto.product.loan.PostLoanProductsRequest;
-import com.lipalater.loan.dto.product.loan.PutLoanProductsRequest;
 import com.lipalater.loan.dto.product.loan.data.LoanProductData;
 import com.lipalater.loan.dto.shared.PageResponse;
 import com.lipalater.loan.dto.shared.SingleResponse;
@@ -43,9 +42,9 @@ public class LoanProductServiceImpl implements LoanProductService {
   @Transactional
   @Override
   public SingleResponse<Result> updateLoanProduct(Long loanProductId,
-      PutLoanProductsRequest putLoanProductsRequest) {
+      PostLoanProductsRequest postLoanProductsRequest) {
     return update.processAndLogCommand(
-        new UpdateLoanProductCommand(loanProductId, putLoanProductsRequest));
+        new UpdateLoanProductCommand(loanProductId, postLoanProductsRequest));
   }
 
   @Transactional
