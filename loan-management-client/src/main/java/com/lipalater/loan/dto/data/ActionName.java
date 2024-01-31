@@ -21,4 +21,5 @@ public enum ActionName {
   SEND_OTP,
   CHECK_EMAIL_OTP,
   CHANGE_PASSWORD,
+  REPAYMENT,
 }

@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import java.io.Serial;
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -37,14 +38,19 @@ public class DisburseLoanRequest implements Serializable {
   @Min(1)
   private Long paymentTypeId;
 
+  @Size(max = 50)
   private String accountNumber;
 
+  @Size(max = 50)
   private String checkNumber;
 
+  @Size(max = 50)
   private String routingCode;
 
+  @Size(max = 50)
   private String receiptNumber;
 
+  @Size(max = 50)
   private String bankNumber;
 
   @DecimalMin(value = "0.0", inclusive = false)

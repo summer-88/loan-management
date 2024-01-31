@@ -27,6 +27,7 @@ import com.lipalater.loan.dto.product.loan.data.LoanProductBorrowerCycleVariatio
 import com.lipalater.loan.dto.product.loan.data.LoanProductData;
 import com.lipalater.loan.dto.product.loan.data.LoanProductInterestRecalculationDetailsData;
 import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -34,6 +35,7 @@ import java.util.Map;
 import java.util.Set;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.CollectionUtils;
 
 @Service
@@ -44,7 +46,7 @@ public class LoanProductReaServiceImpl {
   private final CurrencyRepository currencyRepository;
   private final ProductToGLAccountMappingRepository productToGLAccountMappingRepository;
 
-
+  @Transactional
   public LoanProductData retrieveLoanProduct(Long loanProductId) {
     LoanProduct loanProduct = loanProductRepository.find(loanProductId)
         .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN_PRODUCT, loanProductId));
@@ -255,6 +257,9 @@ public class LoanProductReaServiceImpl {
     List<ProductToGLAccountMapping> productToGLAccountMappings = productToGLAccountMappingRepository.findByProductId(
         loanProductId, PortfolioProductType.LOAN.name(),
         CashAccountsForLoan.FUND_SOURCE.getValue());
+    if(CollectionUtils.isEmpty(productToGLAccountMappings)){
+      return Collections.emptyList();
+    }
     return productToGLAccountMappings.stream().map(coreProductToFinAccountMapping -> {
       PaymentTypeToGLAccountMapper paymentTypeToGLAccountMapper = new PaymentTypeToGLAccountMapper();
       paymentTypeToGLAccountMapper.setPaymentTypeId(
@@ -269,6 +274,9 @@ public class LoanProductReaServiceImpl {
     List<ProductToGLAccountMapping> coreProductToFinAccountMappings = productToGLAccountMappingRepository.findByProductId(
         loanProductId, PortfolioProductType.LOAN.name(),
         CashAccountsForLoan.INCOME_FROM_FEES.getValue());
+    if(CollectionUtils.isEmpty(coreProductToFinAccountMappings)){
+      return Collections.emptyList();
+    }
     return coreProductToFinAccountMappings.stream().map(coreProductToFinAccountMapping -> {
       ChargeToGLAccountMapper chargeToGLAccountMapper = new ChargeToGLAccountMapper();
       chargeToGLAccountMapper.setChargeId(coreProductToFinAccountMapping.getCharge().getId());
@@ -282,6 +290,9 @@ public class LoanProductReaServiceImpl {
     List<ProductToGLAccountMapping> coreProductToFinAccountMappings = productToGLAccountMappingRepository.findByProductId(
         loanProductId, PortfolioProductType.LOAN.name(),
         CashAccountsForLoan.INCOME_FROM_PENALTIES.getValue());
+    if(CollectionUtils.isEmpty(coreProductToFinAccountMappings)){
+      return Collections.emptyList();
+    }
     return coreProductToFinAccountMappings.stream().map(coreProductToFinAccountMapping -> {
       ChargeToGLAccountMapper chargeToGLAccountMapper = new ChargeToGLAccountMapper();
       chargeToGLAccountMapper.setChargeId(coreProductToFinAccountMapping.getCharge().getId());
@@ -294,6 +305,9 @@ public class LoanProductReaServiceImpl {
 
   private List<ChargeProductData> getChargeProductData(List<ChargeProduct> charges,
       CurrencyDto currency) {
+    if(CollectionUtils.isEmpty(charges)){
+      return Collections.emptyList();
+    }
     return charges.stream()
         .map(chargeProduct -> new ChargeProductData(chargeProduct.getId(), chargeProduct.getName(),
             chargeProduct.isActive(), chargeProduct.isPenalty(),
@@ -315,6 +329,9 @@ public class LoanProductReaServiceImpl {
   private LoanProductInterestRecalculationDetailsData getLoanProductInterestRecalculationDetailsData(
       LoanProduct loanProduct) {
     LoanProductInterestRecalculationDetails loanProductInterestRecalculationDetails = loanProduct.getLoanProductInterestRecalculationDetails();
+    if(loanProductInterestRecalculationDetails == null){
+      return null;
+    }
     return new LoanProductInterestRecalculationDetailsData(
         loanProductInterestRecalculationDetails.getId(),
         loanProduct.getId(),
