@@ -4,10 +4,12 @@ import com.lipalater.loan.domain.accounting.model.FinancialActivityAccount;
 import com.lipalater.loan.domain.accounting.model.GLAccount;
 import com.lipalater.loan.domain.accounting.model.GLClosure;
 import com.lipalater.loan.domain.accounting.model.JournalEntry;
+import com.lipalater.loan.domain.accounting.model.PaymentDetail;
 import com.lipalater.loan.domain.accounting.model.ProductToGLAccountMapping;
 import com.lipalater.loan.domain.accounting.repository.FinancialActivityAccountRepository;
 import com.lipalater.loan.domain.accounting.repository.GLClosureRepository;
 import com.lipalater.loan.domain.accounting.repository.JournalEntryRepository;
+import com.lipalater.loan.domain.accounting.repository.PaymentDetailRepository;
 import com.lipalater.loan.domain.accounting.repository.ProductToGLAccountMappingRepository;
 import com.lipalater.loan.domain.exception.Assert;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
@@ -46,6 +48,7 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
   private final ProductToGLAccountMappingRepository productToGLAccountMappingRepository;
   private final LoanTransactionRepository transactionRepository;
   private final JournalEntryRepository journalEntryRepository;
+  private final PaymentDetailRepository paymentDetailRepository;
 
   @Override
   public void createJournalEntriesForLoan(LoanDTO loanDTO) {
@@ -105,6 +108,7 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
     final BigDecimal disbursalAmount = loanTransactionDTO.getAmount();
     final boolean isReversed = loanTransactionDTO.isReversed();
     final Long paymentTypeId = loanTransactionDTO.getPaymentTypeId();
+    final Long paymentDetailId = loanTransactionDTO.getPaymentDetailId();
 
     // create journal entries for the disbursement (or disbursement
     // reversal)
@@ -113,18 +117,21 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
           AccrualAccountsForLoan.LOAN_PORTFOLIO.getValue(),
           FinancialActivityType.financialActivityTypeCodeMap.get(
               FinancialActivityType.ASSET_TRANSFER), loanProductId,
-          paymentTypeId, loanId, transactionId, transactionDate, disbursalAmount, isReversed);
+          paymentTypeId, loanId, transactionId, transactionDate, disbursalAmount, isReversed,
+          paymentDetailId);
     } else if (loanTransactionDTO.isAccountTransfer()) {
       createAccrualBasedJournalEntriesAndReversalsForLoan(office, currencyCode,
           AccrualAccountsForLoan.LOAN_PORTFOLIO.getValue(),
           FinancialActivityType.financialActivityTypeCodeMap.get(
               FinancialActivityType.LIABILITY_TRANSFER), loanProductId,
-          paymentTypeId, loanId, transactionId, transactionDate, disbursalAmount, isReversed);
+          paymentTypeId, loanId, transactionId, transactionDate, disbursalAmount, isReversed,
+          paymentDetailId);
     } else {
       createAccrualBasedJournalEntriesAndReversalsForLoan(office, currencyCode,
           AccrualAccountsForLoan.LOAN_PORTFOLIO.getValue(),
           AccrualAccountsForLoan.FUND_SOURCE.getValue(), loanProductId,
-          paymentTypeId, loanId, transactionId, transactionDate, disbursalAmount, isReversed);
+          paymentTypeId, loanId, transactionId, transactionDate, disbursalAmount, isReversed,
+          paymentDetailId);
     }
   }
 
@@ -143,6 +150,7 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
     final BigDecimal penaltiesAmount = loanTransactionDTO.getPenalties();
     final boolean isReversed = loanTransactionDTO.isReversed();
     final Long paymentTypeId = loanTransactionDTO.getPaymentTypeId();
+    final Long paymentDetailId = loanTransactionDTO.getPaymentDetailId();
 
     // create journal entries for recognizing interest (or reversal)
     if (interestAmount != null && interestAmount.compareTo(BigDecimal.ZERO) != 0) {
@@ -150,7 +158,7 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
           AccrualAccountsForLoan.INTEREST_RECEIVABLE.getValue(),
           AccrualAccountsForLoan.INTEREST_ON_LOANS.getValue(),
           loanProductId, paymentTypeId, loanId, transactionId, transactionDate, interestAmount,
-          isReversed);
+          isReversed, paymentDetailId);
     }
     // create journal entries for the fees application (or reversal)
     if (feesAmount != null && feesAmount.compareTo(BigDecimal.ZERO) != 0) {
@@ -158,7 +166,7 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
           AccrualAccountsForLoan.FEES_RECEIVABLE.getValue(),
           AccrualAccountsForLoan.INCOME_FROM_FEES.getValue(), loanProductId,
           loanId, transactionId, transactionDate, feesAmount, isReversed,
-          loanTransactionDTO.getFeePayments());
+          loanTransactionDTO.getFeePayments(), paymentDetailId);
     }
     // create journal entries for the penalties application (or reversal)
     if (penaltiesAmount != null && penaltiesAmount.compareTo(BigDecimal.ZERO) != 0) {
@@ -166,7 +174,7 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
           AccrualAccountsForLoan.PENALTIES_RECEIVABLE.getValue(),
           AccrualAccountsForLoan.INCOME_FROM_PENALTIES.getValue(),
           loanProductId, loanId, transactionId, transactionDate, penaltiesAmount, isReversed,
-          loanTransactionDTO.getPenaltyPayments());
+          loanTransactionDTO.getPenaltyPayments(), paymentDetailId);
     }
   }
 
@@ -187,6 +195,7 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
     final BigDecimal penaltiesAmount = loanTransactionDTO.getPenalties();
     final BigDecimal overPaymentAmount = loanTransactionDTO.getOverPayment();
     final Long paymentTypeId = loanTransactionDTO.getPaymentTypeId();
+    final Long paymentDetailId = loanTransactionDTO.getPaymentDetailId();
     final boolean isReversal = loanTransactionDTO.isReversed();
 
     BigDecimal totalDebitAmount = new BigDecimal(0);
@@ -223,7 +232,7 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
         createCreditJournalEntryOrReversalForLoanCharges(office, currencyCode,
             AccrualAccountsForLoan.INCOME_FROM_FEES.getValue(), loanProductId, loanId,
             transactionId, transactionDate,
-            feesAmount, isReversal, loanTransactionDTO.getFeePayments());
+            feesAmount, isReversal, loanTransactionDTO.getFeePayments(), paymentDetailId);
       } else {
         GLAccount account = getLinkedGLAccountForLoanProduct(loanProductId,
             AccrualAccountsForLoan.FEES_RECEIVABLE.getValue(), paymentTypeId);
@@ -276,7 +285,7 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
     for (Map.Entry<GLAccount, BigDecimal> entry : accountMap.entrySet()) {
       createCreditJournalEntryOrReversalForLoan(office, currencyCode, loanId,
           transactionId, transactionDate,
-          entry.getValue(), isReversal, entry.getKey());
+          entry.getValue(), isReversal, entry.getKey(), paymentDetailId);
     }
     /**
      * Single DEBIT transaction for write-offs or Repayments (and their reversals)
@@ -286,32 +295,32 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
         createDebitJournalEntryOrReversalForLoan(office, currencyCode,
             AccrualAccountsForLoan.LOSSES_WRITTEN_OFF.getValue(), loanProductId, paymentTypeId,
             loanId, transactionId,
-            transactionDate, totalDebitAmount, isReversal);
+            transactionDate, totalDebitAmount, isReversal, paymentDetailId);
       } else {
         if (loanTransactionDTO.isLoanToLoanTransfer()) {
           createDebitJournalEntryOrReversalForLoan(office, currencyCode,
               FinancialActivityType.financialActivityTypeCodeMap.get(
                   FinancialActivityType.ASSET_TRANSFER),
               loanProductId, paymentTypeId, loanId, transactionId, transactionDate,
-              totalDebitAmount, isReversal);
+              totalDebitAmount, isReversal, paymentDetailId);
         } else if (loanTransactionDTO.isAccountTransfer()) {
           createDebitJournalEntryOrReversalForLoan(office, currencyCode,
               FinancialActivityType.financialActivityTypeCodeMap.get(
                   FinancialActivityType.LIABILITY_TRANSFER), loanProductId, paymentTypeId, loanId,
               transactionId,
-              transactionDate, totalDebitAmount, isReversal);
+              transactionDate, totalDebitAmount, isReversal, paymentDetailId);
         } else {
           if (loanTransactionDTO.getTransactionType().isGoodwillCredit()) {
             createDebitJournalEntryOrReversalForLoan(office, currencyCode,
                 AccrualAccountsForLoan.GOODWILL_CREDIT.getValue(), loanProductId, paymentTypeId,
                 loanId, transactionId,
-                transactionDate, totalDebitAmount, isReversal);
+                transactionDate, totalDebitAmount, isReversal, paymentDetailId);
 
           } else {
             createDebitJournalEntryOrReversalForLoan(office, currencyCode,
                 AccrualAccountsForLoan.FUND_SOURCE.getValue(), loanProductId, paymentTypeId, loanId,
                 transactionId,
-                transactionDate, totalDebitAmount, isReversal);
+                transactionDate, totalDebitAmount, isReversal, paymentDetailId);
           }
         }
       }
@@ -337,12 +346,13 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
     final BigDecimal amount = loanTransactionDTO.getAmount();
     final boolean isReversal = loanTransactionDTO.isReversed();
     final Long paymentTypeId = loanTransactionDTO.getPaymentTypeId();
+    final Long paymentDetailId = loanTransactionDTO.getPaymentDetailId();
 
     createAccrualBasedJournalEntriesAndReversalsForLoan(office, currencyCode,
         AccrualAccountsForLoan.FUND_SOURCE.getValue(),
         AccrualAccountsForLoan.INCOME_FROM_RECOVERY.getValue(), loanProductId, paymentTypeId,
         loanId, transactionId,
-        transactionDate, amount, isReversal);
+        transactionDate, amount, isReversal, paymentDetailId);
   }
 
   private void createJournalEntriesForCreditBalanceRefund(final LoanDTO loanDTO,
@@ -359,11 +369,13 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
     final BigDecimal refundAmount = loanTransactionDTO.getAmount();
     final boolean isReversal = loanTransactionDTO.isReversed();
     final Long paymentTypeId = loanTransactionDTO.getPaymentTypeId();
+    final Long paymentDetailId = loanTransactionDTO.getPaymentDetailId();
 
     createAccrualBasedJournalEntriesAndReversalsForLoan(office, currencyCode,
         AccrualAccountsForLoan.LOAN_PORTFOLIO.getValue(),
         AccrualAccountsForLoan.OVERPAYMENT.getValue(), loanProductId,
-        paymentTypeId, loanId, transactionId, transactionDate, refundAmount, isReversal);
+        paymentTypeId, loanId, transactionId, transactionDate, refundAmount, isReversal,
+        paymentDetailId);
   }
 
   private void createJournalEntriesForRefund(final LoanDTO loanDTO,
@@ -379,6 +391,7 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
     final BigDecimal refundAmount = loanTransactionDTO.getAmount();
     final boolean isReversal = loanTransactionDTO.isReversed();
     final Long paymentTypeId = loanTransactionDTO.getPaymentTypeId();
+    final Long paymentDetailId = loanTransactionDTO.getPaymentDetailId();
 
     if (loanTransactionDTO.isAccountTransfer()) {
       createCashBasedJournalEntriesAndReversalsForLoan(office, currencyCode,
@@ -386,13 +399,13 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
           FinancialActivityType.financialActivityTypeCodeMap.get(
               FinancialActivityType.LIABILITY_TRANSFER), loanProductId, paymentTypeId, loanId,
           transactionId, transactionDate,
-          refundAmount, isReversal);
+          refundAmount, isReversal, paymentDetailId);
     } else {
       createCashBasedJournalEntriesAndReversalsForLoan(office, currencyCode,
           CashAccountsForLoan.OVERPAYMENT.getValue(),
           CashAccountsForLoan.FUND_SOURCE.getValue(), loanProductId, paymentTypeId, loanId,
           transactionId, transactionDate,
-          refundAmount, isReversal);
+          refundAmount, isReversal, paymentDetailId);
     }
   }
 
@@ -402,7 +415,7 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
       final Long loanProductId, final Long paymentTypeId,
       final Long loanId, final String transactionId, final LocalDate transactionDate,
       final BigDecimal amount,
-      final boolean isReversal) {
+      final boolean isReversal, final Long paymentDetailId) {
     int accountTypeToDebitId = accountTypeToBeDebited;
     int accountTypeToCreditId = accountTypeToBeCredited;
     // reverse debits and credits for reversals
@@ -412,22 +425,23 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
     }
     createJournalEntriesForLoan(office, currencyCode, accountTypeToDebitId, accountTypeToCreditId,
         loanProductId, paymentTypeId, loanId,
-        transactionId, transactionDate, amount);
+        transactionId, transactionDate, amount, paymentDetailId);
   }
 
   public void createDebitJournalEntryOrReversalForLoan(final Office office,
       final String currencyCode, final int accountMappingTypeId,
       final Long loanProductId, final Long paymentTypeId, final Long loanId,
       final String transactionId,
-      final LocalDate transactionDate, final BigDecimal amount, final boolean isReversal) {
+      final LocalDate transactionDate, final BigDecimal amount, final boolean isReversal,
+      final Long paymentDetailId) {
     final GLAccount account = getLinkedGLAccountForLoanProduct(loanProductId, accountMappingTypeId,
         paymentTypeId);
     if (isReversal) {
       createCreditJournalEntryForLoan(office, currencyCode, account, loanId, transactionId,
-          transactionDate, amount);
+          transactionDate, amount, paymentDetailId);
     } else {
       createDebitJournalEntryForLoan(office, currencyCode, account, loanId, transactionId,
-          transactionDate, amount);
+          transactionDate, amount, paymentDetailId);
     }
   }
 
@@ -448,6 +462,7 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
     final BigDecimal overPaymentAmount = loanTransactionDTO.getOverPayment();
     final boolean isReversal = loanTransactionDTO.isReversed();
     final Long paymentTypeId = loanTransactionDTO.getPaymentTypeId();
+    final Long paymentDetailId = loanTransactionDTO.getPaymentDetailId();
 
     BigDecimal totalDebitAmount = new BigDecimal(0);
 
@@ -455,7 +470,8 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
       totalDebitAmount = totalDebitAmount.add(principalAmount);
       createCreditJournalEntryOrReversalForLoan(office, currencyCode,
           CashAccountsForLoan.LOAN_PORTFOLIO, loanProductId,
-          paymentTypeId, loanId, transactionId, transactionDate, principalAmount, !isReversal);
+          paymentTypeId, loanId, transactionId, transactionDate, principalAmount, !isReversal,
+          paymentDetailId);
     }
 
     if (interestAmount != null && interestAmount.compareTo(BigDecimal.ZERO) != 0) {
@@ -463,7 +479,7 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
       createCreditJournalEntryOrReversalForLoan(office, currencyCode,
           CashAccountsForLoan.INTEREST_ON_LOANS,
           loanProductId, paymentTypeId, loanId, transactionId, transactionDate, interestAmount,
-          !isReversal);
+          !isReversal, paymentDetailId);
     }
 
     if (feesAmount != null && feesAmount.compareTo(BigDecimal.ZERO) != 0) {
@@ -481,7 +497,7 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
       createCreditJournalEntryOrReversalForLoanCharges(office, currencyCode,
           CashAccountsForLoan.INCOME_FROM_FEES.getValue(), loanProductId, loanId, transactionId,
           transactionDate, feesAmount,
-          !isReversal, chargePaymentDTOs);
+          !isReversal, chargePaymentDTOs, paymentDetailId);
     }
 
     if (penaltiesAmount != null && penaltiesAmount.compareTo(BigDecimal.ZERO) != 0) {
@@ -499,34 +515,35 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
       createCreditJournalEntryOrReversalForLoanCharges(office, currencyCode,
           CashAccountsForLoan.INCOME_FROM_PENALTIES.getValue(), loanProductId, loanId,
           transactionId, transactionDate,
-          penaltiesAmount, !isReversal, chargePaymentDTOs);
+          penaltiesAmount, !isReversal, chargePaymentDTOs, paymentDetailId);
     }
 
     if (overPaymentAmount != null && overPaymentAmount.compareTo(BigDecimal.ZERO) != 0) {
       totalDebitAmount = totalDebitAmount.add(overPaymentAmount);
       createCreditJournalEntryOrReversalForLoan(office, currencyCode,
           CashAccountsForLoan.OVERPAYMENT, loanProductId,
-          paymentTypeId, loanId, transactionId, transactionDate, overPaymentAmount, !isReversal);
+          paymentTypeId, loanId, transactionId, transactionDate, overPaymentAmount, !isReversal,
+          paymentDetailId);
     }
 
     /*** create a single debit entry (or reversal) for the entire amount **/
     createDebitJournalEntryOrReversalForLoan(office, currencyCode,
         CashAccountsForLoan.FUND_SOURCE.getValue(),
         loanProductId, paymentTypeId, loanId, transactionId, transactionDate, totalDebitAmount,
-        !isReversal);
+        !isReversal, paymentDetailId);
   }
 
   public void createCreditJournalEntryOrReversalForLoan(final Office office,
       final String currencyCode, final Long loanId,
       final String transactionId, final LocalDate transactionDate, final BigDecimal amount,
       final boolean isReversal,
-      final GLAccount account) {
+      final GLAccount account, final Long paymentDetailId) {
     if (isReversal) {
       createDebitJournalEntryForLoan(office, currencyCode, account, loanId, transactionId,
-          transactionDate, amount);
+          transactionDate, amount, paymentDetailId);
     } else {
       createCreditJournalEntryForLoan(office, currencyCode, account, loanId, transactionId,
-          transactionDate, amount);
+          transactionDate, amount, paymentDetailId);
     }
   }
 
@@ -535,23 +552,24 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
       final CashAccountsForLoan accountMappingType, final Long loanProductId,
       final Long paymentTypeId, final Long loanId,
       final String transactionId, final LocalDate transactionDate, final BigDecimal amount,
-      final Boolean isReversal) {
+      final Boolean isReversal, final Long paymentDetailId) {
     final int accountMappingTypeId = accountMappingType.getValue();
     createCreditJournalEntryOrReversalForLoan(office, currencyCode, accountMappingTypeId,
         loanProductId, paymentTypeId, loanId,
-        transactionId, transactionDate, amount, isReversal);
+        transactionId, transactionDate, amount, isReversal, paymentDetailId);
   }
 
   private void createCreditJournalEntryOrReversalForLoan(final Office office,
       final String currencyCode, final int accountMappingTypeId,
       final Long loanProductId, final Long paymentTypeId, final Long loanId,
       final String transactionId,
-      final LocalDate transactionDate, final BigDecimal amount, final Boolean isReversal) {
+      final LocalDate transactionDate, final BigDecimal amount, final Boolean isReversal,
+      final Long paymentDetailId) {
     final GLAccount account = getLinkedGLAccountForLoanProduct(loanProductId, accountMappingTypeId,
         paymentTypeId);
     createCreditJournalEntryOrReversalForLoan(office, currencyCode, loanId, transactionId,
         transactionDate, amount, isReversal,
-        account);
+        account, paymentDetailId);
   }
 
   public void createAccrualBasedJournalEntriesAndReversalsForLoan(final Office office,
@@ -560,7 +578,7 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
       final Long loanProductId, final Long paymentTypeId,
       final Long loanId, final String transactionId, final LocalDate transactionDate,
       final BigDecimal amount,
-      final boolean isReversal) {
+      final boolean isReversal, final Long paymentDetailId) {
     int accountTypeToDebitId = accountTypeToBeDebited;
     int accountTypeToCreditId = accountTypeToBeCredited;
     // reverse debits and credits for reversals
@@ -570,7 +588,7 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
     }
     createJournalEntriesForLoan(office, currencyCode, accountTypeToDebitId, accountTypeToCreditId,
         loanProductId, paymentTypeId, loanId,
-        transactionId, transactionDate, amount);
+        transactionId, transactionDate, amount, paymentDetailId);
   }
 
   public void createAccrualBasedJournalEntriesAndReversalsForLoanCharges(final Office office,
@@ -579,7 +597,7 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
       final Long loanProductId, final Long loanId,
       final String transactionId, final LocalDate transactionDate, final BigDecimal totalAmount,
       final boolean isReversal,
-      final List<ChargePaymentDTO> chargePaymentDTOs) {
+      final List<ChargePaymentDTO> chargePaymentDTOs, final Long paymentDetailId) {
 
     GLAccount receivableAccount = getLinkedGLAccountForLoanCharges(loanProductId,
         accountTypeToBeDebited, null);
@@ -606,14 +624,14 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
       totalCreditedAmount = totalCreditedAmount.add(amount);
       if (isReversal) {
         createDebitJournalEntryForLoan(office, currencyCode, account, loanId, transactionId,
-            transactionDate, amount);
+            transactionDate, amount, paymentDetailId);
         createCreditJournalEntryForLoan(office, currencyCode, receivableAccount, loanId,
-            transactionId, transactionDate, amount);
+            transactionId, transactionDate, amount, paymentDetailId);
       } else {
         createDebitJournalEntryForLoan(office, currencyCode, receivableAccount, loanId,
-            transactionId, transactionDate, amount);
+            transactionId, transactionDate, amount, paymentDetailId);
         createCreditJournalEntryForLoan(office, currencyCode, account, loanId, transactionId,
-            transactionDate, amount);
+            transactionDate, amount, paymentDetailId);
       }
     }
 
@@ -626,7 +644,7 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
       final int accountMappingTypeId, final Long loanProductId, final Long loanId,
       final String transactionId,
       final LocalDate transactionDate, final BigDecimal totalAmount, final boolean isReversal,
-      final List<ChargePaymentDTO> chargePaymentDTOs) {
+      final List<ChargePaymentDTO> chargePaymentDTOs, final Long paymentDetailId) {
     /***
      * Map to track each account and the net credit to be made for a particular account
      ***/
@@ -653,10 +671,10 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
       totalCreditedAmount = totalCreditedAmount.add(amount);
       if (isReversal) {
         createDebitJournalEntryForLoan(office, currencyCode, account, loanId, transactionId,
-            transactionDate, amount);
+            transactionDate, amount, paymentDetailId);
       } else {
         createCreditJournalEntryForLoan(office, currencyCode, account, loanId, transactionId,
-            transactionDate, amount);
+            transactionDate, amount, paymentDetailId);
       }
     }
 
@@ -668,15 +686,16 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
       final int accountTypeToDebitId,
       final int accountTypeToCreditId, final Long loanProductId, final Long paymentTypeId,
       final Long loanId,
-      final String transactionId, final LocalDate transactionDate, final BigDecimal amount) {
+      final String transactionId, final LocalDate transactionDate, final BigDecimal amount,
+      final Long paymentDetailId) {
     final GLAccount debitAccount = getLinkedGLAccountForLoanProduct(loanProductId,
         accountTypeToDebitId, paymentTypeId);
     final GLAccount creditAccount = getLinkedGLAccountForLoanProduct(loanProductId,
         accountTypeToCreditId, paymentTypeId);
     createDebitJournalEntryForLoan(office, currencyCode, debitAccount, loanId, transactionId,
-        transactionDate, amount);
+        transactionDate, amount, paymentDetailId);
     createCreditJournalEntryForLoan(office, currencyCode, creditAccount, loanId, transactionId,
-        transactionDate, amount);
+        transactionDate, amount, paymentDetailId);
   }
 
   public GLAccount getLinkedGLAccountForLoanProduct(final Long loanProductId,
@@ -748,7 +767,8 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
 
   private void createDebitJournalEntryForLoan(final Office office, final String currencyCode,
       final GLAccount account, final Long loanId,
-      final String transactionId, final LocalDate transactionDate, final BigDecimal amount) {
+      final String transactionId, final LocalDate transactionDate, final BigDecimal amount,
+      final Long paymentDetailId) {
     final boolean manualEntry = false;
     LoanTransaction loanTransaction = null;
     String modifiedTransactionId = transactionId;
@@ -758,17 +778,27 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
           .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN_TRANSACTION, id));
       modifiedTransactionId = LOAN_TRANSACTION_IDENTIFIER + transactionId;
     }
-    final JournalEntry journalEntry = JournalEntry.createNew(office, null, account, currencyCode,
+    String receiptNumber = null;
+    PaymentDetail paymentDetail = null;
+    if (paymentDetailId != null) {
+      paymentDetail = paymentDetailRepository.find(paymentDetailId).orElse(null);
+      if (paymentDetail != null) {
+        receiptNumber = paymentDetail.getReceiptNumber();
+      }
+    }
+    final JournalEntry journalEntry = JournalEntry.createNew(office, paymentDetail, account,
+        currencyCode,
         modifiedTransactionId,
         manualEntry, transactionDate, JournalEntryType.DEBIT, amount, null,
-        PortfolioProductType.LOAN, loanId, null,
+        PortfolioProductType.LOAN, loanId, receiptNumber,
         loanTransaction, null, null, null);
     journalEntryRepository.save(journalEntry);
   }
 
   private void createCreditJournalEntryForLoan(final Office office, final String currencyCode,
       final GLAccount account, final Long loanId,
-      final String transactionId, final LocalDate transactionDate, final BigDecimal amount) {
+      final String transactionId, final LocalDate transactionDate, final BigDecimal amount,
+      final Long paymentDetailId) {
     final boolean manualEntry = false;
     LoanTransaction loanTransaction = null;
     String modifiedTransactionId = transactionId;
@@ -778,10 +808,19 @@ public class AccrualBasedAccountingProcessorForLoan implements AccountingProcess
           .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN_TRANSACTION, id));
       modifiedTransactionId = LOAN_TRANSACTION_IDENTIFIER + transactionId;
     }
-    final JournalEntry journalEntry = JournalEntry.createNew(office, null, account, currencyCode,
+    String receiptNumber = null;
+    PaymentDetail paymentDetail = null;
+    if (paymentDetailId != null) {
+      paymentDetail = paymentDetailRepository.find(paymentDetailId).orElse(null);
+      if (paymentDetail != null) {
+        receiptNumber = paymentDetail.getReceiptNumber();
+      }
+    }
+    final JournalEntry journalEntry = JournalEntry.createNew(office, paymentDetail, account,
+        currencyCode,
         modifiedTransactionId,
         manualEntry, transactionDate, JournalEntryType.CREDIT, amount, null,
-        PortfolioProductType.LOAN, loanId, null,
+        PortfolioProductType.LOAN, loanId, receiptNumber,
         loanTransaction, null, null, null);
     journalEntryRepository.save(journalEntry);
   }

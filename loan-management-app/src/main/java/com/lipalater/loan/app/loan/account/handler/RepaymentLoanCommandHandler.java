@@ -20,7 +20,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @RequiredArgsConstructor
 @CommandType(entity = EntityName.LOAN, action = ActionName.REPAYMENT)
-public class RepaymentLoanCommandHandler implements CommandSourceHandler<RepaymentLoanCommand, Result> {
+public class RepaymentLoanCommandHandler implements
+    CommandSourceHandler<RepaymentLoanCommand, Result> {
 
   private final LoanRepository loanRepository;
   private final LoanSummaryWrapper loanSummaryWrapper;
@@ -34,7 +35,6 @@ public class RepaymentLoanCommandHandler implements CommandSourceHandler<Repayme
         .orElseThrow(() -> ExceptionFactory.notFound(EntityName.LOAN, loanId));
     loan.setHelpers(new DefaultLoanLifecycleStateMachine(), this.loanSummaryWrapper,
         this.loanRepaymentScheduleTransactionProcessorFactory);
-
 
     return SingleResponse.of(Result.builder().resourceId(loanId).build());
   }

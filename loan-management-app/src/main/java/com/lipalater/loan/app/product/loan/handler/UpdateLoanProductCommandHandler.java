@@ -37,18 +37,21 @@ public class UpdateLoanProductCommandHandler implements
     LoanProductMinMaxConstraints loanProductMinMaxConstraints = loanProduct.loanProductMinMaxConstraints();
     loanProductMinMaxConstraints.setMinPrincipal(postLoanProductsRequest.getMinPrincipal());
     loanProductMinMaxConstraints.setMaxPrincipal(postLoanProductsRequest.getMaxPrincipal());
-    loanProductMinMaxConstraints.setMinNominalInterestRatePerPeriod(postLoanProductsRequest.getMinInterestRatePerPeriod());
-    loanProductMinMaxConstraints.setMaxNominalInterestRatePerPeriod(postLoanProductsRequest.getMaxInterestRatePerPeriod());
-    loanProductMinMaxConstraints.setMinNumberOfRepayments(postLoanProductsRequest.getMinNumberOfRepayments());
+    loanProductMinMaxConstraints.setMinNominalInterestRatePerPeriod(
+        postLoanProductsRequest.getMinInterestRatePerPeriod());
+    loanProductMinMaxConstraints.setMaxNominalInterestRatePerPeriod(
+        postLoanProductsRequest.getMaxInterestRatePerPeriod());
+    loanProductMinMaxConstraints.setMinNumberOfRepayments(
+        postLoanProductsRequest.getMinNumberOfRepayments());
     loanProductMinMaxConstraints.setMaxNumberOfRepayments(
         postLoanProductsRequest.getMaxNumberOfRepayments());
-    loanProduct.setLinkedToFloatingInterestRate(postLoanProductsRequest.getIsLinkedToFloatingInterestRates());
+    loanProduct.setLinkedToFloatingInterestRate(
+        postLoanProductsRequest.getIsLinkedToFloatingInterestRates());
 
     loanProduct.validateLoanProductPreSave();
     loanProductRepository.save(loanProduct);
     return SingleResponse.of(Result.builder().resourceId(loanProduct.getId()).build());
   }
-
 
 
 }

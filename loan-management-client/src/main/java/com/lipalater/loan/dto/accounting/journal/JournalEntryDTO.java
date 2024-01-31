@@ -3,6 +3,7 @@ package com.lipalater.loan.dto.accounting.journal;
 import com.lipalater.loan.dto.accounting.enums.GLAccountType;
 import com.lipalater.loan.dto.accounting.enums.JournalEntryType;
 import com.lipalater.loan.dto.accounting.enums.PortfolioProductType;
+import com.lipalater.loan.dto.product.loan.enums.LoanTransactionType;
 import com.lipalater.loan.dto.shared.DTO;
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -12,6 +13,8 @@ import lombok.Setter;
 @Getter
 @Setter
 public class JournalEntryDTO extends DTO {
+
+  private Long id;
 
   private Long officeId;
 
@@ -33,6 +36,8 @@ public class JournalEntryDTO extends DTO {
 
   private String transactionId;
 
+  private LoanTransactionType loanTransactionType;
+
   private Boolean manualEntry;
 
   private Boolean reversed;
@@ -40,4 +45,6 @@ public class JournalEntryDTO extends DTO {
   private PortfolioProductType entityType;
 
   private Long entityId;
+
+  private String reference;
 }

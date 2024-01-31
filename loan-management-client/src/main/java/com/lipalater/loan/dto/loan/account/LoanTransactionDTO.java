@@ -14,6 +14,7 @@ public class LoanTransactionDTO {
 
   private final Long officeId;
   private final Long paymentTypeId;
+  private final Long paymentDetailId;
   private final String transactionId;
   private final LocalDate transactionDate;
   private final LoanTransactionEnumData transactionType;

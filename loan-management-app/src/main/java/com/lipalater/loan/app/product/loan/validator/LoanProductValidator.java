@@ -12,6 +12,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class LoanProductValidator {
+
   public void validateLoanProduct(PostLoanProductsRequest postLoanProductsRequest) {
     final LocalDate startDate = postLoanProductsRequest.getStartDate();
     final LocalDate closeDate = postLoanProductsRequest.getCloseDate();

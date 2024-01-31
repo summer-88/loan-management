@@ -78,6 +78,8 @@ public class JournalEntryWritePlatformServiceJpaRepositoryImpl implements
       final BigDecimal overPayments = (BigDecimal) map.get("overPaymentPortion");
       final boolean reversed = (Boolean) map.get("reversed");
       final Long paymentTypeId = (Long) map.get("paymentTypeId");
+      final Long paymentDetailId =
+          map.get("paymentDetailId") == null ? null : (Long) map.get("paymentDetailId");
 
       final List<ChargePaymentDTO> feePaymentDetails = new ArrayList<>();
       final List<ChargePaymentDTO> penaltyPaymentDetails = new ArrayList<>();
@@ -105,7 +107,7 @@ public class JournalEntryWritePlatformServiceJpaRepositoryImpl implements
             Long.parseLong(transactionId));
       }
       final LoanTransactionDTO transaction = new LoanTransactionDTO(transactionOfficeId,
-          paymentTypeId, transactionId,
+          paymentTypeId, paymentDetailId, transactionId,
           transactionDate,
           new com.lipalater.loan.dto.loan.enums.LoanTransactionEnumData(transactionType.id(),
               transactionType.getCode(), transactionType.getValue()), amount, principal, interest,

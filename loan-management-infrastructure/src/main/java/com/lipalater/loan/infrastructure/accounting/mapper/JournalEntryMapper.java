@@ -26,6 +26,8 @@ public abstract class JournalEntryMapper extends
   @Mapping(target = "glAccountId", source = "glAccount.id")
   @Mapping(target = "glAccountCode", source = "glAccount.glCode")
   @Mapping(target = "glAccountType", source = "glAccount.type")
+  @Mapping(target = "loanTransactionType", expression = "java(domain.getLoanTransaction() == null ? null : domain.getLoanTransaction().getTypeOf())")
+  @Mapping(target = "reference", source = "referenceNumber")
   public abstract JournalEntryDTO toDTO(JournalEntry domain);
 
   @Mapping(target = "officeName", source = "office.name")

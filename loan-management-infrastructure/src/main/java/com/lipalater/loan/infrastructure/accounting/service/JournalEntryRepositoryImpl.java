@@ -146,6 +146,11 @@ public class JournalEntryRepositoryImpl implements JournalEntryRepository {
             LocalDateTimeUtil.parseDate(journalEntryListQry.getEndDate())));
       }
 
+      if (CharSequenceUtil.isNotBlank(journalEntryListQry.getTransactionIds())) {
+        String[] transactionIdArray = journalEntryListQry.getTransactionIds().split(",");
+        predicates.add(root.get("loanTransaction").get("id").in((Object[]) transactionIdArray));
+      }
+
       return cb.and(predicates.toArray(new Predicate[0]));
     };
   }

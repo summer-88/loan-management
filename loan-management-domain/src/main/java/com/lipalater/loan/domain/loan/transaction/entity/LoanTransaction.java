@@ -687,6 +687,7 @@ public class LoanTransaction extends AuditableEntity<LoanTransaction> {
 
     if (this.paymentDetail != null) {
       thisTransactionData.put("paymentTypeId", this.paymentDetail.getPaymentType().getId());
+      thisTransactionData.put("paymentDetailId", this.paymentDetail.getId());
     }
 
     if (!this.loanChargesPaid.isEmpty()) {
