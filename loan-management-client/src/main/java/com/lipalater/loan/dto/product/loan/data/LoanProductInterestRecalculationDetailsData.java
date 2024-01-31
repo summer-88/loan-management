@@ -38,4 +38,11 @@ public class LoanProductInterestRecalculationDetailsData implements Serializable
   private final boolean isCompoundingToBePostedAsTransaction;
   private final LoanPreClosureInterestCalculationStrategy preClosureInterestCalculationStrategy;
   private final boolean allowCompoundingOnEod;
+
+  public boolean getIsArrearsBasedOnOriginalSchedule() {
+    return isArrearsBasedOnOriginalSchedule;
+  }
+  public boolean getIsCompoundingToBePostedAsTransaction() {
+    return isCompoundingToBePostedAsTransaction;
+  }
 }
