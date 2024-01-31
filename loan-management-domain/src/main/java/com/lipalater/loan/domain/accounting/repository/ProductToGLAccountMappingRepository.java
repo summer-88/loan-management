@@ -12,7 +12,7 @@ public interface ProductToGLAccountMappingRepository extends
   List<ProductToGLAccountMapping> findByGlAccountId(Long glAccountId);
 
   List<ProductToGLAccountMapping> findAllByGlAccountTypeAndProductIdAndProductType(
-      GLAccountType glAccountType,Long productId, PortfolioProductType productType);
+      GLAccountType glAccountType, Long productId, PortfolioProductType productType);
 
   List<ProductToGLAccountMapping> findByProductId(Long productId, String productType,
       Integer financialAccountType);

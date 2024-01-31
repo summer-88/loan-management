@@ -42,6 +42,7 @@ public class LoanProductInterestRecalculationDetailsData implements Serializable
   public boolean getIsArrearsBasedOnOriginalSchedule() {
     return isArrearsBasedOnOriginalSchedule;
   }
+
   public boolean getIsCompoundingToBePostedAsTransaction() {
     return isCompoundingToBePostedAsTransaction;
   }

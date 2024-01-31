@@ -14,7 +14,7 @@ public interface ProductToGLAccountMappingJpaRepository extends
   List<ProductToGLAccountMapping> findByGlAccountId(Long glAccountId);
 
   List<ProductToGLAccountMapping> findAllByGlAccount_TypeAndProductIdAndProductType(
-      GLAccountType glAccountType,Long productId, PortfolioProductType productType);
+      GLAccountType glAccountType, Long productId, PortfolioProductType productType);
 
   @Query(value = "select * from acc_product_mapping where product_id =:productId and product_type =:productType and financial_account_type=:financialAccountType and payment_type=:paymentType limit 1", nativeQuery = true)
   ProductToGLAccountMapping findByProductIdAndProductTypeAndFinancialAccountTypeAndPaymentType(
