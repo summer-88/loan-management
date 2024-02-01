@@ -1866,9 +1866,7 @@ public class Loan extends AuditableEntity<Loan> {
         this.loanRepaymentScheduleDetail.setPrincipal(this.proposedPrincipal);
 
         actualChanges.put("approvedLoanAmount", this.proposedPrincipal);
-        actualChanges.put("principal",
-            this.proposedPrincipal);
-
+        actualChanges.put("principal", this.proposedPrincipal);
       }
 
       actualChanges.put("approvedOnDate", "");

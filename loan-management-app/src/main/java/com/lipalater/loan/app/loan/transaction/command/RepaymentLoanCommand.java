@@ -1,4 +1,4 @@
-package com.lipalater.loan.app.loan.account.command;
+package com.lipalater.loan.app.loan.transaction.command;
 
 import com.lipalater.loan.app.command.shared.UpdateCommand;
 import com.lipalater.loan.dto.data.ActionName;

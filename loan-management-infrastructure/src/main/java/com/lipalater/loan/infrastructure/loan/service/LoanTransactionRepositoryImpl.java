@@ -16,7 +16,7 @@ public class LoanTransactionRepositoryImpl implements LoanTransactionRepository 
 
   @Override
   public LoanTransaction save(LoanTransaction loanTransaction) {
-    return loanTransactionJpaRepository.save(loanTransaction);
+    return loanTransactionJpaRepository.saveAndFlush(loanTransaction);
   }
 
   @Override
