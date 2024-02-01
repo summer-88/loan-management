@@ -9,4 +9,6 @@ public interface LoanTransactionJpaRepository extends JpaRepository<LoanTransact
     JpaSpecificationExecutor<LoanTransaction> {
 
   List<LoanTransaction> findByLoanId(Long loanId);
+
+  LoanTransaction findByLoanIdAndId(Long loanId, Long transactionId);
 }

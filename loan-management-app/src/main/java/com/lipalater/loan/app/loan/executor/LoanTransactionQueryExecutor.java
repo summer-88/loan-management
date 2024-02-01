@@ -15,4 +15,8 @@ public class LoanTransactionQueryExecutor {
   public List<LoanTransaction> findByLoanId(Long loanId) {
     return loanTransactionRepository.findByLoanId(loanId);
   }
+
+  public LoanTransaction findByLoanIdAndTransactionId(Long loanId, Long transactionId) {
+    return loanTransactionRepository.findByLoanIdAndTransactionId(loanId, transactionId);
+  }
 }

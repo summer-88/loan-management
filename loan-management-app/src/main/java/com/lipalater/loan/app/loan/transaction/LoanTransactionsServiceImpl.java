@@ -3,6 +3,7 @@ package com.lipalater.loan.app.loan.transaction;
 import com.lipalater.loan.api.loan.LoanTransactionsService;
 import com.lipalater.loan.app.command.service.SynchronousCommandProcessingService;
 import com.lipalater.loan.app.loan.executor.LoanQueryExecutor;
+import com.lipalater.loan.app.loan.executor.LoanTransactionQueryExecutor;
 import com.lipalater.loan.app.loan.transaction.command.RepaymentLoanCommand;
 import com.lipalater.loan.dto.loan.account.LoanSimpleTransactionDto;
 import com.lipalater.loan.dto.loan.transaction.PostLoansLoanIdTransactionsRequest;
@@ -20,6 +21,8 @@ public class LoanTransactionsServiceImpl implements LoanTransactionsService {
 
   private final LoanQueryExecutor loanQueryExecutor;
 
+  private final LoanTransactionQueryExecutor loanTransactionQueryExecutor;
+
   private final LoanMapper loanMapper;
 
   private final SynchronousCommandProcessingService<RepaymentLoanCommand, PostLoansLoanIdTransactionsResponse> repayment;
@@ -33,7 +36,8 @@ public class LoanTransactionsServiceImpl implements LoanTransactionsService {
   @Override
   public SingleResponse<LoanSimpleTransactionDto> retrieveTransaction(Long loanId,
       Long transactionId) {
-    return null;
+    return SingleResponse.of(loanMapper.getTransaction(
+        loanTransactionQueryExecutor.findByLoanIdAndTransactionId(loanId, transactionId)));
   }
 
   @Override

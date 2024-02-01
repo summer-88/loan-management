@@ -313,30 +313,7 @@ public interface LoanMapper {
     List<LoanSimpleTransactionDto> transactions = new ArrayList<>();
 
     if (CollUtil.isNotEmpty(loan.getLoanTransactions())) {
-      loan.getLoanTransactions().forEach(t -> {
-        LoanSimpleTransactionDto loanTransactionDto = new LoanSimpleTransactionDto();
-        loanTransactionDto.setId(t.getId());
-        loanTransactionDto.setDate(t.getTransactionDate());
-        loanTransactionDto.setSubmittedOnDate(t.getSubmittedOnDate());
-        loanTransactionDto.setType(t.getTypeOf());
-        loanTransactionDto.setAmount(t.getAmount());
-        loanTransactionDto.setIsReversed(t.isReversed());
-        loanTransactionDto.setPrincipalPortion(t.getPrincipalPortion());
-        loanTransactionDto.setInterestPortion(t.getInterestPortion());
-        loanTransactionDto.setFeeChargesPortion(t.getFeeChargesPortion());
-        loanTransactionDto.setPenaltyChargesPortion(t.getPenaltyChargesPortion());
-        loanTransactionDto.setOverpaymentPortion(t.getOverPaymentPortion());
-        loanTransactionDto.setUnrecognizedIncomePortion(t.getUnrecognizedIncomePortion());
-        loanTransactionDto.setOutstandingLoanBalance(t.getOutstandingLoanBalance());
-
-        if (t.getPaymentDetail() != null) {
-          loanTransactionDto.setReceiptNumber(t.getPaymentDetail().getReceiptNumber());
-        }
-
-        loanTransactionDto.setTransactionType(getTransactionType(t));
-
-        transactions.add(loanTransactionDto);
-      });
+      loan.getLoanTransactions().forEach(t -> transactions.add(getTransaction(t)));
 
       for (int i = 0; i < transactions.size(); i++) {
         LoanSimpleTransactionDto loanSimpleTransactionDto = transactions.get(i);
@@ -420,6 +397,33 @@ public interface LoanMapper {
     }
 
     return transactions;
+  }
+
+  default LoanSimpleTransactionDto getTransaction(LoanTransaction t) {
+    LoanSimpleTransactionDto loanTransactionDto = new LoanSimpleTransactionDto();
+    loanTransactionDto.setId(t.getId());
+    loanTransactionDto.setDate(t.getTransactionDate());
+    loanTransactionDto.setSubmittedOnDate(t.getSubmittedOnDate());
+    loanTransactionDto.setType(t.getTypeOf());
+    loanTransactionDto.setAmount(t.getAmount());
+    loanTransactionDto.setIsReversed(t.isReversed());
+    loanTransactionDto.setPrincipalPortion(t.getPrincipalPortion());
+    loanTransactionDto.setInterestPortion(t.getInterestPortion());
+    loanTransactionDto.setFeeChargesPortion(t.getFeeChargesPortion());
+    loanTransactionDto.setPenaltyChargesPortion(t.getPenaltyChargesPortion());
+    loanTransactionDto.setOverpaymentPortion(t.getOverPaymentPortion());
+    loanTransactionDto.setUnrecognizedIncomePortion(t.getUnrecognizedIncomePortion());
+    loanTransactionDto.setOutstandingLoanBalance(t.getOutstandingLoanBalance());
+
+    if (t.getPaymentDetail() != null) {
+      loanTransactionDto.setReceiptNumber(t.getPaymentDetail().getReceiptNumber());
+      loanTransactionDto.setCheque(t.getPaymentDetail().getCheckNumber());
+      loanTransactionDto.setPaymentChannel(t.getPaymentDetail().getPaymentType().getName());
+    }
+
+    loanTransactionDto.setTransactionType(getTransactionType(t));
+
+    return loanTransactionDto;
   }
 
   default TransactionType getTransactionType(LoanTransaction loanTransaction) {

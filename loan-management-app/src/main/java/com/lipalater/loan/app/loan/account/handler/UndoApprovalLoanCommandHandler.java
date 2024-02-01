@@ -47,7 +47,8 @@ public class UndoApprovalLoanCommandHandler implements
 
       if (changes.containsKey("approvedLoanAmount")
           || changes.containsKey("principal")) {
-        ScheduleGeneratorDTO scheduleGeneratorDTO = this.loanUtilService.buildScheduleGeneratorDTO(loan,
+        ScheduleGeneratorDTO scheduleGeneratorDTO = this.loanUtilService.buildScheduleGeneratorDTO(
+            loan,
             null);
         loan.regenerateRepaymentSchedule(scheduleGeneratorDTO);
       }

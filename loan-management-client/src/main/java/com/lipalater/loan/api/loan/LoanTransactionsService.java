@@ -35,5 +35,4 @@ public interface LoanTransactionsService {
 
   SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanForeclosureTransaction(
       Long loanId, PostLoansLoanIdTransactionsRequest postLoansLoanIdTransactionsRequest);
-
 }

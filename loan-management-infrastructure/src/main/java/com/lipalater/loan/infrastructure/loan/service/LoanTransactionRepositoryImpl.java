@@ -33,4 +33,9 @@ public class LoanTransactionRepositoryImpl implements LoanTransactionRepository 
   public List<LoanTransaction> findByLoanId(Long loanId) {
     return loanTransactionJpaRepository.findByLoanId(loanId);
   }
+
+  @Override
+  public LoanTransaction findByLoanIdAndTransactionId(Long loanId, Long transactionId) {
+    return loanTransactionJpaRepository.findByLoanIdAndId(loanId, transactionId);
+  }
 }

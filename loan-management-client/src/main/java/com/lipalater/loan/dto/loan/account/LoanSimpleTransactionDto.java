@@ -53,4 +53,8 @@ public class LoanSimpleTransactionDto implements Serializable {
   private BigDecimal balance = BigDecimal.ZERO;
 
   private String receiptNumber;
+
+  private String cheque;
+
+  private String paymentChannel;
 }
