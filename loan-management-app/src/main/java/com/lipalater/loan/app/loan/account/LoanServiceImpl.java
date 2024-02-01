@@ -30,6 +30,7 @@ import com.lipalater.loan.dto.data.EntityName;
 import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.loan.account.ApproveLoanRequest;
 import com.lipalater.loan.dto.loan.account.DisburseLoanRequest;
+import com.lipalater.loan.dto.loan.account.LoanAccountHistoryDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailDto;
 import com.lipalater.loan.dto.loan.account.LoanDetailInfoDto;
 import com.lipalater.loan.dto.loan.account.LoanGuarantorDto;
@@ -228,11 +229,18 @@ public class LoanServiceImpl implements LoanService {
   }
 
   @Override
+  @Transactional
   public MultiResponse<LoanNoteDto> retrieveLoanNote(Long id) {
     List<String> noteTypes = new ArrayList<>();
     noteTypes.add(NoteType.LOAN.name());
     noteTypes.add(NoteType.LOAN_TRANSACTION.name());
     return MultiResponse.of(
         noteQueryExecutor.findByLoanIdAndNoteTypeInOrderByCreatedAtDesc(id, noteTypes));
+  }
+
+  @Override
+  @Transactional
+  public SingleResponse<LoanAccountHistoryDto> retrieveLoanAccountHistory(Long id) {
+    return SingleResponse.of(loanQueryExecutor.getLoanAccountHistory(id));
   }
 }

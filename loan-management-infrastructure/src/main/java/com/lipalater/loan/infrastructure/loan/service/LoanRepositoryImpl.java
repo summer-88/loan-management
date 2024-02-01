@@ -95,6 +95,16 @@ public class LoanRepositoryImpl implements LoanRepository {
     return loanJpaRepository.saveAllAndFlush(loans);
   }
 
+  @Override
+  public Loan getSimpleLoanFromId(Long id) {
+    return loanJpaRepository.getLoanFromId(id);
+  }
+
+  @Override
+  public List<Loan> getSimpleLoanListFromClientId(Long clientId) {
+    return loanJpaRepository.getLoansFromClientId(clientId);
+  }
+
   private Specification<Loan> getStatusConditionSpecification(
       LoanListByStatusQry loanListByStatusQry) {
     return (root, query, cb) -> {

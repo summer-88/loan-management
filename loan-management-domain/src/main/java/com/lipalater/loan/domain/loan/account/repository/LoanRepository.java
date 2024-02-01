@@ -27,4 +27,8 @@ public interface LoanRepository extends BaseRepository<Loan, Long> {
   Integer getMaxClientOrJLGLoanProductCounter(Long loanProductId, Long clientId);
 
   List<Loan> saveAll(List<Loan> loans);
+
+  Loan getSimpleLoanFromId(Long id);
+
+  List<Loan> getSimpleLoanListFromClientId(Long clientId);
 }

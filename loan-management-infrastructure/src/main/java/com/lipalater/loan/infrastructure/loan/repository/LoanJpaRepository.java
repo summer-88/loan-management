@@ -24,4 +24,12 @@ public interface LoanJpaRepository extends JpaRepository<Loan, Long>,
   @Query("Select MAX(l.loanProductCounter) from Loan l where "
       + "l.client.id = :clientId and l.loanProduct.id = :loanProductId")
   Integer getMaxClientOrJLGLoanProductCounter(Long loanProductId, Long clientId);
+
+  @Query("""
+      Select l from Loan l where l.client.id = :clientId""")
+  List<Loan> getLoansFromClientId(@Param("clientId") Long clientId);
+
+  @Query("""
+      Select l from Loan l where l.id = :id""")
+  Loan getLoanFromId(@Param("id") Long id);
 }
