@@ -12,7 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @RequiredArgsConstructor
-public class PaymentDetailWriteServiceImpl implements PaymentDetailWriteService{
+public class PaymentDetailWriteServiceImpl implements PaymentDetailWriteService {
 
   private final PaymentDetailRepository paymentDetailRepository;
   private final PaymentTypeRepository paymentTypeRepository;
@@ -21,10 +21,11 @@ public class PaymentDetailWriteServiceImpl implements PaymentDetailWriteService{
   @Override
   public PaymentDetail createPaymentDetail(Long paymentTypeId, String accountNumber,
       String checkNumber, String routingCode, String receiptNumber, String bankNumber) {
-    PaymentType paymentType = paymentTypeRepository.find(paymentTypeId).orElseThrow(() -> ExceptionFactory
-        .notFound(EntityName.PAYMENT_TYPE, paymentTypeId));
+    PaymentType paymentType = paymentTypeRepository.find(paymentTypeId)
+        .orElseThrow(() -> ExceptionFactory
+            .notFound(EntityName.PAYMENT_TYPE, paymentTypeId));
     PaymentDetail paymentDetail = PaymentDetail.generatePaymentDetail(paymentType,
-        accountNumber,checkNumber, routingCode, receiptNumber, bankNumber);
+        accountNumber, checkNumber, routingCode, receiptNumber, bankNumber);
     return paymentDetailRepository.save(paymentDetail);
   }
 }

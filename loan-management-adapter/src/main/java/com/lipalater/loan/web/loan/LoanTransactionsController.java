@@ -49,7 +49,8 @@ public class LoanTransactionsController {
   public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanRepaymentTransaction(
       @PathVariable("loanId") Long loanId,
       @RequestBody @Valid PostLoansLoanIdTransactionsRequest postLoansLoanIdTransactionsRequest) {
-    return loanTransactionsService.executeLoanRepaymentTransaction(loanId, postLoansLoanIdTransactionsRequest);
+    return loanTransactionsService.executeLoanRepaymentTransaction(loanId,
+        postLoansLoanIdTransactionsRequest);
   }
 
   @Operation(summary = "Waive Interest")
@@ -57,7 +58,8 @@ public class LoanTransactionsController {
   public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanWaiveInterestTransaction(
       @PathVariable("loanId") Long loanId,
       @RequestBody @Valid PostLoansLoanIdTransactionsRequest postLoansLoanIdTransactionsRequest) {
-    return loanTransactionsService.executeLoanWaiveInterestTransaction(loanId, postLoansLoanIdTransactionsRequest);
+    return loanTransactionsService.executeLoanWaiveInterestTransaction(loanId,
+        postLoansLoanIdTransactionsRequest);
   }
 
   @Operation(summary = "Write Off")
@@ -65,7 +67,8 @@ public class LoanTransactionsController {
   public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanWriteOffTransaction(
       @PathVariable("loanId") Long loanId,
       @RequestBody @Valid PostLoansLoanIdTransactionsRequest postLoansLoanIdTransactionsRequest) {
-    return loanTransactionsService.executeLoanWriteOffTransaction(loanId, postLoansLoanIdTransactionsRequest);
+    return loanTransactionsService.executeLoanWriteOffTransaction(loanId,
+        postLoansLoanIdTransactionsRequest);
   }
 
   @Operation(summary = "Undo Write Off")
@@ -73,7 +76,8 @@ public class LoanTransactionsController {
   public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanUndoWriteOffTransaction(
       @PathVariable("loanId") Long loanId,
       @RequestBody @Valid PostLoansLoanIdTransactionsRequest postLoansLoanIdTransactionsRequest) {
-    return loanTransactionsService.executeLoanUndoWriteOffTransaction(loanId, postLoansLoanIdTransactionsRequest);
+    return loanTransactionsService.executeLoanUndoWriteOffTransaction(loanId,
+        postLoansLoanIdTransactionsRequest);
   }
 
   @Operation(summary = "Prepay Loan")
@@ -81,7 +85,8 @@ public class LoanTransactionsController {
   public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanPrepayLoanTransaction(
       @PathVariable("loanId") Long loanId,
       @RequestBody @Valid PostLoansLoanIdTransactionsRequest postLoansLoanIdTransactionsRequest) {
-    return loanTransactionsService.executeLoanPrepayLoanTransaction(loanId, postLoansLoanIdTransactionsRequest);
+    return loanTransactionsService.executeLoanPrepayLoanTransaction(loanId,
+        postLoansLoanIdTransactionsRequest);
   }
 
   @Operation(summary = "Recovery Payment")
@@ -89,7 +94,8 @@ public class LoanTransactionsController {
   public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanRecoveryPaymentTransaction(
       @PathVariable("loanId") Long loanId,
       @RequestBody @Valid PostLoansLoanIdTransactionsRequest postLoansLoanIdTransactionsRequest) {
-    return loanTransactionsService.executeLoanRecoveryPaymentTransaction(loanId, postLoansLoanIdTransactionsRequest);
+    return loanTransactionsService.executeLoanRecoveryPaymentTransaction(loanId,
+        postLoansLoanIdTransactionsRequest);
   }
 
   @Operation(summary = "Refund By Cash")
@@ -97,7 +103,8 @@ public class LoanTransactionsController {
   public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanRefundByCashTransaction(
       @PathVariable("loanId") Long loanId,
       @RequestBody @Valid PostLoansLoanIdTransactionsRequest postLoansLoanIdTransactionsRequest) {
-    return loanTransactionsService.executeLoanRefundByCashTransaction(loanId, postLoansLoanIdTransactionsRequest);
+    return loanTransactionsService.executeLoanRefundByCashTransaction(loanId,
+        postLoansLoanIdTransactionsRequest);
   }
 
   @Operation(summary = "Refund By Transfer")
@@ -105,7 +112,8 @@ public class LoanTransactionsController {
   public SingleResponse<PostLoansLoanIdTransactionsResponse> executeLoanForeclosureTransaction(
       @PathVariable("loanId") Long loanId,
       @RequestBody @Valid PostLoansLoanIdTransactionsRequest postLoansLoanIdTransactionsRequest) {
-    return loanTransactionsService.executeLoanForeclosureTransaction(loanId, postLoansLoanIdTransactionsRequest);
+    return loanTransactionsService.executeLoanForeclosureTransaction(loanId,
+        postLoansLoanIdTransactionsRequest);
   }
 
   @Operation(summary = "Retrieve Loan Transactions")

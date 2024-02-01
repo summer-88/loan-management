@@ -40,7 +40,8 @@ public class RepaymentLoanCommandHandler implements
 
   @Transactional
   @Override
-  public SingleResponse<PostLoansLoanIdTransactionsResponse> processCommand(RepaymentLoanCommand command) {
+  public SingleResponse<PostLoansLoanIdTransactionsResponse> processCommand(
+      RepaymentLoanCommand command) {
     PostLoansLoanIdTransactionsRequest repaymentLoanRequest = command.getRepaymentLoanRequest();
     Long loanId = command.getId();
     Loan loan = loanRepository.find(loanId)
@@ -61,7 +62,7 @@ public class RepaymentLoanCommandHandler implements
     LoanTransaction loanTransaction = this.loanAccountDomainService.makeRepayment(
         LoanTransactionType.REPAYMENT, loan,
         transactionDate, transactionAmount, paymentDetail, noteText, txnExternalId,
-        false, isAccountTransfer, holidayDetailDto, isHolidayValidationDone,false);
+        false, isAccountTransfer, holidayDetailDto, isHolidayValidationDone, false);
 
     return SingleResponse.of(new PostLoansLoanIdTransactionsResponse(loan.getOfficeId(),
         loan.getClientId(), loan.getId(), loanTransaction.getId()));

@@ -64,12 +64,14 @@ public class UndoDisbursalLoanCommandHandler implements
 
     final LocalDate recalculateFrom = null;
     loan.setActualDisbursementDate(null);
-    ScheduleGeneratorDTO scheduleGeneratorDTO = this.loanUtilService.buildScheduleGeneratorDTO(loan, recalculateFrom);
+    ScheduleGeneratorDTO scheduleGeneratorDTO = this.loanUtilService.buildScheduleGeneratorDTO(loan,
+        recalculateFrom);
 
     // Remove post dated checks if added.
     loan.removePostDatedChecks();
 
-    final Map<String, Object> changes = loan.undoDisbursal(scheduleGeneratorDTO, existingTransactionIds,
+    final Map<String, Object> changes = loan.undoDisbursal(scheduleGeneratorDTO,
+        existingTransactionIds,
         existingReversedTransactionIds);
 
     if (!changes.isEmpty()) {
@@ -81,7 +83,8 @@ public class UndoDisbursalLoanCommandHandler implements
       }
 
       boolean isAccountTransfer = false;
-      final Map<String, Object> accountingBridgeData = loan.deriveAccountingBridgeData(applicationCurrency.toData(),
+      final Map<String, Object> accountingBridgeData = loan.deriveAccountingBridgeData(
+          applicationCurrency.toData(),
           existingTransactionIds, existingReversedTransactionIds, isAccountTransfer);
     }
     return SingleResponse.of(Result.builder().resourceId(loanId).build());

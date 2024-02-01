@@ -75,7 +75,8 @@ public class LoanAccountDomainServiceImpl implements LoanAccountDomainService {
   @Override
   public void recalculateAccruals(Loan loan, boolean isInterestCalculationHappened) {
     LocalDate accruedTill = loan.getAccruedTill();
-    if (!Boolean.TRUE.equals(loan.isPeriodicAccrualAccountingEnabledOnLoanProduct()) || !isInterestCalculationHappened
+    if (!Boolean.TRUE.equals(loan.isPeriodicAccrualAccountingEnabledOnLoanProduct())
+        || !isInterestCalculationHappened
         || accruedTill == null || loan.getIsNpa() || !loan.status().isActive()) {
       return;
     }
@@ -136,10 +137,12 @@ public class LoanAccountDomainServiceImpl implements LoanAccountDomainService {
     final Money repaymentAmount = Money.of(loan.getCurrency(), transactionAmount);
     LoanTransaction newRepaymentTransaction = null;
     if (isRecoveryRepayment) {
-      newRepaymentTransaction = LoanTransaction.recoveryRepayment(loan.getOffice(), repaymentAmount, paymentDetail, transactionDate,
+      newRepaymentTransaction = LoanTransaction.recoveryRepayment(loan.getOffice(), repaymentAmount,
+          paymentDetail, transactionDate,
           txnExternalId);
     } else {
-      newRepaymentTransaction = LoanTransaction.repaymentType(repaymentTransactionType, loan.getOffice(), repaymentAmount,
+      newRepaymentTransaction = LoanTransaction.repaymentType(repaymentTransactionType,
+          loan.getOffice(), repaymentAmount,
           paymentDetail, transactionDate, txnExternalId);
     }
 
@@ -147,26 +150,32 @@ public class LoanAccountDomainServiceImpl implements LoanAccountDomainService {
     if (loan.repaymentScheduleDetail().isInterestRecalculationEnabled()) {
       recalculateFrom = transactionDate;
     }
-    final ScheduleGeneratorDTO scheduleGeneratorDTO = this.loanUtilService.buildScheduleGeneratorDTO(loan, recalculateFrom,
+    final ScheduleGeneratorDTO scheduleGeneratorDTO = this.loanUtilService.buildScheduleGeneratorDTO(
+        loan, recalculateFrom,
         holidayDetailDto);
-    final ChangedTransactionDetail changedTransactionDetail = loan.makeRepayment(newRepaymentTransaction,
-        new DefaultLoanLifecycleStateMachine(), existingTransactionIds, existingReversedTransactionIds, isRecoveryRepayment,
+    final ChangedTransactionDetail changedTransactionDetail = loan.makeRepayment(
+        newRepaymentTransaction,
+        new DefaultLoanLifecycleStateMachine(), existingTransactionIds,
+        existingReversedTransactionIds, isRecoveryRepayment,
         scheduleGeneratorDTO, isHolidayValidationDone);
     loanTransactionRepository.save(newRepaymentTransaction);
     loanRepository.save(loan);
     if (changedTransactionDetail != null) {
-      for (Map.Entry<Long, LoanTransaction> mapEntry : changedTransactionDetail.getNewTransactionMappings().entrySet()) {
+      for (Map.Entry<Long, LoanTransaction> mapEntry : changedTransactionDetail.getNewTransactionMappings()
+          .entrySet()) {
         loanTransactionRepository.save(mapEntry.getValue());
         // update loan with references to the newly created transactions
         loan.addLoanTransaction(mapEntry.getValue());
-        accountTransfersWritePlatformService.updateLoanTransaction(mapEntry.getKey(), mapEntry.getValue());
+        accountTransfersWritePlatformService.updateLoanTransaction(mapEntry.getKey(),
+            mapEntry.getValue());
       }
     }
     if (StringUtils.isNotBlank(noteText)) {
       final Note note = Note.loanTransactionNote(loan, newRepaymentTransaction, noteText);
       this.noteRepository.save(note);
     }
-    postJournalEntries(loan, existingTransactionIds, existingReversedTransactionIds, isAccountTransfer, isLoanToLoanTransfer);
+    postJournalEntries(loan, existingTransactionIds, existingReversedTransactionIds,
+        isAccountTransfer, isLoanToLoanTransfer);
     recalculateAccruals(loan);
     if (loan.getLoanType().isIndividualAccount()) {
       // Mark Post Dated Check as paid.
@@ -180,7 +189,8 @@ public class LoanAccountDomainServiceImpl implements LoanAccountDomainService {
           if (loanRepaymentScheduleInstallment != null) {
             final boolean isPaid = loanRepaymentScheduleInstallment.isNotFullyPaidOff();
             PostDatedChecks postDatedChecks = this.postDatedChecksRepository
-                .findByLoanRepaymentScheduleInstallmentAndStatus(loanRepaymentScheduleInstallment,0);
+                .findByLoanRepaymentScheduleInstallmentAndStatus(loanRepaymentScheduleInstallment,
+                    0);
 
             if (postDatedChecks != null) {
               if (!isPaid) {
@@ -201,25 +211,23 @@ public class LoanAccountDomainServiceImpl implements LoanAccountDomainService {
   }
 
 
-
   @Override
   public LoanTransaction makeChargePayment(Loan loan, Long chargeId, LocalDate transactionDate,
       BigDecimal transactionAmount, PaymentDetail paymentDetail, String noteText,
       String txnExternalId, Integer transactionType, Integer installmentNumber) {
 
-
-
-
     return null;
   }
 
   private void postJournalEntries(final Loan loanAccount, final List<Long> existingTransactionIds,
-      final List<Long> existingReversedTransactionIds, boolean isAccountTransfer, boolean isLoanToLoanTransfer) {
+      final List<Long> existingReversedTransactionIds, boolean isAccountTransfer,
+      boolean isLoanToLoanTransfer) {
 
     final MonetaryCurrency currency = loanAccount.getCurrency();
     final Currency applicationCurrency = this.findDomainService.findCurrencyByCodeIfProvided(
         currency.getCode());
-    final Map<String, Object> accountingBridgeData = loanAccount.deriveAccountingBridgeData(applicationCurrency.toData(),
+    final Map<String, Object> accountingBridgeData = loanAccount.deriveAccountingBridgeData(
+        applicationCurrency.toData(),
         existingTransactionIds, existingReversedTransactionIds, isAccountTransfer);
     accountingBridgeData.put("isLoanToLoanTransfer", isLoanToLoanTransfer);
     this.journalEntryWritePlatformService.createJournalEntriesForLoan(accountingBridgeData);
