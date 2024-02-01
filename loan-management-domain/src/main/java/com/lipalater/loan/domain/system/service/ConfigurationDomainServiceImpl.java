@@ -180,7 +180,7 @@ public class ConfigurationDomainServiceImpl implements ConfigurationDomainServic
   }
 
   @Override
-  public boolean isPaymnetypeApplicableforDisbursementCharge() {
+  public boolean isPaymentTypeApplicableForDisbursementCharge() {
     final String propertyName = "paymenttype-applicable-for-disbursement-charges";
     final Configuration property = getGlobalConfigurationPropertyData(propertyName);
     return property.getEnabled();

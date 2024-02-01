@@ -11,6 +11,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import java.io.Serial;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Comparator;
@@ -30,6 +31,9 @@ import org.hibernate.annotations.DynamicUpdate;
 public final class LoanRepaymentScheduleInstallment extends
     AuditableEntity<LoanRepaymentScheduleInstallment>
     implements Comparable<LoanRepaymentScheduleInstallment> {
+
+  @Serial
+  private static final long serialVersionUID = 624543900477959966L;
 
   public static Comparator<LoanRepaymentScheduleInstallment> installmentNumberComparator = Comparator.comparing(
       LoanRepaymentScheduleInstallment::getInstallmentNumber);

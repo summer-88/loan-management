@@ -170,11 +170,9 @@ public class LoanAssembler {
     BigDecimal interestRateDifferential = postLoansRequest.getInterestRateDifferential();
     Boolean isFloatingInterestRate = postLoansRequest.getIsFloatingInterestRate();
     loanApplication = Loan.newIndividualLoanApplication(accountNo, customer, loanAccountType,
-        loanProduct, fund,
-        loanOfficer, loanPurpose, transactionProcessingStrategy, loanProductRelatedDetail,
-        loanCharges,
-        fixedEmiAmount, disbursementDetails, maxOutstandingLoanBalance,
-        createStandingInstructionAtDisbursement,
+        loanProduct, fund, loanOfficer, loanPurpose, transactionProcessingStrategy,
+        loanProductRelatedDetail, loanCharges, fixedEmiAmount, disbursementDetails,
+        maxOutstandingLoanBalance, createStandingInstructionAtDisbursement,
         isFloatingInterestRate, interestRateDifferential, rates,
         fixedPrincipalPercentagePerInstallment);
     String externalId = postLoansRequest.getExternalId();

@@ -118,28 +118,24 @@ public class DisburseLoanCommandHandler implements
     this.checkClientOrGroupActive(loan);
     final LocalDate nextPossibleRepaymentDate = loan.getNextPossibleRepaymentDateForRescheduling();
     final LocalDate rescheduledRepaymentDate = disburseLoanRequest.getAdjustRepaymentDate();
-    LocalDate recalculateFrom = null;
     if (!loan.isMultiDisburmentLoan()) {
       loan.setActualDisbursementDate(actualDisbursementDate);
     }
     ScheduleGeneratorDTO scheduleGeneratorDTO = loanUtilService.buildScheduleGeneratorDTO(loan,
-        recalculateFrom);
-    final CalendarInstance calendarInstance = this.calendarInstanceRepository.findByEntityIdAndEntityTypeId(
-        loan.getId(), CalendarEntityType.LOANS.getValue());
+        null);
     PaymentType paymentType = findDomainService.findPaymentTypeByIdIfProvided(
         disburseLoanRequest.getPaymentTypeId());
-    PaymentDetail paymentDetail = PaymentDetail.generatePaymentDetail(paymentType,
-        disburseLoanRequest.getAccountNumber(), disburseLoanRequest.getCheckNumber(),
-        disburseLoanRequest.getRoutingCode(), disburseLoanRequest.getReceiptNumber(),
-        disburseLoanRequest.getBankNumber());
-    paymentDetail = paymentDetailRepository.save(paymentDetail);
-    if (paymentDetail != null && paymentDetail.getPaymentType() != null
-        && paymentDetail.getPaymentType().getIsCashPayment()) {
-      BigDecimal transactionAmount = disburseLoanRequest.getTransactionAmount();
+    PaymentDetail paymentDetail = null;
+    if(paymentType != null){
+      paymentDetail = PaymentDetail.generatePaymentDetail(paymentType,
+          disburseLoanRequest.getAccountNumber(), disburseLoanRequest.getCheckNumber(),
+          disburseLoanRequest.getRoutingCode(), disburseLoanRequest.getReceiptNumber(),
+          disburseLoanRequest.getBankNumber());
+      paymentDetail = paymentDetailRepository.save(paymentDetail);
     }
 
-    final Boolean isPaymnetypeApplicableforDisbursementCharge = configurationDomainService
-        .isPaymnetypeApplicableforDisbursementCharge();
+    final boolean isPaymentTypeApplicableForDisbursementCharge = configurationDomainService
+        .isPaymentTypeApplicableForDisbursementCharge();
     updateLoanCounters(loan, actualDisbursementDate);
     loan.validateAccountStatus(LoanEvent.LOAN_DISBURSED);
     boolean canDisburse = loan.canDisburse(actualDisbursementDate);
@@ -160,12 +156,11 @@ public class DisburseLoanCommandHandler implements
       existingTransactionIds.addAll(loan.findExistingTransactionIds());
       existingReversedTransactionIds.addAll(loan.findExistingReversedTransactionIds());
       LoanTransaction disbursementTransaction = LoanTransaction.disbursement(loan.getOffice(),
-          amountToDisburse, paymentDetail,
-          actualDisbursementDate, txnExternalId);
+          amountToDisburse, paymentDetail, actualDisbursementDate, txnExternalId);
       disbursementTransaction.updateLoan(loan);
       loan.addLoanTransaction(disbursementTransaction);
-
-      if (loan.getRepaymentScheduleInstallments().isEmpty()) {
+      List<LoanRepaymentScheduleInstallment> repaymentScheduleInstallments = loan.getRepaymentScheduleInstallments();
+      if (repaymentScheduleInstallments.isEmpty()) {
         /*
          * If no schedule, generate one (applicable to non-tranche multi-disbursal loans)
          */
@@ -182,7 +177,7 @@ public class DisburseLoanCommandHandler implements
       if (customUser != null) {
         currentUser = findDomainService.findUserByIdIfProvided(customUser.getId());
       }
-      if (isPaymnetypeApplicableforDisbursementCharge) {
+      if (isPaymentTypeApplicableForDisbursementCharge) {
         changedTransactionDetail = loan.disburse(currentUser, actualDisbursementDate,
             scheduleGeneratorDTO, paymentDetail);
       } else {

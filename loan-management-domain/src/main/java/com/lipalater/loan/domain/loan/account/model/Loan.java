@@ -329,7 +329,7 @@ public class Loan extends AuditableEntity<Loan> {
     this.interestRateDifferential = interestRateDifferential;
 
     if (!StringUtils.hasText(accountNo)) {
-      this.accountNumber = new RandomPasswordGenerator(19).generate();
+          this.accountNumber = new RandomPasswordGenerator(19).generate();
       this.accountNumberRequiresAutoGeneration = true;
     } else {
       this.accountNumber = accountNo;
@@ -383,17 +383,13 @@ public class Loan extends AuditableEntity<Loan> {
   }
 
   public static Loan newIndividualLoanApplication(final String accountNo, final Customer client,
-      final AccountType loanType,
-      final LoanProduct loanProduct, final Fund fund, final Staff officer,
-      final CodeValue loanPurpose,
-      final TransactionProcessingStrategy transactionProcessingStrategy,
+      final AccountType loanType, final LoanProduct loanProduct, final Fund fund, final Staff officer,
+      final CodeValue loanPurpose, final TransactionProcessingStrategy transactionProcessingStrategy,
       final LoanProductRelatedDetail loanRepaymentScheduleDetail, final Set<LoanCharge> loanCharges,
-      final BigDecimal fixedEmiAmount,
-      final List<LoanDisbursementDetails> disbursementDetails,
-      final BigDecimal maxOutstandingLoanBalance,
-      final Boolean createStandingInstructionAtDisbursement, final Boolean isFloatingInterestRate,
-      final BigDecimal interestRateDifferential, final List<Rate> rates,
-      final BigDecimal fixedPrincipalPercentagePerInstallment) {
+      final BigDecimal fixedEmiAmount, final List<LoanDisbursementDetails> disbursementDetails,
+      final BigDecimal maxOutstandingLoanBalance, final Boolean createStandingInstructionAtDisbursement,
+      final Boolean isFloatingInterestRate, final BigDecimal interestRateDifferential,
+      final List<Rate> rates, final BigDecimal fixedPrincipalPercentagePerInstallment) {
     final LoanStatus status = null;
     final Boolean syncDisbursementWithMeeting = null;
     return new Loan(accountNo, client, loanType, fund, officer, loanPurpose,
@@ -2167,7 +2163,7 @@ public class Loan extends AuditableEntity<Loan> {
 
     final LoanApplicationTerms loanApplicationTerms = constructLoanApplicationTerms(
         scheduleGeneratorDTO);
-    LoanScheduleGenerator loanScheduleGenerator = null;
+    LoanScheduleGenerator loanScheduleGenerator;
     if (loanApplicationTerms.isEqualAmortization()) {
       if (loanApplicationTerms.getInterestType().isDecliningBalance()) {
         final LoanScheduleGenerator decliningLoanScheduleGenerator = scheduleGeneratorDTO.getLoanScheduleFactory()
@@ -2188,11 +2184,8 @@ public class Loan extends AuditableEntity<Loan> {
       loanScheduleGenerator = scheduleGeneratorDTO.getLoanScheduleFactory()
           .create(loanApplicationTerms.getInterestType());
     }
-
-    final LoanScheduleModel loanSchedule = loanScheduleGenerator.generate(mc, loanApplicationTerms,
-        charges(),
-        scheduleGeneratorDTO.getHolidayDetailDTO());
-    return loanSchedule;
+    return loanScheduleGenerator.generate(mc, loanApplicationTerms,
+        charges(), scheduleGeneratorDTO.getHolidayDetailDTO());
   }
 
   private BigDecimal constructFloatingInterestRates(final BigDecimal annualNominalInterestRate,

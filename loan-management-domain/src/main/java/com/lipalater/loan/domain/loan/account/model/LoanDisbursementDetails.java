@@ -115,18 +115,9 @@ public class LoanDisbursementDetails extends BaseEntity<LoanDisbursementDetails>
 
   public DisbursementData toData() {
     LocalDate expectedDisburseDate = expectedDisbursementDateAsLocalDate();
-    BigDecimal waivedChargeAmount = null;
     return new DisbursementData(getId(), expectedDisburseDate, this.actualDisbursementDate,
         this.principal, this.netDisbursalAmount,
-        null, null, waivedChargeAmount);
-  }
-
-  public BigDecimal getNetDisbursalAmount() {
-    return this.netDisbursalAmount;
-  }
-
-  public void setNetDisbursalAmount(BigDecimal netDisbursalAmount) {
-    this.netDisbursalAmount = netDisbursalAmount;
+        null, null, null);
   }
 
   public void updateExpectedDisbursementDateAndAmount(LocalDate expectedDisbursementDate,
