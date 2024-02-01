@@ -71,4 +71,6 @@ public class LoanSummaryInfoDto implements Serializable {
   private BigDecimal totalPenaltyChargesOutstanding;
 
   private BigDecimal totalPenaltyChargesOverdue;
+
+  private Boolean isNpa;
 }

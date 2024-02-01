@@ -77,6 +77,7 @@ public interface LoanMapper {
     LoanSummaryInfoDto loanSummaryInfoDto = new LoanSummaryInfoDto();
     loanSummaryInfoDto.setLoanCycle(loan.getLoanCounter());
     loanSummaryInfoDto.setLoanProductCycle(loan.getLoanProductCounter());
+    loanSummaryInfoDto.setIsNpa(loan.getIsNpa());
 
     LoanArrearsAging loanArrearsAging = loan.getLoanArrearsAging();
     if (loanArrearsAging != null) {
