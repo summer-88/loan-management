@@ -14,6 +14,7 @@ import com.lipalater.loan.dto.data.Result;
 import com.lipalater.loan.dto.product.loan.PostLoanProductsRequest;
 import com.lipalater.loan.dto.shared.SingleResponse;
 import lombok.RequiredArgsConstructor;
+import org.apache.commons.lang3.ObjectUtils;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -46,7 +47,7 @@ public class UpdateLoanProductCommandHandler implements
     loanProductMinMaxConstraints.setMaxNumberOfRepayments(
         postLoanProductsRequest.getMaxNumberOfRepayments());
     loanProduct.setLinkedToFloatingInterestRate(
-        postLoanProductsRequest.getIsLinkedToFloatingInterestRates());
+        ObjectUtils.defaultIfNull(postLoanProductsRequest.getIsLinkedToFloatingInterestRates(), Boolean.FALSE));
 
     loanProduct.validateLoanProductPreSave();
     loanProductRepository.save(loanProduct);
