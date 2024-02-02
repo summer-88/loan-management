@@ -80,20 +80,21 @@ public interface LoanMapper {
     loanSummaryInfoDto.setIsNpa(loan.getIsNpa());
 
     LoanArrearsAging loanArrearsAging = loan.getLoanArrearsAging();
-    if (loanArrearsAging != null) {
-      loanSummaryInfoDto.setAmountInArrears(loan.getLoanArrearsAging().getTotalOverdueDerived());
-      loanSummaryInfoDto.setDaysInArrears(
-          DateUtil.betweenDay(
-              DateUtils.transferLocalDateToDate(
-                  loan.getLoanArrearsAging().getOverdueSinceDateDerived()), new Date(),
-              true));
-
-      loanSummaryInfoDto.setTotalPrincipalOverdue(loanArrearsAging.getPrincipalOverdueDerived());
-      loanSummaryInfoDto.setTotalInterestOverdue(loanArrearsAging.getInterestOverdueDerived());
-      loanSummaryInfoDto.setTotalFeeChargesOverdue(loanArrearsAging.getFeeChargesOverdueDerived());
-      loanSummaryInfoDto.setTotalPenaltyChargesOverdue(
-          loanArrearsAging.getPenaltyChargesOverdueDerived());
-    }
+    loanSummaryInfoDto.setAmountInArrears(Optional.ofNullable(loanArrearsAging)
+        .map(LoanArrearsAging::getTotalOverdueDerived).orElse(BigDecimal.ZERO));
+    loanSummaryInfoDto.setDaysInArrears(
+        Optional.ofNullable(loanArrearsAging)
+            .map(LoanArrearsAging::getOverdueSinceDateDerived)
+            .map(d -> DateUtil.betweenDay(DateUtils.transferLocalDateToDate(d), new Date(), true))
+            .orElse(0L));
+    loanSummaryInfoDto.setTotalPrincipalOverdue(Optional.ofNullable(loanArrearsAging)
+        .map(LoanArrearsAging::getPrincipalOverdueDerived).orElse(BigDecimal.ZERO));
+    loanSummaryInfoDto.setTotalInterestOverdue(Optional.ofNullable(loanArrearsAging)
+        .map(LoanArrearsAging::getInterestOverdueDerived).orElse(BigDecimal.ZERO));
+    loanSummaryInfoDto.setTotalFeeChargesOverdue(Optional.ofNullable(loanArrearsAging)
+        .map(LoanArrearsAging::getFeeChargesOverdueDerived).orElse(BigDecimal.ZERO));
+    loanSummaryInfoDto.setTotalPenaltyChargesOverdue(Optional.ofNullable(loanArrearsAging)
+        .map(LoanArrearsAging::getPenaltyChargesOverdueDerived).orElse(BigDecimal.ZERO));
 
     loanSummaryInfoDto.setDateDisbursed(loan.getDisbursementDate());
 
@@ -147,21 +148,39 @@ public interface LoanMapper {
     }
 
     LoanSummary loanSummary = loan.getSummary();
-    if (loanSummary != null) {
-      loanSummaryInfoDto.setTotalPrincipalDisbursed(loanSummary.getTotalPrincipalDisbursed());
-      loanSummaryInfoDto.setTotalPrincipalRepaid(loanSummary.getTotalPrincipalRepaid());
-      loanSummaryInfoDto.setTotalPrincipalOutstanding(loanSummary.getTotalPrincipalOutstanding());
-      loanSummaryInfoDto.setTotalInterestCharged(loanSummary.getTotalInterestCharged());
-      loanSummaryInfoDto.setTotalInterestRepaid(loanSummary.getTotalInterestRepaid());
-      loanSummaryInfoDto.setTotalInterestOutstanding(loanSummary.getTotalInterestOutstanding());
-      loanSummaryInfoDto.setTotalFeeChargesCharged(loanSummary.getTotalFeeChargesCharged());
-      loanSummaryInfoDto.setTotalFeeChargesRepaid(loanSummary.getTotalFeeChargesRepaid());
-      loanSummaryInfoDto.setTotalFeeChargesOutstanding(loanSummary.getTotalFeeChargesOutstanding());
-      loanSummaryInfoDto.setTotalPenaltyChargesCharged(loanSummary.getTotalPenaltyChargesCharged());
-      loanSummaryInfoDto.setTotalPenaltyChargesRepaid(loanSummary.getTotalPenaltyChargesRepaid());
-      loanSummaryInfoDto.setTotalPenaltyChargesOutstanding(
-          loanSummary.getTotalPenaltyChargesOutstanding());
-    }
+    loanSummaryInfoDto.setTotalPrincipalDisbursed(Optional.ofNullable(loanSummary)
+        .map(LoanSummary::getTotalPrincipalDisbursed).orElse(BigDecimal.ZERO));
+    loanSummaryInfoDto.setTotalPrincipalRepaid(Optional.ofNullable(loanSummary)
+        .map(LoanSummary::getTotalPrincipalRepaid).orElse(BigDecimal.ZERO));
+    loanSummaryInfoDto.setTotalPrincipalOutstanding(Optional.ofNullable(loanSummary)
+        .map(LoanSummary::getTotalPrincipalOutstanding).orElse(BigDecimal.ZERO));
+    loanSummaryInfoDto.setTotalInterestCharged(Optional.ofNullable(loanSummary)
+        .map(LoanSummary::getTotalInterestCharged).orElse(BigDecimal.ZERO));
+    loanSummaryInfoDto.setTotalInterestRepaid(Optional.ofNullable(loanSummary)
+        .map(LoanSummary::getTotalInterestRepaid).orElse(BigDecimal.ZERO));
+    loanSummaryInfoDto.setTotalInterestOutstanding(Optional.ofNullable(loanSummary)
+        .map(LoanSummary::getTotalInterestOutstanding).orElse(BigDecimal.ZERO));
+    loanSummaryInfoDto.setTotalFeeChargesCharged(Optional.ofNullable(loanSummary)
+        .map(LoanSummary::getTotalFeeChargesCharged).orElse(BigDecimal.ZERO));
+    loanSummaryInfoDto.setTotalFeeChargesRepaid(Optional.ofNullable(loanSummary)
+        .map(LoanSummary::getTotalFeeChargesRepaid).orElse(BigDecimal.ZERO));
+    loanSummaryInfoDto.setTotalFeeChargesOutstanding(Optional.ofNullable(loanSummary)
+        .map(LoanSummary::getTotalFeeChargesOutstanding).orElse(BigDecimal.ZERO));
+    loanSummaryInfoDto.setTotalPenaltyChargesCharged(Optional.ofNullable(loanSummary)
+        .map(LoanSummary::getTotalPenaltyChargesCharged).orElse(BigDecimal.ZERO));
+    loanSummaryInfoDto.setTotalPenaltyChargesRepaid(Optional.ofNullable(loanSummary)
+        .map(LoanSummary::getTotalPenaltyChargesRepaid).orElse(BigDecimal.ZERO));
+    loanSummaryInfoDto.setTotalPenaltyChargesOutstanding(Optional.ofNullable(loanSummary)
+        .map(LoanSummary::getTotalPenaltyChargesOutstanding).orElse(BigDecimal.ZERO));
+
+    loanSummaryInfoDto.setTotalContract(loanSummaryInfoDto.getTotalPrincipalDisbursed().add(loanSummaryInfoDto.getTotalInterestCharged())
+        .add(loanSummaryInfoDto.getTotalFeeChargesCharged()).add(loanSummaryInfoDto.getTotalPenaltyChargesCharged()));
+    loanSummaryInfoDto.setTotalPaid(loanSummaryInfoDto.getTotalPrincipalRepaid().add(loanSummaryInfoDto.getTotalInterestRepaid())
+        .add(loanSummaryInfoDto.getTotalFeeChargesRepaid()).add(loanSummaryInfoDto.getTotalPenaltyChargesRepaid()));
+    loanSummaryInfoDto.setTotalOutstanding(loanSummaryInfoDto.getTotalPrincipalOutstanding().add(loanSummaryInfoDto.getTotalInterestOutstanding())
+        .add(loanSummaryInfoDto.getTotalFeeChargesOutstanding()).add(loanSummaryInfoDto.getTotalPenaltyChargesOutstanding()));
+    loanSummaryInfoDto.setTotalOverdue(loanSummaryInfoDto.getTotalPrincipalOverdue().add(loanSummaryInfoDto.getTotalInterestOverdue())
+        .add(loanSummaryInfoDto.getTotalFeeChargesOverdue()).add(loanSummaryInfoDto.getTotalPenaltyChargesOverdue()));
 
     return loanSummaryInfoDto;
   }

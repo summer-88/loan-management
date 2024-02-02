@@ -1,5 +1,6 @@
 package com.lipalater.loan.app.accounting.executor;
 
+import cn.hutool.core.text.CharSequenceUtil;
 import com.lipalater.loan.domain.accounting.model.JournalEntry;
 import com.lipalater.loan.domain.accounting.repository.JournalEntryRepository;
 import com.lipalater.loan.domain.exception.ExceptionFactory;
@@ -29,6 +30,10 @@ public class JournalEntryQueryExecutor {
       journalEntryListQry.setTransactionIds(
           loanTransactionRepository.findByLoanId(journalEntryListQry.getLoanId()).stream()
               .map(t -> t.getId().toString()).collect(Collectors.joining(",")));
+
+      if (CharSequenceUtil.isBlank(journalEntryListQry.getTransactionIds())) {
+        return PageResponse.of(journalEntryListQry.getPageSize(), journalEntryListQry.getPageIndex());
+      }
     }
 
     return journalEntryRepository.getPage(journalEntryListQry);
