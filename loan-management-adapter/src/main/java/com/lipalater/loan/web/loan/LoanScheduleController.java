@@ -2,13 +2,18 @@ package com.lipalater.loan.web.loan;
 
 import static org.springframework.http.MediaType.APPLICATION_JSON_VALUE;
 
+import cn.hutool.core.date.DateUtil;
 import com.lipalater.loan.api.loan.LoanScheduleService;
 import com.lipalater.loan.api.version.ApiVersion;
 import com.lipalater.loan.dto.loan.account.LoanRepaymentScheduleDto;
 import com.lipalater.loan.dto.shared.SingleResponse;
+import com.lipalater.loan.util.pdf.RepaymentScheduleJob;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletResponse;
+import java.util.Date;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -24,6 +29,8 @@ import org.springframework.web.bind.annotation.RestController;
 public class LoanScheduleController {
 
   private final LoanScheduleService loanScheduleService;
+
+  private final RepaymentScheduleJob repaymentScheduleJob;
 
   @Operation(summary = "Calculate loan repayment schedule based on Loan term variations", description = """
       Calculate loan repayment schedule based on Loan term variations:
@@ -61,5 +68,11 @@ public class LoanScheduleController {
   public SingleResponse<LoanRepaymentScheduleDto> retrieveLoanReschedulePayment(
       @PathVariable("loanId") Long loanId) {
     return loanScheduleService.retrieveLoanReschedulePayment(loanId);
+  }
+
+  @GetMapping(value = "/export/{loanId}")
+  @Operation(summary = "exportRepaymentSchedule")
+  public void exportRepaymentSchedule(@PathVariable("loanId") Long loanId, HttpServletResponse response) {
+    repaymentScheduleJob.download(response, "loan_repayment_schedule_" + DateUtil.formatDate(new Date()), Map.of("loanId", loanId));
   }
 }

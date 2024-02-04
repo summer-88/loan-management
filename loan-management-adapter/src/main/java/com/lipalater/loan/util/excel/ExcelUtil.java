@@ -13,6 +13,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.Serializable;
 import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import lombok.extern.slf4j.Slf4j;
 
 @Slf4j
@@ -33,7 +34,7 @@ public class ExcelUtil {
     try {
       response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
       response.setCharacterEncoding("utf-8");
-      fileName = URLEncoder.encode(fileName, "UTF-8").replace("\\+", "%20"); // 如果fileName为中文，必须编码
+      fileName = URLEncoder.encode(fileName, StandardCharsets.UTF_8).replace("\\+", "%20"); // 如果fileName为中文，必须编码
       response.setHeader("Content-disposition", "attachment;filename=" + fileName);
       response.setHeader("Access-Control-Expose-Headers", "Content-Disposition"); // 前端需要这个来读取Header
       outputStream = response.getOutputStream();
@@ -51,7 +52,7 @@ public class ExcelUtil {
     PageResponse<T> page = reportJob.getPage(params);
     String sheetName = "Sheet";
 
-    log.info("start to export excel:" + fileName);
+    log.info("start to export excel:{}", fileName);
     try (ExcelWriter excelWriter = EasyExcelFactory.write(outputStream, resultClass)
         .build()) {
       if (maxSingleSheetNum >= page.getTotalCount()) { // 单sheet
@@ -60,7 +61,7 @@ public class ExcelUtil {
         writeMultipleSheet(page, maxSingleSheetNum, sheetName, excelWriter, params, reportJob);
       }
     }
-    log.info("end to export excel:" + fileName);
+    log.info("end to export excel:{}", fileName);
   }
 
   private static <T extends Serializable, P extends PageQuery> void writeSingSheet(
@@ -69,15 +70,14 @@ public class ExcelUtil {
     int pageNo = page.getPageIndex();
     int pageSize = page.getPageSize();
     int totalCount = page.getTotalCount();
-    int currCount = pageSize >= totalCount ? totalCount : pageSize;
+    int currCount = Math.min(pageSize, totalCount);
 
     WriteSheet writeSheet = EasyExcelFactory.writerSheet(sheetName).build();
     while (pageNo <= page.getTotalPages()) {
-      log.info("currCount is: " + currCount);
+      log.info("currCount is: {}", currCount);
       excelWriter.write(reportJob.getPage(params).getData(), writeSheet);
       params.setPageIndex(++pageNo);
-      currCount = (currCount + pageSize >= totalCount ? totalCount
-          : currCount + pageSize);
+      currCount = (Math.min(currCount + pageSize, totalCount));
     }
   }
 
@@ -87,27 +87,26 @@ public class ExcelUtil {
     int pageNo = page.getPageIndex();
     int pageSize = page.getPageSize();
     int totalCount = page.getTotalCount();
-    int currCount = pageSize >= totalCount ? totalCount : pageSize;
+    int currCount = Math.min(pageSize, totalCount);
 
     int sheetNum = totalCount % maxSingleSheetNum == 0 ? totalCount / maxSingleSheetNum
         : totalCount / maxSingleSheetNum + 1;
-    log.info("sheetNum is:" + sheetNum);
+    log.info("sheetNum is:{}", sheetNum);
     for (int i = 1; i <= sheetNum; i++) {
       int currSheetNum = 0;
-      log.info("start to export excel sheet:" + i);
+      log.info("start to export excel sheet:{}", i);
       WriteSheet writeSheet = EasyExcelFactory.writerSheet(i, sheetName + "-" + i).build();
       while (pageNo <= page.getTotalPages()) {
-        log.info("currCount is: " + currCount);
+        log.info("currCount is: {}", currCount);
         excelWriter.write(reportJob.getPage(params).getData(), writeSheet);
         params.setPageIndex(++pageNo);
-        currCount = (currCount + pageSize >= totalCount ? totalCount
-            : currCount + pageSize);
+        currCount = (Math.min(currCount + pageSize, totalCount));
         currSheetNum += pageSize;
         if (currSheetNum >= maxSingleSheetNum) {
           break;
         }
       }
-      log.info("end to export excel sheet:" + i);
+      log.info("end to export excel sheet:{}", i);
     }
   }
 }

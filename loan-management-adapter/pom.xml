@@ -50,6 +50,10 @@
       <groupId>com.azure</groupId>
       <artifactId>azure-communication-email</artifactId>
     </dependency>
+    <dependency>
+      <groupId>com.github.librepdf</groupId>
+      <artifactId>openpdf</artifactId>
+    </dependency>
   </dependencies>
   <build>
     <plugins>
