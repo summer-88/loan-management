@@ -23,13 +23,13 @@ public class GenerateLoanlossProvisioningJob {
 
   @Bean(name = "generateLoanlossProvisioning")
   public Job job(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
-    return new JobBuilder(JobName.GENERATE_LOANLOSS_PROVISIONING.name(), jobRepository).start(
+    return new JobBuilder(JobName.GENERATE_LOAN_LOSS_PROVISIONING.name(), jobRepository).start(
             step(jobRepository, transactionManager))
         .listener(new DemoChunkListener()).build();
   }
 
   private Step step(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
-    return new StepBuilder(JobName.GENERATE_LOANLOSS_PROVISIONING.name(), jobRepository)
+    return new StepBuilder(JobName.GENERATE_LOAN_LOSS_PROVISIONING.name(), jobRepository)
         .tasklet((contribution, chunkContext) -> {
           logger.info("===> execute step");
           return RepeatStatus.FINISHED;

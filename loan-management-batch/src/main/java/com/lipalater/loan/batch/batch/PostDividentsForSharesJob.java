@@ -23,13 +23,13 @@ public class PostDividentsForSharesJob {
 
   @Bean(name = "postDividentsForShares")
   public Job job(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
-    return new JobBuilder(JobName.POST_DIVIDENTS_FOR_SHARES.name(), jobRepository).start(
+    return new JobBuilder(JobName.POST_DIVIDENDS_FOR_SHARES.name(), jobRepository).start(
             step(jobRepository, transactionManager))
         .listener(new DemoChunkListener()).build();
   }
 
   private Step step(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
-    return new StepBuilder(JobName.POST_DIVIDENTS_FOR_SHARES.name(), jobRepository)
+    return new StepBuilder(JobName.POST_DIVIDENDS_FOR_SHARES.name(), jobRepository)
         .tasklet((contribution, chunkContext) -> {
           logger.info("===> execute step");
           return RepeatStatus.FINISHED;

@@ -23,13 +23,13 @@ public class GenerateRdScheduleJob {
 
   @Bean(name = "generateRdSchedule")
   public Job job(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
-    return new JobBuilder(JobName.GENERATE_RD_SCEHDULE.name(), jobRepository).start(
+    return new JobBuilder(JobName.GENERATE_RD_SCHEDULE.name(), jobRepository).start(
             step(jobRepository, transactionManager))
         .listener(new DemoChunkListener()).build();
   }
 
   private Step step(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
-    return new StepBuilder(JobName.GENERATE_RD_SCEHDULE.name(), jobRepository)
+    return new StepBuilder(JobName.GENERATE_RD_SCHEDULE.name(), jobRepository)
         .tasklet((contribution, chunkContext) -> {
           logger.info("===> execute step");
           return RepeatStatus.FINISHED;
