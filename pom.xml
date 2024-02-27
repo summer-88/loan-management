@@ -10,7 +10,7 @@
   <description>Parent for loan management</description>
   <url>https://github.com/lipa-later/loan-management</url>
   <properties>
-    <azure-email.version>1.0.9</azure-email.version>
+    <azure-email.version>1.0.10</azure-email.version>
     <easy-excel.version>3.3.3</easy-excel.version>
     <hutool.version>5.8.26</hutool.version>
     <ical4j.version>3.2.15</ical4j.version>
