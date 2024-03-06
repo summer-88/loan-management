@@ -70,7 +70,7 @@ public class LoanScheduleController {
     return loanScheduleService.retrieveLoanReschedulePayment(loanId);
   }
 
-  @GetMapping(value = "/export/{loanId}")
+  @GetMapping(value = "/export")
   @Operation(summary = "exportRepaymentSchedule")
   public void exportRepaymentSchedule(@PathVariable("loanId") Long loanId, HttpServletResponse response) {
     repaymentScheduleJob.download(response, "loan_repayment_schedule_" + DateUtil.formatDate(new Date()), Map.of("loanId", loanId));
