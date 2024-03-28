@@ -1,7 +1,8 @@
 package com.lipalater.loan.domain.loan.account.service;
 
+import com.lipalater.loan.domain.accounting.model.AccountTransferTransaction;
 import com.lipalater.loan.domain.accounting.model.PaymentDetail;
-import com.lipalater.loan.domain.accounting.service.AccountTransfersWritePlatformService;
+import com.lipalater.loan.domain.accounting.repository.AccountTransferTransactionRepository;
 import com.lipalater.loan.domain.accounting.service.JournalEntryWritePlatformService;
 import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.loan.account.data.HolidayDetailDTO;
@@ -61,7 +62,7 @@ public class LoanAccountDomainServiceImpl implements LoanAccountDomainService {
 
   private final PostDatedChecksRepository postDatedChecksRepository;
 
-  private final AccountTransfersWritePlatformService accountTransfersWritePlatformService;
+  private final AccountTransferTransactionRepository accountTransferTransactionRepository;
 
   private final JournalEntryWritePlatformService journalEntryWritePlatformService;
 
@@ -166,8 +167,7 @@ public class LoanAccountDomainServiceImpl implements LoanAccountDomainService {
         loanTransactionRepository.save(mapEntry.getValue());
         // update loan with references to the newly created transactions
         loan.addLoanTransaction(mapEntry.getValue());
-        accountTransfersWritePlatformService.updateLoanTransaction(mapEntry.getKey(),
-            mapEntry.getValue());
+        updateLoanTransaction(mapEntry.getKey(), mapEntry.getValue());
       }
     }
     if (StringUtils.isNotBlank(noteText)) {
@@ -210,6 +210,16 @@ public class LoanAccountDomainServiceImpl implements LoanAccountDomainService {
     return newRepaymentTransaction;
   }
 
+  private void updateLoanTransaction(final Long loanTransactionId,
+      final LoanTransaction newLoanTransaction) {
+    final AccountTransferTransaction transferTransaction = this.accountTransferTransactionRepository.findByToLoanTransactionId(
+        loanTransactionId);
+    if (transferTransaction != null) {
+      transferTransaction.updateToLoanTransaction(newLoanTransaction);
+      this.accountTransferTransactionRepository.save(transferTransaction);
+    }
+  }
+
 
   @Override
   public LoanTransaction makeChargePayment(Loan loan, Long chargeId, LocalDate transactionDate,
@@ -217,6 +227,12 @@ public class LoanAccountDomainServiceImpl implements LoanAccountDomainService {
       String txnExternalId, Integer transactionType, Integer installmentNumber) {
 
     return null;
+  }
+
+  @Override
+  public void reverseTransfer(final LoanTransaction loanTransaction) {
+    loanTransaction.reverse();
+    this.loanTransactionRepository.save(loanTransaction);
   }
 
   private void postJournalEntries(final Loan loanAccount, final List<Long> existingTransactionIds,

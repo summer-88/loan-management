@@ -27,15 +27,14 @@
   <logger additivity="false" level="TRACE" name="com.apache.ibatis">
     <appender-ref ref="CONSOLE"/>
   </logger>
+  <!-- Application Log -->
+  <!-- This logger does not specify an appender, it inherits those defined in the root node -->
+  <property name="APP_NAME" value="loan-management"/>
 
   <property name="LOG_PATH" value="${user.home}/${APP_NAME}/logs"/>
 
   <!-- rootLogger is the default logger -->
   <property name="LOG_FILE" value="${LOG_PATH}/application.log"/>
-
-  <!-- Application Log -->
-  <!-- This logger does not specify an appender, it inherits those defined in the root node -->
-  <property name="APP_NAME" value="loan-management"/>
 
   <!-- Database Logs -->
   <!-- Since this logger automatically inherits the root's appender, there is already a stdout appender in the root, and the stdout appender is introduced on its own side -->

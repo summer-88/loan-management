@@ -157,8 +157,10 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
   @ManyToOne(optional = true, fetch = FetchType.LAZY)
   @JoinColumn(name = "activatedon_userid", nullable = true)
   protected User activatedBy;
+  @Getter
   @Column(name = "closedon_date")
   protected LocalDate closedOnDate;
+  @Getter
   @ManyToOne(optional = true, fetch = FetchType.LAZY)
   @JoinColumn(name = "closedon_userid", nullable = true)
   protected User closedBy;
@@ -204,17 +206,19 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
    */
   @Column(name = "lockedin_until_date_derived", nullable = true)
   protected LocalDate lockedInUntilDate;
+  @Getter
   @Column(name = "withdrawal_fee_for_transfer", nullable = true)
   protected boolean withdrawalFeeApplicableForTransfer;
   @Column(name = "nominal_annual_interest_rate_overdraft", scale = 6, precision = 19, nullable = true)
   protected BigDecimal nominalAnnualInterestRateOverdraft;
   @Column(name = "start_interest_calculation_date")
   protected LocalDate startInterestCalculationDate;
+  @Getter
   @Embedded
   protected SavingsAccountSummary summary;
   @OrderBy(value = "dateOf, createdDate, id")
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "savingsAccount", orphanRemoval = true, fetch = FetchType.LAZY)
-  protected List<SavingsAccountTransaction> transactions = new ArrayList<>();
+  protected ArrayList<SavingsAccountTransaction> transactions = new ArrayList<>();
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "savingsAccount", orphanRemoval = true, fetch = FetchType.LAZY)
   protected Set<SavingsAccountCharge> charges = new HashSet<>();
   @Transient
@@ -224,11 +228,11 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
   @Transient
   protected SavingsHelper savingsHelper;
   @Transient
-  protected List<SavingsAccountTransaction> savingsAccountTransactions = new ArrayList<>();
+  protected ArrayList<SavingsAccountTransaction> savingsAccountTransactions = new ArrayList<>();
   @Column(name = "withhold_tax", nullable = false)
   protected boolean withHoldTax;
   @OneToMany(cascade = CascadeType.ALL, mappedBy = "account", orphanRemoval = true, fetch = FetchType.LAZY)
-  protected List<InteropIdentifier> identifiers = new ArrayList<>();
+  protected ArrayList<InteropIdentifier> identifiers = new ArrayList<>();
   @Version
   int version;
   @ManyToOne(fetch = FetchType.LAZY)
@@ -2064,27 +2068,11 @@ public class SavingsAccount extends BaseEntity<SavingsAccount> {
     return this.group;
   }
 
-  public boolean isWithdrawalFeeApplicableForTransfer() {
-    return this.withdrawalFeeApplicableForTransfer;
-  }
-
   public void activateAccountBasedOnBalance() {
     if (SavingsAccountStatusType.fromInt(this.status).isClosed() && !this.summary.getAccountBalance(
         getCurrency()).isZero()) {
       this.status = SavingsAccountStatusType.ACTIVE.getValue();
     }
-  }
-
-  public LocalDate getClosedOnDate() {
-    return this.closedOnDate;
-  }
-
-  public User getClosedBy() {
-    return this.closedBy;
-  }
-
-  public SavingsAccountSummary getSummary() {
-    return this.summary;
   }
 
   public List<SavingsAccountTransaction> getTransactions() {

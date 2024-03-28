@@ -3,6 +3,7 @@ package com.lipalater.loan.infrastructure.accounting.service;
 import com.lipalater.loan.domain.accounting.model.AccountTransferTransaction;
 import com.lipalater.loan.domain.accounting.repository.AccountTransferTransactionRepository;
 import com.lipalater.loan.infrastructure.accounting.repository.AccountTransferTransactionJpaRepository;
+import java.util.List;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Repository;
@@ -19,6 +20,11 @@ public class AccountTransferTransactionRepositoryImpl implements
     return
         accountTransferTransactionJpaRepository.countByFromSavingsTransactionIdOrToSavingsTransactionId(
             transactionId, transactionId) > 0;
+  }
+
+  @Override
+  public List<AccountTransferTransaction> findAllByLoanId(Long accountNumber) {
+    return accountTransferTransactionJpaRepository.findAllByLoanId(accountNumber);
   }
 
   @Override

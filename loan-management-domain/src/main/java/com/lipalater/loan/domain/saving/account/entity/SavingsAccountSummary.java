@@ -9,6 +9,8 @@ import com.lipalater.loan.dto.saving.enums.SavingsAccountTransactionType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 import jakarta.persistence.Transient;
+import java.io.Serial;
+import java.io.Serializable;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.HashMap;
@@ -26,7 +28,10 @@ import org.hibernate.annotations.DynamicUpdate;
 @DynamicInsert
 @DynamicUpdate
 @Embeddable
-public final class SavingsAccountSummary {
+public final class SavingsAccountSummary implements Serializable {
+
+  @Serial
+  private static final long serialVersionUID = 4611673681739736894L;
 
   @Column(name = "total_deposits_derived", scale = 6, precision = 19)
   private BigDecimal totalDeposits;

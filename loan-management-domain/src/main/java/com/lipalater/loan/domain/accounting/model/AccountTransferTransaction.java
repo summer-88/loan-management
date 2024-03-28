@@ -70,11 +70,9 @@ public class AccountTransferTransaction extends AuditableEntity<AccountTransferT
   }
 
   private AccountTransferTransaction(final AccountTransferDetails accountTransferDetails,
-      final SavingsAccountTransaction withdrawal,
-      final SavingsAccountTransaction deposit, final LoanTransaction loanRepaymentTransaction,
-      final LoanTransaction loanRefundTransaction, final LocalDate transactionDate,
-      final Money transactionAmount,
-      final String description) {
+      final SavingsAccountTransaction withdrawal, final SavingsAccountTransaction deposit,
+      final LoanTransaction loanRepaymentTransaction, final LoanTransaction loanRefundTransaction,
+      final LocalDate transactionDate, final Money transactionAmount, final String description) {
     this.accountTransferDetails = accountTransferDetails;
     this.fromLoanTransaction = loanRefundTransaction;
     this.fromSavingsTransaction = withdrawal;
@@ -107,7 +105,7 @@ public class AccountTransferTransaction extends AuditableEntity<AccountTransferT
         transactionAmount, description);
   }
 
-  public static AccountTransferTransaction loanTosavingsTransfer(
+  public static AccountTransferTransaction loanToSavingsTransfer(
       final AccountTransferDetails accountTransferDetails,
       final SavingsAccountTransaction deposit, final LoanTransaction loanRefundTransaction,
       final LocalDate transactionDate,
@@ -127,20 +125,8 @@ public class AccountTransferTransaction extends AuditableEntity<AccountTransferT
         transactionDate, transactionMonetaryAmount, description);
   }
 
-  public LoanTransaction getFromLoanTransaction() {
-    return this.fromLoanTransaction;
-  }
-
   public SavingsAccountTransaction getFromTransaction() {
     return this.fromSavingsTransaction;
-  }
-
-  public LoanTransaction getToLoanTransaction() {
-    return this.toLoanTransaction;
-  }
-
-  public SavingsAccountTransaction getToSavingsTransaction() {
-    return this.toSavingsTransaction;
   }
 
   public void reverse() {
