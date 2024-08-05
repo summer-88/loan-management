@@ -13,7 +13,7 @@
     <azure-email.version>1.0.11</azure-email.version>
     <easy-excel.version>3.3.4</easy-excel.version>
     <hutool.version>5.8.29</hutool.version>
-    <ical4j.version>3.2.18</ical4j.version>
+    <ical4j.version>4.0.2</ical4j.version>
     <java.version>21</java.version>
     <jjwt.version>0.12.6</jjwt.version>
     <knife4j.version>4.5.0</knife4j.version>
