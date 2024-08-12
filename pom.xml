@@ -21,7 +21,7 @@
     <lombok.version>1.18.34</lombok.version>
     <maven.deploy.skip>true</maven.deploy.skip>
     <mysql.version>9.0.0</mysql.version>
-    <org.mapstruct.version>1.5.5.Final</org.mapstruct.version>
+    <org.mapstruct.version>1.6.0</org.mapstruct.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <spring-boot.version>3.3.2</spring-boot.version>
