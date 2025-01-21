@@ -24,7 +24,7 @@
     <org.mapstruct.version>1.6.0</org.mapstruct.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
-    <spring-boot.version>3.3.3</spring-boot.version>
+    <spring-boot.version>3.4.1</spring-boot.version>
     <swagger.version>2.2.22</swagger.version>
     <vavr.version>0.10.4</vavr.version>
     <openpdf.version>2.0.3</openpdf.version>
