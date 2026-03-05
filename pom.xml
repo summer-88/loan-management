@@ -27,7 +27,7 @@
     <spring-boot.version>4.0.3</spring-boot.version>
     <swagger.version>2.2.43</swagger.version>
     <vavr.version>0.10.4</vavr.version>
-    <openpdf.version>3.0.1</openpdf.version>
+    <openpdf.version>3.0.2</openpdf.version>
     <maven.compiler.source>21</maven.compiler.source>
     <maven.compiler.target>21</maven.compiler.target>
   </properties>
