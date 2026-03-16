@@ -25,7 +25,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <spring-boot.version>4.0.3</spring-boot.version>
-    <swagger.version>2.2.43</swagger.version>
+    <swagger.version>2.2.45</swagger.version>
     <vavr.version>0.10.4</vavr.version>
     <openpdf.version>3.0.2</openpdf.version>
     <maven.compiler.source>21</maven.compiler.source>
