@@ -20,7 +20,7 @@
     <lombok.version>1.18.42</lombok.version>
     <liquibase.version>5.0.1</liquibase.version>
     <maven.deploy.skip>true</maven.deploy.skip>
-    <mysql.version>9.6.0</mysql.version>
+    <mysql.version>9.7.0</mysql.version>
     <org.mapstruct.version>1.6.3</org.mapstruct.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
