@@ -3,7 +3,7 @@ package com.lipalater.loan.batch.listener;
 import java.util.Arrays;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.batch.core.ChunkListener;
+import org.springframework.batch.core.listener.ChunkListener;
 import org.springframework.batch.core.scope.context.ChunkContext;
 
 public class DemoChunkListener implements ChunkListener {

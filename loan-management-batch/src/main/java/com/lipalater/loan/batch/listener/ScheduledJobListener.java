@@ -32,14 +32,14 @@ import org.springframework.util.StringUtils;
 @RequiredArgsConstructor
 public class ScheduledJobListener implements InitializingBean {
 
-  private final Logger logger = LoggerFactory.getLogger(ScheduledJobListener.class);
+  private Logger logger = LoggerFactory.getLogger(ScheduledJobListener.class);
 
   private final Scheduler scheduler;
   private final SimpleJobListener simpleJobListener;
   private final SimpleTriggerListener simpleTriggerListener;
   private final SimpleSchedulerListener simpleSchedulerListener;
 
-  private final Gson gson = new GsonBuilder().create();
+  private Gson gson = new GsonBuilder().create();
 
   @Override
   public void afterPropertiesSet() throws Exception {

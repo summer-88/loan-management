@@ -32,7 +32,7 @@ import com.lipalater.loan.infrastructure.organisation.mapper.UserMapper;
 import java.util.Optional;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.hibernate.validator.internal.constraintvalidators.hv.EmailValidator;
+import cn.hutool.core.lang.Validator;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -70,7 +70,7 @@ public class UserServiceImpl implements UserService, UserDetailsService {
     log.debug("Authenticating user '{}'", login);
     UserData user;
     cacheUser.evictCacheByEmail(login);
-    if (new EmailValidator().isValid(login, null)) {
+    if (Validator.isEmail(login)) {
       user = cacheUser.getUserByEmail(login);
     } else {
       throw new UsernameNotFoundException("Only email can login");

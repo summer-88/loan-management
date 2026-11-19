@@ -23,14 +23,9 @@ import java.util.Collection;
 import java.util.Iterator;
 import java.util.List;
 import java.util.StringTokenizer;
-import net.fortuna.ical4j.model.Date;
-import net.fortuna.ical4j.model.DateList;
-import net.fortuna.ical4j.model.DateTime;
-import net.fortuna.ical4j.model.NumberList;
 import net.fortuna.ical4j.model.Recur;
 import net.fortuna.ical4j.model.WeekDay;
-import net.fortuna.ical4j.model.WeekDayList;
-import net.fortuna.ical4j.model.parameter.Value;
+import net.fortuna.ical4j.transform.recurrence.Frequency;
 import net.fortuna.ical4j.model.property.RRule;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -110,33 +105,14 @@ public final class CalendarUtils {
 
   private static LocalDateTime getNextRecurringDate(final Recur recur, final LocalDateTime seedDate,
       final LocalDateTime startDate) {
-    final DateTime periodStart = new DateTime(
-        java.util.Date.from(startDate.atZone(ZoneId.systemDefault()).toInstant()));
-    final Date seed = convertToICal4JCompatibleDate(seedDate);
-    final Date nextRecDate = recur.getNextDate(seed, periodStart);
-    return nextRecDate == null ? null
-        : LocalDateTime.ofInstant(nextRecDate.toInstant(), DateUtils.getSystemZoneId());
+    final LocalDate nextRecDate = (LocalDate) recur.getNextDate(seedDate.toLocalDate(), startDate.toLocalDate());
+    return nextRecDate == null ? null : nextRecDate.atStartOfDay();
   }
 
   private static LocalDate getNextRecurringDate(final Recur recur, final LocalDate seedDate,
       final LocalDate startDate) {
-    final DateTime periodStart = new DateTime(
-        java.util.Date.from(startDate.atStartOfDay(ZoneId.systemDefault()).toInstant()));
-    final Date seed = convertToICal4JCompatibleDate(seedDate.atStartOfDay());
-    final Date nextRecDate = recur.getNextDate(seed, periodStart);
-    return nextRecDate == null ? null
-        : LocalDate.ofInstant(nextRecDate.toInstant(), DateUtils.getSystemZoneId());
-  }
-
-  private static Date convertToICal4JCompatibleDate(final LocalDateTime inputDate) {
-    Date formattedDate = null;
-    final String seedDateStr = DateUtils.DEFAULT_DATETIME_FORMATTER.format(inputDate);
-    try {
-      formattedDate = new Date(seedDateStr, DateUtils.DEFAULT_DATETIME_FORMAT);
-    } catch (final ParseException e) {
-      LOG.error("Invalid date: {}", seedDateStr, e);
-    }
-    return formattedDate;
+    final LocalDate nextRecDate = (LocalDate) recur.getNextDate(seedDate, startDate);
+    return nextRecDate;
   }
 
   public static Collection<LocalDate> getRecurringDates(final String recurringRule,
@@ -187,32 +163,22 @@ public final class CalendarUtils {
     if (recur == null) {
       return null;
     }
-    final Date seed = convertToICal4JCompatibleDate(seedDate.atStartOfDay());
-    final DateTime periodStart = new DateTime(
-        java.util.Date.from(periodStartDate.atStartOfDay(ZoneId.systemDefault()).toInstant()));
-    final DateTime periodEnd = new DateTime(
-        java.util.Date.from(periodEndDate.atStartOfDay(ZoneId.systemDefault()).toInstant()));
-
-    final Value value = new Value(Value.DATE.getValue());
-    final DateList recurringDates = recur.getDates(seed, periodStart, periodEnd, value, maxCount);
+    final List<LocalDate> recurringDates = recur.getDates(seedDate, periodStartDate, periodEndDate,
+        maxCount);
     return convertToLocalDateList(recurringDates, seedDate, getMeetingPeriodFrequencyType(recur),
         isSkipMeetingOnFirstDay,
         numberOfDays);
   }
 
-  private static Collection<LocalDate> convertToLocalDateList(final DateList dates,
+  private static Collection<LocalDate> convertToLocalDateList(final Collection<LocalDate> dates,
       final LocalDate seedDate,
       final PeriodFrequencyType frequencyType, boolean isSkipMeetingOnFirstDay,
       final Integer numberOfDays) {
 
     final Collection<LocalDate> recurringDates = new ArrayList<>();
 
-    for (@SuppressWarnings("rawtypes") final Iterator iterator = dates.iterator();
-        iterator.hasNext(); ) {
-      final Date date = (Date) iterator.next();
-      recurringDates.add((LocalDate) adjustDate(
-          LocalDate.ofInstant(date.toInstant(), DateUtils.getDateTimeZoneOfTenant()), seedDate,
-          frequencyType));
+    for (final LocalDate date : dates) {
+      recurringDates.add((LocalDate) adjustDate(date, seedDate, frequencyType));
     }
 
     if (isSkipMeetingOnFirstDay) {
@@ -254,9 +220,6 @@ public final class CalendarUtils {
       final Recur recur = rrule.getRecur();
 
       return recur;
-    } catch (final ParseException e) {
-      // TODO Auto-generated catch block
-      LOG.error("Problem occurred in getICalRecur function", e);
     } catch (final ValidationException e) {
       // TODO Auto-generated catch block
       LOG.error("Problem occurred in getICalRecur function", e);
@@ -278,22 +241,19 @@ public final class CalendarUtils {
     } catch (final ValidationException e) {
       throw new BizException("error.msg.invalid.recurring.rule",
           "The Recurring Rule value: " + recurringRule + " is not valid.", e);
-    } catch (final ParseException e) {
-      throw new BizException("error.msg.recurring.rule.parsing.error",
-          "Error in pasring the Recurring Rule value: " + recurringRule, e);
     }
 
     if (recur == null) {
       return humanReadable;
     }
 
-    if (recur.getFrequency().equals(Recur.Frequency.DAILY)) {
+    if (recur.getFrequency().equals(Frequency.DAILY)) {
       if (recur.getInterval() == 1) {
         humanReadable = "Daily";
       } else {
         humanReadable = "Every " + recur.getInterval() + " days";
       }
-    } else if (recur.getFrequency().equals(Recur.Frequency.WEEKLY)) {
+    } else if (recur.getFrequency().equals(Frequency.WEEKLY)) {
       if (recur.getInterval() == 1 || recur.getInterval() == -1) {
         humanReadable = "Weekly";
       } else {
@@ -301,7 +261,7 @@ public final class CalendarUtils {
       }
 
       humanReadable += " on ";
-      final WeekDayList weekDayList = recur.getDayList();
+      final var weekDayList = recur.getDayList();
 
       for (@SuppressWarnings("rawtypes") final Iterator iterator = weekDayList.iterator();
           iterator.hasNext(); ) {
@@ -309,21 +269,21 @@ public final class CalendarUtils {
         humanReadable += DayNameEnum.from(weekDay.getDay().name()).getCode();
       }
 
-    } else if (recur.getFrequency().equals(Recur.Frequency.MONTHLY)) {
-      NumberList nthDays = recur.getSetPosList();
+    } else if (recur.getFrequency().equals(Frequency.MONTHLY)) {
+      var nthDays = recur.getSetPosList();
       Integer nthDay = null;
       if (!nthDays.isEmpty()) {
-        nthDay = nthDays.get(0);
+        nthDay = (Integer) nthDays.get(0);
       }
-      NumberList monthDays = recur.getMonthDayList();
+      var monthDays = recur.getMonthDayList();
       Integer monthDay = null;
       if (!monthDays.isEmpty()) {
-        monthDay = monthDays.get(0);
+        monthDay = (Integer) monthDays.get(0);
       }
-      WeekDayList weekdays = recur.getDayList();
+      var weekdays = recur.getDayList();
       WeekDay weekDay = null;
       if (!weekdays.isEmpty()) {
-        weekDay = weekdays.get(0);
+        weekDay = (WeekDay) weekdays.get(0);
       }
       if (nthDay != null && weekDay != null) {
         NthDayType nthDayType = NthDayType.fromInt(nthDay);
@@ -361,7 +321,7 @@ public final class CalendarUtils {
               "Every " + recur.getInterval() + " months on day " + startDate.getDayOfMonth();
         }
       }
-    } else if (recur.getFrequency().equals(Recur.Frequency.YEARLY)) {
+    } else if (recur.getFrequency().equals(Frequency.YEARLY)) {
       if (recur.getInterval() == 1) {
         humanReadable = "Annually on " + startDate.format(DateTimeFormatter.ofPattern("MMM")) + " "
             + startDate.getDayOfMonth();
@@ -379,10 +339,12 @@ public final class CalendarUtils {
       humanReadable += ", " + recur.getCount() + " times";
     }
 
-    final Date endDate = recur.getUntil();
+    final java.time.temporal.Temporal endDate = recur.getUntil();
     if (endDate != null) {
-      final LocalDate date = LocalDate.ofInstant(endDate.toInstant(),
-          DateUtils.getDateTimeZoneOfTenant());
+      final LocalDate date = (endDate instanceof LocalDate) ? (LocalDate) endDate
+          : (endDate instanceof LocalDateTime) ? ((LocalDateTime) endDate).toLocalDate()
+              : (endDate instanceof java.time.OffsetDateTime) ? ((java.time.OffsetDateTime) endDate).toLocalDate()
+                  : LocalDate.from(endDate);
       final DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd MMMM yy");
       final String formattedDate = date.format(fmt);
       humanReadable += ", until " + formattedDate;
@@ -438,13 +400,13 @@ public final class CalendarUtils {
 
   private static PeriodFrequencyType getMeetingPeriodFrequencyType(final Recur recur) {
     PeriodFrequencyType meetingFrequencyType = PeriodFrequencyType.INVALID;
-    if (recur.getFrequency().equals(Recur.Frequency.DAILY)) {
+    if (recur.getFrequency().equals(Frequency.DAILY)) {
       meetingFrequencyType = PeriodFrequencyType.DAYS;
-    } else if (recur.getFrequency().equals(Recur.Frequency.WEEKLY)) {
+    } else if (recur.getFrequency().equals(Frequency.WEEKLY)) {
       meetingFrequencyType = PeriodFrequencyType.WEEKS;
-    } else if (recur.getFrequency().equals(Recur.Frequency.MONTHLY)) {
+    } else if (recur.getFrequency().equals(Frequency.MONTHLY)) {
       meetingFrequencyType = PeriodFrequencyType.MONTHS;
-    } else if (recur.getFrequency().equals(Recur.Frequency.YEARLY)) {
+    } else if (recur.getFrequency().equals(Frequency.YEARLY)) {
       meetingFrequencyType = PeriodFrequencyType.YEARS;
     }
     return meetingFrequencyType;
@@ -454,13 +416,13 @@ public final class CalendarUtils {
       final PeriodFrequencyType periodFrequency) {
     String frequency = null;
     if (periodFrequency.equals(PeriodFrequencyType.DAYS)) {
-      frequency = Recur.Frequency.DAILY.name();
+      frequency = Frequency.DAILY.name();
     } else if (periodFrequency.equals(PeriodFrequencyType.WEEKS)) {
-      frequency = Recur.Frequency.WEEKLY.name();
+      frequency = Frequency.WEEKLY.name();
     } else if (periodFrequency.equals(PeriodFrequencyType.MONTHS)) {
-      frequency = Recur.Frequency.MONTHLY.name();
+      frequency = Frequency.MONTHLY.name();
     } else if (periodFrequency.equals(PeriodFrequencyType.YEARS)) {
-      frequency = Recur.Frequency.YEARLY.name();
+      frequency = Frequency.YEARLY.name();
     }
     return frequency;
   }
@@ -477,18 +439,18 @@ public final class CalendarUtils {
 
   public static CalendarWeekDaysType getRepeatsOnDay(final String recurringRule) {
     final Recur recur = CalendarUtils.getICalRecur(recurringRule);
-    final WeekDayList weekDays = recur.getDayList();
+    final var weekDays = recur.getDayList();
     if (weekDays.isEmpty()) {
       return CalendarWeekDaysType.INVALID;
     }
     // supports only one day
-    WeekDay weekDay = weekDays.get(0);
+    WeekDay weekDay = (WeekDay) weekDays.get(0);
     return CalendarWeekDaysType.fromString(weekDay.getDay().name());
   }
 
   public static NthDayType getRepeatsOnNthDayOfMonth(final String recurringRule) {
     final Recur recur = CalendarUtils.getICalRecur(recurringRule);
-    NumberList monthDays = null;
+    java.util.List<Integer> monthDays = null;
     if (recur.getDayList().isEmpty()) {
       monthDays = recur.getMonthDayList();
     } else {
@@ -500,7 +462,7 @@ public final class CalendarUtils {
     if (!recur.getMonthDayList().isEmpty() && recur.getSetPosList().isEmpty()) {
       return NthDayType.ONDAY;
     }
-    Integer monthDay = monthDays.get(0);
+    Integer monthDay = (Integer) monthDays.get(0);
     return NthDayType.fromInt(monthDay);
   }
 
@@ -517,7 +479,7 @@ public final class CalendarUtils {
     final LocalDate seedDate = calendar.getStartDateLocalDate();
     if (isValidRedurringDate(calendar.getRecurrence(), seedDate, startDate,
         isSkipRepaymentOnFirstDayOfMonth, numberOfDays)
-        && !frequency.equals(Recur.Frequency.DAILY.name())) {
+        && !frequency.equals(Frequency.DAILY.name())) {
       startDate = startDate.plusDays(1);
     }
     // Recurring dates should follow loanRepaymentInterval.
@@ -537,8 +499,8 @@ public final class CalendarUtils {
     // to generate current set of meeting dates reset frequency same as loan
     // repayment frequency.
 
-    if (recur.getFrequency().equals(Recur.Frequency.DAILY)) {
-      recurBuilder = recurBuilder.frequency(Recur.Frequency.valueOf(frequency));
+    if (recur.getFrequency().equals(Frequency.DAILY)) {
+      recurBuilder = recurBuilder.frequency(Frequency.valueOf(frequency));
     }
 
     Recur modifiedRecur = recurBuilder.build();
@@ -601,8 +563,8 @@ public final class CalendarUtils {
      * repayment frequency.
      */
 
-    if (recur.getFrequency().equals(Recur.Frequency.DAILY)) {
-      recurBuilder = recurBuilder.frequency(Recur.Frequency.valueOf(frequency));
+    if (recur.getFrequency().equals(Frequency.DAILY)) {
+      recurBuilder = recurBuilder.frequency(Frequency.valueOf(frequency));
     }
 
     Recur modifiedRecur = recurBuilder.build();
@@ -706,13 +668,13 @@ public final class CalendarUtils {
       return currentDate;
     }
 
-    if (recur.getFrequency().equals(Recur.Frequency.DAILY)) {
+    if (recur.getFrequency().equals(Frequency.DAILY)) {
       currentDate = currentDate.plusDays(recur.getInterval());
-    } else if (recur.getFrequency().equals(Recur.Frequency.WEEKLY)) {
+    } else if (recur.getFrequency().equals(Frequency.WEEKLY)) {
       currentDate = currentDate.plusWeeks(recur.getInterval());
-    } else if (recur.getFrequency().equals(Recur.Frequency.MONTHLY)) {
+    } else if (recur.getFrequency().equals(Frequency.MONTHLY)) {
       currentDate = currentDate.plusMonths(recur.getInterval());
-    } else if (recur.getFrequency().equals(Recur.Frequency.YEARLY)) {
+    } else if (recur.getFrequency().equals(Frequency.YEARLY)) {
       currentDate = currentDate.plusYears(recur.getInterval());
     }
 
@@ -737,7 +699,7 @@ public final class CalendarUtils {
 
   public static Integer getMonthOnDay(String recurringRule) {
     final Recur recur = CalendarUtils.getICalRecur(recurringRule);
-    NumberList monthDayList = null;
+    java.util.List<Integer> monthDayList = null;
     Integer monthOnDay = null;
     if (getMeetingPeriodFrequencyType(recur).isMonthly()) {
       monthDayList = recur.getMonthDayList();
@@ -806,8 +768,8 @@ public final class CalendarUtils {
 
     Recur.Builder recurBuilder = getRecurBuilder(recur);
 
-    if (recur.getFrequency().equals(Recur.Frequency.DAILY)) {
-      recurBuilder = recurBuilder.frequency(Recur.Frequency.valueOf(frequency));
+    if (recur.getFrequency().equals(Frequency.DAILY)) {
+      recurBuilder = recurBuilder.frequency(Frequency.valueOf(frequency));
     }
 
     Recur modifiedRecur = recurBuilder.build();
@@ -873,8 +835,8 @@ public final class CalendarUtils {
      * check loanRepaymentInterval equal to 1, if repayments frequency is monthly and meeting frequency is weekly,
      * then generate repayments schedule as every 4 weeks
      */
-    if (frequency.equals(Recur.Frequency.MONTHLY.name()) && recur.getFrequency()
-        .equals(Recur.Frequency.WEEKLY)) {
+    if (frequency.equals(Frequency.MONTHLY.name()) && recur.getFrequency()
+        .equals(Frequency.WEEKLY)) {
       repaymentInterval = loanRepaymentInterval * interval;
     }
     return repaymentInterval;

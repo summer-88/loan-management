@@ -10,7 +10,7 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.lipalater.loan.domain.common.constant.CacheName;
 import java.time.Duration;
-import org.springframework.boot.autoconfigure.cache.RedisCacheManagerBuilderCustomizer;
+
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.cache.RedisCacheConfiguration;
@@ -35,6 +35,8 @@ public class CachingConfig {
   public RedisCacheManager cacheManager(LettuceConnectionFactory connectionFactory) {
     return RedisCacheManager.builder(connectionFactory)
         .cacheDefaults(cacheConfiguration())
+        .withCacheConfiguration(CacheName.USER,
+            RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ofDays(1)))
         .transactionAware()
         .build();
   }
@@ -65,16 +67,4 @@ public class CachingConfig {
             SerializationPair.fromSerializer(new GenericJackson2JsonRedisSerializer(objectMapper)));
   }
 
-  /**
-   * Creates a RedisCacheManagerBuilderCustomizer bean.
-   *
-   * @return a RedisCacheManagerBuilderCustomizer that customizes the cache configuration for
-   * "itemCache" and "customerCache"
-   */
-  @Bean
-  public RedisCacheManagerBuilderCustomizer redisCacheManagerBuilderCustomizer() {
-    return builder -> builder
-        .withCacheConfiguration(CacheName.USER,
-            RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ofDays(1)));
-  }
 }

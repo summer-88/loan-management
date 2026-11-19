@@ -11,7 +11,7 @@ import com.lipalater.loan.migration.util.StringUtil;
 import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
-import javax.annotation.Resource;
+import jakarta.annotation.Resource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
