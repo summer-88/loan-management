@@ -9,6 +9,7 @@ import com.lipalater.loan.app.statemachine.builder.AlertFailCallback;
 import com.lipalater.loan.app.statemachine.builder.StateMachineBuilder;
 import com.lipalater.loan.app.statemachine.builder.StateMachineBuilderFactory;
 import com.lipalater.loan.app.statemachine.exception.TransitionFailException;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.Assert;
 import org.junit.Test;
 
@@ -17,6 +18,7 @@ import org.junit.Test;
  *
  * @author Tony Xia
  */
+@Slf4j
 public class StateMachineTest {
 
   static String MACHINE_ID = "TestStateMachine";
@@ -196,15 +198,14 @@ public class StateMachineTest {
 
   private Condition<Context> checkCondition() {
     return context -> {
-      System.out.println("Check condition : " + context);
+      log.info("Check condition : {}", context);
       return true;
     };
   }
 
   private Action<States, Events, Context> doAction() {
-    return (from, to, event, ctx) -> System.out.println(
-        ctx.operator + " is operating " + ctx.entityId + " from:" + from + " to:" + to + " on:"
-            + event);
+    return (from, to, event, ctx) -> log.info(
+        "{} is operating {} from:{} to:{} on:{}", ctx.operator, ctx.entityId, from, to, event);
   }
 
   enum States {

@@ -27,7 +27,11 @@ public class TransitionsBuilderImpl<S, E, C> extends AbstractTransitionBuilder<S
     super(stateMap, transitionType);
   }
 
+  /**
+   * 变长参数只用于遍历，不会被当作数组保存或暴露，因此不存在堆污染风险。
+   */
   @Override
+  @SuppressWarnings("unchecked")
   public From<S, E, C> fromAmong(S... stateIds) {
     for (S stateId : stateIds) {
       sources.add(StateHelper.getState(super.stateMap, stateId));

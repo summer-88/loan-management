@@ -4,23 +4,22 @@ import com.google.gson.Gson;
 import com.lipalater.loan.infrastructure.job.entity.ScheduledJobDetail;
 import java.lang.reflect.Method;
 import java.util.Map;
+import lombok.extern.slf4j.Slf4j;
+import org.jspecify.annotations.NonNull;
 import org.quartz.JobDataMap;
 import org.quartz.JobExecutionException;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.BeansException;
 import org.springframework.beans.factory.config.AutowireCapableBeanFactory;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 import org.springframework.util.ReflectionUtils;
 import org.springframework.util.StringUtils;
 
 @Service
+@Slf4j
 public class SimpleTaskManager implements ApplicationContextAware {
 
-  private final Logger logger = LoggerFactory.getLogger(SimpleTaskManager.class);
   private final Gson gson = new Gson();
   private ApplicationContext applicationContext;
 
@@ -60,13 +59,13 @@ public class SimpleTaskManager implements ApplicationContextAware {
                       StringUtils.hasText(jobDetail.getJsonParam()) ? jobDetail.getJsonParam()
                           : "{}", Map.class);
                 } else {
-                  logger.error("不能匹配参数");
+                  log.error("不能匹配参数");
                 }
               }
               map.put("result", method.invoke(target, args));
             }
           } catch (Exception e) {
-            logger.error("", e);
+            log.error("", e);
           }
         }
       });

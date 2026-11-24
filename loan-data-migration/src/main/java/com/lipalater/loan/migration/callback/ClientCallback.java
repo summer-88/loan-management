@@ -7,35 +7,33 @@ import com.lipalater.loan.migration.retrofit.RetrofitService;
 import com.lipalater.loan.migration.util.FastjsonUtil;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 @Component
 @DtoCallback(entity = "client")
 @RequiredArgsConstructor
+@Slf4j
 public class ClientCallback implements Callback<ClientDTO> {
-
-  private final Logger logger = LoggerFactory.getLogger(ClientCallback.class);
 
   private final RetrofitService retrofitService;
 
   @Override
   public void process(List<ClientDTO> data) {
-    logger.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
+    log.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
     if (!data.isEmpty()) {
       for (ClientDTO datum : data) {
         String item = retrofitService.queryClientDetail(datum.getId());
-        logger.info("===> item:{} => {}", datum.getId(), item);
+        log.info("===> item:{} => {}", datum.getId(), item);
 
         String identifiers = retrofitService.queryClientIdentifiers(datum.getId());
-        logger.info("===> item:{} => {}", datum.getId(), identifiers);
+        log.info("===> item:{} => {}", datum.getId(), identifiers);
 
         String accounts = retrofitService.queryClientAccounts(datum.getId());
-        logger.info("===> item:{} => {}", datum.getId(), accounts);
+        log.info("===> item:{} => {}", datum.getId(), accounts);
 
         String images = retrofitService.queryClientImages(datum.getId());
-        logger.info("===> item:{} => {}", datum.getId(), images);
+        log.info("===> item:{} => {}", datum.getId(), images);
       }
     }
   }

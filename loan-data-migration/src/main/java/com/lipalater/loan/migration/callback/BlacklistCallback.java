@@ -10,22 +10,20 @@ import java.time.Instant;
 import java.util.List;
 import java.util.stream.Collectors;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 @Component
 @DtoCallback(entity = "blacklist")
 @RequiredArgsConstructor
+@Slf4j
 public class BlacklistCallback implements Callback<BlacklistDTO> {
-
-  private final Logger logger = LoggerFactory.getLogger(BlacklistCallback.class);
 
   private final CustomerBlacklistJpaRepository customerBlacklistJpaRepository;
 
   @Override
   public void process(List<BlacklistDTO> data) {
-    logger.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
+    log.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
 
     customerBlacklistJpaRepository.saveAll(data.stream().map(dto -> {
       CustomerBlacklist blacklist = new CustomerBlacklist();

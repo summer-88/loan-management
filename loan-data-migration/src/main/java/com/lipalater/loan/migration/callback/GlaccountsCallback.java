@@ -12,16 +12,14 @@ import java.time.Instant;
 import java.util.List;
 import java.util.stream.Collectors;
 import jakarta.annotation.Resource;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 @Component
 @DtoCallback(entity = "glaccounts")
+@Slf4j
 public class GlaccountsCallback implements Callback<GlaccountsDTO> {
-
-  private final Logger logger = LoggerFactory.getLogger(GlaccountsCallback.class);
 
   @Resource
   private GLAccountJpaRepository glAccountJpaRepository;
@@ -29,7 +27,7 @@ public class GlaccountsCallback implements Callback<GlaccountsDTO> {
   @Transactional(rollbackFor = Exception.class)
   @Override
   public void process(List<GlaccountsDTO> data) {
-    logger.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
+    log.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
 
     glAccountJpaRepository.saveAll(data.stream().map(dto -> {
       GLAccount glAccount = new GLAccount();

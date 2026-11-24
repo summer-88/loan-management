@@ -16,10 +16,20 @@ public abstract class FinancialActivityAccountMapper extends
     BaseMapper<FinancialActivityAccount, FinancialActivityAccountDTO> {
 
   @Mapping(target = "glAccount", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.accounting.model.GLAccount.class, request.getGlAccountId()))")
+  @Mapping(target = "id", ignore = true)
+  @Mapping(target = "createdBy", ignore = true)
+  @Mapping(target = "createdAt", ignore = true)
+  @Mapping(target = "updatedBy", ignore = true)
+  @Mapping(target = "updatedAt", ignore = true)
   public abstract FinancialActivityAccount postRequestToDomain(
       PostFinancialActivityAccountRequest request);
 
   @Mapping(target = "glAccount", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.accounting.model.GLAccount.class, request.getGlAccountId()))")
+  @Mapping(target = "id", ignore = true)
+  @Mapping(target = "createdBy", ignore = true)
+  @Mapping(target = "createdAt", ignore = true)
+  @Mapping(target = "updatedBy", ignore = true)
+  @Mapping(target = "updatedAt", ignore = true)
   public abstract FinancialActivityAccount putRequestToDomain(
       PutFinancialActivityAccountRequest request);
 

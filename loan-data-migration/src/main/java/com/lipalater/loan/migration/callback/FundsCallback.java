@@ -9,16 +9,14 @@ import com.lipalater.loan.migration.util.FastjsonUtil;
 import java.util.List;
 import java.util.stream.Collectors;
 import jakarta.annotation.Resource;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 @Component
 @DtoCallback(entity = "funds")
+@Slf4j
 public class FundsCallback implements Callback<FundsDTO> {
-
-  private final Logger logger = LoggerFactory.getLogger(FundsCallback.class);
 
   @Resource
   private FundJpaRepository fundJpaRepository;
@@ -26,7 +24,7 @@ public class FundsCallback implements Callback<FundsDTO> {
   @Transactional(rollbackFor = Exception.class)
   @Override
   public void process(List<FundsDTO> data) {
-    logger.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
+    log.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
     fundJpaRepository.saveAll(data.stream().map(dto -> {
       Fund fund = new Fund();
       fund.setId((long) dto.getId());

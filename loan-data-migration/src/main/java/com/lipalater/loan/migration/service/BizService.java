@@ -32,14 +32,12 @@ import java.util.List;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import jakarta.annotation.Resource;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 
 @Service
+@Slf4j
 public class BizService {
-
-  private final Logger logger = LoggerFactory.getLogger(BizService.class);
 
   private final AtomicBoolean processing = new AtomicBoolean(false);
 
@@ -51,7 +49,7 @@ public class BizService {
 
   public void call(String entity) {
     if (processing.get()) {
-      logger.warn("===> 已经有接口在循环处理中，请稍后...");
+      log.warn("===> 已经有接口在循环处理中，请稍后...");
       return;
     }
 
@@ -186,7 +184,7 @@ public class BizService {
       }
 
       default: {
-        logger.warn("===> 找不到对应的Entity");
+        log.warn("===> 找不到对应的Entity");
         processing.set(false);
       }
     }
@@ -203,7 +201,7 @@ public class BizService {
         try {
           PageResult result;
           do {
-            logger.warn("===> query for : {} => offset:{}", clazz.toString(), offset);
+            log.warn("===> query for : {} => offset:{}", clazz.toString(), offset);
             Object o = m.invoke(retrofitService, offset, pageSize);
             result = FastjsonUtil.json2bean(o.toString(), PageResult.class);
             if (callback != null) {
@@ -213,7 +211,7 @@ public class BizService {
             TimeUnit.SECONDS.sleep(5);
           } while (result != null && !result.getPageItems().equals("[]"));
         } catch (Exception exception) {
-          logger.error("", exception);
+          log.error("", exception);
         }
       } else {
         m = retrofitService.getClass().getMethod(method);
@@ -224,7 +222,7 @@ public class BizService {
         }
       }
     } catch (Exception exception) {
-      logger.error("", exception);
+      log.error("", exception);
     } finally {
       processing.set(false);
     }

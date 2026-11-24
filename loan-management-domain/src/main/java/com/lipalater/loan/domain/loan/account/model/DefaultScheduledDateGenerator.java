@@ -12,12 +12,10 @@ import com.lipalater.loan.domain.organisation.workingdays.service.WorkingDaysUti
 import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class DefaultScheduledDateGenerator implements ScheduledDateGenerator {
-
-  private static final Logger LOG = LoggerFactory.getLogger(DefaultScheduledDateGenerator.class);
 
   @Override
   public LocalDate getLastRepaymentDate(final LoanApplicationTerms loanApplicationTerms,
@@ -243,7 +241,7 @@ public class DefaultScheduledDateGenerator implements ScheduledDateGenerator {
       case INVALID:
         break;
       case WHOLE_TERM:
-        LOG.error("TODO Implement getRepaymentPeriodDate for WHOLE_TERM");
+        log.error("TODO Implement getRepaymentPeriodDate for WHOLE_TERM");
         break;
     }
     return dueRepaymentPeriodDate;
@@ -286,7 +284,7 @@ public class DefaultScheduledDateGenerator implements ScheduledDateGenerator {
       case INVALID:
         break;
       case WHOLE_TERM:
-        LOG.error("TODO Implement isDateFallsInSchedule for WHOLE_TERM");
+        log.error("TODO Implement isDateFallsInSchedule for WHOLE_TERM");
         break;
     }
     return isScheduledDate;
@@ -329,7 +327,7 @@ public class DefaultScheduledDateGenerator implements ScheduledDateGenerator {
       case INVALID:
         break;
       case WHOLE_TERM:
-        LOG.error("TODO Implement repaymentPeriodFrequencyType for WHOLE_TERM");
+        log.error("TODO Implement repaymentPeriodFrequencyType for WHOLE_TERM");
         break;
     }
 

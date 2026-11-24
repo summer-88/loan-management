@@ -1,6 +1,5 @@
 package com.lipalater.loan.activemq;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.annotation.Resource;
 import jakarta.jms.Queue;
 import jakarta.jms.Topic;
@@ -12,6 +11,7 @@ import org.apache.activemq.command.ActiveMQQueue;
 import org.apache.activemq.command.ActiveMQTopic;
 import org.springframework.jms.core.JmsMessagingTemplate;
 import org.springframework.stereotype.Component;
+import tools.jackson.databind.json.JsonMapper;
 
 @Component
 @Slf4j
@@ -21,13 +21,13 @@ public class ActiveMqSendUtil {
   private JmsMessagingTemplate jmsMessagingTemplate;
 
   @Resource
-  private ObjectMapper objectMapper;
+  private JsonMapper jsonMapper;
 
   public void sendQueueMq(MqQueueEnum mqQueueEnum, Message message) {
     try {
       Queue queue = new ActiveMQQueue(mqQueueEnum.name());
       jmsMessagingTemplate.convertAndSend(queue, message);
-      log.info("sendQueue message success: {} , queue:{}", objectMapper.writeValueAsString(message),
+      log.info("sendQueue message success: {} , queue:{}", jsonMapper.writeValueAsString(message),
           mqQueueEnum.name());
     } catch (Exception e) {
       log.error("sendQueue error", e);
@@ -41,7 +41,7 @@ public class ActiveMqSendUtil {
       headers.put(ScheduledMessage.AMQ_SCHEDULED_DELAY, deploySeconds * 1000);
       jmsMessagingTemplate.convertAndSend(queue, message, headers);
       log.info("sendDelayQueue message success: {} ,deploySeconds :{} , queue:{}",
-          objectMapper.writeValueAsString(message), deploySeconds, mqQueueEnum.name());
+          jsonMapper.writeValueAsString(message), deploySeconds, mqQueueEnum.name());
     } catch (Exception e) {
       log.error("sendDelayQueue error", e);
     }
@@ -51,7 +51,7 @@ public class ActiveMqSendUtil {
     try {
       Topic topic = new ActiveMQTopic(mqTopicEnum.name());
       jmsMessagingTemplate.convertAndSend(topic, message);
-      log.info("sendTopic message success: {} , queue:{}", objectMapper.writeValueAsString(message),
+      log.info("sendTopic message success: {} , queue:{}", jsonMapper.writeValueAsString(message),
           mqTopicEnum.name());
     } catch (Exception e) {
       log.error("sendTopic error", e);
@@ -65,7 +65,7 @@ public class ActiveMqSendUtil {
       headers.put(ScheduledMessage.AMQ_SCHEDULED_DELAY, deploySeconds * 1000);
       jmsMessagingTemplate.convertAndSend(topic, message, headers);
       log.info("sendDelayTopic message success: {} ,deploySeconds :{} , queue:{}",
-          objectMapper.writeValueAsString(message), deploySeconds, mqTopicEnum.name());
+          jsonMapper.writeValueAsString(message), deploySeconds, mqTopicEnum.name());
     } catch (Exception e) {
       log.error("sendDelayTopic error", e);
       e.printStackTrace();

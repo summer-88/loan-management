@@ -2,22 +2,16 @@ package com.lipalater.loan.config;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
-import com.fasterxml.jackson.annotation.PropertyAccessor;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import com.lipalater.loan.domain.common.constant.CacheName;
 import java.time.Duration;
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.cache.RedisCacheConfiguration;
 import org.springframework.data.redis.cache.RedisCacheManager;
 import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
-import org.springframework.data.redis.serializer.GenericJackson2JsonRedisSerializer;
+import org.springframework.data.redis.serializer.GenericJacksonJsonRedisSerializer;
 import org.springframework.data.redis.serializer.RedisSerializationContext.SerializationPair;
+import tools.jackson.databind.SerializationFeature;
 
 /**
  * Configuration class for Redis caching.
@@ -45,26 +39,29 @@ public class CachingConfig {
    * Creates a RedisCacheConfiguration bean.
    *
    * @return a RedisCacheConfiguration with a TTL of 60 minutes, no caching of null values, and
-   * values serialized with GenericJackson2JsonRedisSerializer
+   * values serialized with GenericJacksonJsonRedisSerializer
    */
   @Bean
   public RedisCacheConfiguration cacheConfiguration() {
-    ObjectMapper objectMapper = new ObjectMapper();
-    objectMapper.registerModule(new JavaTimeModule());
-    objectMapper.configure(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS, false);
-    objectMapper.setVisibility(PropertyAccessor.ALL, JsonAutoDetect.Visibility.ANY);
-    objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
-    objectMapper.configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false);
-    objectMapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
-    objectMapper.activateDefaultTyping(objectMapper.getPolymorphicTypeValidator(),
-        ObjectMapper.DefaultTyping.EVERYTHING, JsonTypeInfo.As.PROPERTY);
+    GenericJacksonJsonRedisSerializer valueSerializer = GenericJacksonJsonRedisSerializer.builder()
+        // 非 final 类型写入 @class 类型标识，与迁移前的缓存内容结构保持一致
+        .enableUnsafeDefaultTyping()
+        .customize(mapper -> mapper
+            .changeDefaultVisibility(visibility -> visibility
+                .withFieldVisibility(JsonAutoDetect.Visibility.ANY)
+                .withGetterVisibility(JsonAutoDetect.Visibility.ANY)
+                .withIsGetterVisibility(JsonAutoDetect.Visibility.ANY)
+                .withSetterVisibility(JsonAutoDetect.Visibility.ANY))
+            .changeDefaultPropertyInclusion(
+                inclusion -> inclusion.withValueInclusion(JsonInclude.Include.NON_NULL))
+            .configure(SerializationFeature.FAIL_ON_EMPTY_BEANS, false))
+        .build();
 
     return RedisCacheConfiguration.defaultCacheConfig()
         .entryTtl(Duration.ofDays(0))
         .disableCachingNullValues()
         .prefixCacheNameWith("loan-management-system:")
-        .serializeValuesWith(
-            SerializationPair.fromSerializer(new GenericJackson2JsonRedisSerializer(objectMapper)));
+        .serializeValuesWith(SerializationPair.fromSerializer(valueSerializer));
   }
 
 }

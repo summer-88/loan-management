@@ -47,9 +47,13 @@ public class CommandHandlerProvider<C extends Command, R extends Serializable> i
    * @param entity the entity to look up the handler, must be given.
    * @param action the action to look up the handler, must be given.
    */
+  /**
+   * 处理器以 实体|动作 为键注册，泛型参数在运行时已擦除，类型匹配由调用方保证。
+   */
+  @SuppressWarnings("unchecked")
   public CommandSourceHandler<C, R> getHandler(final EntityName entity, final ActionName action) {
-    return this.applicationContext.getBean(this.getHandlerName(entity, action),
-        CommandSourceHandler.class);
+    return (CommandSourceHandler<C, R>) this.applicationContext.getBean(
+        this.getHandlerName(entity, action), CommandSourceHandler.class);
   }
 
   public String getHandlerKey(final EntityName entity, final ActionName action) {

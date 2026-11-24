@@ -12,6 +12,7 @@ import com.lipalater.loan.infrastructure.job.event.ScheduledJobUpdateEvent;
 import com.lipalater.loan.infrastructure.job.event.ScheduledJobUpdateStateEvent;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.quartz.CronScheduleBuilder;
 import org.quartz.Job;
 import org.quartz.JobBuilder;
@@ -21,8 +22,6 @@ import org.quartz.Scheduler;
 import org.quartz.Trigger;
 import org.quartz.TriggerBuilder;
 import org.quartz.TriggerKey;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Component;
@@ -30,9 +29,8 @@ import org.springframework.util.StringUtils;
 
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class ScheduledJobListener implements InitializingBean {
-
-  private Logger logger = LoggerFactory.getLogger(ScheduledJobListener.class);
 
   private final Scheduler scheduler;
   private final SimpleJobListener simpleJobListener;
@@ -76,7 +74,7 @@ public class ScheduledJobListener implements InitializingBean {
   @EventListener
   public void onScheduledJobSave(ScheduledJobSaveEvent event) {
     ScheduledJobDetail jobDetail = event.getJobDetail();
-    logger.info("===> onScheduledJobSave: {}", gson.toJson(jobDetail));
+    log.info("===> onScheduledJobSave: {}", gson.toJson(jobDetail));
     if (jobDetail != null) {
       JobDetail detail = createJoBDetail(jobDetail);
 
@@ -91,7 +89,7 @@ public class ScheduledJobListener implements InitializingBean {
   @EventListener
   public void onScheduledJobUpdate(ScheduledJobUpdateEvent event) {
     ScheduledJobDetail jobDetail = event.getJobDetail();
-    logger.info("===> onScheduledJobUpdate: {}", gson.toJson(jobDetail));
+    log.info("===> onScheduledJobUpdate: {}", gson.toJson(jobDetail));
     if (jobDetail != null) {
       try {
         TriggerKey triggerKey = TriggerKey.triggerKey(jobDetail.getName(), jobDetail.getGroup());
@@ -118,7 +116,7 @@ public class ScheduledJobListener implements InitializingBean {
   @EventListener
   public void onScheduledJobDelete(ScheduledJobDeleteEvent event) {
     ScheduledJobDetail jobDetail = event.getJobDetail();
-    logger.info("===> onScheduledJobDelete: {}", gson.toJson(jobDetail));
+    log.info("===> onScheduledJobDelete: {}", gson.toJson(jobDetail));
     if (jobDetail != null) {
       try {
         JobKey jobKey = JobKey.jobKey(jobDetail.getName(), jobDetail.getGroup());
@@ -137,7 +135,7 @@ public class ScheduledJobListener implements InitializingBean {
   @EventListener
   public void onScheduledJobUpdateState(ScheduledJobUpdateStateEvent event) {
     ScheduledJobDetail jobDetail = event.getJobDetail();
-    logger.info("===> onScheduledJobUpdateState: {}", gson.toJson(jobDetail));
+    log.info("===> onScheduledJobUpdateState: {}", gson.toJson(jobDetail));
     if (jobDetail != null) {
       try {
         TriggerKey triggerKey = TriggerKey.triggerKey(jobDetail.getName(), jobDetail.getGroup());

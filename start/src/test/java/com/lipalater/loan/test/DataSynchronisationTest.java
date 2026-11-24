@@ -10,9 +10,11 @@ import cn.hutool.json.JSONUtil;
 import com.lipalater.loan.domain.system.model.Configuration;
 import com.lipalater.loan.domain.system.repository.ConfigurationRepository;
 import jakarta.annotation.Resource;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
+@Slf4j
 @SpringBootTest
 class DataSynchronisationTest {
 
@@ -29,7 +31,7 @@ class DataSynchronisationTest {
         .basicAuth("LipaLater", "0722123456Purity!")
         .execute()) {
       String body = httpResponse.body();
-      System.out.println(body);
+      log.info("configurations response: {}", body);
       assertTrue(httpResponse.isOk());
       JSONObject jsonObject = JSONUtil.parseObj(body);
       JSONArray globalConfiguration = jsonObject.getJSONArray("globalConfiguration");

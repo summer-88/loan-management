@@ -15,16 +15,14 @@ import java.time.Instant;
 import java.util.List;
 import java.util.stream.Collectors;
 import jakarta.annotation.Resource;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 @Component
 @DtoCallback(entity = "user")
+@Slf4j
 public class UserCallback implements Callback<UserDTO> {
-
-  private final Logger logger = LoggerFactory.getLogger(UserCallback.class);
 
   @Resource
   private RetrofitService retrofitService;
@@ -35,7 +33,7 @@ public class UserCallback implements Callback<UserDTO> {
   @Transactional(rollbackFor = Exception.class)
   @Override
   public void process(List<UserDTO> data) {
-    logger.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
+    log.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
 
     for (UserDTO datum : data) {
       String json = retrofitService.queryUserDetail(datum.getId());

@@ -1,6 +1,5 @@
 package com.lipalater.loan.activemq;
 
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import java.io.Serial;
 import java.io.Serializable;
 import lombok.AllArgsConstructor;
@@ -8,6 +7,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
+import tools.jackson.databind.node.ObjectNode;
 
 @Data
 @Builder

@@ -12,16 +12,14 @@ import java.time.Instant;
 import java.util.List;
 import java.util.stream.Collectors;
 import jakarta.annotation.Resource;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 @Component
 @DtoCallback(entity = "staff")
+@Slf4j
 public class StaffCallback implements Callback<StaffDTO> {
-
-  private final Logger logger = LoggerFactory.getLogger(StaffCallback.class);
 
   @Resource
   private StaffJpaRepository staffJpaRepository;
@@ -29,7 +27,7 @@ public class StaffCallback implements Callback<StaffDTO> {
   @Transactional(rollbackFor = Exception.class)
   @Override
   public void process(List<StaffDTO> data) {
-    logger.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
+    log.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
 
     staffJpaRepository.saveAll(data.stream().map(dto -> {
       Staff staff = new Staff();

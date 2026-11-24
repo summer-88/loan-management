@@ -3,26 +3,19 @@ package com.lipalater.loan.test;
 import java.security.NoSuchAlgorithmException;
 import java.util.Base64;
 import javax.crypto.KeyGenerator;
-import org.junit.Before;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
-import org.junit.runner.RunWith;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.test.context.junit4.SpringRunner;
 
 /**
  * This is for integration test.
  * <p>
  * Created by fulan.zjf on 2017/11/29.
  */
-@RunWith(SpringRunner.class)
+@Slf4j
 @SpringBootTest
 class CustomerServiceTest {
-
-  @Before
-  public void setUp() {
-
-  }
 
   @Test
   void SecretKey() throws NoSuchAlgorithmException {
@@ -30,7 +23,7 @@ class CustomerServiceTest {
     keyGen.init(512);
     byte[] secretKey = keyGen.generateKey().getEncoded();
     String base64SecretKey = Base64.getEncoder().encodeToString(secretKey);
-    System.out.println("jwt.base64-secret=" + base64SecretKey);
+    log.info("jwt.base64-secret={}", base64SecretKey);
     // @formatter:on
   }
 
@@ -38,7 +31,7 @@ class CustomerServiceTest {
   void test() {
     BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
     String encode = encoder.encode("P@ssw0rd");
-    System.out.println(encode);
+    log.info("encoded password: {}", encode);
   }
 
 }

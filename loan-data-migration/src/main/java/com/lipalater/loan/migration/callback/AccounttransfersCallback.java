@@ -5,18 +5,16 @@ import com.lipalater.loan.migration.callback.core.DtoCallback;
 import com.lipalater.loan.migration.dto.AccounttransfersDTO;
 import com.lipalater.loan.migration.util.FastjsonUtil;
 import java.util.List;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 @Component
 @DtoCallback(entity = "accounttransfers")
+@Slf4j
 public class AccounttransfersCallback implements Callback<AccounttransfersDTO> {
-
-  private final Logger logger = LoggerFactory.getLogger(AccounttransfersCallback.class);
 
   @Override
   public void process(List<AccounttransfersDTO> data) {
-    logger.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
+    log.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
   }
 }

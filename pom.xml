@@ -19,15 +19,17 @@
     <knife4j.version>4.5.0</knife4j.version>
     <lombok.version>1.18.46</lombok.version>
     <liquibase.version>5.0.4</liquibase.version>
+    <lombok.version>1.18.48</lombok.version>
+    <liquibase.version>5.0.2</liquibase.version>
     <maven.deploy.skip>true</maven.deploy.skip>
     <mysql.version>9.7.0</mysql.version>
     <org.mapstruct.version>1.6.3</org.mapstruct.version>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     <spring-boot.version>4.2.0-RC2</spring-boot.version>
-    <swagger.version>2.2.48</swagger.version>
+    <swagger.version>2.2.56</swagger.version>
     <vavr.version>0.10.4</vavr.version>
-    <openpdf.version>3.0.3</openpdf.version>
+    <openpdf.version>3.0.5</openpdf.version>
     <maven.compiler.source>25</maven.compiler.source>
     <maven.compiler.target>25</maven.compiler.target>
   </properties>

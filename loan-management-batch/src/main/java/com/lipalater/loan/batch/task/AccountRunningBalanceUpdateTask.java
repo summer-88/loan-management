@@ -7,9 +7,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.batch.core.job.Job;
 import org.springframework.batch.core.job.parameters.JobParametersBuilder;
 import org.springframework.batch.core.job.parameters.InvalidJobParametersException;
-import org.springframework.batch.core.launch.JobLauncher;
 import org.springframework.batch.core.launch.JobExecutionAlreadyRunningException;
 import org.springframework.batch.core.launch.JobInstanceAlreadyCompleteException;
+import org.springframework.batch.core.launch.JobOperator;
 import org.springframework.batch.core.launch.JobRestartException;
 import org.springframework.stereotype.Component;
 
@@ -17,14 +17,14 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class AccountRunningBalanceUpdateTask {
 
-  private final JobLauncher jobLauncher;
+  private final JobOperator jobOperator;
 
   @Resource(name = "accountRunningBalanceUpdate")
   private Job targetJob;
 
   public void run(Map<?, ?> map)
       throws JobInstanceAlreadyCompleteException, JobExecutionAlreadyRunningException, InvalidJobParametersException, JobRestartException {
-    jobLauncher.run(targetJob,
+    jobOperator.start(targetJob,
         new JobParametersBuilder().addDate("timestamp", new Date()).toJobParameters());
   }
 }
