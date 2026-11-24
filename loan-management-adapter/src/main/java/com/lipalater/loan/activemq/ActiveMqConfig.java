@@ -33,7 +33,7 @@ public class ActiveMqConfig {
     ActiveMQConnectionFactory factory = new ActiveMQConnectionFactory(userName, password,
         brokerUrl);
     List<String> trustedPackages = Arrays.asList("org.apache.activemq", "java.lang",
-        "com.fasterxml.jackson", "cn.hutool", "com.lipalater.loan");
+        "com.fasterxml.jackson", "tools.jackson", "cn.hutool", "com.lipalater.loan");
     factory.setTrustedPackages(trustedPackages);
     // 禁用对所有包的信任
     factory.setTrustAllPackages(false);

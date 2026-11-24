@@ -16,6 +16,24 @@ import org.mapstruct.Named;
 public abstract class JournalEntryMapper extends
     BaseMapper<JournalEntry, JournalEntryDTO> {
 
+  @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, postJournalEntryRequest.getOfficeId()))")
+  @Mapping(target = "id", ignore = true)
+  @Mapping(target = "createdBy", ignore = true)
+  @Mapping(target = "createdAt", ignore = true)
+  @Mapping(target = "updatedBy", ignore = true)
+  @Mapping(target = "updatedAt", ignore = true)
+  @Mapping(target = "paymentDetail", ignore = true)
+  @Mapping(target = "glAccount", ignore = true)
+  @Mapping(target = "reversalJournalEntry", ignore = true)
+  @Mapping(target = "loanTransaction", ignore = true)
+  @Mapping(target = "savingsTransaction", ignore = true)
+  @Mapping(target = "clientTransaction", ignore = true)
+  @Mapping(target = "shareTransactionId", ignore = true)
+  @Mapping(target = "reversed", ignore = true)
+  @Mapping(target = "manualEntry", ignore = true)
+  @Mapping(target = "journalEntryType", ignore = true)
+  @Mapping(target = "entityType", ignore = true)
+  @Mapping(target = "entityId", ignore = true)
   public abstract JournalEntry postRequestToDomain(PostJournalEntryRequest postJournalEntryRequest);
 
   @Override
@@ -32,5 +50,8 @@ public abstract class JournalEntryMapper extends
 
   @Mapping(target = "officeName", source = "office.name")
   @Mapping(target = "officeId", source = "office.id")
+  @Mapping(target = "contraAccount.parentId", source = "contraAccount.parent.id")
+  @Mapping(target = "contraAccount.parentName", source = "contraAccount.parent.name")
+  @Mapping(target = "contraAccount.parentCode", source = "contraAccount.parent.glCode")
   public abstract OpeningBalanceDTO toOpeningBalanceDTO(OpeningBalance openingBalance);
 }

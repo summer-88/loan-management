@@ -18,11 +18,12 @@ import org.mapstruct.TargetType;
  */
 public class CycleAvoidingMappingContext {
 
-  private Map<Object, Object> knownInstances = new IdentityHashMap<Object, Object>();
+  private final Map<Object, Object> knownInstances = new IdentityHashMap<>();
 
   @BeforeMapping
   public <T> T getMappedInstance(Object source, @TargetType Class<T> targetType) {
-    return (T) knownInstances.get(source);
+    Object knownInstance = knownInstances.get(source);
+    return targetType.isInstance(knownInstance) ? targetType.cast(knownInstance) : null;
   }
 
   @BeforeMapping

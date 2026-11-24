@@ -17,16 +17,34 @@ public abstract class AccountingRuleMapper extends
 
   @Mapping(target = "accountToCredit", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.accounting.model.GLAccount.class, request.getAccountToCredit()))")
   @Mapping(target = "accountToDebit", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.accounting.model.GLAccount.class, request.getAccountToDebit()))")
+  @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, request.getOfficeId()))")
+  @Mapping(target = "id", ignore = true)
+  @Mapping(target = "createdBy", ignore = true)
+  @Mapping(target = "createdAt", ignore = true)
+  @Mapping(target = "updatedBy", ignore = true)
+  @Mapping(target = "updatedAt", ignore = true)
+  @Mapping(target = "systemDefined", ignore = true)
+  @Mapping(target = "accountingRuleTags", ignore = true)
   public abstract AccountingRule postRequestToDomain(PostAccountingRuleRequest request);
 
   @Mapping(target = "accountToCredit", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.accounting.model.GLAccount.class, request.getAccountToCredit()))")
   @Mapping(target = "accountToDebit", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.accounting.model.GLAccount.class, request.getAccountToDebit()))")
+  @Mapping(target = "office", expression = "java(com.lipalater.loan.domain.shared.IdToModelHandler.handle(com.lipalater.loan.domain.organisation.model.Office.class, request.getOfficeId()))")
+  @Mapping(target = "id", ignore = true)
+  @Mapping(target = "createdBy", ignore = true)
+  @Mapping(target = "createdAt", ignore = true)
+  @Mapping(target = "updatedBy", ignore = true)
+  @Mapping(target = "updatedAt", ignore = true)
+  @Mapping(target = "systemDefined", ignore = true)
+  @Mapping(target = "accountingRuleTags", ignore = true)
   public abstract AccountingRule putRequestToDomain(PutAccountingRuleRequest request);
 
   @Override
   @Named("toDTO")
   @Mapping(target = "debitAccountHead", source = "accountToDebit")
   @Mapping(target = "creditAccountHead", source = "accountToCredit")
+  @Mapping(target = "officeId", source = "office.id")
+  @Mapping(target = "officeName", source = "office.name")
   public abstract AccountingRuleDTO toDTO(AccountingRule accountingRule);
 
 }

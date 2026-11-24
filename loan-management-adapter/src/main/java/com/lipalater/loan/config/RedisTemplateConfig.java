@@ -1,14 +1,11 @@
 package com.lipalater.loan.config;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
-import com.fasterxml.jackson.annotation.PropertyAccessor;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.jsontype.impl.LaissezFaireSubTypeValidator;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
-import org.springframework.data.redis.serializer.Jackson2JsonRedisSerializer;
+import org.springframework.data.redis.serializer.GenericJacksonJsonRedisSerializer;
 import org.springframework.data.redis.serializer.RedisSerializer;
 
 @Configuration
@@ -20,16 +17,21 @@ public class RedisTemplateConfig {
     RedisTemplate<String, Object> redisTemplate = new RedisTemplate<>();
     redisTemplate.setConnectionFactory(lettuceConnectionFactory);
 
-    ObjectMapper objectMapper = new ObjectMapper();
-    objectMapper.setVisibility(PropertyAccessor.ALL, JsonAutoDetect.Visibility.ANY); // 包含private属性
-    objectMapper.activateDefaultTyping(LaissezFaireSubTypeValidator.instance,
-        ObjectMapper.DefaultTyping.NON_FINAL); // 对象有数据结构类型，更易读
-    Jackson2JsonRedisSerializer jackson2JsonRedisSerializer = new Jackson2JsonRedisSerializer(
-        objectMapper, Object.class);
+    // 非 final 类型写入 @class 类型标识，保证缓存中的对象能还原为原始类型
+    GenericJacksonJsonRedisSerializer valueSerializer = GenericJacksonJsonRedisSerializer.builder()
+        .enableUnsafeDefaultTyping()
+        .customize(mapper -> mapper
+            .changeDefaultVisibility(visibility -> visibility
+                .withFieldVisibility(JsonAutoDetect.Visibility.ANY)
+                .withGetterVisibility(JsonAutoDetect.Visibility.ANY)
+                .withIsGetterVisibility(JsonAutoDetect.Visibility.ANY)
+                .withSetterVisibility(JsonAutoDetect.Visibility.ANY)))
+        .build();
+
     redisTemplate.setKeySerializer(RedisSerializer.string());
-    redisTemplate.setValueSerializer(jackson2JsonRedisSerializer);
+    redisTemplate.setValueSerializer(valueSerializer);
     redisTemplate.setHashKeySerializer(RedisSerializer.string());
-    redisTemplate.setHashValueSerializer(jackson2JsonRedisSerializer);
+    redisTemplate.setHashValueSerializer(valueSerializer);
     redisTemplate.afterPropertiesSet();
     return redisTemplate;
   }

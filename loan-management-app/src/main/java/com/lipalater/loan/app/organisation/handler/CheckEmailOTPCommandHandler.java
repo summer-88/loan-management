@@ -24,7 +24,7 @@ public class CheckEmailOTPCommandHandler implements
   @Override
   public SingleResponse<String> processCommand(CheckEmailOTPCommand command) {
     String otpCode = redisCacheUtil.get(
-        OTPBusinessType.FORGET_PASSWORD + ":" + command.getEmail());
+        OTPBusinessType.FORGET_PASSWORD + ":" + command.getEmail(), String.class);
     Assert.isTrue(CharSequenceUtil.isNotBlank(otpCode), "OTP is expired");
     Assert.isTrue(otpCode.equals(command.getOtp()), "OTP is incorrect");
 

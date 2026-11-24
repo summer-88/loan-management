@@ -8,7 +8,6 @@ import org.springframework.beans.factory.config.BeanPostProcessor;
 import org.springframework.core.annotation.AnnotationUtils;
 import org.springframework.stereotype.Component;
 
-@SuppressWarnings("all")
 @Component
 public class CallbackFactory implements BeanPostProcessor {
 
@@ -24,6 +23,10 @@ public class CallbackFactory implements BeanPostProcessor {
     return BeanPostProcessor.super.postProcessAfterInitialization(bean, beanName);
   }
 
+  /**
+   * 回调按实体名注册，泛型信息在运行时已擦除，类型匹配由调用方保证。
+   */
+  @SuppressWarnings("unchecked")
   public <T> Callback<T> getCallback(String entity) {
     return (Callback<T>) callbacks.get(entity);
   }

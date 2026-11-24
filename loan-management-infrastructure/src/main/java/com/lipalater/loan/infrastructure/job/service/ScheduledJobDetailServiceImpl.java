@@ -10,10 +10,10 @@ import com.lipalater.loan.infrastructure.job.event.ScheduledJobUpdateStateEvent;
 import com.lipalater.loan.infrastructure.job.repository.ScheduledJobDetailJpaRepository;
 import java.util.Objects;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NonNull;
 import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
-import org.springframework.lang.NonNull;
 import org.springframework.stereotype.Service;
 
 @Service

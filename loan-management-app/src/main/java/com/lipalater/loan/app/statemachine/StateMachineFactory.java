@@ -11,7 +11,7 @@ import java.util.concurrent.ConcurrentHashMap;
  */
 public class StateMachineFactory {
 
-  static Map<String /* machineId */, StateMachine> stateMachineMap = new ConcurrentHashMap<>();
+  static final Map<String /* machineId */, StateMachine<?, ?, ?>> stateMachineMap = new ConcurrentHashMap<>();
 
   public static <S, E, C> void register(StateMachine<S, E, C> stateMachine) {
     String machineId = stateMachine.getMachineId();
@@ -22,12 +22,16 @@ public class StateMachineFactory {
     stateMachineMap.put(stateMachine.getMachineId(), stateMachine);
   }
 
+  /**
+   * 状态机以 machineId 为键注册，泛型参数在运行时已擦除，类型匹配由调用方保证。
+   */
+  @SuppressWarnings("unchecked")
   public static <S, E, C> StateMachine<S, E, C> get(String machineId) {
-    StateMachine<S, E, C> stateMachine = stateMachineMap.get(machineId);
+    StateMachine<?, ?, ?> stateMachine = stateMachineMap.get(machineId);
     if (stateMachine == null) {
       throw new StateMachineException(
           "There is no stateMachine instance for " + machineId + ", please build it first");
     }
-    return stateMachine;
+    return (StateMachine<S, E, C>) stateMachine;
   }
 }

@@ -1,6 +1,5 @@
 package com.lipalater.loan.config;
 
-import com.fasterxml.jackson.databind.exc.InvalidFormatException;
 import com.lipalater.loan.domain.exception.BizException;
 import com.lipalater.loan.domain.exception.NotFoundException;
 import com.lipalater.loan.dto.shared.Response;
@@ -16,6 +15,7 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import tools.jackson.databind.exc.InvalidFormatException;
 
 @RestControllerAdvice
 @Slf4j
@@ -79,7 +79,7 @@ public class GlobalExceptionHandler {
     String errorMessage = e.getMessage();
     Throwable cause = e.getCause();
     if (cause instanceof InvalidFormatException invalidFormatException) {
-      String fieldName = invalidFormatException.getPath().getFirst().getFieldName();
+      String fieldName = invalidFormatException.getPath().getFirst().getPropertyName();
       String wrongValue = invalidFormatException.getValue().toString();
       String message = invalidFormatException.getMessage();
 

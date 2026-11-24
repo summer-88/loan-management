@@ -1,23 +1,19 @@
 package com.lipalater.loan.batch.config;
 
-import org.springframework.batch.core.configuration.annotation.EnableBatchProcessing;
-import org.springframework.batch.core.launch.JobLauncher;
-import org.springframework.batch.core.launch.support.TaskExecutorJobLauncher;
-import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.batch.autoconfigure.BatchTaskExecutor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 
 @Configuration
-@EnableBatchProcessing(modular = true)
 public class SpringBatchConfig {
 
+  /**
+   * 作业执行线程池。加上 {@link BatchTaskExecutor} 后，Boot 的 Batch 自动配置会把它注入到
+   * JobOperator，作业因此在线程池中异步执行；否则会退化为同步执行。
+   */
   @Bean
-  public CommandLineRunner commandLineRunner(JobLauncher launcher) {
-    return args -> ((TaskExecutorJobLauncher) launcher).setTaskExecutor(taskExecutor());
-  }
-
-  @Bean
+  @BatchTaskExecutor
   public ThreadPoolTaskExecutor taskExecutor() {
     ThreadPoolTaskExecutor taskExecutor = new ThreadPoolTaskExecutor();
     taskExecutor.setCorePoolSize(5);

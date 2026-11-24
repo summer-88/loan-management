@@ -2,7 +2,7 @@ package com.lipalater.loan.api.version;
 
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.Getter;
-import org.springframework.lang.NonNull;
+import org.jspecify.annotations.NonNull;
 import org.springframework.web.servlet.mvc.condition.RequestCondition;
 
 

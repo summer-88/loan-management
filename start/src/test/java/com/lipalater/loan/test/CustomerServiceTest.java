@@ -3,26 +3,17 @@ package com.lipalater.loan.test;
 import java.security.NoSuchAlgorithmException;
 import java.util.Base64;
 import javax.crypto.KeyGenerator;
-import org.junit.Before;
 import org.junit.jupiter.api.Test;
-import org.junit.runner.RunWith;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
-import org.springframework.test.context.junit4.SpringRunner;
 
 /**
  * This is for integration test.
  * <p>
  * Created by fulan.zjf on 2017/11/29.
  */
-@RunWith(SpringRunner.class)
 @SpringBootTest
 class CustomerServiceTest {
-
-  @Before
-  public void setUp() {
-
-  }
 
   @Test
   void SecretKey() throws NoSuchAlgorithmException {

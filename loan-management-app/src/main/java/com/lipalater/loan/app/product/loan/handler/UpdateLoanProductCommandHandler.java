@@ -47,7 +47,7 @@ public class UpdateLoanProductCommandHandler implements
     loanProductMinMaxConstraints.setMaxNumberOfRepayments(
         postLoanProductsRequest.getMaxNumberOfRepayments());
     loanProduct.setLinkedToFloatingInterestRate(
-        ObjectUtils.defaultIfNull(postLoanProductsRequest.getIsLinkedToFloatingInterestRates(),
+        ObjectUtils.getIfNull(postLoanProductsRequest.getIsLinkedToFloatingInterestRates(),
             Boolean.FALSE));
 
     loanProduct.validateLoanProductPreSave();

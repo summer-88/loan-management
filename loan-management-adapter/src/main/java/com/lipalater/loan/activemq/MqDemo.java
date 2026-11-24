@@ -1,11 +1,11 @@
 package com.lipalater.loan.activemq;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.jms.annotation.JmsListener;
 import org.springframework.stereotype.Component;
+import tools.jackson.databind.json.JsonMapper;
+import tools.jackson.databind.node.ObjectNode;
 
 /**
  * just a demo, can be deleted later
@@ -18,10 +18,10 @@ public class MqDemo {
   ActiveMqSendUtil activeMqSendUtil;
 
   @Resource
-  ObjectMapper objectMapper;
+  JsonMapper jsonMapper;
 
   public void send() {
-    ObjectNode jsonNode = objectMapper.createObjectNode();
+    ObjectNode jsonNode = jsonMapper.createObjectNode();
     jsonNode.put("id", 5);
     jsonNode.put("name", "test");
     Message message = Message.builder().businessId(123L).tag("test").data(jsonNode).build();
@@ -36,6 +36,6 @@ public class MqDemo {
     String tag = message.getTag();
 
     Integer id = message.getData().get("id").asInt();
-    String name = message.getData().get("name").asText();
+    String name = message.getData().get("name").stringValue();
   }
 }

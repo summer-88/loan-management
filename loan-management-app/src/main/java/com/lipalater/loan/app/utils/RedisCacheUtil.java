@@ -1,11 +1,13 @@
 package com.lipalater.loan.app.utils;
 
+import java.time.Duration;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.data.redis.core.types.Expiration;
 import org.springframework.stereotype.Component;
 
 /**
@@ -33,7 +35,7 @@ public class RedisCacheUtil {
    * @return true if the timeout was set successfully, false otherwise.
    */
   public boolean expire(String key, Long time) {
-    return Boolean.TRUE.equals(redisTemplate.expire(getKey(key), time, TimeUnit.SECONDS));
+    return Boolean.TRUE.equals(redisTemplate.expire(getKey(key), Expiration.seconds(time)));
   }
 
   /**
@@ -71,11 +73,18 @@ public class RedisCacheUtil {
   /**
    * Get the value of a key.
    *
-   * @param key the key to get.
-   * @return the value of the key, or null if the key does not exist.
+   * @param key  the key to get.
+   * @param type the expected value type.
+   * @param <T>  the expected value type.
+   * @return the value of the key, or null if the key does not exist or the stored value is not
+   * assignable to {@code type}.
    */
-  public <T> T get(String key) {
-    return key == null ? null : (T) redisTemplate.opsForValue().get(getKey(key));
+  public <T> T get(String key, Class<T> type) {
+    if (key == null) {
+      return null;
+    }
+    Object value = redisTemplate.opsForValue().get(getKey(key));
+    return type.isInstance(value) ? type.cast(value) : null;
   }
 
   /**
@@ -96,7 +105,7 @@ public class RedisCacheUtil {
    * @param time  the time to live in seconds.
    */
   public void set(String key, Object value, Long time) {
-    redisTemplate.opsForValue().set(getKey(key), value, time, TimeUnit.SECONDS);
+    redisTemplate.opsForValue().set(getKey(key), value, Duration.ofSeconds(time));
   }
 
   /**

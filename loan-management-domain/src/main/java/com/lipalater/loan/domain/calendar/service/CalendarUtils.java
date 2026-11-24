@@ -20,7 +20,6 @@ import java.time.temporal.ChronoField;
 import java.time.temporal.Temporal;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.Iterator;
 import java.util.List;
 import java.util.StringTokenizer;
 import net.fortuna.ical4j.model.Recur;
@@ -45,7 +44,7 @@ public final class CalendarUtils {
   public static LocalDateTime getNextRecurringDate(final String recurringRule,
       final LocalDateTime seedDate,
       final LocalDateTime startDate) {
-    final Recur recur = CalendarUtils.getICalRecur(recurringRule);
+    final Recur<LocalDate> recur = CalendarUtils.getICalRecur(recurringRule);
     if (recur == null) {
       return null;
     }
@@ -57,7 +56,7 @@ public final class CalendarUtils {
 
   public static LocalDate getNextRecurringDate(final String recurringRule, final LocalDate seedDate,
       final LocalDate startDate) {
-    final Recur recur = CalendarUtils.getICalRecur(recurringRule);
+    final Recur<LocalDate> recur = CalendarUtils.getICalRecur(recurringRule);
     if (recur == null) {
       return null;
     }
@@ -103,15 +102,15 @@ public final class CalendarUtils {
     return adjustedVal;
   }
 
-  private static LocalDateTime getNextRecurringDate(final Recur recur, final LocalDateTime seedDate,
+  private static LocalDateTime getNextRecurringDate(final Recur<LocalDate> recur, final LocalDateTime seedDate,
       final LocalDateTime startDate) {
-    final LocalDate nextRecDate = (LocalDate) recur.getNextDate(seedDate.toLocalDate(), startDate.toLocalDate());
+    final LocalDate nextRecDate = recur.getNextDate(seedDate.toLocalDate(), startDate.toLocalDate());
     return nextRecDate == null ? null : nextRecDate.atStartOfDay();
   }
 
-  private static LocalDate getNextRecurringDate(final Recur recur, final LocalDate seedDate,
+  private static LocalDate getNextRecurringDate(final Recur<LocalDate> recur, final LocalDate seedDate,
       final LocalDate startDate) {
-    final LocalDate nextRecDate = (LocalDate) recur.getNextDate(seedDate, startDate);
+    final LocalDate nextRecDate = recur.getNextDate(seedDate, startDate);
     return nextRecDate;
   }
 
@@ -150,13 +149,13 @@ public final class CalendarUtils {
       boolean isSkipMeetingOnFirstDay,
       final Integer numberOfDays) {
 
-    final Recur recur = CalendarUtils.getICalRecur(recurringRule);
+    final Recur<LocalDate> recur = CalendarUtils.getICalRecur(recurringRule);
 
     return getRecurringDates(recur, seedDate, periodStartDate, periodEndDate, maxCount,
         isSkipMeetingOnFirstDay, numberOfDays);
   }
 
-  private static Collection<LocalDate> getRecurringDates(final Recur recur,
+  private static Collection<LocalDate> getRecurringDates(final Recur<LocalDate> recur,
       final LocalDate seedDate, final LocalDate periodStartDate,
       final LocalDate periodEndDate, final int maxCount, boolean isSkipMeetingOnFirstDay,
       final Integer numberOfDays) {
@@ -193,9 +192,7 @@ public final class CalendarUtils {
       final Integer numberOfDays) {
     final Collection<LocalDate> adjustedRecurringDates = new ArrayList<>();
 
-    for (@SuppressWarnings("rawtypes") final Iterator iterator = recurringDates.iterator();
-        iterator.hasNext(); ) {
-      LocalDate recurringDate = (LocalDate) iterator.next();
+    for (final LocalDate recurringDate : recurringDates) {
       adjustedRecurringDates.add(adjustRecurringDate(recurringDate, numberOfDays));
     }
     return adjustedRecurringDates;
@@ -210,14 +207,14 @@ public final class CalendarUtils {
     return recurringDate;
   }
 
-  public static Recur getICalRecur(final String recurringRule) {
+  public static Recur<LocalDate> getICalRecur(final String recurringRule) {
 
     // Construct RRule
     try {
-      final RRule rrule = new RRule(recurringRule);
+      final RRule<LocalDate> rrule = new RRule<>(recurringRule);
       rrule.validate();
 
-      final Recur recur = rrule.getRecur();
+      final Recur<LocalDate> recur = rrule.getRecur();
 
       return recur;
     } catch (final ValidationException e) {
@@ -232,10 +229,10 @@ public final class CalendarUtils {
 
     String humanReadable = "";
 
-    RRule rrule;
-    Recur recur = null;
+    RRule<LocalDate> rrule;
+    Recur<LocalDate> recur = null;
     try {
-      rrule = new RRule(recurringRule);
+      rrule = new RRule<>(recurringRule);
       rrule.validate();
       recur = rrule.getRecur();
     } catch (final ValidationException e) {
@@ -261,11 +258,8 @@ public final class CalendarUtils {
       }
 
       humanReadable += " on ";
-      final var weekDayList = recur.getDayList();
 
-      for (@SuppressWarnings("rawtypes") final Iterator iterator = weekDayList.iterator();
-          iterator.hasNext(); ) {
-        final WeekDay weekDay = (WeekDay) iterator.next();
+      for (final WeekDay weekDay : recur.getDayList()) {
         humanReadable += DayNameEnum.from(weekDay.getDay().name()).getCode();
       }
 
@@ -339,12 +333,12 @@ public final class CalendarUtils {
       humanReadable += ", " + recur.getCount() + " times";
     }
 
-    final java.time.temporal.Temporal endDate = recur.getUntil();
+    // UNTIL 的时间类型由 RRULE 文本决定，未必是 LocalDate，故按 Temporal 读取后再归类
+    final Temporal endDate = ((Recur<?>) recur).getUntil();
     if (endDate != null) {
-      final LocalDate date = (endDate instanceof LocalDate) ? (LocalDate) endDate
-          : (endDate instanceof LocalDateTime) ? ((LocalDateTime) endDate).toLocalDate()
-              : (endDate instanceof java.time.OffsetDateTime) ? ((java.time.OffsetDateTime) endDate).toLocalDate()
-                  : LocalDate.from(endDate);
+      final LocalDate date = endDate instanceof LocalDate localDate ? localDate
+          : endDate instanceof LocalDateTime localDateTime ? localDateTime.toLocalDate()
+              : LocalDate.from(endDate);
       final DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd MMMM yy");
       final String formattedDate = date.format(fmt);
       humanReadable += ", until " + formattedDate;
@@ -356,7 +350,7 @@ public final class CalendarUtils {
   public static boolean isValidRedurringDate(final String recurringRule, final LocalDate seedDate,
       final LocalDate date) {
 
-    final Recur recur = CalendarUtils.getICalRecur(recurringRule);
+    final Recur<LocalDate> recur = CalendarUtils.getICalRecur(recurringRule);
     if (recur == null) {
       return false;
     }
@@ -370,7 +364,7 @@ public final class CalendarUtils {
       final LocalDate date,
       boolean isSkipRepaymentonFirstDayOfMonth, final Integer numberOfDays) {
 
-    final Recur recur = CalendarUtils.getICalRecur(recurringRule);
+    final Recur<LocalDate> recur = CalendarUtils.getICalRecur(recurringRule);
     if (recur == null) {
       return false;
     }
@@ -379,7 +373,7 @@ public final class CalendarUtils {
         numberOfDays);
   }
 
-  public static boolean isValidRecurringDate(final Recur recur, final LocalDate seedDate,
+  public static boolean isValidRecurringDate(final Recur<LocalDate> recur, final LocalDate seedDate,
       final LocalDate date,
       boolean isSkipRepaymentonFirstDayOfMonth, final int numberOfDays) {
     LocalDate startDate = date;
@@ -394,11 +388,11 @@ public final class CalendarUtils {
   }
 
   public static PeriodFrequencyType getMeetingPeriodFrequencyType(final String recurringRule) {
-    final Recur recur = CalendarUtils.getICalRecur(recurringRule);
+    final Recur<LocalDate> recur = CalendarUtils.getICalRecur(recurringRule);
     return getMeetingPeriodFrequencyType(recur);
   }
 
-  private static PeriodFrequencyType getMeetingPeriodFrequencyType(final Recur recur) {
+  private static PeriodFrequencyType getMeetingPeriodFrequencyType(final Recur<LocalDate> recur) {
     PeriodFrequencyType meetingFrequencyType = PeriodFrequencyType.INVALID;
     if (recur.getFrequency().equals(Frequency.DAILY)) {
       meetingFrequencyType = PeriodFrequencyType.DAYS;
@@ -428,17 +422,17 @@ public final class CalendarUtils {
   }
 
   public static int getInterval(final String recurringRule) {
-    final Recur recur = CalendarUtils.getICalRecur(recurringRule);
+    final Recur<LocalDate> recur = CalendarUtils.getICalRecur(recurringRule);
     return recur.getInterval();
   }
 
   public static CalendarFrequencyType getFrequency(final String recurringRule) {
-    final Recur recur = CalendarUtils.getICalRecur(recurringRule);
+    final Recur<LocalDate> recur = CalendarUtils.getICalRecur(recurringRule);
     return CalendarFrequencyType.fromString(recur.getFrequency().name());
   }
 
   public static CalendarWeekDaysType getRepeatsOnDay(final String recurringRule) {
-    final Recur recur = CalendarUtils.getICalRecur(recurringRule);
+    final Recur<LocalDate> recur = CalendarUtils.getICalRecur(recurringRule);
     final var weekDays = recur.getDayList();
     if (weekDays.isEmpty()) {
       return CalendarWeekDaysType.INVALID;
@@ -449,7 +443,7 @@ public final class CalendarUtils {
   }
 
   public static NthDayType getRepeatsOnNthDayOfMonth(final String recurringRule) {
-    final Recur recur = CalendarUtils.getICalRecur(recurringRule);
+    final Recur<LocalDate> recur = CalendarUtils.getICalRecur(recurringRule);
     java.util.List<Integer> monthDays = null;
     if (recur.getDayList().isEmpty()) {
       monthDays = recur.getMonthDayList();
@@ -471,7 +465,7 @@ public final class CalendarUtils {
       final Integer loanRepaymentInterval, final String frequency,
       boolean isSkipRepaymentOnFirstDayOfMonth,
       final Integer numberOfDays) {
-    final Recur recur = CalendarUtils.getICalRecur(calendar.getRecurrence());
+    final Recur<LocalDate> recur = CalendarUtils.getICalRecur(calendar.getRecurrence());
     if (recur == null) {
       return null;
     }
@@ -489,7 +483,7 @@ public final class CalendarUtils {
     // to generate current set of meeting dates reset interval same as loan
     // repayment interval.
 
-    Recur.Builder recurBuilder = getRecurBuilder(recur);
+    Recur.Builder<LocalDate> recurBuilder = getRecurBuilder(recur);
     recurBuilder = recurBuilder.interval(loanRepaymentInterval);
 
     // Recurring dates should follow loanRepayment frequency.
@@ -503,7 +497,7 @@ public final class CalendarUtils {
       recurBuilder = recurBuilder.frequency(Frequency.valueOf(frequency));
     }
 
-    Recur modifiedRecur = recurBuilder.build();
+    Recur<LocalDate> modifiedRecur = recurBuilder.build();
     final LocalDate firstRepaymentDate = getNextRecurringDate(modifiedRecur, seedDate, startDate);
     if (isSkipRepaymentOnFirstDayOfMonth && firstRepaymentDate.getDayOfMonth() == 1) {
       return adjustRecurringDate(firstRepaymentDate, numberOfDays);
@@ -517,7 +511,7 @@ public final class CalendarUtils {
       final LocalDate oldRepaymentDate, final Integer loanRepaymentInterval, final String frequency,
       final WorkingDays workingDays,
       final boolean isSkipRepaymentOnFirstDayOfMonth, final Integer numberOfDays) {
-    final Recur recur = CalendarUtils.getICalRecur(recurringRule);
+    final Recur<LocalDate> recur = CalendarUtils.getICalRecur(recurringRule);
     if (recur == null) {
       return null;
     }
@@ -537,7 +531,7 @@ public final class CalendarUtils {
       final Integer loanRepaymentInterval, final String frequency, final WorkingDays workingDays,
       boolean isSkipRepaymentOnFirstDayOfMonth, final Integer numberOfDays) {
 
-    final Recur recur = CalendarUtils.getICalRecur(recurringRule);
+    final Recur<LocalDate> recur = CalendarUtils.getICalRecur(recurringRule);
     if (recur == null) {
       return null;
     }
@@ -553,7 +547,7 @@ public final class CalendarUtils {
      * interval of 2, to generate right set of meeting dates reset interval same as loan repayment interval.
      */
 
-    Recur.Builder recurBuilder = getRecurBuilder(recur);
+    Recur.Builder<LocalDate> recurBuilder = getRecurBuilder(recur);
 
     recurBuilder = recurBuilder.interval(loanRepaymentInterval);
 
@@ -567,7 +561,7 @@ public final class CalendarUtils {
       recurBuilder = recurBuilder.frequency(Frequency.valueOf(frequency));
     }
 
-    Recur modifiedRecur = recurBuilder.build();
+    Recur<LocalDate> modifiedRecur = recurBuilder.build();
 
     LocalDate newRepaymentDate = getNextRecurringDate(modifiedRecur, seedDate, tmpDate);
     final LocalDate nextRepaymentDate = getNextRecurringDate(modifiedRecur, seedDate,
@@ -585,8 +579,8 @@ public final class CalendarUtils {
   }
 
   public static boolean isFrequencySame(final String oldRRule, final String newRRule) {
-    final Recur oldRecur = getICalRecur(oldRRule);
-    final Recur newRecur = getICalRecur(newRRule);
+    final Recur<LocalDate> oldRecur = getICalRecur(oldRRule);
+    final Recur<LocalDate> newRecur = getICalRecur(newRRule);
 
     if (oldRecur == null || oldRecur.getFrequency() == null || newRecur == null
         || newRecur.getFrequency() == null) {
@@ -596,8 +590,8 @@ public final class CalendarUtils {
   }
 
   public static boolean isIntervalSame(final String oldRRule, final String newRRule) {
-    final Recur oldRecur = getICalRecur(oldRRule);
-    final Recur newRecur = getICalRecur(newRRule);
+    final Recur<LocalDate> oldRecur = getICalRecur(oldRRule);
+    final Recur<LocalDate> newRecur = getICalRecur(newRRule);
 
     if (oldRecur == null || oldRecur.getFrequency() == null || newRecur == null
         || newRecur.getFrequency() == null) {
@@ -659,7 +653,7 @@ public final class CalendarUtils {
       final LocalDate seedDate,
       final boolean isSkipMeetingOnFirstDay, final Integer numberOfDays) {
     LocalDate currentDate = DateUtils.getLocalDateOfTenant();
-    final Recur recur = CalendarUtils.getICalRecur(recurringRule);
+    final Recur<LocalDate> recur = CalendarUtils.getICalRecur(recurringRule);
     if (recur == null) {
       return null;
     }
@@ -682,7 +676,7 @@ public final class CalendarUtils {
   }
 
   public static LocalDate getNextScheduleDate(final Calendar calendar, final LocalDate startDate) {
-    final Recur recur = CalendarUtils.getICalRecur(calendar.getRecurrence());
+    final Recur<LocalDate> recur = CalendarUtils.getICalRecur(calendar.getRecurrence());
     if (recur == null) {
       return null;
     }
@@ -698,7 +692,7 @@ public final class CalendarUtils {
   }
 
   public static Integer getMonthOnDay(String recurringRule) {
-    final Recur recur = CalendarUtils.getICalRecur(recurringRule);
+    final Recur<LocalDate> recur = CalendarUtils.getICalRecur(recurringRule);
     java.util.List<Integer> monthDayList = null;
     Integer monthOnDay = null;
     if (getMeetingPeriodFrequencyType(recur).isMonthly()) {
@@ -740,7 +734,7 @@ public final class CalendarUtils {
       boolean isSkipRepaymentOnFirstDayOfMonth, final Integer numberOfDays,
       boolean isCalledFirstTime, boolean applyWorkingDays) {
 
-    final Recur recur = CalendarUtils.getICalRecur(recurringRule);
+    final Recur<LocalDate> recur = CalendarUtils.getICalRecur(recurringRule);
     if (recur == null) {
       return null;
     }
@@ -766,13 +760,13 @@ public final class CalendarUtils {
      * repayment frequency.
      */
 
-    Recur.Builder recurBuilder = getRecurBuilder(recur);
+    Recur.Builder<LocalDate> recurBuilder = getRecurBuilder(recur);
 
     if (recur.getFrequency().equals(Frequency.DAILY)) {
       recurBuilder = recurBuilder.frequency(Frequency.valueOf(frequency));
     }
 
-    Recur modifiedRecur = recurBuilder.build();
+    Recur<LocalDate> modifiedRecur = recurBuilder.build();
 
     /**
      * Below code modified as discussed with Pramod N
@@ -828,7 +822,7 @@ public final class CalendarUtils {
   }
 
   public static Integer getMeetingIntervalFromFrequency(final Integer loanRepaymentInterval,
-      final String frequency, final Recur recur) {
+      final String frequency, final Recur<LocalDate> recur) {
     final Integer interval = 4;
     Integer repaymentInterval = loanRepaymentInterval;
     /*
@@ -842,8 +836,8 @@ public final class CalendarUtils {
     return repaymentInterval;
   }
 
-  private static Recur.Builder getRecurBuilder(Recur recur) {
-    Recur.Builder recurBuilder = new Recur.Builder();
+  private static Recur.Builder<LocalDate> getRecurBuilder(Recur<LocalDate> recur) {
+    Recur.Builder<LocalDate> recurBuilder = new Recur.Builder<>();
     recurBuilder = recurBuilder.frequency(recur.getFrequency()).until(recur.getUntil())
         .count(recur.getCount())
         .interval(recur.getInterval()).secondList(recur.getSecondList())
