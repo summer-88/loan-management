@@ -10,16 +10,14 @@ import com.lipalater.loan.migration.retrofit.RetrofitService;
 import com.lipalater.loan.migration.util.FastjsonUtil;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 @Component
 @DtoCallback(entity = "loan")
 @RequiredArgsConstructor
+@Slf4j
 public class LoanCallback implements Callback<LoanDTO> {
-
-  private final Logger logger = LoggerFactory.getLogger(LoanCallback.class);
 
   private final RetrofitService retrofitService;
 
@@ -27,11 +25,11 @@ public class LoanCallback implements Callback<LoanDTO> {
 
   @Override
   public void process(List<LoanDTO> data) {
-    logger.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
+    log.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
     if (!data.isEmpty()) {
       for (LoanDTO datum : data) {
         String item = retrofitService.queryLoanDetail(datum.getId());
-        logger.info("===> item:{} => {}", datum.getId(), item);
+        log.info("===> item:{} => {}", datum.getId(), item);
         LoanDetailDTO dto = FastjsonUtil.json2bean(item, LoanDetailDTO.class);
 
         Loan loan = new Loan();
@@ -44,16 +42,16 @@ public class LoanCallback implements Callback<LoanDTO> {
         loanJpaRepository.save(loan);
 
         String transactions = retrofitService.queryLoanTransactions(datum.getId());
-        logger.info("===> item:{} => {}", datum.getId(), transactions);
+        log.info("===> item:{} => {}", datum.getId(), transactions);
 
         String charges = retrofitService.queryLoanCharges(datum.getId());
-        logger.info("===> item:{} => {}", datum.getId(), charges);
+        log.info("===> item:{} => {}", datum.getId(), charges);
 
         String guarantors = retrofitService.queryLoanGuarantors(datum.getId());
-        logger.info("===> item:{} => {}", datum.getId(), guarantors);
+        log.info("===> item:{} => {}", datum.getId(), guarantors);
 
         String collaterals = retrofitService.queryLoanCollaterals(datum.getId());
-        logger.info("===> item:{} => {}", datum.getId(), collaterals);
+        log.info("===> item:{} => {}", datum.getId(), collaterals);
       }
     }
   }

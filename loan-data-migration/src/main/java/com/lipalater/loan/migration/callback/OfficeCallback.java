@@ -12,16 +12,14 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 import jakarta.annotation.Resource;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 @Component
 @DtoCallback(entity = "office")
+@Slf4j
 public class OfficeCallback implements Callback<OfficeDTO> {
-
-  private final Logger logger = LoggerFactory.getLogger(OfficeCallback.class);
 
   @Resource
   private RetrofitService retrofitService;
@@ -32,7 +30,7 @@ public class OfficeCallback implements Callback<OfficeDTO> {
   @Transactional(rollbackFor = Exception.class)
   @Override
   public void process(List<OfficeDTO> data) {
-    logger.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
+    log.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
 
     for (OfficeDTO datum : data) {
       String json = retrofitService.queryOfficeDetail(datum.getId());

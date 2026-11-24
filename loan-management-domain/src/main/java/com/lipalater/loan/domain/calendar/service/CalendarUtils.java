@@ -22,16 +22,14 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.StringTokenizer;
+import lombok.extern.slf4j.Slf4j;
 import net.fortuna.ical4j.model.Recur;
 import net.fortuna.ical4j.model.WeekDay;
 import net.fortuna.ical4j.transform.recurrence.Frequency;
 import net.fortuna.ical4j.model.property.RRule;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
+@Slf4j
 public final class CalendarUtils {
-
-  private static final Logger LOG = LoggerFactory.getLogger(CalendarUtils.class);
 
   static {
     System.setProperty("net.fortuna.ical4j.timezone.date.floating", "true");
@@ -219,7 +217,7 @@ public final class CalendarUtils {
       return recur;
     } catch (final ValidationException e) {
       // TODO Auto-generated catch block
-      LOG.error("Problem occurred in getICalRecur function", e);
+      log.error("Problem occurred in getICalRecur function", e);
     }
 
     return null;

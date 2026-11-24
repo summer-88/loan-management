@@ -3,8 +3,7 @@ package com.lipalater.loan.batch.batch;
 import com.lipalater.loan.batch.enums.JobName;
 import com.lipalater.loan.batch.listener.DemoChunkListener;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.batch.core.job.Job;
 import org.springframework.batch.core.step.Step;
 import org.springframework.batch.core.job.builder.JobBuilder;
@@ -17,9 +16,8 @@ import org.springframework.transaction.PlatformTransactionManager;
 
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class UpdateLoanArrearsAgeingJob {
-
-  private final Logger logger = LoggerFactory.getLogger(UpdateLoanArrearsAgeingJob.class);
 
   @Bean(name = "updateLoanArrearsAgeing")
   public Job job(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
@@ -31,10 +29,10 @@ public class UpdateLoanArrearsAgeingJob {
   private Step step(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
     return new StepBuilder(JobName.UPDATE_LOAN_ARREARS_AGEING.name(), jobRepository)
         .tasklet((contribution, chunkContext) -> {
-          logger.info("===> execute step");
+          log.info("===> execute step");
           return RepeatStatus.FINISHED;
         }, transactionManager)
-        .exceptionHandler((context, throwable) -> logger.error("===> error: ", throwable))
+        .exceptionHandler((context, throwable) -> log.error("===> error: ", throwable))
         .allowStartIfComplete(true)
         .build();
   }

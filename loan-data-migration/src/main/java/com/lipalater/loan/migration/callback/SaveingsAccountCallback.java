@@ -7,32 +7,30 @@ import com.lipalater.loan.migration.retrofit.RetrofitService;
 import com.lipalater.loan.migration.util.FastjsonUtil;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 @Component
 @DtoCallback(entity = "savingsaccounts")
 @RequiredArgsConstructor
+@Slf4j
 public class SaveingsAccountCallback implements Callback<SaveingsAccountDTO> {
-
-  private final Logger logger = LoggerFactory.getLogger(SaveingsAccountCallback.class);
 
   private final RetrofitService retrofitService;
 
   @Override
   public void process(List<SaveingsAccountDTO> data) {
-    logger.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
+    log.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
     if (!data.isEmpty()) {
       for (SaveingsAccountDTO datum : data) {
         String item = retrofitService.querySavingsAccountsDetail(datum.getId());
-        logger.info("===> item:{} => {}", datum.getId(), item);
+        log.info("===> item:{} => {}", datum.getId(), item);
 
         String transactions = retrofitService.querySavingsAccountsTransactions(datum.getId());
-        logger.info("===> item:{} => {}", datum.getId(), transactions);
+        log.info("===> item:{} => {}", datum.getId(), transactions);
 
         String charges = retrofitService.querySavingsAccountsCharges(datum.getId());
-        logger.info("===> item:{} => {}", datum.getId(), charges);
+        log.info("===> item:{} => {}", datum.getId(), charges);
       }
     }
   }

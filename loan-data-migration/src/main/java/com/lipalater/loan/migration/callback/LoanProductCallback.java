@@ -12,16 +12,14 @@ import com.lipalater.loan.migration.util.FastjsonUtil;
 import java.time.Instant;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 
 @Component
 @DtoCallback(entity = "loanproduct")
 @RequiredArgsConstructor
+@Slf4j
 public class LoanProductCallback implements Callback<LoanProductDTO> {
-
-  private final Logger logger = LoggerFactory.getLogger(LoanProductCallback.class);
 
   private final RetrofitService retrofitService;
 
@@ -29,7 +27,7 @@ public class LoanProductCallback implements Callback<LoanProductDTO> {
 
   @Override
   public void process(List<LoanProductDTO> data) {
-    logger.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
+    log.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
 
     for (LoanProductDTO datum : data) {
       String json = retrofitService.queryLoanProductDetail(datum.getId());

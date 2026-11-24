@@ -3,8 +3,7 @@ package com.lipalater.loan.batch.batch;
 import com.lipalater.loan.batch.enums.JobName;
 import com.lipalater.loan.batch.listener.DemoChunkListener;
 import lombok.RequiredArgsConstructor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.batch.core.job.Job;
 import org.springframework.batch.core.step.Step;
 import org.springframework.batch.core.job.builder.JobBuilder;
@@ -17,9 +16,8 @@ import org.springframework.transaction.PlatformTransactionManager;
 
 @Component
 @RequiredArgsConstructor
+@Slf4j
 public class SendAsynchronousEventsJob {
-
-  private final Logger logger = LoggerFactory.getLogger(SendAsynchronousEventsJob.class);
 
   @Bean(name = "sendAsynchronousEvents")
   public Job job(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
@@ -30,11 +28,11 @@ public class SendAsynchronousEventsJob {
 
   private Step step(JobRepository jobRepository, PlatformTransactionManager transactionManager) {
     return new StepBuilder(JobName.SEND_ASYNCHRONOUS_EVENTS.name(), jobRepository)
-        .tasklet((contribution, chunkContext) -> {
-          logger.info("===> execute step");
+        .tasklet((_, _) -> {
+          log.info("===> execute step");
           return RepeatStatus.FINISHED;
         }, transactionManager)
-        .exceptionHandler((context, throwable) -> logger.error("===> error: ", throwable))
+        .exceptionHandler((_, throwable) -> log.error("===> error: ", throwable))
         .allowStartIfComplete(true)
         .build();
   }

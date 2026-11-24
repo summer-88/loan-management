@@ -4,13 +4,10 @@ import com.lipalater.loan.domain.common.model.LocalDateInterval;
 import com.lipalater.loan.dto.product.loan.enums.PeriodFrequencyType;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 public class DefaultPaymentPeriodsInOneYearCalculator implements PaymentPeriodsInOneYearCalculator {
-
-  private static final Logger LOG = LoggerFactory.getLogger(
-      DefaultPaymentPeriodsInOneYearCalculator.class);
 
   @Override
   public Integer calculate(final PeriodFrequencyType repaymentFrequencyType) {
@@ -33,7 +30,7 @@ public class DefaultPaymentPeriodsInOneYearCalculator implements PaymentPeriodsI
         paymentPeriodsInOneYear = 0;
         break;
       case WHOLE_TERM:
-        LOG.error("TODO Implement repaymentFrequencyType for WHOLE_TERM");
+        log.error("TODO Implement repaymentFrequencyType for WHOLE_TERM");
         break;
     }
     return paymentPeriodsInOneYear;
@@ -91,7 +88,7 @@ public class DefaultPaymentPeriodsInOneYearCalculator implements PaymentPeriodsI
         fraction = Double.parseDouble("0");
         break;
       case WHOLE_TERM:
-        LOG.error("TODO Implement repaymentPeriodFrequencyType for WHOLE_TERM");
+        log.error("TODO Implement repaymentPeriodFrequencyType for WHOLE_TERM");
         break;
     }
     return fraction;

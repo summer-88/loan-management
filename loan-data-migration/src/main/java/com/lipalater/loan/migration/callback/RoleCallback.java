@@ -10,16 +10,14 @@ import com.lipalater.loan.migration.util.FastjsonUtil;
 import java.time.Instant;
 import java.util.List;
 import jakarta.annotation.Resource;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 @Component
 @DtoCallback(entity = "role")
+@Slf4j
 public class RoleCallback implements Callback<RoleDTO> {
-
-  private final Logger logger = LoggerFactory.getLogger(RoleCallback.class);
 
   @Resource
   private RoleJpaRepository roleJpaRepository;
@@ -27,7 +25,7 @@ public class RoleCallback implements Callback<RoleDTO> {
   @Transactional(rollbackFor = Exception.class)
   @Override
   public void process(List<RoleDTO> data) {
-    logger.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
+    log.warn("===>接收数据: {}", FastjsonUtil.bean2json(data));
 
     for (RoleDTO dto : data) {
 

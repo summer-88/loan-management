@@ -25,10 +25,9 @@ import java.time.temporal.ChronoField;
 import java.util.Objects;
 import lombok.Getter;
 import lombok.Setter;
+import lombok.extern.slf4j.Slf4j;
 import org.hibernate.annotations.DynamicInsert;
 import org.hibernate.annotations.DynamicUpdate;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 @Getter
 @Setter
@@ -36,9 +35,9 @@ import org.slf4j.LoggerFactory;
 @DynamicUpdate
 @Entity
 @Table(name = "m_savings_account_charge")
+@Slf4j
 public class SavingsAccountCharge extends BaseEntity<SavingsAccountCharge> {
 
-  private static final Logger LOG = LoggerFactory.getLogger(SavingsAccountCharge.class);
   @Serial
   private static final long serialVersionUID = 8602546031558794464L;
 
@@ -406,7 +405,7 @@ public class SavingsAccountCharge extends BaseEntity<SavingsAccountCharge> {
           this.amountOutstanding = null;
           break;
         case PERCENT_OF_DISBURSEMENT_AMOUNT:
-          LOG.error(
+          log.error(
               "TODO Implement update ChargeCalculationType for PERCENT_OF_DISBURSEMENT_AMOUNT");
           break;
       }
