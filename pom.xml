@@ -20,7 +20,7 @@
     <lombok.version>1.18.46</lombok.version>
     <liquibase.version>5.0.4</liquibase.version>
     <lombok.version>1.18.48</lombok.version>
-    <liquibase.version>5.0.2</liquibase.version>
+    <liquibase.version>5.0.4</liquibase.version>
     <maven.deploy.skip>true</maven.deploy.skip>
     <mysql.version>9.7.0</mysql.version>
     <org.mapstruct.version>1.6.3</org.mapstruct.version>
