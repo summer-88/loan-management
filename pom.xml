@@ -18,9 +18,9 @@
     <jjwt.version>0.13.0</jjwt.version>
     <knife4j.version>4.5.0</knife4j.version>
     <lombok.version>1.18.46</lombok.version>
-    <liquibase.version>5.0.4</liquibase.version>
+    <liquibase.version>5.0.5</liquibase.version>
     <lombok.version>1.18.48</lombok.version>
-    <liquibase.version>5.0.4</liquibase.version>
+    <liquibase.version>5.0.5</liquibase.version>
     <maven.deploy.skip>true</maven.deploy.skip>
     <mysql.version>26.10.0</mysql.version>
     <org.mapstruct.version>1.6.3</org.mapstruct.version>
